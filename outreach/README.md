@@ -19,6 +19,7 @@ One short letter for each finding, addressed to the office that can act. **None 
 |---|---|---|---|---|
 | December 23, 2026 | Summer food | Food Research & Action Center, a national group that works on hunger | Is USDA still accepting notices until January 1 for 2027? Would they look over the write-up? | Automatic reply only, with old dates (away November 23 to 30). No real answer yet |
 | December 23, 2026 | Summer food | Feeding Indiana's Hungry, the state food bank association | January 1 may still count for 2027. Could they pass that to whoever is working on it with USDA? | Waiting |
+| December 23, 2026 | Summer food | State Senator Shelli Yoder's office, through the public form | January 1 may still count for 2027. Could the office ask if a complete notice has gone in? | Form said received. Waiting |
 
 ## Rules
 

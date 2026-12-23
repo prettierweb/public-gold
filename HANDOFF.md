@@ -9,7 +9,7 @@
 - Summer food was rechecked from the originals and rewritten. The old letter told Indiana to do something it had already done. The new one asks one question. Details in CORRECTIONS.md, "Second round."
 - Worker credit was rechecked and rewritten. We had said nobody tried a second letter with families. The IRS and two researchers did, in 2010. Look for published studies, not only government reports.
 - Donated food moved out to [leads/donated-food.md](leads/donated-food.md).
-- On December 23 Kani emailed the Food Research & Action Center and Feeding Indiana's Hungry about summer food. **The longer letters have not been sent.** The log is in [outreach/README.md](outreach/README.md).
+- On December 23 Kani emailed the Food Research & Action Center and Feeding Indiana's Hungry about summer food, and used State Senator Shelli Yoder's public form. **The longer letters have not been sent.** The log is in [outreach/README.md](outreach/README.md).
 
 **Next, in order**
 1. Failing apartments: second review of the rewritten version, same way as the first two.
