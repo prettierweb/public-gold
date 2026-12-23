@@ -12,7 +12,7 @@ We found 80 properties that failed, were past the date for another inspection, a
 
 **What we found:** 8 of the 27 are empty, or had been emptied or were emptying when last reported. HUD's file still marks all 8 as active, with 845 homes.
 
-**What that does not prove:** that HUD forgot them, or is still paying. HUD says its file ["does not purport to be complete"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database). There may be a good reason a contract stays open after a building empties. We are looking into that now.
+**What that does not prove:** that HUD forgot them, or is still paying. HUD says its file ["does not purport to be complete"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database). There are good reasons a contract can stay open after a building empties. [Here is what we found](why-active.md).
 
 ## All 27 at a glance
 
@@ -113,7 +113,7 @@ The proof, word for word:
 
 **Empty.** Nobody lives there, by the newest record we found.
 
-Condemned after a city inspector found no water service in 2024. Vacant in December 2025. In June 2026 an inspector saw some progress. Still on the city's condemned list on December 23, 2026.
+Condemned after a city inspector found no water service in 2024. A $3.63 million renovation was meant to finish in August 2025. The city still called it condemned and vacant in December 2025. In June 2026 an inspector saw some progress. Still on the city's condemned list on December 23, 2026.
 
 - **Size and score:** 36 homes. Scored 0 out of 100 on April 9, 2024.
 - **Where people went:** We could not find out.
@@ -122,6 +122,7 @@ Condemned after a city inspector found no water service in 2024. Vacant in Decem
 
 The proof, word for word:
 
+- "The total cost of renovations is $3.63 million, and the expected construction completion date is August 2025." [Pittsburgh Urban Redevelopment Authority, June 13, 2024](https://www.ura.org/media/W1siZiIsIjIwMjQvMDYvMTEvMm1ybGdmOWJicl9KVU5FXzIwMjRfVVJBX1JFR1VMQVJfQk9BUkRfTUVFVElOR19BR0VOREEucGRmIl1d/JUNE%202024%20URA%20REGULAR%20BOARD%20MEETING%20AGENDA.pdf)
 - "No update on this structure. Still condemned & vacant." [City of Pittsburgh inspection records, December 9, 2025](https://data.wprdc.org/api/3/action/datastore_search?resource_id=70c06278-92c5-4040-ab28-17671866f81c&q=8630+bricelyn&limit=60)
 - "The violation(s) still exists. Some progress made, but not fully finished." [City of Pittsburgh inspection records, June 1, 2026](https://data.wprdc.org/api/3/action/datastore_search?resource_id=70c06278-92c5-4040-ab28-17671866f81c&q=8630+bricelyn&limit=60)
 

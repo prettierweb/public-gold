@@ -120,6 +120,9 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
 
 ### Audit 6, failing apartments
 
+- ~~HUD's contract file is out of date, because it calls empty buildings "active."~~
+  **Corrected 2026-12-23, found while looking for reasons we were wrong.** "Active" most likely means the contract is still legally open, which can be proper after a building empties. The file does run behind in places, but these buildings do not prove it. [What we found](audits/06-failing-apartments/why-active.md)
+
 - ~~80 of them still have an active rent contract.~~
   **Corrected 2026-12-22, found by a reviewer.** HUD's file says "active," but news reports show HUD had already ended the contract or stopped paying at five or more. The old file is now part of the finding. *(December 23: a sixth, Timberlee in Topeka, was added.)*
 - ~~HUD's plan put failed buildings last in line.~~

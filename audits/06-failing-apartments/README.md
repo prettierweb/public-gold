@@ -12,9 +12,9 @@ When a failed property gets a new score, **77% pass.**
 
 But some never show a new score. HUD's rules call for another inspection about a year after a low score. In HUD's newest public file, **113 failed properties were past that point.** HUD's contract file still lists 80 of them as active, covering 7,703 homes.
 
-**That file is out of date.** We found news reports that HUD had already ended the contract or stopped paying at six of those 80. One closed in early 2025 and still says "active."
+**"Active" does not mean open.** We found news reports that HUD had already ended the contract or stopped paying at six of those 80. One closed in early 2025 and still says "active."
 
-**So we looked up the 27 that scored lowest, one by one.** Eight are empty, or were emptied when last reported. HUD's file still lists all eight as active, with 845 homes. For nine, two separate searches could not tell what happened. **[See all 27, in plain words, with the proof](lookups.md).** HUD says this file ["does not purport to be complete,"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) and there may be a good reason a contract stays open after a building empties. We are looking into that.
+**So we looked up the 27 that scored lowest, one by one.** Eight are empty, or were emptied when last reported. HUD's file still lists all eight as active, with 845 homes. For nine, two separate searches could not tell what happened. **[See all 27, in plain words, with the proof](lookups.md).** HUD says this file ["does not purport to be complete,"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) and there are good reasons a contract can stay open after a building empties. **[Why it still says "active"](why-active.md).**
 
 So from the public files, nobody can tell a building that was closed, one that was fixed and one that was forgotten. A family, a mayor or a reporter would have to look up each one.
 
@@ -79,7 +79,7 @@ The rows overlap, so they do not add up to 80.
 
 1. **Answer for each of the 80.** An inspection date, or one line on why there is none: closed, rebuilding, sold, extension. It is under 1% of a year's inspections. [Our list](../../data/clean/housing_past_due.csv) and [what we know happened](known_outcomes.csv) are a starting point.
 2. **Put failing scores first among the overdue.** One line in the 2027 inspection plan: *of the properties past their date, inspect the ones with a failing score first.*
-3. **Add three columns to the public score file:** date the next inspection is due, current step (repairs, new owner, contract moved, closed), and date of that step. HUD already has to gather some of this for Congress. **Update the contract file too,** so an ended contract does not say "active."
+3. **Add three columns to the public score file:** date the next inspection is due, current step (repairs, new owner, contract moved, closed), and date of that step. HUD already has to gather some of this for Congress. **Say in the contract file whether HUD is still paying,** because "active" does not tell you.
 4. **Congress: make the report clear and public.** Older laws limited it to failing scores from the last 36 months [4]. The 2026 wording can be read either way [3]. HUD's 2027 budget request keeps it [6]. Say plainly that it covers every property whose latest score is failing, and that it goes online.
 
 ## Can it really get built?
@@ -112,7 +112,8 @@ You have a right to see the inspection report. The owner must let residents read
 
 - What happened to nine of the 27 we looked up, and to the other 53.
 - Where most of the families went. We found numbers for only one building, in Memphis.
-- HUD's own notices ending those six contracts. That part rests on news reports.
+- HUD's own notices ending or stopping payment on those six contracts. That part rests on news reports.
+- Whether HUD is still paying on any empty building, or has moved that rent help somewhere else.
 - Whether HUD sent this year's two reports to Congress. We did not find them online.
 - Whether the 2027 inspection plan changed the order.
 

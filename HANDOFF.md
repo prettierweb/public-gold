@@ -23,7 +23,7 @@ Work in this order, and stop after each step so Kani can question it:
 1. ~~Question only.~~ Done.
 2. ~~Look up the worst ones.~~ Done December 23 for the 27 that scored 30 or lower. Results: [lookups.md](audits/06-failing-apartments/lookups.md). Eight are empty or were emptied, 845 homes, and HUD's file still says active. Nine could not be told after two looks, so leave those.
 3. ~~Proof.~~ Done. Kani picked Laurel, Pittsburgh and Lakeview, and the lines were in the originals. Two wording limits: the Laurel move-out date is unclear, and Pittsburgh was last noted "vacant" in December 2025.
-4. **History. This is next.** Who tried to fix this, what happened, and HUD's newest word on it. Look for published studies too, not only government reports. Why would a building that closed in early 2025 still say "active"? There may be a good reason, so look for it first.
+4. **History. Half done.** Why empty buildings still say "active": [why-active.md](audits/06-failing-apartments/why-active.md). The contract is most likely still legally open, and there are good reasons for that. Nobody has shown HUD is still paying. **Next:** find the twice-a-year reports HUD owes Congress on failing properties, and any published study on the overdue inspections. In January, check whether South Park Village still says "active" after its contract's final end date, December 31, 2026.
 5. **Fix.** Only after that. The one in the audit now is from the old draft.
 6. **Outside check.** Another company's model tries to break it, and we say so in the open. Then someone who works in the field reads it before any office gets a letter.
 
