@@ -12,7 +12,7 @@ I'm not affiliated with Anthropic. I just use Claude, and I think this is some o
 
 **If you want to test it.** Point your own agents at [AGENTS.md](AGENTS.md) and try to break a finding. If one breaks, tell me and it goes in the corrections file with your name on it. That would be a good day.
 
-Take anything here and run with it. No credit needed.
+Take anything here and run with it. If you use it, I'd love the credit: Kani, [@prettierweb](https://x.com/prettierweb), and a link back here.
 
 Kani
 [@prettierweb](https://x.com/prettierweb)
