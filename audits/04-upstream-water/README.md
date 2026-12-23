@@ -12,7 +12,7 @@ In Oklahoma, 43 suppliers sit upstream of 95 of those towns. **70 of the 95 have
 
 The fix is to go to those seven first, with help.
 
-**What are disinfection byproducts?** Chemicals that form when chlorine reacts with natural material in water, and keep forming while water sits in pipes. EPA limits them because of long-term health risk.
+**What are disinfection byproducts?** Chemicals that form when chlorine reacts with natural material in water, and keep forming while water sits in pipes. The [Environmental Protection Agency](https://www.usa.gov/agencies/environmental-protection-agency) (EPA) limits them because of long-term health risk.
 
 ## What we found
 

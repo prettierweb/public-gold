@@ -6,7 +6,7 @@
 
 ## The short version
 
-The government helps pay the rent in about 21,700 apartment properties, mostly privately owned. HUD inspects them and scores them from 0 to 100. **Most pass.** At last count, 701 had failed their latest inspection, about 3 in 100.
+The government helps pay the rent in about 21,700 apartment properties, mostly privately owned. In return, the homes have to be safe. The [US Department of Housing and Urban Development](https://www.usa.gov/agencies/u-s-department-of-housing-and-urban-development) (HUD) inspects them and scores them from 0 to 100. Below 60 is failing. **Most pass.** At last count, 701 had failed their latest inspection, about 3 in 100.
 
 When a failed property gets a new score, **77% pass.**
 
@@ -14,7 +14,7 @@ But some never show a new score. HUD's rules call for another inspection about a
 
 **That file is out of date.** We found news reports that HUD had already ended the contract or stopped paying at six of those 80. One closed in early 2025 and still says "active."
 
-**So we looked up the 27 that scored lowest, one by one.** Eight are empty, or were emptied when last reported. HUD's file still lists all eight as active, with 845 homes. For nine, two separate searches could not tell what happened. [Every one, with links and exact words](lookups.md).
+**So we looked up the 27 that scored lowest, one by one.** Eight are empty, or were emptied when last reported. HUD's file still lists all eight as active, with 845 homes. For nine, two separate searches could not tell what happened. **[See all 27, in plain words, with the proof](lookups.md).** HUD says this file ["does not purport to be complete,"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) and there may be a good reason a contract stays open after a building empties. We are looking into that.
 
 So from the public files, nobody can tell a building that was closed, one that was fixed and one that was forgotten. A family, a mayor or a reporter would have to look up each one.
 

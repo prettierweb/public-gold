@@ -8,7 +8,7 @@ Each audit starts from original government documents and checks its own numbers 
 
 ## Coming up first
 
-**January 1, 2027: grocery money for Indiana children.** Indiana asked USDA if it is too late to join next summer's program. The law says states have until January 1. USDA used to say so on its page, and now it does not. One question to USDA could settle it. [Read it](audits/02-food/README.md)
+**January 1, 2027: grocery money for Indiana children.** Indiana asked the [US Department of Agriculture](https://www.usa.gov/agencies/u-s-department-of-agriculture) (USDA) if it is too late to join next summer's program. The law says states have until January 1. USDA used to say so on its page, and now it does not. One question to USDA could settle it. [Read it](audits/02-food/README.md)
 
 ## The audits
 

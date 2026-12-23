@@ -16,7 +16,7 @@ Every audit in this repo has to clear these before it is called done.
 5. **No villains.** Say what the rule or number does. Do not guess at motives.
 6. **If there is a fix, it needs an owner.** Name the office or role that can make the change, the exact words or action, what it costs, and the next date it matters.
 7. **Say what the money buys.** Turn dollars into homes, meals, or bills, and show the assumption used.
-8. **Plain words.** Someone with no policy background should be able to read it once and get it.
+8. **Plain words.** Someone with no policy background should be able to read it once and get it. The first time an agency or program comes up on a page, say what it is and link it. Spell out short forms. Name every link by where it goes, like "KSHB TV, June 24, 2026," not by a bare date. Start with what happened, then the words a reader needs, then the detail.
 
 ## The "can it really get built" test
 

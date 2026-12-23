@@ -4,7 +4,7 @@
 
 ## The short version
 
-The Earned Income Tax Credit pays people who work for low wages. Some families file a tax return, look eligible, and never claim it. The IRS mails them one letter, called CP09, with a short form to send back.
+The Earned Income Tax Credit pays people who work for low wages. Some families file a tax return, look eligible, and never claim it. The [Internal Revenue Service](https://www.usa.gov/agencies/internal-revenue-service) (IRS) mails them one letter, called CP09, with a short form to send back.
 
 In November 2010 the IRS and two researchers mailed a **second** letter to Californians who had not answered the first. **11,432 of them were families with children. 16% claimed, and got $1,531 on average.** More than half of these families earned $30,000 or more. At $30,000, that is about two and a half weeks' pay. Everyone in the test got a letter, so we cannot say how many claimed because of it.
 

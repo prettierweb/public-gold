@@ -1,23 +1,66 @@
-"""Audit 6. Turns the 27 lookups into a page people can read, and counts them.
+"""Audit 6. Turns the 27 lookups into a page a stranger can read, and counts them.
 Reads audits/06-failing-apartments/lookups.json, writes lookups.md next to it.
 Check the quotes with: python scripts/audit_tools.py links audits/06-failing-apartments/lookups.json"""
-import json
+import datetime,json,re
 from collections import Counter
+from urllib.parse import urlparse
 D="audits/06-failing-apartments/"
+SITE={"rimarketplace.com":"Auction listing","wibw.com":"WIBW TV, Topeka","newsbreak.com":"News story on NewsBreak","bibbsheriff.us":"Bibb County Sheriff","kshb.com":"KSHB TV, Kansas City","data.wprdc.org":"City of Pittsburgh inspection records","actionnews5.com":"Action News 5, Memphis","yahoo.com":"Local news story on Yahoo","news.yahoo.com":"Local news story on Yahoo","wdam.com":"WDAM TV, Mississippi","kcur.org":"KCUR radio, Kansas City","taxcreditadvisor.com":"Tax Credit Advisor magazine","newyorkyimby.com":"New York YIMBY, building news","affordablehousingonline.com":"Affordable Housing Online, waiting list page","nashville-mdha.org":"Nashville housing agency","indyhousing.org":"Indianapolis Housing Agency newsletter","services.arcgis.com":"HUD map data","data.kcmo.org":"Kansas City request records","chestercity.com":"Report filed in court for the City of Chester","wgxa.tv":"WGXA TV, Macon","pgsapt.com":"The building's own website","data.seattle.gov":"City of Seattle rental records","grandforksherald.com":"Grand Forks Herald"}
+SAY={"empty":"Nobody lives there, by the newest record we found.","empty, being renovated by new owners":"It emptied, and new owners are fixing it up.","emptied, no recent news":"People were moved out. The newest story is more than a year old.","probably empty, no recent news":"The rent help ended and people had to go. Nobody has written what is there now.","renovated":"The work is finished.","old homes being replaced in stages":"New homes are going up on the same land.","sold, repairs unknown":"It has a new owner. We could not find out what was fixed.","court-ordered repairs, no recent news":"The city took the owner to court.","lived in, no sign of repairs":"People were still living there when last reported.","probably open":"A record suggests it is running, but does not prove it.","could not tell":"Two searches found nothing recent."}
+def day(s):
+    m=re.fullmatch(r"(\d{4})-(\d\d)-(\d\d)",s); return f"{datetime.date(*map(int,m.groups())):%B} {int(m[3])}, {m[1]}" if m else s
+def title(n):
+    n=n.title() if n.isupper() or n.split()[0].isupper() else n
+    return re.sub(r"\bApts?\b\.?","Apartments",n).replace(" And "," and ").replace("Boscobel Heights AKA Cayce Place","Boscobel Heights, also called Cayce Place").replace("Iii","III").replace(" (HUD HAP)","")
 def main():
     L=json.load(open(D+"lookups.json",encoding="utf8")); n=Counter(r["outcome"] for r in L); h=Counter()
     for r in L: h[r["outcome"]]+=r["homes"]
     for o in n: print(f"{n[o]:>3} properties {h[o]:>5} homes  {o}")
-    gone=[r for r in L if r["outcome"].startswith(("empty","emptied","probably empty"))]
-    print("empty, emptied or probably empty:",len(gone),"properties,",sum(r["homes"] for r in gone),"homes | looked up twice:",sum(r["looks"]==2 for r in L),"of",len(L))
-    o=["# What happened to the 27 lowest-scoring properties","",
-       "*Looked up December 23, 2026. This is part of a [draft audit](README.md). No outside expert has checked it, and records can be wrong or out of date.*","",
-       "These are the 27 of the 80 that scored 30 or lower. HUD's December 1, 2026 file lists every one as active, and [its score list](https://www.hud.gov/sites/default/files/Housing/documents/MF-Inspection-Report.pdf) shows no newer score for any of them. A very recent inspection may not be on that list yet.","",
-       "**One look** means one agent searched. **Two looks** means a second agent searched without seeing the first answer. \"Could not tell\" means our searches found nothing recent. It does not mean nothing happened.",""]
+    gone=[r for r in L if r["outcome"].startswith(("empty","emptied","probably empty"))]; G=sum(r["homes"] for r in gone)
+    print("empty, emptied or probably empty:",len(gone),"properties,",G,"homes | looked up twice:",sum(r["looks"]==2 for r in L),"of",len(L))
+    o=[f"""# 27 apartment buildings failed badly. What happened to them?
+
+*Looked up December 23, 2026. Part of a [draft audit](README.md). No outside expert has checked it. Records can be wrong or out of date, so if you know one of these places and we have it wrong, please [tell us](https://github.com/prettierweb/public-gold/issues).*
+
+## Start here
+
+Many Americans rent homes with help from the government. In some buildings the help is tied to the building itself: tenants pay part of the rent, and the government pays the owner the rest. The agency in charge is **HUD**, the [US Department of Housing and Urban Development](https://www.usa.gov/agencies/u-s-department-of-housing-and-urban-development).
+
+In return, the homes have to be safe. HUD sends inspectors, who score each property from 0 to 100. **Below 60 is failing.** At 30 or below, HUD's rules say the owner is [automatically referred for enforcement](https://www.ecfr.gov/current/title-24/section-5.711). Any score under 80 means another inspection [in about a year](https://www.ecfr.gov/current/title-24/section-5.705).
+
+We found 80 properties that failed, were past the date for another inspection, and were still marked "Active" in HUD's public file. These are the 27 with the lowest scores, **30 or below**. We looked up each one to see what happened to the building and the people in it.
+
+**What we found:** {len(gone)} of the 27 are empty, or had been emptied or were emptying when last reported. HUD's file still marks all {len(gone)} as active, with {G} homes.
+
+**What that does not prove:** that HUD forgot them, or is still paying. HUD says its file ["does not purport to be complete"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database). There may be a good reason a contract stays open after a building empties. We are looking into that now.
+
+## All 27 at a glance
+
+| Property | Where | Homes | Score | What happened |
+|---|---|---|---|---|"""]
+    slug=lambda r:re.sub(r"[^a-z0-9 -]","",f"{title(r['name'])}, {r['city']}, {r['state']}".lower()).replace(" ","-")
+    cap=lambda s:s[0].upper()+s[1:]
+    o+=[f"| [{title(r['name'])}](#{slug(r)}) | {r['city']}, {r['state']} | {r['homes']} | {r['score']} | {cap(r['outcome'])} |" for r in L]
+    o+=["""
+## Words you will see
+
+- **Homes:** apartments covered by the government's contract. A property can have more.
+- **Score of 0:** either the conditions were extremely bad, or the owner did not let inspectors in. HUD officials [said both happen](https://www.oversight.gov/sites/default/files/documents/reports/2026-08/2026-oe-0802_508.pdf). The public file does not say which.
+- **Section 8:** the common name for this rent help. The [contract](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) sets how many homes are covered and for how long.
+- **Voucher:** rent help that belongs to the family, not the building. They can use it anywhere a landlord [will take it](https://www.hud.gov/topics/housing_choice_voucher_program_section_8).
+- **Condemned:** the city has said nobody may live there.
+- **One look, two looks:** how many times we searched. On the second look, a new agent searched without seeing the first answer.
+- **Could not tell:** we found nothing recent. That does not mean nothing happened.
+
+The scores come from [HUD's list dated December 1, 2026](https://www.hud.gov/sites/default/files/Housing/documents/MF-Inspection-Report.pdf). It shows no newer score for any of these 27. A very recent inspection may not be on it yet.
+
+# One by one
+"""]
     for r in L:
-        o+=[f"## {r['name'].title() if r['name'].isupper() else r['name']}, {r['city']}, {r['state']}","",
-            f"**{r['outcome'][0].upper()+r['outcome'][1:]}.** {r['homes']} homes in HUD's file. Scored {r['score']} on {r['failed_on']}. {'Two looks' if r['looks']==2 else 'One look'}.","",r["what_happened"],"",
-            f"- **Where people went:** {r['where_people_went'].rstrip('.')}.",f"- **Not sure:** {r['not_sure_about']}"]
-        o+=[f"- [{s['date']}]({s['url']}): \"{s['quote'].strip(chr(34))}\"" for s in r["sources"]]+[""]
+        o+=[f"## {title(r['name'])}, {r['city']}, {r['state']}","",f"**{cap(r['outcome'])}.** {SAY[r['outcome']]}","",r["what_happened"],"",
+            f"- **Size and score:** {r['homes']} homes. Scored {r['score']} out of 100 on {day(r['failed_on'])}.",
+            f"- **Where people went:** {'We could not find out' if r['where_people_went']=='Not found' else r['where_people_went'].rstrip('.')}.",f"- **What we are not sure about:** {r['not_sure_about']}",f"- **Checked:** {'two looks' if r['looks']==2 else 'one look'}."]
+        if r["sources"]: o+=["","The proof, word for word:",""]
+        o+=[f"- \"{s['quote'].strip(chr(34))}\" [{SITE[urlparse(s['url']).netloc.removeprefix('www.')]}, {day(s['date'])}]({s['url']})" for s in r["sources"]]+[""]
     open(D+"lookups.md","w",encoding="utf8",newline="\n").write("\n".join(o))
 if __name__=="__main__": main()

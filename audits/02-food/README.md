@@ -6,7 +6,7 @@
 
 Summer EBT (SUN Bucks) gives families $120 in groceries for each eligible child. Washington pays for the food. States pay half the office cost.
 
-Indiana ran it in 2024 and wants back in for summer 2027. On December 10 it told USDA it had missed the "initial deadline," and asked if its notice can still count.
+Indiana ran it in 2024 and wants back in for summer 2027. On December 10 it told the [US Department of Agriculture](https://www.usa.gov/agencies/u-s-department-of-agriculture) (USDA), which runs the program, that it had missed the "initial deadline," and asked if its notice can still count.
 
 The law gives states until **January 1** to send a notice. USDA's rule asks for the notice and an interim plan by August 15. For 2025, USDA told states in three places that it would take the notice until January 1. Its page for 2027 lists the plans, due August 15 and February 15. It does not mention a notice, or January 1.
 

@@ -4,7 +4,7 @@
 
 ## The short version
 
-EPA estimates that about 4 million US homes and buildings still get water through a lead or lead-coated pipe. Congress set aside about $15 billion to replace them. When a state does not use its share, EPA hands that share to other states.
+The [Environmental Protection Agency](https://www.usa.gov/agencies/environmental-protection-agency) (EPA) estimates that about 4 million US homes and buildings still get water through a lead or lead-coated pipe. Congress set aside about $15 billion to replace them. When a state does not use its share, EPA hands that share to other states.
 
 In December 2025 EPA handed out $1.13 billion a second time. About $652 million had been turned down by states. The other $480 million came from correcting bad data for Florida and Texas. By then EPA had new pipe counts from every state, but it used the original formula, and the money matches the old counts. Using the new counts, **about $164 million would have gone to different states**.
 
