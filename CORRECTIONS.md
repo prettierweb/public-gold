@@ -121,7 +121,7 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
 ### Audit 6, failing apartments
 
 - ~~80 of them still have an active rent contract.~~
-  **Corrected 2026-12-22, found by a reviewer.** HUD's file says "active," but news reports show HUD had already ended the contract or stopped paying at five or more. The old file is now part of the finding.
+  **Corrected 2026-12-22, found by a reviewer.** HUD's file says "active," but news reports show HUD had already ended the contract or stopped paying at five or more. The old file is now part of the finding. *(December 23: a sixth, Timberlee in Topeka, was added.)*
 - ~~HUD's plan put failed buildings last in line.~~
   **Corrected 2026-12-22, found by a reviewer.** That was unfair to HUD. Its plan put anything due by the end of 2025 first, which should cover about 60 of the 80.
 - ~~The longest waits can fall off the report to Congress.~~

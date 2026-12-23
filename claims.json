@@ -190,6 +190,17 @@
   "would_be_false_if": "The file is missing newer scores that HUD had already released."
  },
  {
+  "id": "06-c",
+  "audit": "audits/06-failing-apartments",
+  "label": "LIKELY",
+  "claim": "Of the 27 active-listed properties that scored 30 or lower, eight (845 homes) are empty or were emptied when last reported. For nine, two searches could not tell.",
+  "evidence": [
+   "audits/06-failing-apartments/lookups.json",
+   "scripts/housing_02_lookups.py"
+  ],
+  "would_be_false_if": "Any of the eight is lived in today, or a dated record shows what happened to the nine."
+ },
+ {
   "id": "06-b",
   "audit": "audits/06-failing-apartments",
   "label": "PROVEN",

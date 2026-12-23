@@ -11,7 +11,7 @@
 
 HUD's inspection file dated December 1, 2026 has 113 rent-assisted properties whose latest score is under 60 and more than 15 months old. Your contract file lists 80 of them as active, covering 7,703 homes.
 
-I know many of these have an explanation. News reports say HUD already ended the contract or stopped payments at five of the 80. Others have new owners. But the public files do not show it, so residents and cities cannot tell which buildings still need a visit.
+I know many of these have an explanation. News reports say HUD already ended the contract or stopped payments at six of the 80. Others have new owners. But the public files do not show it, so residents and cities cannot tell which buildings still need a visit.
 
 I also know HUD reported passing its 2026 inspection goal early, and that most failed properties pass when they get a new score.
 

@@ -12,7 +12,9 @@ When a failed property gets a new score, **77% pass.**
 
 But some never show a new score. HUD's rules call for another inspection about a year after a low score. In HUD's newest public file, **113 failed properties were past that point.** HUD's contract file still lists 80 of them as active, covering 7,703 homes.
 
-**That file is out of date.** We found news reports that HUD had already ended the contract or stopped paying at five of those 80. One closed in early 2025 and still says "active."
+**That file is out of date.** We found news reports that HUD had already ended the contract or stopped paying at six of those 80. One closed in early 2025 and still says "active."
+
+**So we looked up the 27 that scored lowest, one by one.** Eight are empty, or were emptied when last reported. HUD's file still lists all eight as active, with 845 homes. For nine, two separate searches could not tell what happened. [Every one, with links and exact words](lookups.md).
 
 So from the public files, nobody can tell a building that was closed, one that was fixed and one that was forgotten. A family, a mayor or a reporter would have to look up each one.
 
@@ -25,7 +27,7 @@ Counts come from HUD's files dated December 1, 2026. The newest score in them is
 | Failed, and past due for another inspection | Properties | Homes in HUD's file |
 |---|---|---|
 | Listed as active | **80** | **7,703** |
-| ... contract ended or payments stopped, per news reports | 5 | 892 |
+| ... contract ended or payments stopped, per news reports | 6 | 993 |
 | ... changed owners after failing | 21 | 1,890 |
 | ... scored 30 or lower | 27 | 3,168 |
 | ... scored zero, which can mean the owner refused entry | 11 | 1,007 |
@@ -33,6 +35,25 @@ Counts come from HUD's files dated December 1, 2026. The newest score in them is
 | Listed as expired or suspended | 33 | not counted |
 
 The rows overlap, so they do not add up to 80.
+
+**What happened to the 27 that scored 30 or lower.** Looked up December 23, 2026.
+
+| What we found | Properties | Homes in HUD's file |
+|---|---|---|
+| Empty (one is being renovated, and will not be HUD housing) | 6 | 676 |
+| Emptied, or probably empty, with no recent news | 2 | 169 |
+| Renovated | 2 | 85 |
+| Old homes being replaced in stages | 1 | 565 |
+| Sold, repairs unknown | 3 | 792 |
+| Court-ordered repairs started, no news since December 2025 | 1 | 70 |
+| Still lived in as of June 2026, with no sign of repairs | 1 | 96 |
+| Probably open | 2 | 16 |
+| **Could not tell** | **9** | **699** |
+
+- **LIKELY,** because it rests mostly on local news and city records, not on HUD's own notices.
+- 16 of the 27 were looked up twice, by agents that did not see each other's answers. In four of those, one of the two missed the main story. So the 11 with one look may have gaps too.
+- "Active" in HUD's file does not prove HUD is still paying, and we do not say it is.
+- These are the lowest scores. **They do not tell us what the other 53 look like.**
 
 - **PROVEN.** Any score under 80 means another inspection in a year, with three months of leeway on either side [1]. We counted a property only after 15 months.
 - **PROVEN.** Of 742 failures since October 2023 that are old enough to judge, 62% had a new score within 15 months. Another 28% got one later. 9% had none yet.
@@ -82,15 +103,16 @@ You have a right to see the inspection report. The owner must let residents read
 
 - **The file runs late.** A property may have been inspected since October 14, or have a new score under appeal.
 - **HUD can give extra time** for a good reason [1]. The file does not show when it has.
-- **More of the 80 are probably explained.** We checked a handful for news, not all 80. At least two more look closed, some are being rebuilt or sold, and a sale does not replace an inspection.
+- **More of the 80 are probably explained.** We looked up 27, not all 80. A sale does not replace an inspection.
 - **We do not know that rechecks cause repairs.** Properties that get a new score may be the ones already being fixed.
 - **28 of the 80 failed under the older scoring system,** which was different.
 - **This leaves out regular public housing.** It does include a few former public housing properties that switched to this kind of contract.
 
 ## What we could not find out
 
-- How many of the 80 are fixed, empty or scheduled.
-- HUD's own notices ending those five contracts. That part rests on news reports.
+- What happened to nine of the 27 we looked up, and to the other 53.
+- Where most of the families went. We found numbers for only one building, in Memphis.
+- HUD's own notices ending those six contracts. That part rests on news reports.
 - Whether HUD sent this year's two reports to Congress. We did not find them online.
 - Whether the 2027 inspection plan changed the order.
 
@@ -108,4 +130,4 @@ Links and fingerprints: [sources.csv](sources.csv). Exact words checked: [quotes
 
 The oldest of the 113 is Forest Cove in Atlanta, listed as expired. HUD wrote in November 2022 that every resident had been moved: `forest_cove.html`.
 
-Rebuild: `python scripts/run_all.py housing`
+Rebuild: `python scripts/run_all.py housing`. Check the lookups: `python scripts/audit_tools.py links audits/06-failing-apartments/lookups.json`

@@ -16,20 +16,18 @@
 - Worker credit has not had one. It needs one before its letter goes out.
 - The first look at the 44 ideas in MENU.md, on the `first-look` branch once it is pushed, gives leads and not findings. Run the quote check on it. The best few need a blind second look before anyone calls them real.
 
-**In progress on Kani's laptop, do not redo:** the 27 lowest-scoring apartment properties have been looked up. 13 came back "unknown" and are getting a second look. Results will be added here.
-
 **Next: failing apartments.** Question: 80 buildings failed inspection, are overdue for another one, and are still listed as active. Did anyone go back?
-
-The weak spot: only a handful of the 80 were looked up one by one. The list is [data/clean/housing_past_due.csv](data/clean/housing_past_due.csv) (the 80 are the rows where `homes_active_contract` is above 0), and the ones already looked up are in [known_outcomes.csv](audits/06-failing-apartments/known_outcomes.csv).
 
 Work in this order, and stop after each step so Kani can question it:
 
-1. **Question only.** What we think is true, and what would prove it wrong. No fix yet.
-2. **Look up the first 10**, lowest scores first. For each: open, sold, being repaired, closed, or unknown, with a link and its date. Show Kani before doing the other 70.
-3. **History.** Who tried to fix this, what happened, and HUD's newest word on it. Look for published studies too, not only government reports.
-4. **Proof.** Kani picks any three claims. Show the exact line in the original. If one fails, recheck them all.
-5. **Fix.** Only now write it.
+1. ~~Question only.~~ Done.
+2. ~~Look up the worst ones.~~ Done December 23 for the 27 that scored 30 or lower. Results: [lookups.md](audits/06-failing-apartments/lookups.md). Eight are empty or were emptied, 845 homes, and HUD's file still says active. Nine could not be told after two looks, so leave those.
+3. ~~Proof.~~ Done. Kani picked Laurel, Pittsburgh and Lakeview, and the lines were in the originals. Two wording limits: the Laurel move-out date is unclear, and Pittsburgh was last noted "vacant" in December 2025.
+4. **History. This is next.** Who tried to fix this, what happened, and HUD's newest word on it. Look for published studies too, not only government reports. Why would a building that closed in early 2025 still say "active"? There may be a good reason, so look for it first.
+5. **Fix.** Only after that. The one in the audit now is from the old draft.
 6. **Outside check.** Another company's model tries to break it, and we say so in the open. Then someone who works in the field reads it before any office gets a letter.
+
+**Still open, if there is time:** 11 of the 27 had one look only. The other 53 have not been looked up.
 
 **After that:** water, lead pipes and heating help, the same way. Only then new audits. The best lead is [the power grid](leads/power-grid.md).
 

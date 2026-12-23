@@ -1,0 +1,645 @@
+[
+ {
+  "id": "800007378",
+  "name": "TIMBERLEE APTS",
+  "city": "Topeka",
+  "state": "KS",
+  "homes": 101,
+  "score": 0,
+  "failed_on": "2024-09-04",
+  "outcome": "empty",
+  "newest_evidence": "October 2026",
+  "looks": 1,
+  "what_happened": "Local TV reported HUD was pulling its Section 8 status, with payments to stop after February 2025. Families were told to leave in August 2025. By October 2026 it was offered at auction, fully vacant.",
+  "where_people_went": "Not found",
+  "not_sure_about": "Whether the auction sale closed, and who bought it. We found no HUD document.",
+  "sources": [
+   {
+    "date": "October 2026",
+    "url": "https://rimarketplace.com/auction/3386/multifamily/topeka/ks",
+    "quote": "multifamily community offered fully vacant via REO auction"
+   },
+   {
+    "date": "2025-08-05",
+    "url": "https://www.wibw.com/2025/08/05/timberlee-apartments-residents-forced-move-out-due-poor-conditions/",
+    "quote": "This has prompted the agency to pull its designation as Section 8 Housing, forcing residents to find a new place to live."
+   },
+   {
+    "date": "2025-01-04",
+    "url": "https://www.wibw.com/2025/01/04/timberlee-apartment-residents-have-options-after-loss-hud-funding/",
+    "quote": "That housing assistance payment, or HAP, is going to stop after February."
+   }
+  ]
+ },
+ {
+  "id": "800005037",
+  "name": "Villa West Apartments",
+  "city": "Macon",
+  "state": "GA",
+  "homes": 22,
+  "score": 0,
+  "failed_on": "2024-09-24",
+  "outcome": "empty",
+  "newest_evidence": "December 2026",
+  "looks": 2,
+  "what_happened": "Known locally as Blossom Hill. Vacant, with four fire calls in 2026. The county wants a court to approve tearing it down.",
+  "where_people_went": "Not found",
+  "not_sure_about": "When and why it emptied. One of our two looks missed this. The two names are tied by the street address and by the phone number in HUD's file.",
+  "sources": [
+   {
+    "date": "2026-12-11",
+    "url": "https://www.newsbreak.com/13wmaz-524559/5061903847409-macon-bibb-pushes-to-demolish-vacant-apartments-after-several-suspicious-fires",
+    "quote": "Fire crews have responded four times to the vacant Blossom Hill Apartments this year."
+   },
+   {
+    "date": "2017-11-21",
+    "url": "https://bibbsheriff.us/?p=8756",
+    "quote": "Blossom Hill Estates Apartments located at 4006 Mercer University Drive"
+   }
+  ]
+ },
+ {
+  "id": "800011513",
+  "name": "CLOVERLEAF APTS",
+  "city": "Kansas City",
+  "state": "MO",
+  "homes": 201,
+  "score": 0,
+  "failed_on": "2024-10-29",
+  "outcome": "empty, being renovated by new owners",
+  "newest_evidence": "June 2026",
+  "looks": 1,
+  "what_happened": "HUD stopped payments in February 2025 and it closed. New local owners are renovating it under a new name. It will no longer be HUD housing.",
+  "where_people_went": "Tenants had days to leave in early 2025. Where they went was not found.",
+  "not_sure_about": "Whether the first renovated homes opened this fall, as planned.",
+  "sources": [
+   {
+    "date": "2026-06-24",
+    "url": "https://www.kshb.com/news/local-news/missouri/kansas-city/new-local-owners-plan-to-transform-former-cloverleaf-apartments-in-south-kansas-city",
+    "quote": "The plan is to modernize every unit under the new name, The Enclave South. The property will not be HUD-designated housing."
+   },
+   {
+    "date": "2025-02-17",
+    "url": "https://www.kshb.com/news/local-news/hud-halts-payments-shuts-down-cloverleaf-apartments-over-unsafe-living-conditions",
+    "quote": "has ceased payments to Cloverleaf Apartments as of Feb. 1."
+   }
+  ]
+ },
+ {
+  "id": "800018268",
+  "name": "BRY MARD APTS.",
+  "city": "Pittsburgh",
+  "state": "PA",
+  "homes": 36,
+  "score": 0,
+  "failed_on": "2024-04-09",
+  "outcome": "empty",
+  "newest_evidence": "June 2026",
+  "looks": 2,
+  "what_happened": "Condemned after a city inspector found no water service in 2024. Vacant in December 2025. In June 2026 an inspector saw some progress. Still on the city's condemned list on December 23, 2026.",
+  "where_people_went": "Not found",
+  "not_sure_about": "The last note that says vacant is a year old. Our first look missed the city's records.",
+  "sources": [
+   {
+    "date": "2025-12-09",
+    "url": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=70c06278-92c5-4040-ab28-17671866f81c&q=8630+bricelyn&limit=60",
+    "quote": "No update on this structure. Still condemned & vacant."
+   },
+   {
+    "date": "2026-06-01",
+    "url": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=70c06278-92c5-4040-ab28-17671866f81c&q=8630+bricelyn&limit=60",
+    "quote": "The violation(s) still exists. Some progress made, but not fully finished."
+   }
+  ]
+ },
+ {
+  "id": "800020375",
+  "name": "Serenity Housing",
+  "city": "Memphis",
+  "state": "TN",
+  "homes": 216,
+  "score": 23,
+  "failed_on": "2023-10-03",
+  "outcome": "empty",
+  "newest_evidence": "December 2026",
+  "looks": 1,
+  "what_happened": "HUD canceled the contract. The towers closed on May 22, 2025. An arson fire in December 2026 caused about $700,000 in damage.",
+  "where_people_went": "By June 2025, 144 tenants had moved to permanent housing and 6 to temporary housing.",
+  "not_sure_about": "Whether anyone will buy it.",
+  "sources": [
+   {
+    "date": "2026-12-14",
+    "url": "https://www.actionnews5.com/2026/12/14/arson-causes-700k-damage-former-serenity-towers-high-rise/",
+    "quote": "The arson caused approximately $700,000 in damage to the complex."
+   },
+   {
+    "date": "2025-06-10",
+    "url": "https://www.yahoo.com/news/serenity-tower-tenants-relocated-city-170230259.html",
+    "quote": "144 tenants have moved to permanent housing, while 6 relocated to temporary housing."
+   },
+   {
+    "date": "2025-05-22",
+    "url": "https://www.yahoo.com/news/serenity-towers-closes-doors-last-174706900.html",
+    "quote": "The building officially closed on Thursday"
+   }
+  ]
+ },
+ {
+  "id": "800012261",
+  "name": "SOUTH PARK VILLAGE APARTMENTS",
+  "city": "Laurel",
+  "state": "MS",
+  "homes": 100,
+  "score": 0,
+  "failed_on": "2024-10-16",
+  "outcome": "empty",
+  "newest_evidence": "September 2026",
+  "looks": 2,
+  "what_happened": "The owner was foreclosed on, the city shut off the water over unpaid bills, and it was empty by January 2026. The housing authority wants to rebuild it and was waiting on money.",
+  "where_people_went": "Residents were given Section 8 vouchers. The mayor said few places were available.",
+  "not_sure_about": "The move-out date. One story says early January 2026, another says about a year before September 2026. Our first look missed all of this.",
+  "sources": [
+   {
+    "date": "2026-01-20",
+    "url": "https://www.wdam.com/2026/01/20/laurel-housing-authority-hopes-acquire-redevelop-south-park-village-apartments/",
+    "quote": "The city had to turn the water off because they were not paying for the water, so I think it's completely empty now"
+   },
+   {
+    "date": "2026-01-20",
+    "url": "https://www.wdam.com/2026/01/20/laurel-housing-authority-hopes-acquire-redevelop-south-park-village-apartments/",
+    "quote": "All former residents of the apartment were issued Section 8 housing vouchers, but Magee said the availability in Laurel is very limited."
+   },
+   {
+    "date": "2026-09-02",
+    "url": "https://www.wdam.com/2026/09/02/laurel-housing-authority-looks-redevelop-2-properties-additional-housing/",
+    "quote": "The Laurel Housing Authority does not have the funding for South Park Village yet, but they are confident about receiving it."
+   }
+  ]
+ },
+ {
+  "id": "800017408",
+  "name": "VICTORY SQUARE APARTMENTS",
+  "city": "Canton",
+  "state": "OH",
+  "homes": 81,
+  "score": 20,
+  "failed_on": "2023-10-17",
+  "outcome": "emptied, no recent news",
+  "newest_evidence": "June 2025",
+  "looks": 1,
+  "what_happened": "HUD ended the contract in January 2024 and moved tenants out that year. In June 2025 it was boarded up, with a new owner planning to reopen all 81 homes.",
+  "where_people_went": "Tenants got vouchers. Where they went was not found.",
+  "not_sure_about": "Whether it reopened. The newest story we could open is 18 months old.",
+  "sources": [
+   {
+    "date": "2025-06-27",
+    "url": "https://news.yahoo.com/victory-square-apartments-owner-connected-132710766.html",
+    "quote": "Victory Square Apartments remains boarded up after its deplorable living conditions prompted federal housing officials to relocate the tenants last year."
+   },
+   {
+    "date": "2024-01-12",
+    "url": "https://news.yahoo.com/hud-ends-subsidy-payments-victory-172643759.html",
+    "quote": "Federal housing officials have terminated their contract"
+   }
+  ]
+ },
+ {
+  "id": "800017611",
+  "name": "Elm Terrace Apartments (HUD HAP)",
+  "city": "Duncan",
+  "state": "OK",
+  "homes": 88,
+  "score": 22,
+  "failed_on": "2024-06-25",
+  "outcome": "probably empty, no recent news",
+  "newest_evidence": "January 2026",
+  "looks": 1,
+  "what_happened": "HUD ended the contract effective December 1, 2024. About 40 tenants had to move.",
+  "where_people_went": "Not found",
+  "not_sure_about": "No page says the last tenant left, or what is there now.",
+  "sources": [
+   {
+    "date": "2026-01-10",
+    "url": "https://www.kcur.org/housing-development-section/2026-01-10/at-these-kansas-city-apartments-years-of-neglect-led-to-decrepit-buildings-and-displaced-families",
+    "quote": "HUD terminated Millennia's Section 8 contract at Elm Terrace Apartments in Duncan effective Dec. 1, 2024, forcing approximately 40 tenants to relocate."
+   }
+  ]
+ },
+ {
+  "id": "800245777",
+  "name": "Legacy at Northeast",
+  "city": "Kansas City",
+  "state": "KS",
+  "homes": 37,
+  "score": 8,
+  "failed_on": "2024-02-21",
+  "outcome": "renovated",
+  "newest_evidence": "December 2026",
+  "looks": 1,
+  "what_happened": "Formerly Northeast Junior High Place. Bought in 2024, renovated and reopened in fall 2026 as 40 homes for people 55 and older.",
+  "where_people_went": "Three residents were left when work began. Where they and earlier residents went was not found.",
+  "not_sure_about": "Most of the story comes from the developer.",
+  "sources": [
+   {
+    "date": "2026-12-22",
+    "url": "https://www.taxcreditadvisor.com/articles/legacy-at-northeast-kansas-city-case-study/",
+    "quote": "Construction was completed this fall; all 40 homes leased up within 75 days of becoming available."
+   }
+  ]
+ },
+ {
+  "id": "800015908",
+  "name": "STUYVESANT CHARTER",
+  "city": "Kingston",
+  "state": "NY",
+  "homes": 48,
+  "score": 24,
+  "failed_on": "2022-10-18",
+  "outcome": "renovated",
+  "newest_evidence": "December 2026",
+  "looks": 1,
+  "what_happened": "Now the Leonard and Vera Van Dyke Apartments. All 120 homes were renovated, finished in 2025. The waiting list was open in December 2026.",
+  "where_people_went": "Not found",
+  "not_sure_about": "No inspection score since the work.",
+  "sources": [
+   {
+    "date": "2026-08-10",
+    "url": "https://newyorkyimby.com/2026/08/phase-two-of-kingston-housing-authority-redevelopment-breaks-ground-in-kingston-ulster-county.html",
+    "quote": "Phase one was completed in 2025 with financing from HCR and rehabilitated 120 apartments at Leonard & Vera Van Dyke Apartments."
+   },
+   {
+    "date": "2026-12-12",
+    "url": "https://affordablehousingonline.com/housing-waiting-lists/Project-Based-Voucher/Kingston-New-York-Leonard-and-Vera-Van-Dyke-Apartments-1-and-2-Bedroom/114382",
+    "quote": "is open, as of December 12, 2026"
+   }
+  ]
+ },
+ {
+  "id": "800247158",
+  "name": "Boscobel Heights AKA Cayce Place",
+  "city": "Nashville",
+  "state": "TN",
+  "homes": 565,
+  "score": 21,
+  "failed_on": "2024-04-23",
+  "outcome": "old homes being replaced in stages",
+  "newest_evidence": "August 2026",
+  "looks": 1,
+  "what_happened": "Also called Cayce Place. The housing agency is building new homes on the site and tearing down the old ones in stages.",
+  "where_people_went": "115 homes in the newest building were set aside for current residents.",
+  "not_sure_about": "How many old homes are still lived in, and whether any were repaired.",
+  "sources": [
+   {
+    "date": "2026-08-20",
+    "url": "https://www.nashville-mdha.org/?p=26529",
+    "quote": "It has 203 affordable units, including 115 set aside for current Cayce Place residents."
+   }
+  ]
+ },
+ {
+  "id": "800246362",
+  "name": "TWIN HILLS AND BLACKBURN TERRACE",
+  "city": "Indianapolis",
+  "state": "IN",
+  "homes": 307,
+  "score": 6,
+  "failed_on": "2024-04-17",
+  "outcome": "sold, repairs unknown",
+  "newest_evidence": "January 2026",
+  "looks": 1,
+  "what_happened": "The city housing agency sold it on January 15, 2026. A new company manages it.",
+  "where_people_went": "Not found",
+  "not_sure_about": "Whether any repairs have been made.",
+  "sources": [
+   {
+    "date": "January 2026",
+    "url": "https://www.indyhousing.org/bean-blast-issue-9",
+    "quote": "On January 15, 2026, we successfully closed on the sales of Beechwood Gardens, Hawthorne Place, Blackburn Terrace, Twin Hills, Laurelwood, Rowney Terrace, and 16 Park Apartments."
+   },
+   {
+    "date": "October 2026",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0/query?where=PROPERTY_ID%3D%27800246362%27&outFields=PROPERTY_ID,PROPERTY_NAME_TEXT,ADDRESS_LINE1_TEXT,MGMT_AGENT_ORG_NAME&returnGeometry=false&f=json",
+    "quote": "\"MGMT_AGENT_ORG_NAME\":\"SHP Management Corp\""
+   }
+  ]
+ },
+ {
+  "id": "800245517",
+  "name": "HAWTHORNE PLACE AND BEECHWOOD GARDENS",
+  "city": "Indianapolis",
+  "state": "IN",
+  "homes": 321,
+  "score": 15,
+  "failed_on": "2024-04-24",
+  "outcome": "sold, repairs unknown",
+  "newest_evidence": "January 2026",
+  "looks": 1,
+  "what_happened": "The city housing agency sold it on January 15, 2026. A new company manages it.",
+  "where_people_went": "Not found",
+  "not_sure_about": "Whether any repairs have been made.",
+  "sources": [
+   {
+    "date": "January 2026",
+    "url": "https://www.indyhousing.org/bean-blast-issue-9",
+    "quote": "On January 15, 2026, we successfully closed on the sales of Beechwood Gardens, Hawthorne Place, Blackburn Terrace, Twin Hills, Laurelwood, Rowney Terrace, and 16 Park Apartments."
+   },
+   {
+    "date": "October 2026",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0/query?where=PROPERTY_ID%3D%27800245517%27&outFields=PROPERTY_ID,PROPERTY_NAME_TEXT,ADDRESS_LINE1_TEXT,MGMT_AGENT_ORG_NAME&returnGeometry=false&f=json",
+    "quote": "\"MGMT_AGENT_ORG_NAME\":\"SHP Management Corp\""
+   }
+  ]
+ },
+ {
+  "id": "800011459",
+  "name": "BLUE VALLEY COURT APTS",
+  "city": "Kansas City",
+  "state": "MO",
+  "homes": 164,
+  "score": 0,
+  "failed_on": "2025-05-06",
+  "outcome": "sold, repairs unknown",
+  "newest_evidence": "November 2026",
+  "looks": 2,
+  "what_happened": "HUD's file shows a new owner since September 2025. City records show requests naming the complex as late as November 2026, over heating, water, mold and structure. The city marks them resolved.",
+  "where_people_went": "Not found",
+  "not_sure_about": "What was repaired. A request is what a resident reported, not what an inspector found.",
+  "sources": [
+   {
+    "date": "2026-11-13",
+    "url": "https://data.kcmo.org/resource/d4px-6rwg.json?reported_issue=3508163",
+    "quote": "Blue Valley Court Townhomes"
+   },
+   {
+    "date": "2026-09-15",
+    "url": "https://data.kcmo.org/resource/d4px-6rwg.json?reported_issue=3424972",
+    "quote": "Heating or Ventilation| Water| Mold| Structural"
+   }
+  ]
+ },
+ {
+  "id": "800018227",
+  "name": "BENJAMIN BANNEKER PLAZA",
+  "city": "Chester",
+  "state": "PA",
+  "homes": 70,
+  "score": 8,
+  "failed_on": "2025-01-14",
+  "outcome": "court-ordered repairs, no recent news",
+  "newest_evidence": "December 2025",
+  "looks": 1,
+  "what_happened": "The city sued on August 14, 2025. The owner began repairs, and a court order on an agreed list followed in November 2025.",
+  "where_people_went": "Residents appear to have stayed.",
+  "not_sure_about": "Whether the repairs were finished. Nothing newer than December 1, 2025 was found. The city site turned our checking script away later the same day, so these words come from the copy we opened that morning.",
+  "sources": [
+   {
+    "date": "2025-12-01",
+    "url": "https://www.chestercity.com/wp-content/uploads/2025/12/12.01.25-Filed-Status-Report-Receiver-for-the-City-of-Chester-PA.pdf",
+    "quote": "the Court issued an Order regarding that agreement on November 7, 2025."
+   },
+   {
+    "date": "2025-12-01",
+    "url": "https://www.chestercity.com/wp-content/uploads/2025/12/12.01.25-Filed-Status-Report-Receiver-for-the-City-of-Chester-PA.pdf",
+    "quote": "Over the next few weeks, the building owner began to make repairs."
+   }
+  ]
+ },
+ {
+  "id": "800004826",
+  "name": "Lakeview Apartments",
+  "city": "Fort Valley",
+  "state": "GA",
+  "homes": 96,
+  "score": 0,
+  "failed_on": "2025-03-25",
+  "outcome": "lived in, no sign of repairs",
+  "newest_evidence": "June 2026",
+  "looks": 2,
+  "what_happened": "Residents told local TV about mold and water leaks. The station said it has not had a major renovation in decades.",
+  "where_people_went": "Still there in June 2026.",
+  "not_sure_about": "The mold and leaks are what residents said, not an inspector's finding. Our first look missed this story.",
+  "sources": [
+   {
+    "date": "2026-06-26",
+    "url": "https://wgxa.tv/news/local/overdue-fort-valley-audits-leave-lakeview-apartments-ineligible-for-grants-stinson-says",
+    "quote": "Residents have also contacted WGXA News about poor living conditions at the complex, including mold, water leaks and other maintenance issues."
+   },
+   {
+    "date": "2026-06-26",
+    "url": "https://wgxa.tv/news/local/overdue-fort-valley-audits-leave-lakeview-apartments-ineligible-for-grants-stinson-says",
+    "quote": "The complex, which was built in 1971, has not undergone a major renovation in decades."
+   }
+  ]
+ },
+ {
+  "id": "800245390",
+  "name": "Paul G. Stewart III Townhomes",
+  "city": "Chicago",
+  "state": "IL",
+  "homes": 10,
+  "score": 0,
+  "failed_on": "2024-07-18",
+  "outcome": "probably open",
+  "newest_evidence": "July 2026",
+  "looks": 2,
+  "what_happened": "The owner's website still has a rent payment link for these 10 townhomes.",
+  "where_people_went": "Not found",
+  "not_sure_about": "The townhomes' own street address. City violations at the mailing address are for a tower, not these homes.",
+  "sources": [
+   {
+    "date": "2026",
+    "url": "https://www.pgsapt.com/pgs-apts-chicago-il/portal/event",
+    "quote": "BHCDC - Townhomes"
+   }
+  ]
+ },
+ {
+  "id": "800213376",
+  "name": "Shirley Bridge Bungalows",
+  "city": "Seattle",
+  "state": "WA",
+  "homes": 6,
+  "score": 0,
+  "failed_on": "2025-07-11",
+  "outcome": "probably open",
+  "newest_evidence": "February 2026",
+  "looks": 2,
+  "what_happened": "The city rental registration for all 6 homes was renewed on February 2, 2026.",
+  "where_people_went": "Not found",
+  "not_sure_about": "A registration does not prove the homes are lived in or repaired.",
+  "sources": [
+   {
+    "date": "2026-02-02",
+    "url": "https://data.seattle.gov/resource/j2xh-c7vt.json?permitnum=001-0150139",
+    "quote": "\"registereddate\":\"2026-02-02\",\"expiresdate\":\"2028-03-19\",\"statuscurrent\":\"Active Registration\""
+   }
+  ]
+ },
+ {
+  "id": "800013494",
+  "name": "Emerald Square",
+  "city": "Grand Forks",
+  "state": "ND",
+  "homes": 182,
+  "score": 21,
+  "failed_on": "2021-08-11",
+  "outcome": "could not tell",
+  "newest_evidence": "January 2023",
+  "looks": 2,
+  "what_happened": "A new owner was gutting and rebuilding all 182 homes. The work was 75% done in January 2023.",
+  "where_people_went": "Not found",
+  "not_sure_about": "Whether the work was finished. No dated page about it from the last 12 months.",
+  "sources": [
+   {
+    "date": "2023-01-22",
+    "url": "https://www.grandforksherald.com/news/local/a-big-makeover-schuett-totally-guts-three-apartment-complexes-in-gf",
+    "quote": "The renovation project consists of 182 Section 8 units at the three sites. Construction is 75% completed."
+   }
+  ]
+ },
+ {
+  "id": "800004809",
+  "name": "Hunter Haven Apartments",
+  "city": "Columbus",
+  "state": "GA",
+  "homes": 21,
+  "score": 10,
+  "failed_on": "2023-11-28",
+  "outcome": "could not tell",
+  "newest_evidence": "August 2025",
+  "looks": 2,
+  "what_happened": "Now called Ballard Way. The water was cut off in August 2025 over an unpaid bill and restored the next day. It was the second time within a year.",
+  "where_people_went": "Not found",
+  "not_sure_about": "No dated page about it from the last 12 months.",
+  "sources": [
+   {
+    "date": "2025-08-12",
+    "url": "https://www.yahoo.com/news/articles/water-services-restored-east-columbus-214211162.html",
+    "quote": "Ballard Way is the former Hunter Haven Apartments on Hunter Road."
+   },
+   {
+    "date": "2025-08-12",
+    "url": "https://www.yahoo.com/news/articles/water-services-restored-east-columbus-214211162.html",
+    "quote": "This marks the second time within the year that water services have been shut off at the complex."
+   }
+  ]
+ },
+ {
+  "id": "800009100",
+  "name": "BRADFORD HOUSE",
+  "city": "Cambridge",
+  "state": "MD",
+  "homes": 121,
+  "score": 0,
+  "failed_on": "2024-09-17",
+  "outcome": "could not tell",
+  "newest_evidence": "October 2024",
+  "looks": 2,
+  "what_happened": "The city said a new main owner and manager had taken over by October 2024.",
+  "where_people_went": "Not found",
+  "not_sure_about": "No dated page about it from the last 12 months.",
+  "sources": [
+   {
+    "date": "2024-10-31",
+    "url": "https://www.newsbreak.com/baytobaynews-com-1733089/3656740673301-cambridge-official-new-bradford-house-owners-management-on-right-track",
+    "quote": "Bradford House is now under the primary ownership of Nuveen"
+   }
+  ]
+ },
+ {
+  "id": "800016457",
+  "name": "COVENANT MANOR",
+  "city": "Dayton",
+  "state": "OH",
+  "homes": 50,
+  "score": 22,
+  "failed_on": "2023-03-21",
+  "outcome": "could not tell",
+  "newest_evidence": "none",
+  "looks": 2,
+  "what_happened": "Two failing scores in a row. Nothing since.",
+  "where_people_went": "Not found",
+  "not_sure_about": "No dated page about it from the last 12 months.",
+  "sources": []
+ },
+ {
+  "id": "800005858",
+  "name": "DUDLEY BURRELL APARTMENTS",
+  "city": "Kankakee",
+  "state": "IL",
+  "homes": 35,
+  "score": 29,
+  "failed_on": "2021-11-16",
+  "outcome": "could not tell",
+  "newest_evidence": "none",
+  "looks": 2,
+  "what_happened": "Three failing scores in a row, the last in 2021. Nothing since.",
+  "where_people_went": "Not found",
+  "not_sure_about": "No dated page about it from the last 12 months.",
+  "sources": []
+ },
+ {
+  "id": "800000644",
+  "name": "HILLSBORO TOWNHOUSE APARTMENTS",
+  "city": "El Dorado",
+  "state": "AR",
+  "homes": 150,
+  "score": 0,
+  "failed_on": "2025-04-08",
+  "outcome": "could not tell",
+  "newest_evidence": "none",
+  "looks": 2,
+  "what_happened": "HUD's file names Freddie Mac as the owner. We found no record of how that happened.",
+  "where_people_went": "Not found",
+  "not_sure_about": "No dated page about it from the last 12 months.",
+  "sources": []
+ },
+ {
+  "id": "800005074",
+  "name": "WILSHIRE WOODS APARTMENTS",
+  "city": "Macon",
+  "state": "GA",
+  "homes": 20,
+  "score": 4,
+  "failed_on": "2025-07-03",
+  "outcome": "could not tell",
+  "newest_evidence": "none",
+  "looks": 2,
+  "what_happened": "It has been renamed at least once, to Majestic Gardens. The rental sites that list it refused us.",
+  "where_people_went": "Not found",
+  "not_sure_about": "No dated page about it from the last 12 months.",
+  "sources": []
+ },
+ {
+  "id": "800020183",
+  "name": "EAST GATE VILLAGE APTS",
+  "city": "Union City",
+  "state": "TN",
+  "homes": 100,
+  "score": 8,
+  "failed_on": "2024-03-19",
+  "outcome": "could not tell",
+  "newest_evidence": "none",
+  "looks": 2,
+  "what_happened": "Nothing found since the failing score.",
+  "where_people_went": "Not found",
+  "not_sure_about": "No dated page about it from the last 12 months.",
+  "sources": []
+ },
+ {
+  "id": "800000325",
+  "name": "LAKEPARK TOWNHOUSES",
+  "city": "Demopolis",
+  "state": "AL",
+  "homes": 20,
+  "score": 7,
+  "failed_on": "2022-06-07",
+  "outcome": "could not tell",
+  "newest_evidence": "none",
+  "looks": 2,
+  "what_happened": "Nothing found since the failing score in 2022.",
+  "where_people_went": "Not found",
+  "not_sure_about": "No dated page about it from the last 12 months.",
+  "sources": []
+ }
+]
