@@ -9,7 +9,7 @@
 2. ~~The wording checks on the same page.~~ Done December 23, all six.
 3. ~~The Senate draft.~~ Done December 23, from a screenshot. It keeps the report, adds scores of 60 to 69, and that part does not say to make it public.
 4. ~~The blind second look for worker credit.~~ Done December 23. Two agents agreed with the main point. The family count is now marked as rough. **The letter is ready for Kani to read and send.**
-5. Kani asked for a deeper look at the best ideas while traveling. Running December 23 on the top five from the `first-look` branch: dams, school meals, evictions, oil wells, lead tests. Each gets one agent digging, one answering blind, and one trying to break it. **These are leads, not new audits.** The 139 apartments and the timelines are parked until the open audits are finished.
+5. ~~A deeper look at the top five ideas.~~ Done December 23: dams, school meals, evictions, oil wells, lead tests. **None is ready to be an audit. All five stay leads.** The write-up is on the branch `claude/eloquent-keller-tr8bt7`, in `leads/top-five.md`, and stays off `main` until Kani has read it. The 139 apartments and the timelines stay parked.
 
 **From the phone there is only Claude.** Checks by GPT or Gemini wait for the laptop. A fresh Claude agent that has not seen the answer can still do a blind look, but do not call it an outside check.
 
