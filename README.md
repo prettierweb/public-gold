@@ -8,13 +8,15 @@ Each audit starts from original government documents, checks its own numbers wit
 
 ## Coming up first
 
-**January 1, 2027: grocery money for up to 669,000 Indiana children.** Indiana asked USDA on December 10 if it is too late to join next summer's program. In 2024, USDA wrote that it would accept sign-ups until January 1, the date in the law. It can say so again. [Read it](audits/02-food/README.md)
+**January 1, 2027: grocery money for Indiana children.** Indiana asked USDA if it is too late to join next summer's program. The law says states have until January 1. USDA used to say so on its page, and now it does not. One question to USDA could settle it. [Read it](audits/02-food/README.md)
 
 ## The audits
 
+**Summer food is ready to send. The other five are drafts.** Reviewers found mistakes in every one, and no outside expert has checked any of them yet. What it takes to move up is in [STANDARDS.md](STANDARDS.md#draft-or-ready).
+
 | | What we found | The fix |
 |---|---|---|
-| [**Summer food**](audits/02-food/README.md) | 11 states were out of the $120 per child summer grocery program in 2026. About $1 billion did not arrive (LIKELY) | USDA repeats its own 2024 words. States file a one-line notice |
+| [**Summer food**](audits/02-food/README.md) | The law gives states until January 1 to join the $120 per child summer grocery program. USDA's page no longer mentions that date, and Indiana thinks it is late | Ask USDA if January 1 still counts, and put the date back on the page |
 | [**Worker credit**](audits/05-worker-credit/README.md) | The IRS counted 452,000 tax returns for 2022 that looked eligible for a credit and did not claim it: $848 million | A second letter worked in an IRS experiment. Try it with families, who missed about 95% of the money |
 | [**Small-town water**](audits/04-upstream-water/README.md) | Towns fail 46% of the time when their water supplier is a repeat failure, and 1.6% when it is not | Oklahoma starts with seven suppliers |
 | [**Failing apartments**](audits/06-failing-apartments/README.md) | 113 rent-assisted properties failed inspection and show no new score past the due date. Public files cannot tell which were closed, fixed or forgotten | An answer for each one, and a status next to each failing score |

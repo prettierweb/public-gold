@@ -1,25 +1,28 @@
 # Draft, not sent
 
-*Before sending: open each link and read the quoted lines yourself, so every "I" in this letter is true.*
+*Before sending: open each link and read the quoted line yourself, so every "I" in this letter is true. Check the news first. If USDA has already answered Indiana, do not send this.*
 
 **To:** Indiana Department of Education, and Indiana Family and Social Services Administration
-**Best sent before:** January 1, 2027
+**Send:** as soon as it has been read. After about December 29 it is probably too late to help.
 
-**Subject: SUN Bucks 2027: USDA has accepted January 1 notices before**
+**Subject: SUN Bucks 2027: a complete notice before January 1 may help**
 
 Hello,
 
-I read your December 10 letter asking USDA whether Indiana can still join SUN Bucks for summer 2027. I found two public documents that may help.
+The State's December 10 letter asked USDA if it can accept Indiana's SUN Bucks notice after the initial deadline. I found something that may help.
 
-1. **USDA has answered this before.** In a memo dated August 1, 2024 (SEBT 05-2024, page 5), USDA wrote that it "will continue to accept notices of intent to operate in 2025 by the January 1 statutory deadline." That is the date in the law, 42 U.S.C. 1761(n)(2). You could ask USDA to confirm the same for 2027.
-   https://apply07.grants.gov/apply/opportunities/instructions/PKG00287559-instructions.pdf
+USDA's rule asks for a notice and an interim plan by August 15 (7 CFR 292.8(a)). But the law gives states until January 1 to send the notice (42 U.S.C. 1761(n)(2)). In 2024, USDA wrote that it "will continue to accept notices of intent to operate in 2025 by the January 1 statutory deadline," even with the August rule. That is in the footnote on page 5:
+https://apply07.grants.gov/apply/opportunities/instructions/PKG00287559-instructions.pdf
 
-2. **Iowa asked for a waiver of the August 15 date** for its first year, 2026, and took part that summer.
-   https://hhs.iowa.gov/media/17815/download
+I could not find USDA saying the same for 2027, so I can't tell you it still applies.
 
-If you have not already, sending a formal notice of intent before January 1 may keep that door open. The same memo says office money comes only after USDA approves an interim plan, so that looks like the next step.
+**If you haven't already, consider sending USDA a complete, signed notice before January 1, without waiting for its answer.** USDA's 2025 form asked for the lead agency, the partner agency, and a signature for both. The public copy of the December 10 letter doesn't show those. The form is one page. The interim plan would still be needed after that:
+https://web.archive.org/web/2025/https://fns-prod.azureedge.us/sites/default/files/resource-files/sebt-2025-noi.pdf
 
-You may know all of this already. I am a member of the public, not a lawyer, and I used an AI, Claude, to help with the research. I checked the documents linked above. Please correct me if I have anything wrong.
+Iowa also asked USDA to waive the August date for 2026, and later took part. I could not find what USDA decided about the date. Its request is here:
+https://hhs.iowa.gov/media/17815/download
+
+You may know all of this already. I'm a member of the public, not a lawyer, and I used an AI, Claude, to help with the research. Please correct me if anything is wrong.
 
 Thank you for working on this.
 

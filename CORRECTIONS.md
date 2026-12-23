@@ -34,6 +34,24 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
 - ~~About 1 in 5 eligible workers missed the worker credit in 2023~~ (in GAPS.md).
   **Corrected 2026-12-22.** That was an older figure. For 2023 it is about 18%, closer to 1 in 6.
 
+**Second round, December 23, 2026.** We rechecked everything in this audit before sending the letter, and rewrote it.
+
+- ~~Indiana should send a formal notice of intent this week.~~
+  **Corrected 2026-12-23, found while rechecking.** Indiana's own page, dated December 16, says it has "formally notified" USDA. We had that page saved and did not read it closely enough. The letter would have told them to do something they say they already did.
+- ~~The clearest sentence about January 1 sits on page 5 of a memo about technology grants.~~
+  **Corrected 2026-12-23, found while rechecking.** USDA said it more plainly, twice, on its 2025 notice form and its 2025 forms page. We had not found them. We also had not noticed that its pages for 2026 and 2027 leave January 1 out.
+- ~~USDA can answer Indiana by repeating what it already said.~~
+  **Corrected 2026-12-23, found while rechecking.** That assumed USDA still accepts the January date. We do not know. The audit now asks.
+- ~~About $1.0 billion did not arrive, for up to 9.7 million children.~~
+  **Cut 2026-12-23.** It came from adding up state estimates that USDA says not to add. We knew that and used it anyway, with a label. It does not pass our own checks.
+- ~~If January 1 counts, Indiana wrote in time.~~
+  **Corrected 2026-12-23, found by a second reviewer.** USDA's 2025 form asked for two agencies and a signature for both. The public copy of Indiana's letter does not show them.
+- ~~Indiana should ask USDA first.~~
+  **Corrected 2026-12-23, found by a second reviewer.** With days left, asking first could use up the time. The letter now says to send a complete notice without waiting.
+- ~~A notice "will not bind the State."~~
+  **Corrected 2026-12-23, found by a second reviewer.** We cut the quote short. It does not bind a state if "unforeseen challenges" make running the program impossible.
+- **Moved:** the donated food section is now [a lead](leads/donated-food.md). It was a different question, and not finished.
+
 ### Audit 3, heating help
 
 - ~~Delete this one sentence from the bill.~~

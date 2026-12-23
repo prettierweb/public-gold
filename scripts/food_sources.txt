@@ -63,3 +63,7 @@ ga_congress_letter_2026-08.pdf|https://mcbath.house.gov/wp-content/uploads/2026/
 refed_2026_report.pdf|https://refed.org/uploads/2026-food-waste-report-design-final-1.pdf|ReFED 2026 US food waste report (nonprofit estimate)
 sebt_2025_admin_grant.pdf | https://apply07.grants.gov/apply/opportunities/instructions/PKG00287559-instructions.pdf | USDA memo SEBT 05-2024, August 1, 2024: notices accepted until January 1
 ia_waiver_request_2026.pdf | https://hhs.iowa.gov/media/17815/download | Iowa request to waive the August 15 deadline for 2026
+sebt_2025_noi.pdf | https://web.archive.org/web/2025id_/https://fns-prod.azureedge.us/sites/default/files/resource-files/sebt-2025-noi.pdf | USDA 2025 Summer EBT Notice of Intent form (Internet Archive copy)
+usda_forms_2025_wayback.html | https://web.archive.org/web/20241220160125id_/https://www.fns.usda.gov/summer/sunbucks/implementing-agency/toolkit/templates-2025 | USDA forms page for 2025 as it stood 2024-12-20 (Internet Archive copy)
+usda_forms_2026_wayback.html | https://web.archive.org/web/20260208084114id_/https://www.fns.usda.gov/summer/sunbucks/implementing-agency/toolkit/templates | USDA forms page for 2026 as it stood 2026-02-08 (Internet Archive copy)
+farm_bill_2026_enrolled.html | https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm | 2026 farm bill, H.R. 11270, as passed by both chambers

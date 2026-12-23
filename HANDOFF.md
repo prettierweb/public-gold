@@ -1,22 +1,25 @@
 # Handoff
 
-## Now (December 22, 2026, late)
+## Now (December 23, 2026)
+
+**The plan changed.** No new audits until the six we have hold up. One at a time, against the checks in [STANDARDS.md](STANDARDS.md#checks-that-come-from-our-own-mistakes). Summer food passed on December 23. The other five are drafts.
 
 **Done**
-- Audits 1 to 6 are written, and their code runs.
-- Fresh reviewers tried to break all six. Fixes are in, and logged in CORRECTIONS.md. Audits 5 and 6 changed the most, and their new versions have not had a second review.
-- `MENU.md` lists 50 problems: 6 audited, 1 tested, 43 leads. To change it, edit `scripts/menu.py` and run it. On December 22, 30 of the 50 data links opened for our script. The other 20 refused it or gave no clear answer, and are marked Browser.
-- Every audit was rebuilt from a clean copy, and every table came out identical.
-- A letter is drafted for each of the six audits. **Nothing has been sent to anyone.**
+- Every past mistake is now a check in STANDARDS.md. Do not edit those checks in the same commit as an audit they judge.
+- Summer food was rechecked from the originals and rewritten. The old letter told Indiana to do something it had already done. The new one asks one question. Details in CORRECTIONS.md, "Second round."
+- Donated food moved out to [leads/donated-food.md](leads/donated-food.md).
+- **Nothing has been sent to anyone.**
 
 **Next, in order**
-1. Have a different company's model try to break all six audits, and say so in the open.
-2. Power grid. The first test is done and it is promising: [leads/power-grid.md](leads/power-grid.md). It lists what to rule out before calling it a finding.
-3. Pick the next lead from `MENU.md`. Good ones to start with, because their data opened for our script: bridges, dams, WIC, free school meals.
+1. Worker credit and failing apartments: second review of the rewritten versions, same way as summer food.
+2. Then water, lead pipes and heating help.
+3. Have a different company's model try to break each one, and say so in the open.
+4. Only then, new audits. The best lead is [the power grid](leads/power-grid.md).
 
 **Waiting on Kani**
-- Whether to send the Indiana letter. It is useful only before January 1.
+- Whether to send the Indiana letter. It is probably too late to help after December 29. Check the news first. If USDA has answered Indiana, do not send it.
 - Edits to NOTE-TO-ANTHROPIC.md. It is a draft in his voice.
+- Who could be the outside expert for each audit. Nobody is contacted without his yes.
 - When to make this repo public.
 
 ## Rules for whoever picks this up

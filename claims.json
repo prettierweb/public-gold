@@ -68,36 +68,40 @@
   "id": "02-a",
   "audit": "audits/02-food",
   "label": "PROVEN",
-  "claim": "The law sets January 1 as the date for states to notify USDA about Summer EBT. USDA's rule says August 15, but USDA wrote in August 2024 that it would accept notices until January 1 for 2025.",
+  "claim": "The law sets January 1 as the date for states to notify USDA about Summer EBT. USDA's rule says August 15. For 2025, USDA's form, forms page and a memo all accepted January 1. Its pages for 2026 and 2027 do not mention January 1.",
   "evidence": [
    "data/raw/food/nsla_comps_2026-01.pdf sec. 13(n)(2)",
    "data/raw/food/ecfr_292.xml 292.8(a)",
-   "data/raw/food/ifr_2023-28488.html",
-   "data/raw/food/sebt_2025_admin_grant.pdf page 5"
+   "data/raw/food/sebt_2025_noi.pdf",
+   "data/raw/food/usda_forms_2025_wayback.html",
+   "data/raw/food/sebt_2025_admin_grant.pdf page 5",
+   "data/raw/food/usda_forms_2026_wayback.html",
+   "data/raw/food/fna_templates.html"
   ],
-  "would_be_false_if": "The law was amended after January 2026, or 292.8(a) was changed after December 21, 2026."
+  "would_be_false_if": "The law was amended after January 14, 2026, or USDA states the January date for 2027 somewhere we did not look."
  },
  {
   "id": "02-b",
   "audit": "audits/02-food",
   "label": "PROVEN",
-  "claim": "USDA approved Wyoming's plan on June 3, 2026, after both the rule's date and the law's plan date, and benefits went out July 2.",
+  "claim": "Iowa asked USDA to waive the August 15 date for 2026, announced on December 22, 2025 that it was joining, and took part in 2026.",
   "evidence": [
-   "data/raw/food/wy_dfs_bulletin_4167e9f.html",
-   "data/raw/food/wy_dfs_bulletin_41bc81f.html",
-   "data/raw/food/wy_final_report_2026-10.pdf"
+   "data/raw/food/ia_waiver_request_2026.pdf",
+   "data/raw/food/ia_governor_2025-12-22.html",
+   "data/raw/food/fna_participating.html"
   ],
-  "would_be_false_if": "Wyoming had already filed a notice and plan on time."
+  "would_be_false_if": "Iowa had filed its notice by August 15, 2025."
  },
  {
   "id": "02-c",
   "audit": "audits/02-food",
-  "label": "LIKELY",
-  "claim": "About $1.0 billion in grocery help for up to 9.7 million children did not arrive in summer 2026 because 11 states were out.",
+  "label": "PROVEN",
+  "claim": "Indiana wrote to USDA on December 10, 2026 asking whether its notice can count after the initial deadline, and says it has formally notified USDA.",
   "evidence": [
-   "scripts/food_02_dollars.py"
+   "data/raw/food/in_letter_to_usda_2026-12-10.pdf",
+   "data/raw/food/in_doe_sunbucks.html"
   ],
-  "would_be_false_if": "USDA's state estimates are far too high for these 11 states, or families there would use much less than elsewhere."
+  "would_be_false_if": "The letter or the state's December 16 release is not genuine."
  },
  {
   "id": "03-a",
