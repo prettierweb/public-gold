@@ -71,7 +71,7 @@ The rows overlap, so they do not add up to 80.
 
 **And HUD has been catching up fast.** HUD says it passed its goal of 13,000 inspections for 2026 by mid-July [2]. That is why this is the right moment. The big backlog is shrinking, so the small, hard list can go first.
 
-**It has been studied, but not this way.** Three inspector general reports cover late notices, late inspections and failing scores. We did not find one that lists the failed buildings still waiting.
+**It has been studied, but not this way.** Three inspector general reports cover late notices, late inspections and failing scores. In 2023 the newsroom [Streetlight](https://streetlightnews.org/hud-inspections-oversight/) counted thousands of late inspections. We did not find one that lists the failed buildings still waiting.
 
 ## The fix
 
@@ -80,7 +80,7 @@ The rows overlap, so they do not add up to 80.
 1. **Answer for each of the 80.** An inspection date, or one line on why there is none: closed, rebuilding, sold, extension. It is under 1% of a year's inspections. [Our list](../../data/clean/housing_past_due.csv) and [what we know happened](known_outcomes.csv) are a starting point.
 2. **Put failing scores first among the overdue.** One line in the 2027 inspection plan: *of the properties past their date, inspect the ones with a failing score first.*
 3. **Add three columns to the public score file:** date the next inspection is due, current step (repairs, new owner, contract moved, closed), and date of that step. HUD already has to gather some of this for Congress. **Say in the contract file whether HUD is still paying,** because "active" does not tell you.
-4. **Congress: make the report clear and public.** Older laws limited it to failing scores from the last 36 months [4]. The 2026 wording can be read either way [3]. HUD's 2027 budget request keeps it [6]. Say plainly that it covers every property whose latest score is failing, and that it goes online.
+4. **Congress: make the report clear and public.** Older laws limited it to failing scores from the last 36 months [4]. The 2026 wording can be read either way [3]. HUD's 2027 budget request keeps it [6]. Say plainly that it covers every property whose latest score is failing, and that it goes online. [Congress already does that for Defense and State](public-reports.md).
 
 ## Can it really get built?
 
@@ -114,7 +114,7 @@ You have a right to see the inspection report. The owner must let residents read
 - Where most of the families went. We found numbers for only one building, in Memphis.
 - HUD's own notices ending or stopping payment on those six contracts. That part rests on news reports.
 - Whether HUD is still paying on any empty building, or has moved that rent help somewhere else.
-- Whether HUD sent this year's two reports to Congress. We did not find them online.
+- Whether HUD sent this year's two reports to Congress. We did not find them online, and **[here is the likely reason](public-reports.md).**
 - Whether the 2027 inspection plan changed the order.
 
 ## Sources
