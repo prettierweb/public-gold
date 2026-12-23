@@ -16,7 +16,7 @@ ck("families' share of the dollars, percent",kid_d/d*100,95,.5); ck("second lett
 each=1.8e6/175000; ck("higher handling cost per claim, dollars",each,10,.5)
 for name,rate,claims,paid,lo,hi in(("2023 rate",.026,260,4e5,12e3,14e3),("2010 rate",.16,1600,2.4e6,15e3,28e3)):
     k=10000*rate; ck(f"{name}: claims",k,claims,.5); ck(f"{name}: credit paid",k*1531,paid,6e4); ck(f"{name}: low cost",11300+k*2.02,lo,6e2); ck(f"{name}: high cost",11300+k*each,hi,6e2)
-t4=T.text(R+"bhargava_manoli_2015.pdf"); ck("families earning $30,000 or more, percent (table 8)",6631/11432*100,58,.5); ck("$1,531 in weeks of pay at $30,000, x10",1531/(30000/52)*10,26,1); ck("  table 8 row found","0.16 6,631 -- -- 0.16 6,631" in t4,1,0)
+t4=T.text(R+"bhargava_manoli_2015.pdf"); ck("families earning $30,000 or more, percent (table 8)",6631/11432*100,58,.5); ck("$1,531 in weeks of pay at $30,000, x10",1531/(30000/52)*10,26,1); ck("  table 8 row found",bool(re.search(r"0\.16 6,631 (--|\u2014) (--|\u2014) 0\.16 6,631",t4)),1,0)
 for q in("0.14 $546 0.01 0.17 $294 0.10 $1,570","0.31 $242 0.21 $1,643"): ck("  table 4 row found: "+q,q in t4,1,0)
 # Things we say are NOT there. These must stay absent.
 ck("Advocate's 2026 report mentions the 2010 test",len(re.findall("Bhargava|Manoli",T.text(R+"nta_2026.pdf"))),0,0)

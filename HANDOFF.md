@@ -8,7 +8,8 @@
 1. ~~The building checks in [still-to-check.md](audits/06-failing-apartments/still-to-check.md).~~ The five named ones are done December 23, and waiting for Kani to question them. Cloverleaf is being renovated, and we found no sign anyone lives there yet. Official records to replace the news stories: found for one of six tried. Kani decides if we keep looking.
 2. ~~The wording checks on the same page.~~ Done December 23, all six.
 3. ~~The Senate draft.~~ Done December 23, from a screenshot. It keeps the report, adds scores of 60 to 69, and that part does not say to make it public.
-4. The blind second look for worker credit.
+4. The blind second look for worker credit. Running December 23. Quotes and numbers were rerun and match.
+5. Kani asked for a deeper look at the best ideas while traveling. Running December 23 on the top five from the `first-look` branch: dams, school meals, evictions, oil wells, lead tests. Each gets one agent digging, one answering blind, and one trying to break it. **These are leads, not new audits.** The 139 apartments and the timelines are parked until the open audits are finished.
 
 **From the phone there is only Claude.** Checks by GPT or Gemini wait for the laptop. A fresh Claude agent that has not seen the answer can still do a blind look, but do not call it an outside check.
 
