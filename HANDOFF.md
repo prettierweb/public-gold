@@ -53,6 +53,12 @@ Work in this order, and stop after each step so Kani can question it:
 - 58 of the 139 have a score of exactly 59 in their latest two. HUD lowers some scores to 59 when the homes themselves lose too many points ([inspector general, 2026](https://www.oversight.gov/sites/default/files/documents/reports/2026-08/2026-oe-0802_508.pdf)), so some of these are close to passing.
 - It shows who fails again, not who gets emptied.
 
+**Lead, not checked: why did they fall apart?** [HUD's public map data](https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0), updated October 6, 2026, has occupancy, spending, a financial score and the management company for each property. One look, December 23:
+- Middle (median) occupancy: 95% where the latest score passes, 78% for the 139, 67% for the 44 that failed all three.
+- No financial score on file: 51% of the passing ones, 78% of the 139, 91% of the 44.
+- **This does not show cause.** Homes can empty because a building is bad, or be cleared for repairs. Some of it is stale: South Park Village still reads 80% full. A 0% may mean missing.
+- Do not name a management company from this. One may have been brought in to fix places that were already failing.
+
 **Still open, if there is time:** 9 of the 27 had one look only. The other 53 have not been looked up.
 
 **Proposed December 23, waiting on Kani's yes.** Google's Gemini 4 Neon read the whole project and gave a second opinion. Its main point: we research a lot and ask for very little. We agree. The proposal:
