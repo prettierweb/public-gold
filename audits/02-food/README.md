@@ -59,6 +59,7 @@ USDA had a fair reason for August: it [wrote](https://www.govinfo.gov/content/pk
 
 - **USDA may have stopped accepting January notices.** Leaving the line off its page could be on purpose. That is why this is a question.
 - **USDA may already have answered Indiana.** The state says talks have begun. We found no report of an answer as of December 23.
+- **Indiana may go ahead either way.** On December 22 the governor [told a TV station](https://www.wthitv.com/2026/12/22/indiana-intends-opt-back-into-sun-bucks-program-braun-says/) he does not expect a problem, and that without USDA's approval "we would weave it into the budget." We have not seen a written plan or a cost for that. USDA's answer would still matter for who pays for the food.
 - **The deadline may not have been the only reason Indiana was out.** News reports say the state had decided in July not to join. We did not find that in an official document.
 - **Indiana may have sent more than the public can see,** including a full notice.
 - **The rule may win.** We are not lawyers. A federal rule and a law can disagree, and we cannot say how USDA would settle it.
