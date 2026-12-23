@@ -2,7 +2,7 @@
 
 ## Now (December 23, 2026)
 
-**Working from the Claude phone app until Kani says "I'm back."** The laptop is off. Everything needed is in this repo, and `main` is the only branch to work on.
+**The laptop is back on (December 24).** The phone work was reviewed: counts rerun and matched, no quote came back wrong. Some HUD pages refuse this computer right now, so those quotes rest on the phone session's check. `main` is the only branch to work on.
 
 **Do this next, in order. Stop after each one, show Kani what you found in a few plain lines, and wait.**
 1. ~~The building checks in [still-to-check.md](audits/06-failing-apartments/still-to-check.md).~~ The five named ones are done December 23, and waiting for Kani to question them. Cloverleaf is being renovated, and we found no sign anyone lives there yet. Official records to replace the news stories: found for one of six tried. Kani decides if we keep looking.
@@ -11,11 +11,11 @@
 4. ~~The blind second look for worker credit.~~ Done December 23. Two agents agreed with the main point. The family count is now marked as rough. **The letter is ready for Kani to read and send.**
 5. ~~A deeper look at the top five ideas.~~ Done December 23: dams, school meals, evictions, oil wells, lead tests. **None is ready to be an audit. All five stay leads.** The write-up is on the branch `claude/eloquent-keller-tr8bt7`, in `leads/top-five.md`, and stays off `main` until Kani has read it. The 139 apartments and the timelines stay parked.
 
-**From the phone there is only Claude.** Checks by GPT or Gemini wait for the laptop. A fresh Claude agent that has not seen the answer can still do a blind look, but do not call it an outside check.
+**From the phone there is only Claude.** Checks by GPT or Gemini need the laptop. A fresh Claude agent that has not seen the answer can still do a blind look, but do not call it an outside check.
 
 **Commit and push to `main` after every step,** so nothing is lost if the session ends. If the session can only push its own branch, tell Kani the branch name in plain words.
 
-**When Kani lands in Prague and has the laptop:** go over the [records request to HUD](audits/06-failing-apartments/still-to-check.md#could-we-just-ask-hud-for-a-copy) together. Do not file anything.
+**When Kani has time at the laptop:** go over the [records request to HUD](audits/06-failing-apartments/still-to-check.md#could-we-just-ask-hud-for-a-copy) together. Do not file anything.
 
 **Front page text, waiting on Kani to say "add it."** Until then, leave the front page alone. The older audits keep saying Claude did them.
 
