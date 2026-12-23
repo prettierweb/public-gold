@@ -2,7 +2,7 @@
 
 *Before sending: open each link and read the quoted line yourself, so every "I" in this letter is true. Check the news first. If USDA has already answered Indiana, do not send this.*
 
-**To:** Indiana Department of Education, and Indiana Family and Social Services Administration
+**To:** Indiana Department of Education ([contact page](https://www.in.gov/doe/about/contact/)), and Indiana Family and Social Services Administration ([contact form](https://in.accessgov.com/fssa/Forms/Page/fssa/contact-us/1))
 **Send:** as soon as it has been read. After about December 29 it is probably too late to help.
 
 **Subject: SUN Bucks 2027: a complete notice before January 1 may help**
@@ -16,8 +16,9 @@ https://apply07.grants.gov/apply/opportunities/instructions/PKG00287559-instruct
 
 I could not find USDA saying the same for 2027, so I can't tell you it still applies.
 
-**If you haven't already, consider sending USDA a complete, signed notice before January 1, without waiting for its answer.** USDA's 2025 form asked for the lead agency, the partner agency, and a signature for both. The public copy of the December 10 letter doesn't show those. The form is one page. The interim plan would still be needed after that:
+If you haven't already, consider sending USDA a complete, signed notice before January 1, without waiting for its answer. USDA's 2025 form asked for the lead agency, the partner agency, and a signature for both. The public copy of the December 10 letter doesn't show those. The form is one page:
 https://web.archive.org/web/2025/https://fns-prod.azureedge.us/sites/default/files/resource-files/sebt-2025-noi.pdf
+The interim plan would still be needed after that.
 
 Iowa also asked USDA to waive the August date for 2026, and later took part. I could not find what USDA decided about the date. Its request is here:
 https://hhs.iowa.gov/media/17815/download
