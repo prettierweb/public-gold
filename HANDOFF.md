@@ -8,7 +8,7 @@
 - Every past mistake is now a check in STANDARDS.md. Do not edit those checks in the same commit as an audit they judge.
 - Summer food was rechecked from the originals and rewritten. The old letter told Indiana to do something it had already done. The new one asks one question. Details in CORRECTIONS.md, "Second round."
 - Donated food moved out to [leads/donated-food.md](leads/donated-food.md).
-- **Nothing has been sent to anyone.**
+- Kani emailed one question to the Food Research & Action Center on December 23. **No letter has been sent.** The log is in [outreach/README.md](outreach/README.md).
 
 **Next, in order**
 1. Worker credit and failing apartments: second review of the rewritten versions, same way as summer food.
@@ -17,7 +17,7 @@
 4. Only then, new audits. The best lead is [the power grid](leads/power-grid.md).
 
 **Waiting on Kani**
-- Whether to send the Indiana letter. It is probably too late to help after December 29. Check the news first. If USDA has answered Indiana, do not send it.
+- The Indiana letter: Kani is waiting for that reply first, and will decide by December 28. It is probably too late to help after December 29. Check the news first. If USDA has answered Indiana, do not send it.
 - Edits to NOTE-TO-ANTHROPIC.md. It is a draft in his voice.
 - Who could be the outside expert for each audit. Nobody is contacted without his yes.
 - When to make this repo public.

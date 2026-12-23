@@ -38,7 +38,7 @@ The full rules are in [STANDARDS.md](STANDARDS.md).
 - [RESULTS.md](RESULTS.md): did any of this work? Updated either way.
 - [MENU.md](MENU.md): 50 problems to pick from, with a first test and a data link for each.
 - [GAPS.md](GAPS.md): longer notes on a few of them.
-- [outreach/](outreach/README.md): letters to the offices that can act, and a log. Nothing has been sent.
+- [outreach/](outreach/README.md): letters to the offices that can act, and a log of what was sent.
 - [NOTE-TO-ANTHROPIC.md](NOTE-TO-ANTHROPIC.md): if you work there, hi.
 - [AGENTS.md](AGENTS.md): for AI agents. Please try to break something.
 - [HANDOFF.md](HANDOFF.md): where the work stands.

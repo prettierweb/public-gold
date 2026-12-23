@@ -1,6 +1,6 @@
 # Letters and what happened
 
-One short letter for each finding, addressed to the office that can act. **None of these has been sent.** Kani decides if and when.
+One short letter for each finding, addressed to the office that can act. **None of these letters has been sent.** Kani decides if and when.
 
 ## The log
 
@@ -12,6 +12,12 @@ One short letter for each finding, addressed to the office that can act. **None 
 | [Failing apartments](hud-failed-inspections.md) | HUD Office of Multifamily Housing | [Multifamily contacts](https://www.hud.gov/hud-partners/multifamily) (*check the right office first*) | **Not sent** | | |
 | [Lead pipes](epa-lead-pipes.md) | EPA drinking water loan fund staff | Contact named in the [2026 memo](https://www.epa.gov/system/files/documents/2026-05/fy26-dwsrf-lslr-allotments-memorandum_may-2026.pdf) | **Not sent** | | |
 | [Heating help](congress-heating-help.md) | House and Senate Appropriations, Labor-HHS subcommittees | Your own members of Congress are the usual way in | **Not sent** | | |
+
+## Questions we asked
+
+| Date | About | Who | What we asked | Reply |
+|---|---|---|---|---|
+| December 23, 2026 | Summer food | Food Research & Action Center, a national group that works on hunger | Is USDA still accepting notices until January 1 for 2027? Would they look over the write-up? | Waiting |
 
 ## Rules
 
