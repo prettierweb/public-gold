@@ -2,6 +2,26 @@
 
 ## Now (December 23, 2026)
 
+**Working from the Claude phone app until Kani says "I'm back."** The laptop is off. Everything needed is in this repo, and `main` is the only branch to work on.
+
+**Do this next, in order. Stop after each one, show Kani what you found in a few plain lines, and wait.**
+1. Finish the building checks in [still-to-check.md](audits/06-failing-apartments/still-to-check.md). Start with Cloverleaf, because our "Empty" may be out of date.
+2. The wording checks on the same page.
+3. Give Kani the Senate draft link from that page and ask for a screenshot.
+4. The blind second look for worker credit.
+
+**From the phone there is only Claude.** Checks by GPT or Gemini wait for the laptop. A fresh Claude agent that has not seen the answer can still do a blind look, but do not call it an outside check.
+
+**Commit and push to `main` after every step,** so nothing is lost if the session ends. If the session can only push its own branch, tell Kani the branch name in plain words.
+
+**Front page text, waiting on Kani to say "add it."** Until then, leave the front page alone. The older audits keep saying Claude did them.
+
+```
+Public Gold looks at public data and asks a simple question: could the money and effort already there help more people? Sometimes that means a better way to tackle an old problem, sometimes it means spotting a new one. It's one person working with AI models from several companies, which check each other's work. A person decides what gets sent. When we get something wrong, we say so in the open.
+```
+
+### Where things stand
+
 **The plan changed.** No new audits until the six we have hold up. One at a time, against the checks in [STANDARDS.md](STANDARDS.md#checks-that-come-from-our-own-mistakes). Summer food passed on December 23, blind second look included. Worker credit passed the first checks and still needs that second look. The other four are drafts.
 
 **Done**
@@ -14,7 +34,7 @@
 **How we work changed on December 23.** Read [How we research and check](STANDARDS.md#how-we-research-and-check). Claims that matter now need a blind second look, and quotes have to pass a script.
 - Summer food had its blind look. The main point held. It turned up Indiana's own 2025 waiver request, which we had missed, and that is now in the audit. Nothing in the letters already sent was wrong, so no correction needs to go out.
 - Worker credit has not had one. It needs one before its letter goes out.
-- The first look at the 44 ideas in MENU.md, on the `first-look` branch once it is pushed, gives leads and not findings. Run the quote check on it. The best few need a blind second look before anyone calls them real.
+- The first look at the 44 ideas in MENU.md, on the `first-look` branch, gives leads and not findings. Its quotes were rerun on December 23: 373 of 412 passed, 19 were blocked, and no made-up quotes turned up in the ones we could trace. It stays parked and unmerged. The best few need a blind second look before anyone calls them real.
 
 **Next: failing apartments.** Question: 80 properties have a failing score more than 15 months old, no newer one, and a contract still listed as active. Did anyone go back?
 
@@ -25,12 +45,12 @@ Work in this order, and stop after each step so Kani can question it:
 3. ~~Proof.~~ Done. Kani picked Laurel, Pittsburgh and Lakeview, and the lines were in the originals. Two wording limits: the Laurel move-out date is unclear, and Pittsburgh was last noted "vacant" in December 2025.
 4. **History. Half done.** Why empty buildings still say "active": [why-active.md](audits/06-failing-apartments/why-active.md). The contract is most likely still legally open, and there are good reasons for that. Nobody has shown HUD is still paying. The twice-a-year reports to Congress are not online, and the law that puts reports online leaves this one out: [public-reports.md](audits/06-failing-apartments/public-reports.md). A blind second look agreed, and found four earlier bills that asked for it to be public. We searched current bills on GovInfo and found none that asks for this. **Still open:** the Senate's 2027 draft, which refused our tools. Kani can open it. In January, check whether South Park Village still says "active" after its contract's final end date, December 31, 2026.
 5. ~~Fix.~~ Drafted December 23. One ask: HUD makes its next report on failing properties public. It is not a new idea, and the page credits who asked before. The older, bigger ideas are kept below it.
-6. **Outside check. Half done.** On December 23 OpenAI's GPT-6.3 Astra tried to break it. Every count matched. It found wording that went too far, now fixed and logged. It would send the letter. **Next:** replace news stories with original records where we can, and have a person confirm page 236 of the Senate draft. Then someone who works in the field reads it before any office gets a letter.
+6. **Outside check. Half done.** On December 23 OpenAI's GPT-6.3 Astra tried to break it. Every count matched. It found wording that went too far, now fixed and logged. It would send the letter. **Next:** the points left over are in [still-to-check.md](audits/06-failing-apartments/still-to-check.md). Then someone who works in the field reads it before any office gets a letter.
 
 **Still open, if there is time:** 11 of the 27 had one look only. The other 53 have not been looked up.
 
 **Proposed December 23, waiting on Kani's yes.** Google's Gemini 4 Neon read the whole project and gave a second opinion. Its main point: we research a lot and ask for very little. We agree. The proposal:
-- Pause new research. The 44 leads stay parked on the `first-look` branch, which is pushed but not merged.
+- Finish one before digging into the next. New ideas are welcome and go on the list. The 44 leads stay parked on the `first-look` branch, which is pushed but not merged.
 - One live problem at a time, tied to a real date. Each week, one small step that leaves the repo.
 - Apartments: offer it to a group that already asked for this, such as a national tenant group, instead of pushing it alone.
 - Next one to finish: [Oklahoma water](audits/04-upstream-water/README.md). The state takes public comments on its yearly loan plan, likely in May or June 2027. First find the final 2027 plan, and check whether any of the seven suppliers already has work underway.
