@@ -1,6 +1,6 @@
 # Verify Public Gold
 
-Start: `python scripts/run_all.py <lead|food|heat|water|credit>`, ready when it prints `Rebuilt:`
+Start: `python scripts/run_all.py <lead|food|heat|water|credit|housing>`, ready when it prints `Rebuilt:`
 Look: the front page and the changed audit on GitHub, desktop and phone width. Read it as a stranger would.
 Quick: `git status data/clean` after a rebuild. Any changed table is either explained or a bug.
 

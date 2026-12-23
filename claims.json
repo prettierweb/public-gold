@@ -146,23 +146,56 @@
   "id": "05-b",
   "audit": "audits/05-worker-credit",
   "label": "PROVEN",
-  "claim": "The US residency question the inspector general said was missing in 2018 is on the 2025 Form 1040 and was not on the 2024 form.",
+  "claim": "In an IRS experiment on 2021 returns, 14.9% of people who got a second letter later claimed the credit, against 12.3% of similar people who did not.",
   "evidence": [
-   "f1040_2024.pdf",
-   "f1040_ty2025.pdf",
-   "tigta_2018.pdf"
+   "nta_2026.pdf printed pages 60 to 61"
   ],
-  "would_be_false_if": "The 2024 form collected the same answer somewhere else."
+  "would_be_false_if": "The groups were not alike, or the IRS corrects the result."
  },
  {
   "id": "05-c",
   "audit": "audits/05-worker-credit",
   "label": "LIKELY",
-  "claim": "The IRS could test paying some of these people automatically under its existing powers.",
+  "claim": "A second letter would also raise claims among families with children.",
   "evidence": [
-   "rrc_2024.html",
-   "usc6402.html"
+   "nta_2026.pdf",
+   "gap_ty22.pdf"
   ],
-  "would_be_false_if": "IRS lawyers find the December 2024 payments relied on a power that does not reach this credit."
+  "would_be_false_if": "A test with families finds no difference, or most added claims are denied."
+ },
+ {
+  "id": "06-a",
+  "audit": "audits/06-failing-apartments",
+  "label": "PROVEN",
+  "claim": "In HUD's file dated December 1, 2026, 80 properties with an active rent contract (7,703 homes) had a failing latest score more than 15 months old.",
+  "evidence": [
+   "scripts/housing_01_overdue.py",
+   "mf_scores.xls",
+   "contracts.xlsx"
+  ],
+  "would_be_false_if": "The file is missing newer scores that HUD had already released."
+ },
+ {
+  "id": "06-b",
+  "audit": "audits/06-failing-apartments",
+  "label": "PROVEN",
+  "claim": "When a failed property got a new score, 77% passed (failures since October 2023).",
+  "evidence": [
+   "scripts/housing_01_overdue.py",
+   "mf_scores.xls",
+   "contracts.xlsx"
+  ],
+  "would_be_false_if": "The dates or score order in the file are read wrongly."
+ },
+ {
+  "id": "06-c",
+  "audit": "audits/06-failing-apartments",
+  "label": "LIKELY",
+  "claim": "Buildings whose failing score is more than 36 months old can drop off the report to Congress.",
+  "evidence": [
+   "law_2026.html section 218(e)",
+   "oig_2024ch0001.pdf"
+  ],
+  "would_be_false_if": "HUD's reports include older failing scores."
  }
 ]

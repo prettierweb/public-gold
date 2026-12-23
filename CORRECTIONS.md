@@ -5,7 +5,7 @@ If you find a mistake, open an issue. It goes here with credit to you.
 
 ## How these were caught
 
-Claude did this research, and Claude made these mistakes. On December 22, 2026, two fresh Claude reviewers were given the files and told to break them. The four main numbers survived. The claims below did not. We checked each criticism in the original documents before changing anything.
+Claude did this research, and Claude made these mistakes. On December 22, 2026, fresh Claude reviewers were given the files and told to break them. The main numbers survived. The claims below did not. We checked each criticism in the original documents before changing anything.
 
 ### Audit 1, lead pipes
 
@@ -60,3 +60,17 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
   **Corrected 2026-12-22, before release.** A search summary mixed two towns together. The original document says Muskogee's loan is for its wastewater plant. This is why search summaries are never a source here.
 - ~~The fix is to add points for downstream towns to Oklahoma's scoring formula.~~
   **Corrected 2026-12-22, before release.** Projects scoring as low as 10 points are on the funding list, so points are not what holds these towns back. Having a project ready is. The fix is now about going to the plants and getting them ready.
+
+### Audit 5, worker credit
+
+- ~~The IRS has paid people without a form before, so it could test paying this credit automatically.~~
+  **Corrected 2026-12-22, found by a reviewer.** We missed how that went. The Treasury's inspector general found that one in four of those payments, $447.8 million, went to people who did not qualify. We no longer recommend paying automatically.
+- ~~We found no public plan to use the new question this way.~~
+  **Corrected 2026-12-22, found by a reviewer.** The National Taxpayer Advocate has asked for this since 2018, and the IRS answered. We had not looked in the right place.
+- ~~The fix is one last letter for 2023, then automatic payments.~~
+  **Corrected 2026-12-22, found by a reviewer.** The IRS already ran an experiment on second letters, and it worked for people without children. The fix is now to run the same test with families, who missed about 95% of the money.
+- ~~They missed about $848 million.~~
+  **Corrected 2026-12-22, found by a reviewer.** That is what was unclaimed when they filed. Some may have been paid later.
+- ~~People who filed late may have longer to claim.~~
+  **Corrected 2026-12-22, found by a reviewer.** Only people who had an extension may. For someone who filed late without one, waiting could cost them the refund.
+- **Left out at first:** the new Schedule 3-A asks for a sworn statement about citizenship or immigration status. People need to know that before they sign.

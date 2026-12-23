@@ -9,6 +9,7 @@ One short letter for each finding, addressed to the office that can act. **None 
 | [Summer food](indiana-summer-food.md) | Indiana Department of Education and Family and Social Services Administration | [FSSA contact page](https://www.in.gov/fssa/contact-us) | **Not sent** | | |
 | [Worker credit](irs-worker-credit.md) | Taxpayer Advocate Service, IRS | [Report a systemic issue](https://www.irs.gov/sams), open to the public | **Not sent** | | |
 | [Water](oklahoma-water.md) | Oklahoma DEQ, Water Quality Division | Address and email for comments are in the [2027 draft plan](https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/DRAFT-IUP-SFY-2027.pdf) | **Not sent** | | |
+| [Failing apartments](hud-failed-inspections.md) | HUD Office of Multifamily Housing | [Multifamily contacts](https://www.hud.gov/hud-partners/multifamily) (*check the right office first*) | **Not sent** | | |
 | Lead pipes | EPA drinking water loan fund staff | Contact named in the [2026 memo](https://www.epa.gov/system/files/documents/2026-05/fy26-dwsrf-lslr-allotments-memorandum_may-2026.pdf) | **Not written yet** | | |
 | Heating help | House and Senate Appropriations, Labor-HHS subcommittees | Your own members of Congress are the usual way in | **Not written yet** | | |
 

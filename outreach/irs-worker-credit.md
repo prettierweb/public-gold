@@ -3,20 +3,23 @@
 *Before sending: open each link and read the quoted lines yourself, so every "I" in this letter is true.*
 
 **To:** Taxpayer Advocate Service, through its public form for reporting a systemic issue: https://www.irs.gov/sams
-**Best sent before:** the end of January 2027
+**Best sent:** early 2027, while notices for 2025 returns are still open
 
-**Issue: people who look eligible for the EITC and did not claim it**
+**Issue: please test a second EITC letter with families**
 
-An IRS study of tax year 2022 found 452,000 returns that looked eligible for the Earned Income Tax Credit but did not claim it, worth about $848 million. The IRS mails notices CP09 and CP27. It told TIGTA that about 20 percent respond.
+Thank you for the second letter study in your June 2026 report. It found that 14.9 percent of people who got a second letter later claimed the credit, against 12.3 percent of those who did not. It covered workers without children.
 
-In 2018, TIGTA said adding a residency question to the return may let the IRS refund childless filers without a notice. That question is on the 2025 Form 1040.
+Most of the unclaimed money is with families. An IRS study of tax year 2022 found 452,000 returns that looked eligible and did not claim the credit when filed, worth about $848 million. About $802 million of that was on returns with children.
 
-Three requests:
+I could not find a second letter test for people who get notice CP09. My request:
 
-1. **Send one more notice for tax year 2023** to people who never replied, with the April 15, 2027 refund deadline in the first line.
-2. **Test automatic payment** on a small group of childless filers from tax year 2025 whose returns already answer the notice's questions, and publish the error rate. The IRS did something similar for the 2021 Recovery Rebate Credit in December 2024.
-3. **Include Schedule 3-A with notices for tax year 2026,** so people who reply are not turned down for a missing form.
+1. **Run the same test with CP09.** Send a second letter to half of the families who have not answered, and compare.
+2. **Send it early enough that Form 15111 still works,** so people do not need an amended return.
+3. **Count how many of the added claims are later denied,** and publish that next to the response rate.
+4. **For 2026 returns, explain Schedule 3-A in the letter,** including that it asks for a sworn statement about citizenship or immigration status.
 
-Sources: IRS working paper "Tax Year 2022 EITC Credits and Deductions Gap Estimate for Filers"; TIGTA 2018-IE-R004; TIGTA 2024-400-026.
+If this has already been tested, I would be glad to know what you found.
+
+Sources: Taxpayer Advocate Service, FY 2027 Objectives Report, pages 56 to 70; IRS working paper "Tax Year 2022 EITC Credits and Deductions Gap Estimate for Filers."
 
 I used an AI, Claude, to help with the research.

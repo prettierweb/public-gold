@@ -14,3 +14,7 @@ s3a_dft.pdf | https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf | Draft of the n
 reg_2026-26208.pdf | https://public-inspection.federalregister.gov/2026-26208.pdf | Treasury final rule set for publication December 23, 2026
 usc6511.html | https://www.law.cornell.edu/uscode/text/26/6511 | Law: three years to claim a refund
 usc6402.html | https://www.law.cornell.edu/uscode/text/26/6402 | Law: power to refund an overpayment
+tigta_2026.pdf | https://www.oversight.gov/sites/default/files/documents/reports/2026-02/2026406007fr.pdf | Treasury inspector general, February 2026: one in four automatic payments went to people who did not qualify
+nta_2026.pdf | https://www.taxpayeradvocate.irs.gov/wp-content/uploads/2026/06/JRC27_FullReport.pdf | National Taxpayer Advocate, June 2026: the second letter experiment
+nta_2018card.pdf | https://www.taxpayeradvocate.irs.gov/wp-content/uploads/2020/09/2018ARC_ReportCard.pdf | IRS answers to the Advocate's 2018 recommendations
+irs_fs2022.pdf | https://www.irs.gov/pub/taxpros/fs-2022-21.pdf | IRS fact sheet on 2020 unemployment income

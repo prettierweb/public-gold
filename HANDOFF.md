@@ -3,17 +3,16 @@
 ## Now (December 22, 2026, late)
 
 **Done**
-- Audits 1 to 5 are written, and their code runs.
-- Two fresh reviewers tried to break audits 1 to 4. Fixes are in, and logged in CORRECTIONS.md. Audit 5 has not been reviewed yet.
-- `MENU.md` lists 50 problems: 5 audited, 1 partly tested, 44 leads. To change it, edit `scripts/menu.py` and run it. On December 22, 30 of the 50 data links opened for our script. The other 20 refused it or gave no clear answer, and are marked Browser.
+- Audits 1 to 6 are written, and their code runs.
+- Fresh reviewers tried to break audits 1 to 5. Fixes are in, and logged in CORRECTIONS.md. Audit 5 changed the most. Audit 6 is being reviewed.
+- `MENU.md` lists 50 problems: 6 audited, 44 leads. To change it, edit `scripts/menu.py` and run it. On December 22, 30 of the 50 data links opened for our script. The other 20 refused it or gave no clear answer, and are marked Browser.
 - Every audit was rebuilt from a clean copy, and every table came out identical.
-- Letters for Indiana, the IRS and Oklahoma are drafted. **Nothing has been sent to anyone.**
+- Letters for Indiana, the IRS, Oklahoma and HUD are drafted. **Nothing has been sent to anyone.**
 
 **Next, in order**
-1. Housing audit. HUD's file has the last three inspection scores for 26,739 apartment properties: https://www.hud.gov/sites/default/files/Housing/documents/MF-Inspection-Report.xls. First look, not checked yet: of 21,682 with federal assistance, 701 failed their latest inspection (under 60), and 138 of those look overdue for a new one. HUD's inspector general already covered late inspections in report 2026-CH-0003, so find what that report does not say.
-2. Have a reviewer try to break audit 5, and a different company's model try to break all of them.
-3. Power grid. The plan is in `audits/03-heat/GRID-NEXT.md`.
-4. Letters for lead pipes and heating help.
+1. Have a different company's model try to break all six audits, and say so in the open.
+2. Power grid. The plan is in `audits/03-heat/GRID-NEXT.md`.
+3. Letters for lead pipes and heating help.
 
 **Waiting on Kani**
 - Whether to send the Indiana letter. It is useful only before January 1.

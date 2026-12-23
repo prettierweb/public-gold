@@ -1,9 +1,8 @@
 # The menu: 50 problems worth solving
 
-Pick one and take it. 5 are audited, 1 is partly tested, and 44 are leads.
+Pick one and take it. 6 are audited, 44 are leads.
 
 - **Audited:** full evidence, a specific fix, and code you can run.
-- **Tested:** a first look at real data. Not finished.
 - **Lead:** a question we think is worth asking. **We have not proven anything yet.** There may be a good answer already.
 
 "Data" links go to the public page to start from. We checked each page on December 22, 2026. *Browser* means the page refused our script or gave no clear answer, so we have not seen what is on it. Open it yourself. We have not checked that every page holds everything the test needs.
@@ -46,7 +45,7 @@ Pick one and take it. 5 are audited, 1 is partly tested, and 44 are leads.
 
 | # | Problem | Helps | Status | The question | First test | Data | Who could fix it | Watch out for |
 |---|---|---|---|---|---|---|---|---|
-| 17 | **Unclaimed worker credit** | Family | Audited | [Audit 5](audits/05-worker-credit/README.md) | Done, not yet reviewed | [Open](https://www.irs.gov/tax-professionals/eitc-central/eitc-participation-rate-by-state) | IRS | April 15, 2027 |
+| 17 | **Unclaimed worker credit** | Family | Audited | [Audit 5](audits/05-worker-credit/README.md) | Done | [Open](https://www.irs.gov/tax-professionals/eitc-central/eitc-participation-rate-by-state) | IRS | April 15, 2027 |
 | 18 | **Slow unemployment checks** | Family | Lead | Which states miss the federal speed standard year after year? | Track first payment times by state | [Browser](https://oui.doleta.gov/unemploy/btq.asp) | State workforce agencies | Fraud checks slow payments for a reason |
 | 19 | **Back pay nobody collected** | Person | Lead | How much recovered pay is waiting, and can workers be found with records the government already has? | Ask for totals by year and state | [Browser](https://www.dol.gov/agencies/whd/wow) | US Department of Labor | Matching records raises privacy limits |
 | 20 | **Lost pensions** | Person | Lead | How many people are owed a pension and do not know? | Total the public list by state and year | [Open](https://www.pbgc.gov/workers-retirees/find-unclaimed-retirement-benefits/search-unclaimed) | Pension Benefit Guaranty Corporation | Publishing names helps scammers too |
@@ -58,7 +57,7 @@ Pick one and take it. 5 are audited, 1 is partly tested, and 44 are leads.
 
 | # | Problem | Helps | Status | The question | First test | Data | Who could fix it | Watch out for |
 |---|---|---|---|---|---|---|---|---|
-| 24 | **Subsidized apartments that keep failing inspection** | Family | Tested | Which buildings fail, wait past their due date, and still get paid? | First look done, see HANDOFF.md | [Open](https://www.hud.gov/stat/mfh/inspection-scores) | HUD Multifamily Housing | The inspector general covered part of this |
+| 24 | **Apartments that failed inspection** | Family | Audited | [Audit 6](audits/06-failing-apartments/README.md) | Done, not yet reviewed | [Open](https://www.hud.gov/stat/mfh/inspection-scores) | HUD Multifamily Housing | Some are already fixed or empty |
 | 25 | **Rent vouchers that go unused** | Family | Lead | Which housing agencies have money but not enough families housed? | Compare money used with vouchers used | [Open](https://www.hud.gov/helping-americans/public-indian-housing-hcv-dashboard) | Local housing agencies, HUD | High rents can use up money with fewer vouchers |
 | 26 | **Homes with no working plumbing** | Family | Lead | Which counties have the most, and did repair grants go there? | Map homes against grants | [Browser](https://data.census.gov/table/ACSDT1Y2024.B25049) | USDA Rural Development, states, Tribes | Survey error is large in small counties |
 | 27 | **Fixing drafty homes** | Family | Lead | How many homes does each state weatherize per dollar? | Compare cost per home and backlog | [Open](https://www.energy.gov/scep/wap/weatherization-assistance-program) | State energy offices | Cheaper is not always better work |

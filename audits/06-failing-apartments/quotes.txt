@@ -1,0 +1,22 @@
+law_2026.html | The Secretary shall provide a copy of the Notice of Default to the tenants, the local government, any mortgagees, and any contract administrator
+law_2026.html | have failing physical inspection scores or have received an unsatisfactory management and occupancy review within the past 36 months
+law_2026.html | identification of the enforcement actions being taken to address such conditions
+law_2026.html | identification of properties that have such conditions multiple times
+law_2026.html | not later than 30 days after the enactment of this Act
+rule_705.html | If a property receives a score of less than 80 points
+rule_705.html | no later than 3 months after the date marking the anniversary of the previous inspection
+rule_705.html | extensions of the deadline for an inspection for good cause
+rule_711.html | Properties that receive a score of 30 points or less shall be automatically referred to the DEC for evaluation
+rule_711.html | for a period of 60 days from the date HUD provides the inspection score
+oig_2024ch0001.pdf | could not support that it submitted 11 of 18 required quarterly or semiannual reports to Congress
+oig_2024ch0001.pdf | issue 45 percent of notices of violation or default to multifamily property owners in a timely manner
+oig_2024ch0001.pdf | multifamily housing properties that received a failing REAC inspection score within the last 36 months
+oig_2026oe0802.pdf | went from 1,151 to 841, a decrease of 310 staff
+oig_2026oe0802.pdf | This memorandum does not contain any recommendations
+oig_2026ch0003.pdf | public housing and multifamily properties that were due for reinspection under NSPIRE were of lower priority within HUD's overall inspection backlog
+oig_2026ch0003.pdf | 2026 inspection production goal of 13,000 inspections
+oig_2026ch0003.pdf | HUD's staff must manually compute the IFDs
+cj2027.pdf | The Secretary shall report semi-annually on all properties covered by this section
+forest_cove.html | as of October 2022, every resident has been relocated out of the Forest Cove Apartment complex
+rule_711.html | make the physical inspection report and all related documents available to residents
+law_2026.html | The Secretary shall take appropriate steps to ensure that project-based contracts remain in effect

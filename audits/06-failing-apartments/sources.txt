@@ -1,0 +1,13 @@
+mf_scores.xls | https://www.hud.gov/sites/default/files/Housing/documents/MF-Inspection-Report.xls | HUD: last three inspection scores for every multifamily property
+contracts.xlsx | https://www.hud.gov/sites/default/files/Housing/documents/MF-Assistance-Sec8-Contracts1.xlsx | HUD: rent help contracts, homes covered, status and end date
+properties.xlsx | https://www.hud.gov/sites/default/files/Housing/documents/MF-Properties-with-Assistance-Sec8-Contracts1.xlsx | HUD: property details, including whether a loan is insured
+score_page.html | https://www.hud.gov/stat/mfh/inspection-scores | HUD page that publishes the scores
+contract_page.html | https://www.hud.gov/hud-partners/multifamily-assist-section8-database | HUD page that publishes the contracts
+law_2026.html | https://www.congress.gov/119/plaws/publ75/PLAW-119publ75.htm | Consolidated Appropriations Act, 2026. HUD section 218
+rule_705.html | https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-24.xml?part=5&section=5.705 | 24 CFR 5.705: how often buildings must be inspected
+rule_711.html | https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-24.xml?part=5&section=5.711 | 24 CFR 5.711: what happens after a failing score
+oig_2024ch0001.pdf | https://www.oversight.gov/sites/default/files/documents/reports/2024-02/2024-CH-0001.pdf | HUD inspector general, 2024: follow-up on failed inspections and reports to Congress
+oig_2026oe0802.pdf | https://www.oversight.gov/sites/default/files/documents/reports/2026-08/2026-oe-0802_508.pdf | HUD inspector general, July 2026: failing scores and staff losses
+oig_2026ch0003.pdf | https://www.oversight.gov/sites/default/files/documents/reports/2026-09/2026ch0003_508.pdf | HUD inspector general, August 2026: late inspections
+cj2027.pdf | https://www.hud.gov/sites/dfiles/CFO/documents/2027-Congressional-Justifications.pdf | HUD 2027 budget request
+forest_cove.html | https://archives.hud.gov/local/ga/goodstories/2022-11-29.cfm | HUD, November 2022: every Forest Cove resident relocated
