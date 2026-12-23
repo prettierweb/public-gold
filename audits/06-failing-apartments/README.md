@@ -18,7 +18,7 @@ But some never show a new score. HUD's rules call for another inspection about a
 
 So from the public files, nobody can tell a building that was closed, one that was fixed and one that was forgotten. A family, a mayor or a reporter would have to look up each one.
 
-**The fix is small:** a date and a status next to each failing score, and an answer for every property on the list.
+**The ask is one thing:** HUD already has to tell Congress twice a year what it is doing about failing properties. [Make the next one public](public-reports.md).
 
 ## What we found
 
@@ -74,6 +74,18 @@ The rows overlap, so they do not add up to 80.
 **It has been studied, but not this way.** Three inspector general reports cover late notices, late inspections and failing scores. In 2023 the newsroom [Streetlight](https://streetlightnews.org/hud-inspections-oversight/) counted thousands of late inspections. We did not find one that lists the failed buildings still waiting. Lawmakers from both parties have [tried to make HUD's own reports public](public-reports.md#who-asked-before-us) since 2017.
 
 ## The fix
+
+**One ask: make HUD's next report on failing properties public.** HUD already has to write it. It covers what HUD is doing about each problem, which properties fail again and again, and how tenants are protected. We found no public copy of any of them. [The full story, and who asked before us](public-reports.md).
+
+- **Who can say yes:** HUD, by posting it. We found no law that stops it. Or either Appropriations Committee, by asking for it or adding one line to the 2027 housing budget, which is open until March 19, 2027.
+- **A second chance to raise it:** since July 2026, HUD's secretary has to testify to Congress every year on "the physical condition of all public housing and other housing assisted by the Department." ([Public Law 119-101, section 701](https://www.govinfo.gov/content/pkg/PLAW-119publ101/html/PLAW-119publ101.htm)) A committee can ask for the report there.
+- **What it costs:** close to nothing, as far as we can tell. The report is already required. Someone has to check it for private details and post it.
+- **How we will know:** the report is online, or it is not. We will look again in April 2027.
+- **What it will not do:** repair a building by itself.
+
+### If more is possible
+
+These came first. They still make sense, but they ask for more work.
 
 **Owners:** HUD's Office of Multifamily Housing, which handles the contracts, and its Assessment, Recovery and Oversight Center, which runs the inspections. No new law and no new spending for steps 1 to 3.
 

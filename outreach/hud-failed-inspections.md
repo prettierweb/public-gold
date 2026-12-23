@@ -4,23 +4,19 @@
 
 *Before sending: open each link and read the quoted lines yourself, so every "I" in this letter is true. Check HUD's newest files first, because some of these may have new scores.*
 
-**To:** HUD Office of Multifamily Housing Programs, and the Assessment, Recovery and Oversight Center
-**Best sent:** January 2027, while the 2027 inspection plan can still change
+**To:** HUD Office of Multifamily Housing Programs
+**Best sent:** January 2027, after someone who works in housing has read the audit
 
-**Subject: 80 properties with a failing score and no newer one**
+**Subject: Could HUD post its next report on failing properties?**
 
-HUD's inspection file dated December 1, 2026 has 113 rent-assisted properties whose latest score is under 60 and more than 15 months old. Your contract file lists 80 of them as active, covering 7,703 homes.
+Every year Congress asks HUD to report twice on rent-assisted properties that failed inspection: what HUD is doing about them, which ones fail repeatedly, and how tenants are protected. I could not find a public copy of any of these reports.
 
-I know many of these have an explanation. News reports say HUD already ended the contract or stopped payments at six of the 80. Others have new owners. But the public files do not show it, so residents and cities cannot tell which buildings still need a visit.
+One request: could HUD post the next one on its website, with any private details taken out?
 
-I also know HUD reported passing its 2026 inspection goal early, and that most failed properties pass when they get a new score.
+Here is why it would help. HUD's December 1, 2026 file has 113 properties with a failing score more than 15 months old. I looked up the 27 with the lowest scores among those still listed as active. Eight are empty, or were emptied when last reported. Two were renovated. For nine, I could not tell what happened. A tenant or a mayor would hit the same wall.
 
-Three requests:
+I know "active" does not mean HUD is still paying, that most failed properties pass when they get a new score, and that HUD reported passing its 2026 inspection goal early. This report may already answer most of my questions.
 
-1. For each of the 80, give an inspection date or one line on why there is none.
-2. In the 2027 inspection plan, inspect failing properties first among those already overdue.
-3. Next to each failing score in the public file, add the next inspection date and the current status. Mark ended contracts as ended.
-
-The list and the method are attached. If I have misread the files, please tell me and I will correct it.
+The list, the sources and the method are public, and I will fix anything I got wrong.
 
 I used an AI, Claude, to help with the research.

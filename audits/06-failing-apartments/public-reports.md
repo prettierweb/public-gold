@@ -43,6 +43,8 @@ This is an idea, not a recommendation yet.
 1. **HUD could post the report now.** We found nothing that stops it, but we have not asked. Names and scores of failing buildings are already public in [HUD's score file](https://www.hud.gov/stat/mfh/inspection-scores).
 2. **Congress could add one line,** like the ones it already uses. The bills below have wording for it.
 
+3. **A committee could ask for it in the open.** A housing law from July 2026 makes HUD's secretary testify every year on "the physical condition of all public housing and other housing assisted by the Department." That is a public moment to ask where the report is. ([Public Law 119-101, section 701](https://www.govinfo.gov/content/pkg/PLAW-119publ101/html/PLAW-119publ101.htm))
+
 **Timing.** The housing budget for 2027 is not finished. HUD is running on a temporary law [until March 19, 2027](https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm). The [House bill from June 2026](https://www.govinfo.gov/content/pkg/BILLS-119hr9170rh/html/BILLS-119hr9170rh.htm) keeps the report and does not say to make it public. A new Congress starts in January, so that bill would have to be brought back.
 
 Recheck every quote: `python scripts/audit_tools.py links audits/06-failing-apartments/public-reports.json`
@@ -75,7 +77,7 @@ Recheck every quote: `python scripts/audit_tools.py links audits/06-failing-apar
 
 - **The reports may be online somewhere we did not look.** We searched the web, tried HUD's site and checked GovInfo.
 - **Anyone can ask HUD for a copy** under the public records law, the Freedom of Information Act. A copy may already sit in HUD's records library, which we did not search. We have not asked.
-- **A bill in the current Congress may already propose this.** Its website refused our tools.
+- **A bill in the current Congress may already propose this.** We searched the bills on GovInfo and found none, but a search can miss one.
 - **We do not know if HUD sent this year's reports.** Not finding them does not mean they were not sent.
 - **We are not lawyers.** The exception sits under a heading about national security. Someone could argue it was never meant for housing. The words themselves do not say that.
 - **We could not open the Senate's 2027 draft.** The site refused our tools. It may already have a line like this. A person should [open it](https://www.appropriations.senate.gov/download/thudfy2027) and look at the section on failing inspection scores.
