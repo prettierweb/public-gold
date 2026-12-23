@@ -1,12 +1,12 @@
 # Letters and what happened
 
-One short letter for each finding, addressed to the office that can act. **None of these letters has been sent.** Kani decides if and when.
+One short letter for each finding, addressed to the office that can act. **One has been sent: summer food, on December 23, 2026.** Kani decides if and when.
 
 ## The log
 
 | Finding | To | How to reach them (public) | Sent | Reply | What changed |
 |---|---|---|---|---|---|
-| [Summer food](indiana-summer-food.md) | Indiana Department of Education, copy to Family and Social Services Administration | [Education contact page](https://www.in.gov/doe/about/contact/) and [FSSA contact page](https://www.in.gov/fssa/contact-us) | **Not sent** | | |
+| [Summer food](indiana-summer-food.md) | Indiana Department of Education. Not sent to the Family and Social Services Administration, whose form requires a home address | [Education contact page](https://www.in.gov/doe/about/contact/) and [FSSA contact page](https://www.in.gov/fssa/contact-us) | **Sent December 23, 2026**, to Education | Waiting | |
 | [Worker credit](irs-worker-credit.md) | Taxpayer Advocate Service, IRS | [Report a systemic issue](https://www.irs.gov/sams), open to the public | **Not sent** | | |
 | [Water](oklahoma-water.md) | Oklahoma DEQ, Water Quality Division | Address and email for comments are in the [2027 draft plan](https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/DRAFT-IUP-SFY-2027.pdf) | **Not sent** | | |
 | [Failing apartments](hud-failed-inspections.md) | HUD Office of Multifamily Housing | [Multifamily contacts](https://www.hud.gov/hud-partners/multifamily) (*check the right office first*) | **Not sent** | | |
@@ -20,6 +20,7 @@ One short letter for each finding, addressed to the office that can act. **None 
 | December 23, 2026 | Summer food | Food Research & Action Center, a national group that works on hunger | Is USDA still accepting notices until January 1 for 2027? Would they look over the write-up? | Automatic reply only, with old dates (away November 23 to 30). No real answer yet |
 | December 23, 2026 | Summer food | Feeding Indiana's Hungry, the state food bank association | January 1 may still count for 2027. Could they pass that to whoever is working on it with USDA? | Automatic reply: the director is away until January 4. Their general address was copied |
 | December 23, 2026 | Summer food | State Senator Shelli Yoder's office, through the public form | January 1 may still count for 2027. Could the office ask if a complete notice has gone in? | Standard reply: received, will look into it. Waiting |
+| December 23, 2026 | Summer food | Indy Hunger Network, through its public form | January 1 may still count for 2027. Could they pass that to anyone at the state who is working on it? | Waiting |
 
 ## Rules
 

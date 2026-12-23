@@ -9,7 +9,7 @@
 - Summer food was rechecked from the originals and rewritten. The old letter told Indiana to do something it had already done. The new one asks one question. Details in CORRECTIONS.md, "Second round."
 - Worker credit was rechecked and rewritten. We had said nobody tried a second letter with families. The IRS and two researchers did, in 2010. Look for published studies, not only government reports.
 - Donated food moved out to [leads/donated-food.md](leads/donated-food.md).
-- On December 23 Kani emailed the Food Research & Action Center and Feeding Indiana's Hungry about summer food, and used State Senator Shelli Yoder's public form. **The longer letters have not been sent.** The log is in [outreach/README.md](outreach/README.md).
+- On December 23 Kani emailed the Food Research & Action Center and Feeding Indiana's Hungry about summer food, and used State Senator Shelli Yoder's public form. The Indiana letter went to the state's Department of Education the same day, and a short version to Indy Hunger Network. **The other five letters have not been sent.** The log is in [outreach/README.md](outreach/README.md).
 
 **Next, in order**
 1. Failing apartments: second review of the rewritten version, same way as the first two.
@@ -18,7 +18,7 @@
 4. Only then, new audits. The best lead is [the power grid](leads/power-grid.md).
 
 **Waiting on Kani**
-- The Indiana letter: best sent December 23, because state offices are closed December 24 and 25. The food group's reply so far is an old automatic one, so do not wait for it. Who else could help is in [outreach/indiana-who-can-help.md](outreach/indiana-who-can-help.md). It is probably too late after December 29. Check the news first. If USDA has answered Indiana, do not send it.
+- Any replies about Indiana. Next check: Monday, December 28, when offices reopen. Look for news from USDA or the state first. Do not write to the same people again before then.
 - The [worker credit letter](outreach/irs-worker-credit.md). It is ready, and there is no deadline.
 - Edits to NOTE-TO-ANTHROPIC.md. It is a draft in his voice.
 - Who could be the outside expert for each audit. Nobody is contacted without his yes.

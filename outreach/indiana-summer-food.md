@@ -1,9 +1,9 @@
-# Draft, not sent
+# Sent December 23, 2026
 
-*Before sending: open each link and read the quoted line yourself, so every "I" in this letter is true. Check the news first. If USDA has already answered Indiana, do not send this.*
+*Kani sent this to the Indiana Department of Education through its public form, with one line on top asking to pass it to the team working on SUN Bucks. Replies are in [the log](README.md).*
 
 **To:** Indiana Department of Education ([contact page](https://www.in.gov/doe/about/contact/)), and Indiana Family and Social Services Administration ([contact form](https://in.accessgov.com/fssa/Forms/Page/fssa/contact-us/1))
-**Send:** December 23 if possible. State offices are closed December 24 and 25. After about December 29 it is probably too late to help. Others who could pass it on: [who can help](indiana-who-can-help.md).
+**Not sent** to the second agency. Its form requires a home address. Others who could pass it on: [who can help](indiana-who-can-help.md).
 
 **Subject: SUN Bucks 2027: a complete notice before January 1 may help**
 
