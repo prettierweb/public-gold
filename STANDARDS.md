@@ -26,3 +26,28 @@ A fix is not finished until the audit answers all of these:
 - **What could stall it.** Named, with a way around it.
 
 We do not recommend specific companies. Public work has to be bid, and a public repo should not look like an ad. We say what to ask for and how to check it.
+
+## Checks that come from our own mistakes
+
+Every one of these is here because we got it wrong once. See [CORRECTIONS.md](CORRECTIONS.md). An audit has to pass all of them.
+
+1. **Has this fix been tried?** Find out who tried it or asked for it, what happened, and what the agency answered. Do this before writing the fix. (Automatic tax credit payments, second letters, the 2024 USDA memo.)
+2. **Read everything the office has said about the rule.** The law, the rule, the memos, the forms, and the web page, for this year and past years. If they disagree, say so. (Lead pipe formula, summer food dates.)
+3. **Is it still true this week?** Open the newest statement from the office we are writing to. Never tell someone to do what they already did. (Indiana's notice, 2026 pipe money, towns with no recent violation.)
+4. **A file says what the file says.** "Listed as active" is not "active." (Apartment contracts, "privately owned.")
+5. **Do not promise a result.** Say what a fix did where it was tried, or call it a test. ("Fix one plant, help nine towns.")
+6. **Name exactly what was counted, once.** Suppliers or plants, states or states plus DC, unclaimed at filing or unclaimed for good. Do not add up numbers the source says not to add. (43 suppliers, $172 million, 30 states, $1.0 billion.)
+7. **"We did not find" is not "there is none."** (No public plan, nobody broke a rule.)
+8. **Read the sentences around any words we want changed.** (Heating help bill.)
+9. **Check the first year, not only the end point.** (The "gentler" heating change.)
+10. **Give the office its best answer before we criticize it.** (HUD's inspection order.)
+11. **Could acting on this hurt the person who acts?** Say so before they act. (Late filers, the sworn statement on Schedule 3-A.)
+12. **Could chance explain it?** Test that, and say how. (Towns behind shared suppliers.)
+
+## Draft or ready
+
+- **Draft:** where every audit starts.
+- **Ready to send:** passes every check on this page, every claim has its exact line and link, a fresh reviewer has tried to break it, and being wrong would harm no one.
+- **Confirmed:** someone who works on the subject has read it and agreed. Claude cannot give this label.
+
+These checks are not edited in the same commit as an audit they judge.
