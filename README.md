@@ -12,7 +12,7 @@ Each audit starts from original government documents and checks its own numbers 
 
 ## The audits
 
-**Summer food and worker credit are ready to send. The other four are drafts.** Reviewers found mistakes in every one, and no outside expert has checked any of them yet. What it takes to move up is in [STANDARDS.md](STANDARDS.md#draft-or-ready).
+**Summer food and worker credit passed our first round of checks, and are waiting on a second, blind look. The other four are drafts.** Reviewers found mistakes in every one, and no outside expert has checked any of them yet. What it takes to move up is in [STANDARDS.md](STANDARDS.md#draft-or-ready).
 
 | | What we found | The fix |
 |---|---|---|

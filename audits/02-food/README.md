@@ -1,6 +1,6 @@
 # Summer grocery money: the January 1 date is still in the law, but it is gone from USDA's page
 
-**Status: ready to send, not confirmed.** Checked December 23, 2026. A fresh reviewer tried to break it twice. No outside expert has read it yet. [What these labels mean](../../STANDARDS.md#draft-or-ready)
+**Status: passed our first checks, waiting on a blind second look.** Checked December 23, 2026. A fresh reviewer tried to break it twice. We raised the bar the same day, and this has not cleared the new part yet. No outside expert has read it yet. [What these labels mean](../../STANDARDS.md#draft-or-ready)
 
 ## The short version
 

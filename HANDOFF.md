@@ -2,7 +2,7 @@
 
 ## Now (December 23, 2026)
 
-**The plan changed.** No new audits until the six we have hold up. One at a time, against the checks in [STANDARDS.md](STANDARDS.md#checks-that-come-from-our-own-mistakes). Summer food and worker credit passed on December 23. The other four are drafts.
+**The plan changed.** No new audits until the six we have hold up. One at a time, against the checks in [STANDARDS.md](STANDARDS.md#checks-that-come-from-our-own-mistakes). Summer food and worker credit passed the first checks on December 23, and still need a blind second look. The other four are drafts.
 
 **Done**
 - Every past mistake is now a check in STANDARDS.md. Do not edit those checks in the same commit as an audit they judge.
