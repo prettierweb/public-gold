@@ -1,0 +1,16 @@
+"""Rebuild the audits from the original files. Needs Python 3.10+, pdftotext (Poppler), and requirements.txt.
+  python scripts/run_all.py            every audit
+  python scripts/run_all.py lead heat  only these (lead, food, heat, water, credit)
+The water audit reads EPA's full drinking water file, about 560 MB."""
+import glob,os,subprocess,sys
+os.environ["PYTHONUTF8"]="1"
+A={"lead":["00_fetch","01_extract_epa","02_build_tables","03_which_counts","04_effects","05_robust","06_chart","07_check_claims"]}
+for k in("food","heat","water"): A[k]=sorted(os.path.basename(p)[:-3] for p in glob.glob(f"scripts/{k}_0*.py"))
+A["credit"]=["audit_tools.py fetch audits/05-worker-credit","audit_tools.py quotes audits/05-worker-credit","credit_01_numbers"]
+want=sys.argv[1:] or list(A)
+if set(want)-set(A): sys.exit(f"pick from: {', '.join(A)}")
+for k in want:
+    for s in A[k]:
+        print(f"\n== {k}: {s}",flush=True)
+        if subprocess.run([sys.executable,*(["scripts/"+s.split()[0],*s.split()[1:]] if " " in s else [f"scripts/{s}.py"])]).returncode: sys.exit(f"{s} failed")
+print("\nRebuilt:",", ".join(want))

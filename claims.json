@@ -1,0 +1,168 @@
+[
+ {
+  "id": "01-a",
+  "audit": "audits/01-lead-pipes",
+  "label": "PROVEN",
+  "claim": "The FY2023 and FY2024 lead line money EPA reallotted in December 2025 was split using 2021 and 2023 pipe counts, with Florida and Texas corrected.",
+  "evidence": [
+   "scripts/03_which_counts.py",
+   "data/raw/epa/fy23_24_realloc_2025-11.pdf"
+  ],
+  "would_be_false_if": "Another set of counts reproduces the published amounts as closely as $3,746 per state on average for FY2024."
+ },
+ {
+  "id": "01-b",
+  "audit": "audits/01-lead-pipes",
+  "label": "PROVEN",
+  "claim": "EPA says the law requires it to reuse the original formula when it reallots money, and 40 CFR 35.3515(a)(3) says the same. Neither says which year's pipe counts to use.",
+  "evidence": [
+   "https://www.law.cornell.edu/cfr/text/40/35.3515"
+  ],
+  "would_be_false_if": "The rule or an EPA legal memo states that the original counts must, or must not, be reused."
+ },
+ {
+  "id": "01-c",
+  "audit": "audits/01-lead-pipes",
+  "label": "PROVEN",
+  "claim": "The same formula with EPA's 2025 projections would have sent about $164 million, net, to different states.",
+  "evidence": [
+   "scripts/04_effects.py",
+   "scripts/05_robust.py"
+  ],
+  "would_be_false_if": "The inferred formula is wrong for reallotments, or the 2025 projections are materially wrong for the largest movers."
+ },
+ {
+  "id": "01-d",
+  "audit": "audits/01-lead-pipes",
+  "label": "LIKELY",
+  "claim": "About $192 million of FY2026 money may sit unused until after September 30, 2027 in seven states that turned down some or all of this money for both FY2023 and FY2024.",
+  "evidence": [
+   "scripts/05_robust.py",
+   "data/raw/epa/fy23_24_realloc_2025-11.pdf"
+  ],
+  "would_be_false_if": "Those states accept the FY2026 money."
+ },
+ {
+  "id": "04-a",
+  "audit": "audits/04-upstream-water",
+  "label": "PROVEN",
+  "claim": "Towns that buy water are repeat byproduct violators 46% of the time when their supplier is one too, against 1.6% when it is not.",
+  "evidence": [
+   "scripts/water_03_test.py",
+   "scripts/water_04_robust.py"
+  ],
+  "would_be_false_if": "Supplier links in EPA's facility table are wrong or out of date at scale, or states record group violations automatically."
+ },
+ {
+  "id": "04-b",
+  "audit": "audits/04-upstream-water",
+  "label": "PROVEN",
+  "claim": "Of 13 Oklahoma suppliers with two or more towns that have had a new byproduct violation since the start of 2024, 7 have no project on any list in the state's draft 2027 plan.",
+  "evidence": [
+   "scripts/water_05_oklahoma.py",
+   "scripts/water_06_recent.py"
+  ],
+  "would_be_false_if": "Those suppliers appear in the plan under another ID, or in the final version of the plan."
+ },
+ {
+  "id": "02-a",
+  "audit": "audits/02-food",
+  "label": "PROVEN",
+  "claim": "The law sets January 1 as the date for states to notify USDA about Summer EBT. USDA's rule says August 15, but USDA wrote in August 2024 that it would accept notices until January 1 for 2025.",
+  "evidence": [
+   "data/raw/food/nsla_comps_2026-01.pdf sec. 13(n)(2)",
+   "data/raw/food/ecfr_292.xml 292.8(a)",
+   "data/raw/food/ifr_2023-28488.html",
+   "data/raw/food/sebt_2025_admin_grant.pdf page 5"
+  ],
+  "would_be_false_if": "The law was amended after January 2026, or 292.8(a) was changed after December 21, 2026."
+ },
+ {
+  "id": "02-b",
+  "audit": "audits/02-food",
+  "label": "PROVEN",
+  "claim": "USDA approved Wyoming's plan on June 3, 2026, after both the rule's date and the law's plan date, and benefits went out July 2.",
+  "evidence": [
+   "data/raw/food/wy_dfs_bulletin_4167e9f.html",
+   "data/raw/food/wy_dfs_bulletin_41bc81f.html",
+   "data/raw/food/wy_final_report_2026-10.pdf"
+  ],
+  "would_be_false_if": "Wyoming had already filed a notice and plan on time."
+ },
+ {
+  "id": "02-c",
+  "audit": "audits/02-food",
+  "label": "LIKELY",
+  "claim": "About $1.0 billion in grocery help for up to 9.7 million children did not arrive in summer 2026 because 11 states were out.",
+  "evidence": [
+   "scripts/food_02_dollars.py"
+  ],
+  "would_be_false_if": "USDA's state estimates are far too high for these 11 states, or families there would use much less than elsewhere."
+ },
+ {
+  "id": "03-a",
+  "audit": "audits/03-heat",
+  "label": "PROVEN",
+  "claim": "One sentence in the FY2026 spending law sends 77.5% of states' LIHEAP money out on 1981 percentages.",
+  "evidence": [
+   "data/raw/heat/pl119-75.htm",
+   "scripts/heat_04_who_gains.py"
+  ],
+  "would_be_false_if": "HHS does not apply the sentence as written, or the set-asides are different from the law's."
+ },
+ {
+  "id": "03-b",
+  "audit": "audits/03-heat",
+  "label": "LIKELY",
+  "claim": "Without the sentence, and with the rest of the 1984 law kept, about $280 to $395 million a year would move between states, mostly from cold to hot ones.",
+  "evidence": [
+   "scripts/heat_04_who_gains.py",
+   "scripts/heat_05_break_it.py"
+  ],
+  "would_be_false_if": "HHS's current need shares differ a lot from FY2021 and from the shares we worked back from FY2026 payments."
+ },
+ {
+  "id": "03-c",
+  "audit": "audits/03-heat",
+  "label": "LIKELY",
+  "claim": "Raising the sentence's dollar figure by $250 million, instead of deleting it, would move about $85 million a year once settled.",
+  "evidence": [
+   "scripts/heat_08_dial.py"
+  ],
+  "would_be_false_if": "The way we add the new-formula slice on top of the 1981 slice is not how HHS does it."
+ },
+ {
+  "id": "05-a",
+  "audit": "audits/05-worker-credit",
+  "label": "PROVEN",
+  "claim": "The IRS counted 452,000 tax year 2022 returns that looked eligible for the Earned Income Tax Credit and did not claim it, worth about $848 million.",
+  "evidence": [
+   "data/raw/05-worker-credit/gap_ty22.pdf tables 2, 6, 7",
+   "scripts/credit_01_numbers.py"
+  ],
+  "would_be_false_if": "The IRS revises the study."
+ },
+ {
+  "id": "05-b",
+  "audit": "audits/05-worker-credit",
+  "label": "PROVEN",
+  "claim": "The US residency question the inspector general said was missing in 2018 is on the 2025 Form 1040 and was not on the 2024 form.",
+  "evidence": [
+   "f1040_2024.pdf",
+   "f1040_ty2025.pdf",
+   "tigta_2018.pdf"
+  ],
+  "would_be_false_if": "The 2024 form collected the same answer somewhere else."
+ },
+ {
+  "id": "05-c",
+  "audit": "audits/05-worker-credit",
+  "label": "LIKELY",
+  "claim": "The IRS could test paying some of these people automatically under its existing powers.",
+  "evidence": [
+   "rrc_2024.html",
+   "usc6402.html"
+  ],
+  "would_be_false_if": "IRS lawyers find the December 2024 payments relied on a power that does not reach this credit."
+ }
+]

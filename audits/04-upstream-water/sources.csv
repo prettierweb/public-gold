@@ -1,0 +1,3 @@
+file,url,sha256,retrieved,what_it_is
+data/raw/sdwa/SDWA_latest.zip,https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip,4d92d5f46b423742d5fd608257dc63ef666a832d9211199c28434cd8f41dccb0,2026-12-22,"EPA drinking water systems, violations and supplier links. EPA replaces this file every quarter, so numbers will drift"
+data/raw/water/ok_iup_2027.pdf,https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/DRAFT-IUP-SFY-2027.pdf,40e9ce5bd78d6827eb3eaaa7fdc12b74905aa8fc4820521bfae0b1643dd7a171,2026-12-22,"Oklahoma draft drinking water loan plan, state fiscal year 2027"

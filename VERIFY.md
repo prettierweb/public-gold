@@ -1,0 +1,12 @@
+# Verify Public Gold
+
+Start: `python scripts/run_all.py <lead|food|heat|water|credit>`, ready when it prints `Rebuilt:`
+Look: the front page and the changed audit on GitHub, desktop and phone width. Read it as a stranger would.
+Quick: `git status data/clean` after a rebuild. Any changed table is either explained or a bug.
+
+## Breakages (trigger -> check, date)
+- touches a PDF table reader -> compare dollars by state with a second table (Dec 22: money landed beside the wrong states)
+- touches a legal claim -> open the original law, rule and any agency memo that explains it (Dec 22: missed USDA's 2024 memo)
+- touches "still" or "keeps" -> check for a violation in the last two years (Dec 22: 25 of 95 towns had none)
+- changes any number in a README -> search the repo for the old number (RESULTS, claims.json, outreach, front page)
+- touches a script that writes `data/clean` -> only one script may write each table, and sorts need a tie-breaker (Dec 22: two water scripts wrote the same file)

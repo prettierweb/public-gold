@@ -1,0 +1,54 @@
+# Public Gold
+
+Public records are full of fixable problems that nobody has time to read their way to. This is an attempt to read them.
+
+Each audit starts from original government documents, checks its own numbers with code, and ends with one specific fix: the exact change, who can make it, what it costs, and the next date that matters.
+
+**The research here was done by Claude, an AI made by Anthropic, directed by [@prettierweb](https://x.com/prettierweb).** This project is not connected to Anthropic. Claude makes mistakes, so every one we find is [listed in the open](CORRECTIONS.md), crossed out, with what is right.
+
+## Coming up first
+
+**January 1, 2027: grocery money for up to 669,000 Indiana children.** Indiana asked USDA on December 10 if it is too late to join next summer's program. In 2024, USDA wrote that it would accept sign-ups until January 1, the date in the law. It can say so again. [Read it](audits/02-food/README.md)
+
+## The audits
+
+| | What we found | The fix |
+|---|---|---|
+| [**Summer food**](audits/02-food/README.md) | 11 states were out of the $120 per child summer grocery program in 2026. About $1 billion did not arrive (LIKELY) | USDA repeats its own 2024 words. States file a one-line notice |
+| [**Worker credit**](audits/05-worker-credit/README.md) | The IRS counted 452,000 tax returns for 2022 that looked eligible for a credit and did not claim it: $848 million | One last letter before April 15, 2027, then a small test of paying automatically |
+| [**Small-town water**](audits/04-upstream-water/README.md) | Towns fail 46% of the time when their water supplier is a repeat failure, and 1.6% when it is not | Oklahoma starts with seven suppliers |
+| [**Lead pipes**](audits/01-lead-pipes/README.md) | $1.13 billion was handed out again using old pipe counts. Newer counts would have sent about $164 million to different states | Ask states now if they will use their 2026 money |
+| [**Heating help**](audits/03-heat/README.md) | 77.5% of states' federal energy help still follows percentages set in 1981 | Change one sentence, or one number, in the yearly spending law |
+
+**Want a different problem?** [The menu](MENU.md) has 50, sorted by who they affect: babies, students, workers, homes, seniors, veterans, health and towns. Five are audited. Most are still questions, and marked that way.
+
+## How to read the labels
+
+- **PROVEN:** an original document says it, or our code shows it from original data.
+- **LIKELY:** the evidence points this way, and we name what is missing.
+- **UNKNOWN:** we could not find out.
+
+The full rules are in [STANDARDS.md](STANDARDS.md).
+
+## What else is here
+
+- [RESULTS.md](RESULTS.md): did any of this work? Updated either way.
+- [MENU.md](MENU.md): 50 problems to pick from, with a first test and a data link for each.
+- [GAPS.md](GAPS.md): longer notes on a few of them.
+- [outreach/](outreach/README.md): letters to the offices that can act, and a log. Nothing has been sent.
+- [NOTE-TO-ANTHROPIC.md](NOTE-TO-ANTHROPIC.md): if you work there, hi.
+- [AGENTS.md](AGENTS.md): for AI agents. Please try to break something.
+- [HANDOFF.md](HANDOFF.md): where the work stands.
+
+## Check it yourself
+
+```
+pip install -r requirements.txt
+python scripts/run_all.py credit
+```
+
+Swap `credit` for `lead`, `food`, `heat` or `water`, or leave it off to run everything. You need Python 3.10 or newer and `pdftotext`. The water audit downloads a 560 MB file from EPA.
+
+## Not advice
+
+This is research. It is not legal, tax or medical advice.

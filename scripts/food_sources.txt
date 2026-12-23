@@ -1,0 +1,65 @@
+fna_participating.html|https://www.fna.usda.gov/sebt/participating|USDA list of areas taking part in Summer EBT
+fna_sebt.html|https://www.fna.usda.gov/sebt|USDA Summer EBT main page
+fna_toolkit.html|https://www.fna.usda.gov/sebt/implementing-agency/toolkit|USDA toolkit for states
+fna_templates.html|https://www.fna.usda.gov/sebt/implementing-agency/toolkit/templates|USDA state plan templates and dates
+fna_fr_042226.html|https://www.fna.usda.gov/sebt/fr-042226|USDA 2026 benefit levels
+ecfr_292.xml|https://www.ecfr.gov/api/versioner/v1/full/2026-12-21/title-7.xml?part=292|Summer EBT rule, 7 CFR part 292
+keydata_2026-04.pdf|https://fns-prod.azureedge.us/sites/default/files/data-files/keydata-April-2026.pdf|USDA Keydata report, April 2026
+keydata_2025-10.pdf|https://fns-prod.azureedge.us/sites/default/files/data-files/Keydata-October-2025.pdf|USDA Keydata report, October 2025
+oig_27801-0006-22.pdf|https://www.oversight.gov/sites/default/files/documents/reports/2026-07/27801-0006-22_final_distribution.pdf|USDA OIG report on Summer EBT, July 2026
+fna_reporting_qas.html|https://www.fna.usda.gov/sebt/reporting-qas|USDA questions and answers on what states must report
+fna_qas.html|https://www.fna.usda.gov/sebt/implementing-agency/qas|USDA questions and answers on Summer EBT rules
+usda_map_2024-08-01_wayback.html|https://web.archive.org/web/20240801080831id_/https://www.fns.usda.gov/summer/sunbucks|USDA participation page as it stood 2024-08-01 (Internet Archive copy)
+usda_map_2025-09-01_wayback.html|https://web.archive.org/web/20250901060252id_/https://www.fns.usda.gov/summer/sunbucks|USDA participation map, summer 2025 (Internet Archive copy)
+estimated_eligible_2024-12-14_wayback.html|https://web.archive.org/web/20241214015438id_/https://www.fns.usda.gov/sebt/estimated-children-eligible|USDA estimate of eligible children and benefit dollars by state (Internet Archive copy; the live page no longer opens)
+usc_42_1762.html|https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap13-sec1762.htm|Summer EBT law, 42 U.S.C. 1762
+ifr_2023-28488.html|https://www.govinfo.gov/content/pkg/FR-2023-12-29/html/2023-28488.htm|USDA rule that set up Summer EBT, with cost analysis, Dec 29 2023
+keydata_2026-08.pdf|https://fns-prod.azureedge.us/sites/default/files/data-files/keydata-August-2026.pdf|USDA Keydata report, August 2026 (newest edition with tables)
+fna_final_rule_streamline.html|https://www.fna.usda.gov/summer/fr-060|USDA page on final rule about Summer EBT plan requirements
+fna_final_rule_061125.html|https://www.fna.usda.gov/summer/sunbucks/fr-061125|USDA final rule removing obsolete Summer EBT provisions
+usc_42_1761.html|https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap13-sec1761.htm|Summer Food Service Program law, 42 U.S.C. 1761, section (n) on state plans
+fna_governor_support.html|https://www.fna.usda.gov/sebt/governor-support|USDA checklist for governors
+nsla_comps_2026-01.pdf|https://www.govinfo.gov/content/pkg/COMPS-10333/pdf/COMPS-10333.pdf|National School Lunch Act as amended through P.L. 119-69, Jan 14 2026 (sections 13(n) and 13A)
+wy_dfs_sunbucks.html|https://dfs.wyo.gov/assistance-programs/food-assistance/sun-bucks/|Wyoming DFS SUN Bucks page
+wy_dfs_bulletin_4178b14.html|https://content.govdelivery.com/accounts/WYDFS/bulletins/4178b14|Wyoming DFS bulletin, eligibility and benefit estimates
+wy_dfs_bulletin_41d2b5a.html|https://content.govdelivery.com/accounts/WYDFS/bulletins/41d2b5a|Wyoming DFS bulletin, timeline
+wy_dfs_bulletin_42b6c35.html|https://content.govdelivery.com/accounts/WYDFS/bulletins/42b6c35|Wyoming DFS bulletin
+ia_governor_2025-12-22.html|https://governor.iowa.gov/press-release/2025-12-22/state-iowa-receives-usda-approval-align-healthy-snap-sun-bucks-summer-food-program-2026|Iowa governor release on joining for 2026
+ia_hhs_2025-05-07.html|https://hhs.iowa.gov/news-release/2025-05-07/gov-reynolds-iowa-hhs-announce-healthy-kids-iowa-summer-program-feed-more-school-children|Iowa HHS release on its own summer program
+ia_waiver_2024-08-15.html|https://governor.iowa.gov/press-release/2024-08-15/iowa-submits-summer-ebt-waiver-request-demonstration-project-feeds-more-children-leverages-existing|Iowa governor release on waiver request
+wy_dfs_bulletin_4167e9f.html|https://content.govdelivery.com/accounts/WYDFS/bulletins/4167e9f|Wyoming DFS bulletin May 8 2026, plan sent to USDA
+wy_dfs_bulletin_41bc81f.html|https://content.govdelivery.com/accounts/WYDFS/bulletins/41bc81f|Wyoming DFS bulletin June 12 2026
+wy_executive_order_2026-02.pdf|https://drive.google.com/uc?export=download&id=13nvV4Eu9-bMuqA4cx22trCEw0dBTz-EZ|Wyoming Executive Order 2026-02, April 15 2026
+wy_final_report_2026-10.pdf|https://drive.google.com/uc?export=download&id=11Lcm0zHwCVOi7XXmBSA6FBWW_eEI4PwH|Wyoming DFS final report to the governor on SUN Bucks, October 2026
+wy_prelim_plan_2026-05.pdf|https://drive.google.com/uc?export=download&id=1A1omI2ER1lV0IEqsd3sjDBl3HYR7yRXC|Wyoming DFS preliminary implementation plan
+wy_dfs_bulletin_43607a5.html|https://content.govdelivery.com/accounts/WYDFS/bulletins/43607a5|Wyoming DFS bulletin Dec 11 2026, summer 2027 questions
+usda_map_2026-01-04_wayback.html|https://web.archive.org/web/20260104011333id_/https://www.fns.usda.gov/summer/sunbucks|USDA participation page as it stood 2026-01-04 (Internet Archive copy)
+usda_map_2026-02-06_wayback.html|https://web.archive.org/web/20260206201635id_/https://www.fns.usda.gov/summer/sunbucks|USDA participation page as it stood 2026-02-06 (Internet Archive copy)
+usda_map_2026-03-05_wayback.html|https://web.archive.org/web/20260305214148id_/https://www.fns.usda.gov/summer/sunbucks|USDA participation page as it stood 2026-03-05 (Internet Archive copy)
+usda_map_2026-04-07_wayback.html|https://web.archive.org/web/20260407071028id_/https://www.fns.usda.gov/summer/sunbucks|USDA participation page as it stood 2026-04-07 (Internet Archive copy)
+usda_map_2026-05-04_wayback.html|https://web.archive.org/web/20260504064755id_/https://www.fns.usda.gov/summer/sunbucks|USDA participation page as it stood 2026-05-04 (Internet Archive copy)
+usda_map_2025-12-05_wayback.html|https://web.archive.org/web/20251205194609id_/https://www.fns.usda.gov/summer/sunbucks|USDA participation page as it stood 2025-12-05 (Internet Archive copy)
+usda_map_2026-06-08_wayback.html|https://web.archive.org/web/20260608160944id_/https://www.fns.usda.gov/sebt/participating|USDA participation page as it stood 2026-06-08 (Internet Archive copy)
+usda_map_2026-07-11_wayback.html|https://web.archive.org/web/20260711151745id_/https://www.fna.usda.gov/sebt/participating|USDA participation page as it stood 2026-07-11 (Internet Archive copy)
+usda_map_2026-12-03_wayback.html|https://web.archive.org/web/20261203225303id_/https://www.fna.usda.gov/sebt/participating|USDA participation page as it stood 2026-12-03 (Internet Archive copy)
+keydata_2025-09.pdf|https://fns-prod.azureedge.us/sites/default/files/data-files/Keydata-September-2025.pdf|USDA Keydata report, September 2025 (has FY2024 monthly Summer EBT figures)
+tx_senate_journal_2025-06-02.html|https://journals.senate.texas.gov/SJRNL/89R/HTML/89RSJ06-02-F.HTM|Texas Senate Journal with the governor's line-item veto of Summer EBT
+ga_veto_page_2026.html|https://gov.georgia.gov/executive-action/legislation/vetoed-legislation/2026|Georgia governor 2026 veto page
+ga_budget_signing_2026.html|https://gov.georgia.gov/node/23251|Georgia governor FY2027 budget signing page
+ak_sb13_fiscal_2025.pdf|https://www.akleg.gov/pdf/34/F/SB0013-1-2-041025-EED-Y.PDF|Alaska fiscal note on joining Summer EBT, 2025
+ok_sb194_fiscal.pdf|https://oklegislature.gov/cf_pdf/2025-26%20SUPPORT%20DOCUMENTS/impact%20statements/fiscal/Senate/SB194%20INT%20FI.PDF|Oklahoma fiscal impact on joining Summer EBT
+in_doe_sunbucks.html|https://www.in.gov/doe/nutrition/indiana-sun-bucks-summer-ebt/|Indiana Department of Education SUN Bucks page
+in_gov_releases.html|https://www.in.gov/gov/newsroom/news-releases/|Indiana governor news release list
+ga_hb974_vetoes_2026-05-12.pdf|https://gov.georgia.gov/document/2026-vetoed-legislation/hb-974-fy-2027-budget-disregard-letter-and-statements-and-line/download|Georgia governor letter with FY2027 vetoes and disregards
+in_letter_to_usda_2026-12-10.pdf|https://image.subscription.in.gov/lib/fe2911747364047b721777/m/1/1e6d3d3f-1d12-4480-bd31-83ac7b042da2.pdf|Indiana letter to USDA on joining for summer 2027, linked from the state education page
+epa_2019_wasted_food.pdf|https://www.epa.gov/system/files/documents/2024-04/2019-wasted-food-report_508_opt_ec_4.23correction.pdf|EPA 2019 Wasted Food Report (corrected April 2024)
+usc_42_1791.html|https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap13A-sec1791.htm|Bill Emerson Good Samaritan Food Donation Act, 42 U.S.C. 1791
+pl_117-362.html|https://www.govinfo.gov/content/pkg/PLAW-117publ362/html/PLAW-117publ362.htm|Food Donation Improvement Act of 2022
+usc_26_170.html|https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapB-partVI-sec170.htm|Charitable deduction law, 26 U.S.C. 170, with (e)(3)(C) on food
+au_foodbank_study.html|https://www.populationmedicine.eu/Inappropriate-and-inedible-public-health-insights-into-supermarket-donations-to-an,165339,0,2.html|Australian study of supermarket donations to one food bank
+farm_bill_2018.html|https://www.govinfo.gov/content/pkg/PLAW-115publ334/html/PLAW-115publ334.htm|2018 Farm Bill, section 4104 on food donation standards
+pl_119-21.html|https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm|2025 budget law, section 10106 on SNAP administrative cost sharing
+ga_congress_letter_2026-08.pdf|https://mcbath.house.gov/wp-content/uploads/2026/08/August-2026-Summer-EBT-Letter-to-Governor-Kemp-GA-Democratic-Congressional-Delegation.pdf|Letter from Georgia members of Congress that lists both the Aug 15 plan date and the Jan 1 2027 notice date
+refed_2026_report.pdf|https://refed.org/uploads/2026-food-waste-report-design-final-1.pdf|ReFED 2026 US food waste report (nonprofit estimate)
+sebt_2025_admin_grant.pdf | https://apply07.grants.gov/apply/opportunities/instructions/PKG00287559-instructions.pdf | USDA memo SEBT 05-2024, August 1, 2024: notices accepted until January 1
+ia_waiver_request_2026.pdf | https://hhs.iowa.gov/media/17815/download | Iowa request to waive the August 15 deadline for 2026

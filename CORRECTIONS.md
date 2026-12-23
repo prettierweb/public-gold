@@ -1,0 +1,62 @@
+# Corrections
+
+What we got wrong, and how we found out. Entries are struck through, not deleted.
+If you find a mistake, open an issue. It goes here with credit to you.
+
+## How these were caught
+
+Claude did this research, and Claude made these mistakes. On December 22, 2026, two fresh Claude reviewers were given the files and told to break them. The four main numbers survived. The claims below did not. We checked each criticism in the original documents before changing anything.
+
+### Audit 1, lead pipes
+
+- ~~When states do not use their share, EPA hands it to others. It handed out $1.13 billion this way.~~
+  **Corrected 2026-12-22, found by a reviewer.** States turned down about $652 million. The other $480 million came from fixing bad data for Florida and Texas.
+- ~~The rule is the problem, and it is about one sentence long.~~
+  **Corrected 2026-12-22, found by a reviewer.** The rule fixes the formula but does not say which year's pipe counts to use. EPA has also written that the law itself requires the original formula. So changing the rule may not be enough.
+- ~~The main fix is to change the rule before the next round.~~
+  **Corrected 2026-12-22, found by a reviewer.** 2025 and 2026 money already uses the newer counts. The rule change would mostly affect older leftovers. The fix that matters now is asking states early whether they will use their 2026 money.
+- ~~Nobody broke a rule.~~
+  **Corrected 2026-12-22, found by a reviewer.** We can only say we did not find that anyone did.
+
+- ~~EPA made a mistake by using old pipe counts in December 2025.~~
+  **Corrected 2026-12-22, before release.** A federal rule, 40 CFR 35.3515(a)(3), says to use the original formula. We found it while looking for reasons we were wrong. The finding is now about the rule.
+- ~~Old counts moved $172 million between states.~~
+  **Corrected 2026-12-22, before release.** That added the two years separately, so a state that gained in one year and lost in the other was counted twice. Net of that, it is $164 million.
+- ~~EPA's formula lifts small states to 1% and splits the rest by pipe count.~~
+  **Corrected 2026-12-22, before release.** That version missed Illinois by about $31 million in 2025. Every state gets 1% first, and the rest is split by how far each state is above 1%. That version matches to within about $100,000 per state on average.
+- **A trap for anyone reusing these files:** copying text out of EPA's 2026 allotment PDF puts dollar amounts beside the wrong states. Illinois's $295.6 million lands next to Iowa. We read the tables by position and checked them against a second EPA table.
+
+### Audit 2, summer food
+
+- ~~USDA's deadline comes 139 days before the law's.~~
+  **Corrected 2026-12-22, found by a reviewer.** The rule does say August 15. But we missed a USDA memo from August 2024 saying it would accept notices "by the January 1 statutory deadline" for 2025. The new version asks USDA to say the same for 2027.
+- **Left out at first:** states can ask USDA to waive the August date. Iowa did. Now included.
+- ~~About 1 in 5 eligible workers missed the worker credit in 2023~~ (in GAPS.md).
+  **Corrected 2026-12-22.** That was an older figure. For 2023 it is about 18%, closer to 1 in 6.
+
+### Audit 3, heating help
+
+- ~~Delete this one sentence from the bill.~~
+  **Corrected 2026-12-22, found by a reviewer.** The next sentence refers back to it, so deleting only those words would leave the law pointing at the wrong thing. Both edits are now listed.
+- ~~Raising the dollar figure is a gentler version.~~
+  **Corrected 2026-12-22, found by a reviewer.** It moves less money in the end, but the first year's cut for New York is the same.
+- ~~Thirty states would lose something.~~
+  **Corrected 2026-12-22, found by a reviewer.** Twenty-eight states and DC.
+
+### Audit 4, upstream water
+
+- ~~43 supplier plants sit upstream of the failing towns.~~
+  **Corrected 2026-12-22, found by a reviewer.** 43 suppliers. Nine of them buy their own water from someone else.
+- ~~29 of the 43 have no project on the state's 2027 list.~~
+  **Corrected 2026-12-22, found by a reviewer.** That is true of the main list. Three are on a separate lead pipe list, so 26 have none anywhere in the plan.
+- ~~95 towns keep failing.~~
+  **Corrected 2026-12-22, found by a reviewer.** All 95 failed in five or more years since 2016, but only 70 have had a new violation since the start of 2024. The target list now uses those.
+- ~~Fix one plant, help nine towns.~~
+  **Corrected 2026-12-22, found by a reviewer.** That promised a result we cannot prove. Some towns still fail even though their supplier's own tests improved.
+
+- ~~Failing towns cluster behind a few shared suppliers across the country.~~
+  **Corrected 2026-12-22, before release.** Our first test could not tell this apart from chance. A better question, whether towns fail when their own supplier fails, gave a clear answer. Both tests are in the audit.
+- ~~Muskogee has a loan of up to $37 million for its drinking water plant.~~
+  **Corrected 2026-12-22, before release.** A search summary mixed two towns together. The original document says Muskogee's loan is for its wastewater plant. This is why search summaries are never a source here.
+- ~~The fix is to add points for downstream towns to Oklahoma's scoring formula.~~
+  **Corrected 2026-12-22, before release.** Projects scoring as low as 10 points are on the funding list, so points are not what holds these towns back. Having a project ready is. The fix is now about going to the plants and getting them ready.

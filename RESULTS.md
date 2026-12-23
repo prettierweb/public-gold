@@ -1,0 +1,13 @@
+# Did it work?
+
+Most reports never check. This page does. One row per fix, updated on the date shown, even if the answer is no.
+
+| Fix | Next date to check | What would count as yes | Result so far |
+|---|---|---|---|
+| Summer food: Indiana can join for 2027 | **January 1, 2027** (sign-up), then February 15 (final plan) | USDA accepts the notice, or approves a waiver | Not known yet |
+| Heating help: Congress changes the sentence or the number in it | March 19, 2027, when the stopgap law is reported to end | The final 2027 law has a different number or no such sentence | Not known yet. The House bill raises the number by $5 million |
+| Worker credit: one last letter for 2023 | **April 15, 2027**, when most 2023 refunds expire | The IRS sends a second notice | Not known yet |
+| Water: Oklahoma goes to the seven suppliers | May or June 2027, when the next plan is likely to open | The plan or a work plan names them | Not known yet |
+| Lead pipes: states say early if they will use 2026 money | September 30, 2027 | Declined money is offered to other states before then | Not known yet |
+
+Last updated December 22, 2026.

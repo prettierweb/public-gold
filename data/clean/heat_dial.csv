@@ -1,0 +1,6 @@
+raise_by_millions,settled_moved,settled_losers,biggest_settled_loss,TX,FL,MN,NY,year1_moved,year1_worst
+0,0.0,0,Alabama 0.0,0.0,0.0,0.0,0.0,43.2,-7.1
+100,33.9,29,New York -12.7,10.4,6.2,-4.0,-12.7,64.6,-11.9
+250,84.7,29,New York -31.7,25.9,15.6,-9.9,-31.7,65.8,-11.9
+500,153.2,29,New York -47.6,45.0,27.0,-19.8,-47.6,68.6,-11.9
+delete,299.2,30,New York -77.9,82.5,49.6,-43.7,-77.9,73.0,-11.9

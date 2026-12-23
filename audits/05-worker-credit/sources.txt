@@ -1,0 +1,16 @@
+gap_ty22.pdf | https://www.irs.gov/pub/irs-soi/24rpeitcunderclaims.pdf | IRS study: tax year 2022 filers who looked eligible and did not claim
+gap_summary.pdf | https://www.irs.gov/pub/irs-soi/24rpcreditdeductiongapsummary.pdf | IRS summary of unclaimed credits
+part_state.html | https://www.irs.gov/tax-professionals/eitc-central/eitc-participation-rate-by-state | IRS and Census: share of eligible workers who got the credit, by state
+tigta_2018.pdf | https://www.tigta.gov/sites/default/files/reports/2022-02/2018IER004fr.pdf | Treasury inspector general, 2018: reminder letters and automatic refunds
+tigta_2024.pdf | https://www.tigta.gov/sites/default/files/reports/2024-05/2024400026fr.pdf | Treasury inspector general, 2024: response rate to the letters
+rrc_2024.html | https://www.irs.gov/newsroom/irs-announces-special-payments-going-this-month-to-1-million-taxpayers-who-did-not-claim-2021-recovery-rebate-credit-encourages-non-filers-about-approaching-deadline-to-claim-credits | IRS, December 2024: automatic payments for a different credit
+f1040_2024.pdf | https://www.irs.gov/pub/irs-prior/f1040--2024.pdf | 2024 tax form
+f1040_ty2025.pdf | https://www.irs.gov/pub/irs-prior/f1040--2025.pdf | 2025 tax form
+i1040.pdf | https://www.irs.gov/pub/irs-pdf/i1040gi.pdf | Instructions for the 2025 tax form (this address moves to 2026 when IRS updates it)
+f15111.pdf | https://www.irs.gov/pub/irs-pdf/f15111.pdf | Reply form for people with children
+f15112.pdf | https://www.irs.gov/pub/irs-pdf/f15112.pdf | Reply form for people without children
+irm21_6_3.html | https://www.irs.gov/irm/part21/irm_21-006-003r | IRS employee manual on this credit, updated December 15, 2026
+s3a_dft.pdf | https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf | Draft of the new Schedule 3-A
+reg_2026-26208.pdf | https://public-inspection.federalregister.gov/2026-26208.pdf | Treasury final rule set for publication December 23, 2026
+usc6511.html | https://www.law.cornell.edu/uscode/text/26/6511 | Law: three years to claim a refund
+usc6402.html | https://www.law.cornell.edu/uscode/text/26/6402 | Law: power to refund an overpayment
