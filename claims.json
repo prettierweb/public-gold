@@ -204,7 +204,7 @@
   "id": "06-b",
   "audit": "audits/06-failing-apartments",
   "label": "PROVEN",
-  "claim": "When a failed property got a new score, 77% passed (failures since October 2023).",
+  "claim": "Of the 672 follow-up scores in our sample, 520 passed, or 77% (failures since October 2023).",
   "evidence": [
    "scripts/housing_01_overdue.py",
    "mf_scores.xls",

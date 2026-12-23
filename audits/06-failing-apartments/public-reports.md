@@ -14,6 +14,8 @@ The [US Department of Housing and Urban Development](https://www.usa.gov/agencie
 
 ([Public Law 119-75, HUD section 218(e), February 2026](https://www.govinfo.gov/content/pkg/PLAW-119publ75/html/PLAW-119publ75.htm))
 
+**When it is due.** The first report is due within 30 days of the law being signed. The second is due "within 180 days of the transmittal of the first report." So the second date depends on when HUD sent the first, and we do not know that.
+
 That is close to what a tenant, a mayor or a reporter would need. It could answer much of what [we could not find out](README.md#what-we-could-not-find-out).
 
 ## Why it is not public
@@ -21,7 +23,7 @@ That is close to what a tenant, a mayor or a reporter would need. It could answe
 - **There is a public website for these reports.** A 2022 law made one, so people can get reports to Congress "in one place." It is [GovInfo's Congressionally Mandated Reports](https://www.govinfo.gov/app/collection/cmr).
 - **The law has an exception.** It does not cover a report that has to go to certain committees. The Appropriations Committees, which write the spending bills, are on that list. ([Access to Congressionally Mandated Reports Act, section 7242](https://www.law.cornell.edu/uscode/text/44/chapter-41)) The White House told agencies the same thing: those reports "are not required to be submitted." ([Guidance to agencies, June 2023](https://www.whitehouse.gov/wp-content/uploads/2023/06/M-23-17-Access-to-Congressionally-Mandated-Reports-Act-Implementation-Guidance.pdf))
 - **This report goes to those committees.** The 2026 law sends it "to the Senate and House Committees on Appropriations."
-- **HUD has nothing there at all.** On December 23, 2026 the site held 1,296 reports from 95 agencies. HUD was not one of them.
+- **We saw nothing from HUD there.** HUD was not on the [site's list of agencies](https://www.govinfo.gov/app/collection/cmr) when we looked on December 23, 2026. The same page says reports that go to the Appropriations Committees are left out.
 
 So we are not saying HUD broke that law. By our reading, the law does not ask for this report to be public.
 
@@ -82,4 +84,4 @@ Recheck every quote: `python scripts/audit_tools.py links audits/06-failing-apar
 - **We are not lawyers.** The exception sits under a heading about national security. Someone could argue it was never meant for housing. The words themselves do not say that.
 - **We have not read the Senate's 2027 draft ourselves.** The site refused our tools. An outside AI reviewer opened [the draft, page 236](https://www.appropriations.senate.gov/wp-content/uploads/media/doc/thudfy2027.pdf#page=236) and says it keeps the report, adds scores from 60 to 69, and has no line about making it public. A person should confirm that.
 - **We do not know HUD's reason.** The exception explains why this report does not have to go online. It does not tell us why HUD has not posted it.
-- **The report may be thin.** We have never seen one. It only has to cover the last 36 months, so it could leave out the oldest cases. Making it public would not fix a building by itself.
+- **The report may be thin.** We have never seen one. The law can be read as covering only the last 36 months, so it could leave out the oldest cases. Making it public would not fix a building by itself.

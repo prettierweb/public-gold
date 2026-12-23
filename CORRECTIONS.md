@@ -131,6 +131,10 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
 
 - ~~Cloverleaf, South Park Village and Bry Mard are "empty."~~
   **Corrected 2026-12-23, raised by GPT-6.3 Astra and checked in the originals.** We wrote it as if it were true today. Cloverleaf was reported empty in March 2025 and is being renovated. South Park Village was the mayor's belief in January 2026. Bry Mard was called vacant by a city inspector in December 2025. Each date now sits next to the claim.
+- ~~The first three bigger steps need "no new spending."~~
+  **Corrected 2026-12-23, raised by the same reviewer.** We never worked out a cost. The page now says so.
+- ~~The report to Congress "only has to cover the last 36 months."~~
+  **Corrected 2026-12-23, found while checking the wording.** The 2026 law can be read either way. Our main page said so, and this one did not.
 - ~~All 27 are "Section 8."~~
   **Corrected 2026-12-23, same reviewer.** HUD's file puts Shirley Bridge in Seattle under Section 811, a program for people with disabilities.
 

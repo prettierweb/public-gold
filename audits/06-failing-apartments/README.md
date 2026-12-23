@@ -8,7 +8,7 @@
 
 The government helps pay the rent in about 21,700 apartment properties, mostly privately owned. In return, the homes have to be safe. The [US Department of Housing and Urban Development](https://www.usa.gov/agencies/u-s-department-of-housing-and-urban-development) (HUD) inspects them and scores them from 0 to 100. Below 60 is failing. **Most pass.** At last count, 701 had failed their latest inspection, about 3 in 100.
 
-When a failed property in our sample got a new score, **77% passed.**
+Of the 672 follow-up scores in our sample, 520 passed. That is **77%.**
 
 But some never show a new score. HUD's rules call for another inspection about a year after a low score. In HUD's newest public file, **113 properties had a failing score that came out more than 15 months earlier, and no newer one.** That does not prove an inspection is late. The file shows when a score was released, not when inspectors came, and HUD can give more time. HUD's contract file still lists 80 of the 113 as active, covering 7,703 homes.
 
@@ -87,7 +87,7 @@ The rows overlap, so they do not add up to 80.
 
 These came first. They still make sense, but they ask for more work.
 
-**Owners:** HUD's Office of Multifamily Housing, which handles the contracts, and its Assessment, Recovery and Oversight Center, which runs the inspections. No new law and no new spending for steps 1 to 3.
+**Owners:** HUD's Office of Multifamily Housing, which handles the contracts, and its Assessment, Recovery and Oversight Center, which runs the inspections. We found nothing that says steps 1 to 3 need a new law. We have no cost estimate for them.
 
 1. **Answer for each of the 80.** An inspection date, or one line on why there is none: closed, rebuilding, sold, extension. It is under 1% of a year's inspections. [Our list](../../data/clean/housing_past_due.csv) and [what we know happened](known_outcomes.csv) are a starting point.
 2. **Put failing scores first among the overdue.** One line in the 2027 inspection plan: *of the properties past their date, inspect the ones with a failing score first.*
@@ -105,11 +105,11 @@ These came first. They still make sense, but they ask for more work.
 
 **How it stays lean.** Three columns, one list, one person who owns it.
 
-**What could stall it.** Hand-calculated dates and thin staffing. Answering for 80 properties needs neither a new system nor a new team.
+**What could stall it.** Hand-calculated dates and thin staffing. Answering for 80 properties should not need a new system or a new team, but we have not asked HUD.
 
 ## If this is your building
 
-You have a right to see the inspection report, the owner's plan to fix things, and related letters. The owner has to post a notice saying so when the score arrives, and keep the papers for residents to read and copy for 60 days [7]. After that, look up your building in [HUD's public file](https://www.hud.gov/stat/mfh/inspection-scores).
+You have a right to see the inspection report, the owner's plan to fix things, and related letters. When the score arrives, the owner has to post a notice saying the papers are available. The papers have to be kept for residents to read for 60 days from the date HUD gives the score [7]. The 60 days is about the papers, not how long the notice stays up. After that, look up your building in [HUD's public file](https://www.hud.gov/stat/mfh/inspection-scores).
 
 ## How this could be wrong
 

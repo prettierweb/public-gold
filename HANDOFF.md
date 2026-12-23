@@ -6,7 +6,7 @@
 
 **Do this next, in order. Stop after each one, show Kani what you found in a few plain lines, and wait.**
 1. ~~The building checks in [still-to-check.md](audits/06-failing-apartments/still-to-check.md).~~ The five named ones are done December 23, and waiting for Kani to question them. Cloverleaf is being renovated, and we found no sign anyone lives there yet. Official records to replace the news stories: found for one of six tried. Kani decides if we keep looking.
-2. The wording checks on the same page.
+2. ~~The wording checks on the same page.~~ Done December 23, all six.
 3. Give Kani the Senate draft link from that page and ask for a screenshot.
 4. The blind second look for worker credit.
 

@@ -17,12 +17,14 @@ These lines are written in `scripts/housing_02_lookups.py` and `lookups.json`. C
 
 ## Wording on the pages
 
-- [ ] `README.md`, the 77% line. Say "of the follow-up scores in our sample." It is 520 out of 672.
-- [ ] `README.md`, "What you can do." The 60 days is how long papers must be kept for residents to read, not how long a notice stays up. Check it against [the rule, 24 CFR 5.711](https://www.ecfr.gov/current/title-24/section-5.711).
-- [ ] `README.md`, "no new spending." We have no estimate. Say the extra cost is unknown and probably small, or find a number.
-- [ ] `why-active.md`. The 166 contracts past their end date are part of the 23,689 active ones. Make sure no line reads as if they are a separate group.
-- [ ] `public-reports.md`, "1,296 reports from 95 agencies." Save a dated copy of that count, or drop the numbers and keep "HUD was not one of them."
-- [ ] `public-reports.md`. The two reports a year have their own clock: the first is due within 30 days of the law, the second within 180 days of the first. Do not state a fixed date for the second.
+All six done December 23, against the originals.
+
+- [x] ~~The 77% line.~~ Now gives the count: 520 of 672 follow-up scores.
+- [x] ~~The 60 days.~~ Read in the rule, 24 CFR 5.711(h). It is how long the papers are kept, not the notice. The page now says so.
+- [x] ~~"No new spending."~~ Taken out. We have no estimate, and the page says that.
+- [x] ~~The 166 contracts.~~ Now says they are included in the 23,689.
+- [x] ~~"1,296 reports from 95 agencies."~~ Numbers dropped. HUD was not on the site's agency list when we looked again.
+- [x] ~~The two report dates.~~ The page now explains the clock and gives no fixed date for the second.
 
 ## Needs a person
 

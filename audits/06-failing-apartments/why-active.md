@@ -23,7 +23,7 @@
 
 ## What we counted
 
-HUD's file dated December 1, 2026 has 24,326 contracts: 23,689 Active, 605 Expired, 22 Pending, 6 Suspended, 3 Terminated and 1 Executed. Of the Active ones, 166 are past the final end date the file itself gives. We do not know why.
+HUD's file dated December 1, 2026 has 24,326 contracts: 23,689 Active, 605 Expired, 22 Pending, 6 Suspended, 3 Terminated and 1 Executed. Included in those 23,689 Active ones are 166 that are past the final end date the file itself gives. We do not know why.
 
 | Building | Contract | Homes | Current term ends | Final end date |
 |---|---|---|---|---|
