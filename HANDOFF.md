@@ -59,7 +59,7 @@ Work in this order, and stop after each step so Kani can question it:
 **After that:** water, lead pipes and heating help, the same way. Only then new audits. The best lead is [the power grid](leads/power-grid.md).
 
 **Waiting on Kani**
-- Any replies about Indiana. On December 22 the governor said the state would pay for it if USDA says no. Next check: Monday, December 28, when offices reopen. Look for news from USDA or the state first. Do not write to the same people again before then.
+- Any more replies about Indiana. Indy Hunger Network answered on December 23. The others have not yet. USDA's answer is still unknown. On December 22 the governor said the state would pay for it if USDA says no. Next check: Monday, December 28, when offices reopen. Look for news from USDA or the state first. Do not write to the same people again before then.
 - The [worker credit letter](outreach/irs-worker-credit.md). It needs a blind second look first. There is no deadline.
 - Edits to NOTE-TO-ANTHROPIC.md, which is in his voice.
 - Who could be the outside expert for each audit. Nobody is contacted without his yes.
