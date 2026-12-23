@@ -2,22 +2,24 @@
 
 ## Now (December 23, 2026)
 
-**The plan changed.** No new audits until the six we have hold up. One at a time, against the checks in [STANDARDS.md](STANDARDS.md#checks-that-come-from-our-own-mistakes). Summer food passed on December 23. The other five are drafts.
+**The plan changed.** No new audits until the six we have hold up. One at a time, against the checks in [STANDARDS.md](STANDARDS.md#checks-that-come-from-our-own-mistakes). Summer food and worker credit passed on December 23. The other four are drafts.
 
 **Done**
 - Every past mistake is now a check in STANDARDS.md. Do not edit those checks in the same commit as an audit they judge.
 - Summer food was rechecked from the originals and rewritten. The old letter told Indiana to do something it had already done. The new one asks one question. Details in CORRECTIONS.md, "Second round."
+- Worker credit was rechecked and rewritten. We had said nobody tried a second letter with families. The IRS and two researchers did, in 2010. Look for published studies, not only government reports.
 - Donated food moved out to [leads/donated-food.md](leads/donated-food.md).
 - Kani emailed one question to the Food Research & Action Center on December 23. **No letter has been sent.** The log is in [outreach/README.md](outreach/README.md).
 
 **Next, in order**
-1. Worker credit and failing apartments: second review of the rewritten versions, same way as summer food.
+1. Failing apartments: second review of the rewritten version, same way as the first two.
 2. Then water, lead pipes and heating help.
 3. Have a different company's model try to break each one, and say so in the open.
 4. Only then, new audits. The best lead is [the power grid](leads/power-grid.md).
 
 **Waiting on Kani**
 - The Indiana letter: best sent December 23, because state offices are closed December 24 and 25. The food group's reply so far is an old automatic one, so do not wait for it. Who else could help is in [outreach/indiana-who-can-help.md](outreach/indiana-who-can-help.md). It is probably too late after December 29. Check the news first. If USDA has answered Indiana, do not send it.
+- The [worker credit letter](outreach/irs-worker-credit.md). It is ready, and there is no deadline.
 - Edits to NOTE-TO-ANTHROPIC.md. It is a draft in his voice.
 - Who could be the outside expert for each audit. Nobody is contacted without his yes.
 - When to make this repo public.

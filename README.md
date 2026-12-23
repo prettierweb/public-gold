@@ -12,12 +12,12 @@ Each audit starts from original government documents, checks its own numbers wit
 
 ## The audits
 
-**Summer food is ready to send. The other five are drafts.** Reviewers found mistakes in every one, and no outside expert has checked any of them yet. What it takes to move up is in [STANDARDS.md](STANDARDS.md#draft-or-ready).
+**Summer food and worker credit are ready to send. The other four are drafts.** Reviewers found mistakes in every one, and no outside expert has checked any of them yet. What it takes to move up is in [STANDARDS.md](STANDARDS.md#draft-or-ready).
 
 | | What we found | The fix |
 |---|---|---|
 | [**Summer food**](audits/02-food/README.md) | The law gives states until January 1 to join the $120 per child summer grocery program. USDA's page no longer mentions that date, and Indiana thinks it is late | Ask USDA if January 1 still counts, and put the date back on the page |
-| [**Worker credit**](audits/05-worker-credit/README.md) | The IRS counted 452,000 tax returns for 2022 that looked eligible for a credit and did not claim it: $848 million | A second letter worked in an IRS experiment. Try it with families, who missed about 95% of the money |
+| [**Worker credit**](audits/05-worker-credit/README.md) | The IRS counted 452,000 tax returns for 2022 that looked eligible for a credit and did not claim it: $848 million | Mail families a second letter. The IRS tried it in 2010 and 16% claimed. Hold back a small group this time, to measure it |
 | [**Small-town water**](audits/04-upstream-water/README.md) | Towns fail 46% of the time when their water supplier is a repeat failure, and 1.6% when it is not | Oklahoma starts with seven suppliers |
 | [**Failing apartments**](audits/06-failing-apartments/README.md) | 113 rent-assisted properties failed inspection and show no new score past the due date. Public files cannot tell which were closed, fixed or forgotten | An answer for each one, and a status next to each failing score |
 | [**Lead pipes**](audits/01-lead-pipes/README.md) | $1.13 billion was handed out again using old pipe counts. Newer counts would have sent about $164 million to different states | Ask states now if they will use their 2026 money |

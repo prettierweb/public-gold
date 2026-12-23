@@ -159,13 +159,23 @@
  {
   "id": "05-c",
   "audit": "audits/05-worker-credit",
-  "label": "LIKELY",
-  "claim": "A second letter would also raise claims among families with children.",
+  "label": "PROVEN",
+  "claim": "In November 2010 a second letter was mailed to 11,432 California filers with dependents who had not answered the first. 16% claimed the credit, at $1,531 on average. Everyone got a letter, so this does not show how many claimed because of it.",
   "evidence": [
-   "nta_2026.pdf",
-   "gap_ty22.pdf"
+   "bhargava_manoli_2015.pdf pages 3499, 3504 and 3512"
   ],
-  "would_be_false_if": "A test with families finds no difference, or most added claims are denied."
+  "would_be_false_if": "The authors or the journal correct the paper."
+ },
+ {
+  "id": "05-d",
+  "audit": "audits/05-worker-credit",
+  "label": "LIKELY",
+  "claim": "The IRS did not make a second letter to families routine.",
+  "evidence": [
+   "irm21_6_3.html, section 21.6.3.4.2.7.8, dated December 15, 2026, describes one letter",
+   "nta_2026.pdf page 69 recommends a second letter for people without children"
+  ],
+  "would_be_false_if": "The IRS shows it mails a second CP09."
  },
  {
   "id": "06-a",

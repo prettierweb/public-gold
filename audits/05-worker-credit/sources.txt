@@ -18,3 +18,13 @@ tigta_2026.pdf | https://www.oversight.gov/sites/default/files/documents/reports
 nta_2026.pdf | https://www.taxpayeradvocate.irs.gov/wp-content/uploads/2026/06/JRC27_FullReport.pdf | National Taxpayer Advocate, June 2026: the second letter experiment
 nta_2018card.pdf | https://www.taxpayeradvocate.irs.gov/wp-content/uploads/2020/09/2018ARC_ReportCard.pdf | IRS answers to the Advocate's 2018 recommendations
 irs_fs2022.pdf | https://www.irs.gov/pub/taxpros/fs-2022-21.pdf | IRS fact sheet on 2020 unemployment income
+bhargava_manoli_2015.pdf | https://www.cmu.edu/dietrich/sds/docs/bhargava/bhargava-aer-2015.pdf | American Economic Review, November 2015: the 2010 second letter experiment, families included
+linos_2022.pdf | https://jesse-rothstein.com/wp-content/uploads/2022/11/linos-et-al-2022-can-nudges-increase-take-up-of-the-eitc-evidence-from-multiple-field-experiments.pdf | American Economic Journal: Economic Policy, November 2022: six California experiments that found no effect
+cp09_sample.pdf | https://www.irs.gov/pub/notices/cp09_english.pdf | IRS sample of the letter to families, dated 2019
+cp09_page.html | https://www.irs.gov/individuals/understanding-your-cp09-notice | IRS page about the letter to families, updated November 30, 2026
+f1040_ty2026.pdf | https://www.irs.gov/pub/irs-pdf/f1040.pdf | 2026 tax form (this address moves to 2027 when IRS updates it)
+uscode_26_6511.html | https://uscode.house.gov/us/usc/t26/s6511/ | Official law text: three years to claim a refund
+uscode_26_32.html | https://uscode.house.gov/us/usc/t26/s32/ | Official law text: the credit itself, and the two year ban
+jpal.html | https://www.povertyactionlab.org/case-study/simplified-reminders-increase-take-tax-credits | J-PAL: the IRS redesigned its letters after the 2010 test
+cmu.html | https://www.cmu.edu/news/stories/archives/2015/december/simplifying-tax-forms.html | Carnegie Mellon, December 2015: the IRS has begun to use redesigned forms
+uscode_26_7803.html | https://uscode.house.gov/us/usc/t26/s7803/ | Official law text: when the Taxpayer Advocate reports, and the IRS's three months to answer

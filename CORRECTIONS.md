@@ -93,6 +93,28 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
   **Corrected 2026-12-22, found by a reviewer.** Only people who had an extension may. For someone who filed late without one, waiting could cost them the refund.
 - **Left out at first:** the new Schedule 3-A asks for a sworn statement about citizenship or immigration status. People need to know that before they sign.
 
+**Second round, December 23, 2026**
+
+- ~~We found no test like that for families.~~
+  **Corrected 2026-12-23, found on recheck.** There was one. In November 2010 the IRS and two researchers mailed a second letter to 11,432 California filers with children, and 16% claimed. It was published in 2015 in a well known journal. We had only looked at government reports.
+- ~~The fix is to run the same test with families.~~
+  **Corrected 2026-12-23.** The fix is now to mail families a second letter and hold back a random group, which the 2010 test did not do.
+- ~~40,000 letters would bring about 1,000 more claims, at about $2,800 each.~~
+  **Corrected 2026-12-23.** That mixed a rate from people without children with an average from all families. The example now uses what families in the 2010 test were paid, $1,531, and shows a low and a high case.
+- ~~The 2010 test may have dropped out of view.~~
+  **Corrected 2026-12-23, found by a reviewer before release.** That was a guess, and unfair to the IRS. It used the test to redesign its first letter.
+- ~~The 2026 form now asks if you lived in the US.~~
+  **Corrected 2026-12-23, found by a reviewer before release.** The 2025 form already asked.
+- ~~A second letter already worked for families.~~
+  **Corrected 2026-12-23, found by a reviewer before release.** Everyone in the 2010 test got a letter, so it cannot show that. It was tried, and 16% claimed.
+- ~~Handling costs about $10 a claim.~~
+  **Corrected 2026-12-23, found by a reviewer before release.** Newer IRS figures are much lower. The page now shows both.
+- ~~$1,531 is more than a month's pay for these families.~~
+  **Corrected 2026-12-23, found by a reviewer before release.** That used the pay of everyone in the test. Most of the families earned more.
+- ~~To claim 2023, send an amended return.~~
+  **Corrected 2026-12-23, found by a reviewer before release.** That is only for people who already filed. Someone who never filed for 2023 has to send a first return.
+- **Left out at first:** the IRS letter to families had a mistake in it for 2014 and 2015 returns, so the 28% response may be low. New IRS notices take about two years. We did not find the IRS's answer to the Advocate's June request.
+
 ### Audit 6, failing apartments
 
 - ~~80 of them still have an active rent contract.~~
