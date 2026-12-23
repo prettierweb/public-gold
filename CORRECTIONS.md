@@ -127,3 +127,5 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
   **Corrected 2026-12-22, found by a reviewer.** It is one of the 33 listed as expired or suspended.
 - ~~These are privately owned, and public housing is not included.~~
   **Corrected 2026-12-22, found by a reviewer.** Most are private. A few are former public housing.
+- ~~HUD stopped payments at Cloverleaf and the building emptied, reported March 2025~~ (one link, in known_outcomes.csv).
+  **Corrected 2026-12-23, found by a second Claude session.** The facts were right, but the link only covered the first half and is from February 16, 2025. The second half came from another story on March 4. Both are now listed.
