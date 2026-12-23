@@ -50,6 +50,9 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
   **Corrected 2026-12-23, found by a second reviewer.** With days left, asking first could use up the time. The letter now says to send a complete notice without waiting.
 - ~~A notice "will not bind the State."~~
   **Corrected 2026-12-23, found by a second reviewer.** We cut the quote short. It does not bind a state if "unforeseen challenges" make running the program impossible.
+- **Left out, found December 23, 2026 by a blind second look:** Indiana had already been here once. For 2025 it dropped out, changed its mind, and [asked USDA for a waiver](https://www.in.gov/doe/files/SEBT-Indiana-POM-waiver-request-March-2025.pdf) of the plan deadline. We cited Iowa's waiver request and missed Indiana's own. Now included.
+- ~~Ten other states were out in 2026.~~
+  **Corrected 2026-12-23, found by the same check.** Eleven. We left off Oklahoma, where the state did not run the program but five tribes did.
 - **Moved:** the donated food section is now [a lead](leads/donated-food.md). It was a different question, and not finished.
 
 ### Audit 3, heating help

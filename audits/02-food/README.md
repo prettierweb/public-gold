@@ -1,12 +1,12 @@
 # Summer grocery money: the January 1 date is still in the law, but it is gone from USDA's page
 
-**Status: passed our first checks, waiting on a blind second look.** Checked December 23, 2026. A fresh reviewer tried to break it twice. We raised the bar the same day, and this has not cleared the new part yet. No outside expert has read it yet. [What these labels mean](../../STANDARDS.md#draft-or-ready)
+**Status: ready to send, not confirmed.** Checked December 23, 2026. A fresh reviewer tried to break it twice. Then an agent that had not seen our answers researched the same questions. It agreed on the main point and found two things we had missed, now added below. No outside expert has read it yet. [What these labels mean](../../STANDARDS.md#draft-or-ready)
 
 ## The short version
 
 Summer EBT (SUN Bucks) gives families $120 in groceries for each eligible child. Washington pays for the food. States pay half the office cost.
 
-Indiana wants to join for summer 2027. On December 10 it told USDA it had missed the "initial deadline," and asked if its notice can still count.
+Indiana ran it in 2024 and wants back in for summer 2027. On December 10 it told USDA it had missed the "initial deadline," and asked if its notice can still count.
 
 The law gives states until **January 1** to send a notice. USDA's rule asks for the notice and an interim plan by August 15. For 2025, USDA told states in three places that it would take the notice until January 1. Its page for 2027 lists the plans, due August 15 and February 15. It does not mention a notice, or January 1.
 
@@ -29,6 +29,8 @@ All of these are PROVEN: the documents say them. What USDA will do for 2027 is U
 
 ## Has a state done this before?
 
+**Indiana itself, for 2025.** PROVEN that it asked. UNKNOWN what USDA answered. Indiana told USDA on February 20, 2025 that it was out for that summer, then changed its mind and [asked for a waiver](https://www.in.gov/doe/files/SEBT-Indiana-POM-waiver-request-March-2025.pdf). The request says USDA "has determined that Indiana must submit a request seeking waiver approval," because the final plan had been due February 15. The program [did not run in 2025](https://web.archive.org/web/20250523162347/https://www.in.gov/doe/nutrition/indiana-sun-bucks-summer-ebt/). So for a late plan, a notice alone may not be enough. The request has no date on it. Its file name says March 2025.
+
 **Iowa, for 2026.** PROVEN. USDA's page for 2026, [as saved that February](https://web.archive.org/web/20260208084114/https://www.fns.usda.gov/summer/sunbucks/implementing-agency/toolkit/templates), had no January date either. Iowa missed August 15, so it [asked for a waiver](https://hhs.iowa.gov/media/17815/download) of that date. On December 22, 2025 it [announced it was joining](https://governor.iowa.gov/press-release/2025-12-22/state-iowa-receives-usda-approval-align-healthy-snap-sun-bucks-summer-food-program-2026), and USDA lists it as taking part in 2026. The announcement says USDA approved a waiver about which foods can be bought. It does not say what USDA decided about the date, and we could not find out. The public copy of the request has no date or signature.
 
 **Wyoming, also for 2026.** PROVEN that it joined late in the season. USDA still listed it as not taking part on [May 4](https://web.archive.org/web/20260504064755/https://www.fns.usda.gov/summer/sunbucks). USDA [approved its plan June 3](https://content.govdelivery.com/accounts/WYDFS/bulletins/41bc81f), and the first benefits [went out July 2](https://drive.google.com/file/d/11Lcm0zHwCVOi7XXmBSA6FBWW_eEI4PwH/view) (PDF page 6). UNKNOWN: whether it had sent USDA an earlier notice.
@@ -36,10 +38,10 @@ All of these are PROVEN: the documents say them. What USDA will do for 2027 is U
 ## The fix
 
 1. **Indiana, before January 1.** Send USDA a complete, signed notice now, without waiting for an answer. USDA's 2025 form asked for the lead agency, the partner agency, and an authorized signature for both. The public copy of the December 10 letter does not show them. Cost: one page. The 2025 form said a notice does not bind a state "should unforeseen challenges present an absolute barrier to implementation."
-2. **Indiana, in the same message.** Ask if January 1 still counts, and if USDA also wants a waiver of the August 15 date, like the one Iowa asked for.
+2. **Indiana, in the same message.** Ask if January 1 still counts, if USDA accepts the December 10 letter as the notice, and if USDA also wants a waiver of the August 15 date, like the one Iowa asked for. In 2025 USDA told Indiana it needed one for a late plan.
 3. **USDA.** Answer, and put the line back on its page with the year changed: "The 2027 Notice of Intent must be submitted no later than Jan. 1, 2027." If USDA no longer accepts that date, say so there.
 
-Ten other states [were out in 2026](https://www.fna.usda.gov/sebt/participating): Alaska, Florida, Georgia, Idaho, Mississippi, South Carolina, South Dakota, Tennessee, Texas and Utah. The answer matters to them too. In August, members of Congress from Georgia [told their governor](https://mcbath.house.gov/wp-content/uploads/2026/08/August-2026-Summer-EBT-Letter-to-Governor-Kemp-GA-Democratic-Congressional-Delegation.pdf) the notice was due "no later than January 1, 2027," and the interim plan by August 15. That is their reading, not USDA's.
+Eleven other states [did not run it in 2026](https://www.fna.usda.gov/sebt/participating): Alaska, Florida, Georgia, Idaho, Mississippi, Oklahoma (where five tribes ran it), South Carolina, South Dakota, Tennessee, Texas and Utah. The answer matters to them too. In August, members of Congress from Georgia [told their governor](https://mcbath.house.gov/wp-content/uploads/2026/08/August-2026-Summer-EBT-Letter-to-Governor-Kemp-GA-Democratic-Congressional-Delegation.pdf) the notice was due "no later than January 1, 2027," and the interim plan by August 15. That is their reading, not USDA's.
 
 **A notice is only the first step.** Indiana still needs an approved interim plan before it can use federal office money, a final plan by February 15, and its own half of the office cost. We found Indiana's cost only in news reports, so we do not give a number. For scale, Wyoming, a much smaller state, set aside [$711,000 in state money](https://drive.google.com/file/d/11Lcm0zHwCVOi7XXmBSA6FBWW_eEI4PwH/view) for its first summer (PDF page 10).
 

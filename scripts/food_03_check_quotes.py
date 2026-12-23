@@ -12,6 +12,7 @@ C={"uscode_42_1761_current.html":["shall notify the Secretary by January 1 of ea
 "usda_forms_2025_wayback.html":["The 2025 Notice of Intent must be submitted no later than Jan. 1, 2025."],
 "usda_forms_2026_wayback.html":["no later than Aug. 15, 2025"],
 "fna_templates.html":["Submit an iPOM to your appropriate FNA office no later than August 15 of the preceding summer","A final POM must be submitted by Feb.15, 2027"],
+"in_doe_sunbucks_2025-05-23_wayback.html":["is closed and will not be operating in summer 2025","All SUN Bucks cards issued in 2024 have expired"],
 "in_doe_sunbucks.html":["has formally notified the U.S. Department of Agriculture of its intent to participate","has begun discussions with USDA"],
 "ia_governor_2025-12-22.html":["the state will participate in the federal SUN Bucks program"],
 "nsla_comps_2026-01.pdf":["shall notify the Secretary by January 1 of each year of its intent","February 15 a management and administration plan"],

@@ -2,7 +2,7 @@
 
 ## Now (December 23, 2026)
 
-**The plan changed.** No new audits until the six we have hold up. One at a time, against the checks in [STANDARDS.md](STANDARDS.md#checks-that-come-from-our-own-mistakes). Summer food and worker credit passed the first checks on December 23, and still need a blind second look. The other four are drafts.
+**The plan changed.** No new audits until the six we have hold up. One at a time, against the checks in [STANDARDS.md](STANDARDS.md#checks-that-come-from-our-own-mistakes). Summer food passed on December 23, blind second look included. Worker credit passed the first checks and still needs that second look. The other four are drafts.
 
 **Done**
 - Every past mistake is now a check in STANDARDS.md. Do not edit those checks in the same commit as an audit they judge.
@@ -12,7 +12,7 @@
 - On December 23 Kani emailed the Food Research & Action Center and Feeding Indiana's Hungry about summer food, and used State Senator Shelli Yoder's public form. The Indiana letter went to the state's Department of Education the same day, and a short version to Indy Hunger Network. **The other five letters have not been sent.** The log is in [outreach/README.md](outreach/README.md).
 
 **How we work changed on December 23.** Read [How we research and check](STANDARDS.md#how-we-research-and-check). Claims that matter now need a blind second look, and quotes have to pass a script.
-- Summer food is getting its blind look now, on Kani's laptop.
+- Summer food had its blind look. The main point held. It turned up Indiana's own 2025 waiver request, which we had missed, and that is now in the audit. Nothing in the letters already sent was wrong, so no correction needs to go out.
 - Worker credit has not had one. It needs one before its letter goes out.
 - The first look at the 44 ideas in MENU.md, on the `first-look` branch once it is pushed, gives leads and not findings. Run the quote check on it. The best few need a blind second look before anyone calls them real.
 

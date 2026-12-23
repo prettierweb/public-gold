@@ -26,7 +26,7 @@ def fetch(a):
         if not os.path.exists(R+f): sys.exit(f"missing {f}")
         h=hashlib.sha256(open(R+f,"rb").read()).hexdigest()
         if f in old and old[f]["sha256"]!=h: print("CHANGED since we read it:",f)
-        rows.append(dict(file=f,url=u,sha256=h,retrieved=datetime.date.fromtimestamp(os.path.getmtime(R+f)).isoformat(),what_it_is=w))
+        rows.append(dict(file=f,url=u,sha256=h,retrieved=old[f]["retrieved"] if f in old and old[f]["sha256"]==h else datetime.date.fromtimestamp(os.path.getmtime(R+f)).isoformat(),what_it_is=w))
     with open(out,"w",newline="",encoding="utf8") as o: w=csv.DictWriter(o,list(rows[0])); w.writeheader(); w.writerows(rows)
     print(len(rows),"files listed in",out)
 def text(p):

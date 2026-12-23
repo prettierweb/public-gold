@@ -68,3 +68,5 @@ usda_forms_2025_wayback.html | https://web.archive.org/web/20241220160125id_/htt
 usda_forms_2026_wayback.html | https://web.archive.org/web/20260208084114id_/https://www.fns.usda.gov/summer/sunbucks/implementing-agency/toolkit/templates | USDA forms page for 2026 as it stood 2026-02-08 (Internet Archive copy)
 farm_bill_2026_enrolled.html | https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm | 2026 farm bill, H.R. 11270, as passed by both chambers
 uscode_42_1761_current.html | https://uscode.house.gov/us/usc/t42/s1761/ | Current official text of 42 U.S.C. 1761, through Public Law 119-162, December 12, 2026, except 119-155
+in_waiver_request_2025.pdf | https://www.in.gov/doe/files/SEBT-Indiana-POM-waiver-request-March-2025.pdf | Indiana's undated request to USDA for a waiver of the 2025 plan deadline. Scanned, so read it by eye
+in_doe_sunbucks_2025-05-23_wayback.html | https://web.archive.org/web/20250523162347id_/https://www.in.gov/doe/nutrition/indiana-sun-bucks-summer-ebt/ | Indiana's program page as it stood 2025-05-23 (Internet Archive copy)
