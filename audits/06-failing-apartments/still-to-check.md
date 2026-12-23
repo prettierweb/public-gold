@@ -32,6 +32,18 @@ All six done December 23, against the originals.
 - [ ] Someone who works in housing reads the audit before the letter goes to any office.
 - [ ] The [letter](../../outreach/hud-failed-inspections.md) says "I looked up." Before it goes out, Kani should have opened the main sources, or it should say who did the looking.
 
+## Could we just ask HUD for a copy?
+
+Checked December 23, 2026, one look. Nothing has been filed. A person decides.
+
+- **No public copy found,** for any year from 2014 on. That does not mean there is none. HUD's [records reading room](https://hud.secureocp.com/app/ReadingRoom.aspx) opened but was not searched. Do that first.
+- **Seven reports are known to exist.** The [inspector general, 2024, page 14](https://www.oversight.gov/sites/default/files/documents/reports/2024-02/2024-CH-0001.pdf) lists the ones HUD sent. A request can name them.
+- **How:** [in writing, to HUD](https://www.hud.gov/foia). It asks for a name, phone, mailing address and email. HUD says requests are "releasable to the public," and its logs show names. It says it holds back home addresses and phone numbers.
+- **Cost:** [free if the fee is $25 or less](https://www.hud.gov/foia/feeswaivers).
+- **Time:** the rule says [20 working days](https://www.law.cornell.edu/cfr/text/24/15.103). In 2025 the middle time at HUD headquarters was 185 days for complex requests that got records ([HUD's yearly report, table VII.B](https://www.hud.gov/sites/default/files/hudclips/documents/HUD-FY25-FOIA.docx)).
+
+Recheck the quotes: `python scripts/audit_tools.py links audits/06-failing-apartments/records-request.json`
+
 ## Dates
 
 - **January 2027:** does HUD's new file still call South Park Village "active"? Its contract ends for good on December 31, 2026.
