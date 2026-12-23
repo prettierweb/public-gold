@@ -6,7 +6,7 @@ One short letter for each finding, addressed to the office that can act. **One h
 
 | Finding | To | How to reach them (public) | Sent | Reply | What changed |
 |---|---|---|---|---|---|
-| [Summer food](indiana-summer-food.md) | Indiana Department of Education. Not sent to the Family and Social Services Administration, whose form requires a home address | [Education contact page](https://www.in.gov/doe/about/contact/) and [FSSA contact page](https://www.in.gov/fssa/contact-us) | **Sent December 23, 2026**, to Education | Waiting | |
+| [Summer food](indiana-summer-food.md) | Indiana Department of Education. Not sent to the Family and Social Services Administration, whose form requires a home address | [Education contact page](https://www.in.gov/doe/about/contact/) and [FSSA contact page](https://www.in.gov/fssa/contact-us) | **Sent December 23, 2026**, to Education | Replied | |
 | [Worker credit](irs-worker-credit.md) | Taxpayer Advocate Service, IRS | [Report a systemic issue](https://www.irs.gov/sams), open to the public | **Not sent** | | |
 | [Water](oklahoma-water.md) | Oklahoma DEQ, Water Quality Division | Address and email for comments are in the [2027 draft plan](https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/DRAFT-IUP-SFY-2027.pdf) | **Not sent** | | |
 | [Failing apartments](hud-failed-inspections.md) | HUD Office of Multifamily Housing | [Multifamily contacts](https://www.hud.gov/hud-partners/multifamily) (*check the right office first*) | **Not sent** | | |
