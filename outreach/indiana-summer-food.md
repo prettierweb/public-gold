@@ -3,7 +3,7 @@
 *Before sending: open each link and read the quoted line yourself, so every "I" in this letter is true. Check the news first. If USDA has already answered Indiana, do not send this.*
 
 **To:** Indiana Department of Education ([contact page](https://www.in.gov/doe/about/contact/)), and Indiana Family and Social Services Administration ([contact form](https://in.accessgov.com/fssa/Forms/Page/fssa/contact-us/1))
-**Send:** as soon as it has been read. After about December 29 it is probably too late to help.
+**Send:** December 23 if possible. State offices are closed December 24 and 25. After about December 29 it is probably too late to help. Others who could pass it on: [who can help](indiana-who-can-help.md).
 
 **Subject: SUN Bucks 2027: a complete notice before January 1 may help**
 

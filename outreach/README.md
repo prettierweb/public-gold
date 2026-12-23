@@ -17,7 +17,7 @@ One short letter for each finding, addressed to the office that can act. **None 
 
 | Date | About | Who | What we asked | Reply |
 |---|---|---|---|---|
-| December 23, 2026 | Summer food | Food Research & Action Center, a national group that works on hunger | Is USDA still accepting notices until January 1 for 2027? Would they look over the write-up? | Waiting |
+| December 23, 2026 | Summer food | Food Research & Action Center, a national group that works on hunger | Is USDA still accepting notices until January 1 for 2027? Would they look over the write-up? | Automatic reply only, with old dates (away November 23 to 30). No real answer yet |
 
 ## Rules
 

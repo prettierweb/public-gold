@@ -17,7 +17,7 @@
 4. Only then, new audits. The best lead is [the power grid](leads/power-grid.md).
 
 **Waiting on Kani**
-- The Indiana letter: Kani is waiting for that reply first, and will decide by December 28. It is probably too late to help after December 29. Check the news first. If USDA has answered Indiana, do not send it.
+- The Indiana letter: best sent December 23, because state offices are closed December 24 and 25. The food group's reply so far is an old automatic one, so do not wait for it. Who else could help is in [outreach/indiana-who-can-help.md](outreach/indiana-who-can-help.md). It is probably too late after December 29. Check the news first. If USDA has answered Indiana, do not send it.
 - Edits to NOTE-TO-ANTHROPIC.md. It is a draft in his voice.
 - Who could be the outside expert for each audit. Nobody is contacted without his yes.
 - When to make this repo public.
