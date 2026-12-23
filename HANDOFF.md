@@ -4,14 +4,14 @@
 
 **Done**
 - Audits 1 to 6 are written, and their code runs.
-- Fresh reviewers tried to break audits 1 to 5. Fixes are in, and logged in CORRECTIONS.md. Audit 5 changed the most. Audit 6 is being reviewed.
-- `MENU.md` lists 50 problems: 6 audited, 44 leads. To change it, edit `scripts/menu.py` and run it. On December 22, 30 of the 50 data links opened for our script. The other 20 refused it or gave no clear answer, and are marked Browser.
+- Fresh reviewers tried to break all six. Fixes are in, and logged in CORRECTIONS.md. Audits 5 and 6 changed the most, and their new versions have not had a second review.
+- `MENU.md` lists 50 problems: 6 audited, 1 tested, 43 leads. To change it, edit `scripts/menu.py` and run it. On December 22, 30 of the 50 data links opened for our script. The other 20 refused it or gave no clear answer, and are marked Browser.
 - Every audit was rebuilt from a clean copy, and every table came out identical.
 - Letters for Indiana, the IRS, Oklahoma and HUD are drafted. **Nothing has been sent to anyone.**
 
 **Next, in order**
 1. Have a different company's model try to break all six audits, and say so in the open.
-2. Power grid. The plan is in `audits/03-heat/GRID-NEXT.md`.
+2. Power grid. The first test is done and it is promising: [leads/power-grid.md](leads/power-grid.md). It lists what to rule out before calling it a finding.
 3. Letters for lead pipes and heating help.
 
 **Waiting on Kani**

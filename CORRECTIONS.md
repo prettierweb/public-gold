@@ -74,3 +74,16 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
 - ~~People who filed late may have longer to claim.~~
   **Corrected 2026-12-22, found by a reviewer.** Only people who had an extension may. For someone who filed late without one, waiting could cost them the refund.
 - **Left out at first:** the new Schedule 3-A asks for a sworn statement about citizenship or immigration status. People need to know that before they sign.
+
+### Audit 6, failing apartments
+
+- ~~80 of them still have an active rent contract.~~
+  **Corrected 2026-12-22, found by a reviewer.** HUD's file says "active," but news reports show HUD had already ended the contract or stopped paying at five or more. The old file is now part of the finding.
+- ~~HUD's plan put failed buildings last in line.~~
+  **Corrected 2026-12-22, found by a reviewer.** That was unfair to HUD. Its plan put anything due by the end of 2025 first, which should cover about 60 of the 80.
+- ~~The longest waits can fall off the report to Congress.~~
+  **Corrected 2026-12-22, found by a reviewer.** That limit was clear in the 2017 to 2022 laws. The 2026 wording can be read either way.
+- ~~The oldest one closed in 2022~~ (written as if it were one of the 80).
+  **Corrected 2026-12-22, found by a reviewer.** It is one of the 33 listed as expired or suspended.
+- ~~These are privately owned, and public housing is not included.~~
+  **Corrected 2026-12-22, found by a reviewer.** Most are private. A few are former public housing.

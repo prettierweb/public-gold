@@ -17,7 +17,7 @@ Each audit starts from original government documents, checks its own numbers wit
 | [**Summer food**](audits/02-food/README.md) | 11 states were out of the $120 per child summer grocery program in 2026. About $1 billion did not arrive (LIKELY) | USDA repeats its own 2024 words. States file a one-line notice |
 | [**Worker credit**](audits/05-worker-credit/README.md) | The IRS counted 452,000 tax returns for 2022 that looked eligible for a credit and did not claim it: $848 million | A second letter worked in an IRS experiment. Try it with families, who missed about 95% of the money |
 | [**Small-town water**](audits/04-upstream-water/README.md) | Towns fail 46% of the time when their water supplier is a repeat failure, and 1.6% when it is not | Oklahoma starts with seven suppliers |
-| [**Failing apartments**](audits/06-failing-apartments/README.md) | 80 rent-assisted properties, 7,703 homes, failed inspection and show no new score past the due date | Put them first in line, and add three columns to a public file |
+| [**Failing apartments**](audits/06-failing-apartments/README.md) | 113 rent-assisted properties failed inspection and show no new score past the due date. Public files cannot tell which were closed, fixed or forgotten | An answer for each one, and a status next to each failing score |
 | [**Lead pipes**](audits/01-lead-pipes/README.md) | $1.13 billion was handed out again using old pipe counts. Newer counts would have sent about $164 million to different states | Ask states now if they will use their 2026 money |
 | [**Heating help**](audits/03-heat/README.md) | 77.5% of states' federal energy help still follows percentages set in 1981 | Change one sentence, or one number, in the yearly spending law |
 

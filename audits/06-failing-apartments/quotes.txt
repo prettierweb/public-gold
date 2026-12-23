@@ -10,7 +10,6 @@ rule_711.html | Properties that receive a score of 30 points or less shall be au
 rule_711.html | for a period of 60 days from the date HUD provides the inspection score
 oig_2024ch0001.pdf | could not support that it submitted 11 of 18 required quarterly or semiannual reports to Congress
 oig_2024ch0001.pdf | issue 45 percent of notices of violation or default to multifamily property owners in a timely manner
-oig_2024ch0001.pdf | multifamily housing properties that received a failing REAC inspection score within the last 36 months
 oig_2026oe0802.pdf | went from 1,151 to 841, a decrease of 310 staff
 oig_2026oe0802.pdf | This memorandum does not contain any recommendations
 oig_2026ch0003.pdf | public housing and multifamily properties that were due for reinspection under NSPIRE were of lower priority within HUD's overall inspection backlog
@@ -20,3 +19,6 @@ cj2027.pdf | The Secretary shall report semi-annually on all properties covered 
 forest_cove.html | as of October 2022, every resident has been relocated out of the Forest Cove Apartment complex
 rule_711.html | make the physical inspection report and all related documents available to residents
 law_2026.html | The Secretary shall take appropriate steps to ensure that project-based contracts remain in effect
+oig_2024ch0001.pdf | UPCS physical inspection scores of less than 60 within the past 36 months
+oig_2026ch0003.pdf | leaving 4,500 properties that needed an inspection
+rule_705.html | shall be given a physical condition score of zero

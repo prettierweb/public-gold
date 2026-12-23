@@ -1,8 +1,9 @@
 # The menu: 50 problems worth solving
 
-Pick one and take it. 6 are audited, 44 are leads.
+Pick one and take it. 6 are audited, 1 has a first test, and 43 are leads.
 
 - **Audited:** full evidence, a specific fix, and code you can run.
+- **Tested:** a first look at real data. Not finished.
 - **Lead:** a question we think is worth asking. **We have not proven anything yet.** There may be a good answer already.
 
 "Data" links go to the public page to start from. We checked each page on December 22, 2026. *Browser* means the page refused our script or gave no clear answer, so we have not seen what is on it. Open it yourself. We have not checked that every page holds everything the test needs.
@@ -57,7 +58,7 @@ Pick one and take it. 6 are audited, 44 are leads.
 
 | # | Problem | Helps | Status | The question | First test | Data | Who could fix it | Watch out for |
 |---|---|---|---|---|---|---|---|---|
-| 24 | **Apartments that failed inspection** | Family | Audited | [Audit 6](audits/06-failing-apartments/README.md) | Done, not yet reviewed | [Open](https://www.hud.gov/stat/mfh/inspection-scores) | HUD Multifamily Housing | Some are already fixed or empty |
+| 24 | **Apartments that failed inspection** | Family | Audited | [Audit 6](audits/06-failing-apartments/README.md) | Done | [Open](https://www.hud.gov/stat/mfh/inspection-scores) | HUD Multifamily Housing | Some are already fixed or empty |
 | 25 | **Rent vouchers that go unused** | Family | Lead | Which housing agencies have money but not enough families housed? | Compare money used with vouchers used | [Open](https://www.hud.gov/helping-americans/public-indian-housing-hcv-dashboard) | Local housing agencies, HUD | High rents can use up money with fewer vouchers |
 | 26 | **Homes with no working plumbing** | Family | Lead | Which counties have the most, and did repair grants go there? | Map homes against grants | [Browser](https://data.census.gov/table/ACSDT1Y2024.B25049) | USDA Rural Development, states, Tribes | Survey error is large in small counties |
 | 27 | **Fixing drafty homes** | Family | Lead | How many homes does each state weatherize per dollar? | Compare cost per home and backlog | [Open](https://www.energy.gov/scep/wap/weatherization-assistance-program) | State energy offices | Cheaper is not always better work |
@@ -102,7 +103,7 @@ Pick one and take it. 6 are audited, 44 are leads.
 | 46 | **Abandoned oil and gas wells** | Town | Lead | Are the wells nearest homes and water plugged first? | Distance from plugged and unplugged wells to homes | [Open](https://www.doi.gov/orphanedwells) | States, Interior Department | The federal file has no cost column |
 | 47 | **Bridges everyone knows are bad** | Town | Lead | Which poor bridges carry school buses and ambulances with a long detour? | Rank by traffic and detour, not just condition | [Open](https://infobridge.fhwa.dot.gov/) | State transportation departments, counties | Poor does not mean about to fall |
 | 48 | **Dams above people** | Town | Lead | Which high hazard dams in poor shape have no emergency plan? | Filter the national list | [Open](https://nid.sec.usace.army.mil/) | State dam safety offices, owners | Some details are held back for security |
-| 49 | **Paying more for the same outages** | Town | Lead | Did higher spending on wires mean fewer minutes without power? | [Plan written](audits/03-heat/GRID-NEXT.md) | [Open](https://docs.catalyst.coop/pudl/en/latest/) | State utility commissions | Storm repair spending looks like waste |
+| 49 | **Paying more for the same outages** | Town | Tested | Spending doubled and outages did not fall, but four utilities cut them in half. Why? | [First test done](leads/power-grid.md) | [Open](https://docs.catalyst.coop/pudl/en/latest/) | State utility commissions | Storm repair spending looks like waste |
 | 50 | **Trains blocking the only road** | Town | Lead | Which crossings block ambulances again and again? | Rank repeat reports near hospitals | [Open](https://www.fra.dot.gov/blockedcrossings/) | Railroads, states, Federal Railroad Administration | Reports come from the public |
 
 ---

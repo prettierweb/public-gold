@@ -167,7 +167,7 @@
   "id": "06-a",
   "audit": "audits/06-failing-apartments",
   "label": "PROVEN",
-  "claim": "In HUD's file dated December 1, 2026, 80 properties with an active rent contract (7,703 homes) had a failing latest score more than 15 months old.",
+  "claim": "In HUD's files dated December 1, 2026, 113 failed properties had no newer score after 15 months, and 80 of them (7,703 homes) were still listed as active.",
   "evidence": [
    "scripts/housing_01_overdue.py",
    "mf_scores.xls",
@@ -191,11 +191,10 @@
   "id": "06-c",
   "audit": "audits/06-failing-apartments",
   "label": "LIKELY",
-  "claim": "Buildings whose failing score is more than 36 months old can drop off the report to Congress.",
+  "claim": "HUD's contract file still lists as active at least five properties where HUD had ended the contract or stopped paying.",
   "evidence": [
-   "law_2026.html section 218(e)",
-   "oig_2024ch0001.pdf"
+   "audits/06-failing-apartments/known_outcomes.csv"
   ],
-  "would_be_false_if": "HUD's reports include older failing scores."
+  "would_be_false_if": "The news reports are wrong, or HUD signed new contracts there."
  }
 ]

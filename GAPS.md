@@ -18,7 +18,7 @@ These are **leads, not findings**. Numbers here were read in the original source
 | **Rural wells going dry.** Groundwater is dropping under farms and small towns in parts of the country | Yes | Yes, well by well | Partly, states and local water districts | Partly | USGS groundwater levels (*not checked*) |
 | **Farm help against farm failures.** Does federal farm money reach the farms at risk of closing? | Yes | Yes, by county | Yes, USDA and Congress | Yes | USDA payments and farm bankruptcy filings (*not checked*) |
 | **Abandoned oil and gas wells.** They leak near homes, and Congress already funded plugging | Yes | Yes, by well | Yes, Interior and states | Yes | Interior's orphaned well data. The federal file of plugged wells we opened has no cost column, so price per well must come from state records |
-| **Power grid: spending against outages.** Are we paying more for the same reliability? | Yes | Partly | Yes, state utility commissions | Yes | [Scoped plan](audits/03-heat/GRID-NEXT.md) |
+| **Power grid: spending against outages.** Are we paying more for the same reliability? | Yes | Partly | Yes, state utility commissions | Yes | [First test](leads/power-grid.md) |
 | **Homes without working plumbing** | Yes | Yes, Census | Yes, USDA and states | Partly | Census housing survey |
 | **Computing power for public work.** Who has access to it, and what does it do to local bills? | Yes | Partly | Unclear | Unclear | Goes with the grid audit |
 | **Keeping older cars running.** In most of the US, a broken car can cost someone their job | Yes | Weak: we found no good public repair price data | Partly, Congress and states | Yes | Repair access bills in Congress (*not checked*) |
