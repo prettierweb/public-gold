@@ -12,7 +12,7 @@ These lines are written in `scripts/housing_02_lookups.py` and `lookups.json`. C
 - [ ] **South Park Village, Laurel.** Our proof is the mayor saying "I think it's completely empty now." Say "the mayor thought it was empty in January 2026," not a flat "Empty."
 - [ ] **Bry Mard, Pittsburgh.** Same care. "Still condemned & vacant" is dated December 2025. Keep the date next to the claim.
 - [ ] **Shirley Bridge, Seattle.** HUD's file is said to list it under PRAC/811, a different housing program from Section 8. If so, do not call all 27 "Section 8."
-- [ ] **Stuyvesant, Kingston.** Swap the news source for [New York's housing agency board book, page 161](https://hcr.ny.gov/system/files/documents/2026/05/may-13-2026-board-book-1_0.pdf#page=161). Make clear that 48 homes are under the contract and 120 were renovated.
+- [ ] **Stuyvesant, Kingston.** Swap the news source for [New York's housing agency board book, page 161](https://hcr.ny.gov/system/files/documents/2026/05/may-13-2026-board-book-1_0.pdf#page=161). That page refused our tool on December 23, so Kani may need to open it. Make clear that 48 homes are under the contract and 120 were renovated.
 - [ ] **All of them.** Look for a HUD notice, a city order or a court record to replace each news story. Our own rule says news is a lead, not the source.
 
 ## Wording on the pages
