@@ -10,6 +10,7 @@ The person directing this is **Kani**. The words below are Kani's rules.
 - **Check for newer advice.** At the start of a work session, compare [claude.dev/blog](https://claude.dev/blog/) with the "Last read" line in STANDARDS.md.
 - **Open the original.** A search result or a summary only helps you find a source. If a page will not open, say so. Do not try to get around it.
 - **Say what you did not check.** "We did not find it" is not "it does not exist."
+- **Check first, then push.** Run the check, read the result, and only then write `Verified:` and push. Never do it all in one command. Anything not checked stays off `main`, unless Kani says otherwise.
 - **Mistakes** go in [CORRECTIONS.md](CORRECTIONS.md), crossed out, with what is right. Do not fix them quietly.
 - **Stop after each step** in HANDOFF.md, show what you found with links, and let Kani question it.
 - **Write short and plain.** Often this is read on a phone. No em dashes, no jargon, no hype.

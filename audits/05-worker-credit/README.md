@@ -1,6 +1,6 @@
 # Worker credit: a second letter was already tried with families. We found no sign it became routine
 
-**Status: passed our first checks, waiting on a blind second look.** Checked December 23, 2026. A fresh reviewer tried to break it twice. We raised the bar the same day, and this has not cleared the new part yet. No outside expert has read it yet. [What these labels mean](../../STANDARDS.md#draft-or-ready)
+**Status: ready to send.** Checked December 23, 2026. A fresh reviewer tried to break it twice. Then two new agents answered the same questions without seeing our answers. They agreed on the main point, and the one number they counted differently is explained below. All of them were Claude. No outside expert has read it yet. [What these labels mean](../../STANDARDS.md#draft-or-ready)
 
 ## The short version
 
@@ -35,7 +35,9 @@ PROVEN. An [IRS study of 2022 returns](https://www.irs.gov/pub/irs-soi/24rpeitcu
 | Who missed it | Returns | Dollars | Average |
 |---|---|---|---|
 | No children | 168,000 | $46 million | $274 |
-| With children | about 284,000 | $802 million | about $2,800 |
+| With children | about 284,000* | $802 million | about $2,800* |
+
+*Treat the family count as rough. We took the IRS's total and subtracted people without children. The IRS's own family rows are rounded so heavily that they add up to only 244,000, which would make the average about $3,300. The dollars are the same either way.
 
 **A second letter would not reach all of that.** It only goes to people who got a first one. For 2014 returns the IRS mailed about 95,000 letters to families, and 28% answered ([inspector general, 2018](https://www.tigta.gov/sites/default/files/reports/2022-02/2018IER004fr.pdf), pages 4 and 8). That letter had a mistake in it that told some eligible families they did not qualify (page 13), so the 28% may be low. For 2015 returns, 24,000 families who answered were paid $45.6 million (page 17). Families with a child aged 19 to 23 get no letter, because the IRS cannot tell if the child is a student (page 7). We could not find counts for families after 2015 returns.
 
@@ -91,7 +93,7 @@ We can show what happened, not why.
 
 ## Sources
 
-Every file, link and fingerprint is in [sources.csv](sources.csv). Schedule 3-A was [still a draft](https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf) on December 23, 2026. The [rule behind it](https://public-inspection.federalregister.gov/2026-26208.pdf) was scheduled for publication that day, and covers tax years ending on or after it. The deadline is in [26 U.S.C. 6511](https://uscode.house.gov/us/usc/t26/s6511/).
+Every file, link and fingerprint is in [sources.csv](sources.csv). Schedule 3-A was [still a draft](https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf) on December 23, 2026. The [rule behind it](https://www.govinfo.gov/content/pkg/FR-2026-12-23/pdf/2026-26208.pdf) was published that day, and covers tax years ending on or after it. The deadline is in [26 U.S.C. 6511](https://uscode.house.gov/us/usc/t26/s6511/).
 
 To check the quotes and numbers: `python scripts/run_all.py credit`
 

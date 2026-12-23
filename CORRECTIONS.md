@@ -117,6 +117,7 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
 - ~~To claim 2023, send an amended return.~~
   **Corrected 2026-12-23, found by a reviewer before release.** That is only for people who already filed. Someone who never filed for 2023 has to send a first return.
 - **Left out at first:** the IRS letter to families had a mistake in it for 2014 and 2015 returns, so the 28% response may be low. New IRS notices take about two years. We did not find the IRS's answer to the Advocate's June request.
+- **Left out at first:** the count of families, about 284,000, is rough. The IRS's own family rows are rounded and add up to 244,000. Found by a blind second look on 2026-12-23. The dollars do not change.
 
 ### Audit 6, failing apartments
 

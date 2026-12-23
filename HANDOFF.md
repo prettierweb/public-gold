@@ -8,12 +8,14 @@
 1. ~~The building checks in [still-to-check.md](audits/06-failing-apartments/still-to-check.md).~~ The five named ones are done December 23, and waiting for Kani to question them. Cloverleaf is being renovated, and we found no sign anyone lives there yet. Official records to replace the news stories: found for one of six tried. Kani decides if we keep looking.
 2. ~~The wording checks on the same page.~~ Done December 23, all six.
 3. ~~The Senate draft.~~ Done December 23, from a screenshot. It keeps the report, adds scores of 60 to 69, and that part does not say to make it public.
-4. The blind second look for worker credit. Running December 23. Quotes and numbers were rerun and match.
+4. ~~The blind second look for worker credit.~~ Done December 23. Two agents agreed with the main point. The family count is now marked as rough. **The letter is ready for Kani to read and send.**
 5. Kani asked for a deeper look at the best ideas while traveling. Running December 23 on the top five from the `first-look` branch: dams, school meals, evictions, oil wells, lead tests. Each gets one agent digging, one answering blind, and one trying to break it. **These are leads, not new audits.** The 139 apartments and the timelines are parked until the open audits are finished.
 
 **From the phone there is only Claude.** Checks by GPT or Gemini wait for the laptop. A fresh Claude agent that has not seen the answer can still do a blind look, but do not call it an outside check.
 
 **Commit and push to `main` after every step,** so nothing is lost if the session ends. If the session can only push its own branch, tell Kani the branch name in plain words.
+
+**When Kani lands in Prague and has the laptop:** go over the [records request to HUD](audits/06-failing-apartments/still-to-check.md#could-we-just-ask-hud-for-a-copy) together. Do not file anything.
 
 **Front page text, waiting on Kani to say "add it."** Until then, leave the front page alone. The older audits keep saying Claude did them.
 
@@ -23,7 +25,7 @@ Public Gold looks at public data and asks a simple question: could the money and
 
 ### Where things stand
 
-**The plan changed.** No new audits until the six we have hold up. One at a time, against the checks in [STANDARDS.md](STANDARDS.md#checks-that-come-from-our-own-mistakes). Summer food passed on December 23, blind second look included. Worker credit passed the first checks and still needs that second look. The other four are drafts.
+**The plan changed.** No new audits until the six we have hold up. One at a time, against the checks in [STANDARDS.md](STANDARDS.md#checks-that-come-from-our-own-mistakes). Summer food passed on December 23, blind second look included. Worker credit passed the same day. The other four are drafts.
 
 **Done**
 - Every past mistake is now a check in STANDARDS.md. Do not edit those checks in the same commit as an audit they judge.
@@ -34,7 +36,7 @@ Public Gold looks at public data and asks a simple question: could the money and
 
 **How we work changed on December 23.** Read [How we research and check](STANDARDS.md#how-we-research-and-check). Claims that matter now need a blind second look, and quotes have to pass a script.
 - Summer food had its blind look. The main point held. It turned up Indiana's own 2025 waiver request, which we had missed, and that is now in the audit. Nothing in the letters already sent was wrong, so no correction needs to go out.
-- Worker credit has not had one. It needs one before its letter goes out.
+- Worker credit had its blind look too. The main point held.
 - The first look at the 44 ideas in MENU.md, on the `first-look` branch, gives leads and not findings. Its quotes were rerun on December 23: 373 of 412 passed, 19 were blocked, and no made-up quotes turned up in the ones we could trace. It stays parked and unmerged. The best few need a blind second look before anyone calls them real.
 
 **Next: failing apartments.** Question: 80 properties have a failing score more than 15 months old, no newer one, and a contract still listed as active. Did anyone go back?
@@ -54,11 +56,7 @@ Work in this order, and stop after each step so Kani can question it:
 - 58 of the 139 have a score of exactly 59 in their latest two. HUD lowers some scores to 59 when the homes themselves lose too many points ([inspector general, 2026](https://www.oversight.gov/sites/default/files/documents/reports/2026-08/2026-oe-0802_508.pdf)), so some of these are close to passing.
 - It shows who fails again, not who gets emptied.
 
-**Lead, not checked: why did they fall apart?** [HUD's public map data](https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0), updated October 6, 2026, has occupancy, spending, a financial score and the management company for each property. One look, December 23:
-- Middle (median) occupancy: 95% where the latest score passes, 78% for the 139, 67% for the 44 that failed all three.
-- No financial score on file: 51% of the passing ones, 78% of the 139, 91% of the 44.
-- **This does not show cause.** Homes can empty because a building is bad, or be cleared for repairs. Some of it is stale: South Park Village still reads 80% full. A 0% may mean missing.
-- Do not name a management company from this. One may have been brought in to fix places that were already failing.
+**Why did they fall apart?** Parked. A first look at HUD's map data was taken off this page because nobody has checked it. It is in the history, commit `80aed61`.
 
 **Still open, if there is time:** 9 of the 27 had one look only. The other 53 have not been looked up.
 
