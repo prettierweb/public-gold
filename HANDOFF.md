@@ -16,16 +16,16 @@
 - Worker credit has not had one. It needs one before its letter goes out.
 - The first look at the 44 ideas in MENU.md, on the `first-look` branch once it is pushed, gives leads and not findings. Run the quote check on it. The best few need a blind second look before anyone calls them real.
 
-**Next: failing apartments.** Question: 80 buildings failed inspection, are overdue for another one, and are still listed as active. Did anyone go back?
+**Next: failing apartments.** Question: 80 properties have a failing score more than 15 months old, no newer one, and a contract still listed as active. Did anyone go back?
 
 Work in this order, and stop after each step so Kani can question it:
 
 1. ~~Question only.~~ Done.
-2. ~~Look up the worst ones.~~ Done December 23 for the 27 that scored 30 or lower. Results: [lookups.md](audits/06-failing-apartments/lookups.md). Eight are empty or were emptied, 845 homes, and HUD's file still says active. Nine could not be told after two looks, so leave those.
+2. ~~Look up the worst ones.~~ Done December 23 for the 27 that scored 30 or lower. Results: [lookups.md](audits/06-failing-apartments/lookups.md). Six were reported empty and two emptied or told to empty, 845 homes, and HUD's file still says active. Nine could not be told after two looks, so leave those.
 3. ~~Proof.~~ Done. Kani picked Laurel, Pittsburgh and Lakeview, and the lines were in the originals. Two wording limits: the Laurel move-out date is unclear, and Pittsburgh was last noted "vacant" in December 2025.
 4. **History. Half done.** Why empty buildings still say "active": [why-active.md](audits/06-failing-apartments/why-active.md). The contract is most likely still legally open, and there are good reasons for that. Nobody has shown HUD is still paying. The twice-a-year reports to Congress are not online, and the law that puts reports online leaves this one out: [public-reports.md](audits/06-failing-apartments/public-reports.md). A blind second look agreed, and found four earlier bills that asked for it to be public. We searched current bills on GovInfo and found none that asks for this. **Still open:** the Senate's 2027 draft, which refused our tools. Kani can open it. In January, check whether South Park Village still says "active" after its contract's final end date, December 31, 2026.
 5. ~~Fix.~~ Drafted December 23. One ask: HUD makes its next report on failing properties public. It is not a new idea, and the page credits who asked before. The older, bigger ideas are kept below it.
-6. **Outside check. This is next.** Another company's model tries to break it, and we say so in the open. Then someone who works in the field reads it before any office gets a letter.
+6. **Outside check. Half done.** On December 23 OpenAI's GPT-6.3 Astra tried to break it. Every count matched. It found wording that went too far, now fixed and logged. It would send the letter. **Next:** replace news stories with original records where we can, and have a person confirm page 236 of the Senate draft. Then someone who works in the field reads it before any office gets a letter.
 
 **Still open, if there is time:** 11 of the 27 had one look only. The other 53 have not been looked up.
 

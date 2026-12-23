@@ -120,6 +120,15 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
 
 ### Audit 6, failing apartments
 
+- ~~113 failed properties were past due for another inspection.~~
+  **Corrected 2026-12-23, found by an outside reviewer, OpenAI's GPT-6.3 Astra.** HUD's file gives the day a score was released, not the day inspectors came, and HUD can extend the date. We can say there is no newer score after 15 months. We cannot say an inspection is late.
+- ~~Eight of the 27 are empty, or were emptied when last reported.~~
+  **Corrected 2026-12-23, same reviewer.** Six were reported empty. Two more were emptied or told to empty, and we do not know if everyone left.
+- ~~At 30 or below, the owner is referred for enforcement.~~
+  **Corrected 2026-12-23, same reviewer.** The rule sends the property to HUD's enforcement office for review.
+- ~~Lakeview shows no sign of repairs.~~
+  **Corrected 2026-12-23, same reviewer.** The news story said no major renovation in decades. Whether there were repairs is unknown.
+
 - ~~We did not find anyone asking for HUD's failing-property reports to be public.~~
   **Corrected 2026-12-23, found by a blind second look within the hour.** At least four bills asked for it, in 2017, 2019, 2022 and 2023, from both parties. [Who asked before us](audits/06-failing-apartments/public-reports.md#who-asked-before-us)
 

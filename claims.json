@@ -193,7 +193,7 @@
   "id": "06-c",
   "audit": "audits/06-failing-apartments",
   "label": "LIKELY",
-  "claim": "Of the 27 active-listed properties that scored 30 or lower, eight (845 homes) are empty or were emptied when last reported. For nine, two searches could not tell.",
+  "claim": "Of the 27 active-listed properties that scored 30 or lower, six were reported empty and two were emptied or told to empty (845 homes under contract for the eight). This rests mostly on local news and city records. For nine, two searches could not tell.",
   "evidence": [
    "audits/06-failing-apartments/lookups.json",
    "scripts/housing_02_lookups.py"

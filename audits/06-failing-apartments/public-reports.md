@@ -25,7 +25,7 @@ That is close to what a tenant, a mayor or a reporter would need. It could answe
 
 So we are not saying HUD broke that law. By our reading, the law does not ask for this report to be public.
 
-**It has gone missing before.** In 2024 HUD's inspector general checked 18 of these reports. HUD "could not support that it submitted 11." The other 7 were late, by 67 to 287 days. ([Report 2024-CH-0001, page 14](https://www.oversight.gov/sites/default/files/documents/reports/2024-02/2024-CH-0001.pdf))
+**HUD has lost track of it before.** In 2024 HUD's inspector general checked 18 of these reports. HUD "could not support that it submitted 11." The other 7 were late, by 67 to 287 days. ([Report 2024-CH-0001, page 14](https://www.oversight.gov/sites/default/files/documents/reports/2024-02/2024-CH-0001.pdf))
 
 ## Other agencies already do this
 
@@ -40,7 +40,7 @@ Both leave out things like national security. We found no general line like that
 
 This is an idea, not a recommendation yet.
 
-1. **HUD could post the report now.** We found nothing that stops it, but we have not asked. Names and scores of failing buildings are already public in [HUD's score file](https://www.hud.gov/stat/mfh/inspection-scores).
+1. **HUD could post its latest finished report now,** with the list of properties that goes with it. We found nothing that stops it, but we have not asked. Names and scores of failing buildings are already public in [HUD's score file](https://www.hud.gov/stat/mfh/inspection-scores).
 2. **Congress could add one line,** like the ones it already uses. The bills below have wording for it.
 
 3. **A committee could ask for it in the open.** A housing law from July 2026 makes HUD's secretary testify every year on "the physical condition of all public housing and other housing assisted by the Department." That is a public moment to ask where the report is. ([Public Law 119-101, section 701](https://www.govinfo.gov/content/pkg/PLAW-119publ101/html/PLAW-119publ101.htm))
@@ -70,7 +70,7 @@ Recheck every quote: `python scripts/audit_tools.py links audits/06-failing-apar
 ## The best case against it
 
 - **A lot is public already.** Anyone can download the scores. Tenants and the local government are supposed to get a copy of each default notice. The new part would be what HUD is doing about it, and which buildings fail again and again.
-- **The reports have had mistakes.** The inspector general checked 50 properties and found 5 were not reported correctly. A public list with errors could hurt an owner or scare tenants.
+- **The reports have had mistakes.** The inspector general checked 50 properties and found 5 were not reported correctly. A public list with errors or old news could hurt a new owner or shame the people who live there. It would need a date, and a way to correct it.
 - **Some of it may need to stay private,** like an open case against an owner.
 
 ## How this could be wrong
@@ -80,5 +80,6 @@ Recheck every quote: `python scripts/audit_tools.py links audits/06-failing-apar
 - **A bill in the current Congress may already propose this.** We searched the bills on GovInfo and found none, but a search can miss one.
 - **We do not know if HUD sent this year's reports.** Not finding them does not mean they were not sent.
 - **We are not lawyers.** The exception sits under a heading about national security. Someone could argue it was never meant for housing. The words themselves do not say that.
-- **We could not open the Senate's 2027 draft.** The site refused our tools. It may already have a line like this. A person should [open it](https://www.appropriations.senate.gov/download/thudfy2027) and look at the section on failing inspection scores.
-- **The report may be thin.** We have never seen one. Making it public would not fix a building by itself.
+- **We have not read the Senate's 2027 draft ourselves.** The site refused our tools. An outside AI reviewer opened [the draft, page 236](https://www.appropriations.senate.gov/wp-content/uploads/media/doc/thudfy2027.pdf#page=236) and says it keeps the report, adds scores from 60 to 69, and has no line about making it public. A person should confirm that.
+- **We do not know HUD's reason.** The exception explains why this report does not have to go online. It does not tell us why HUD has not posted it.
+- **The report may be thin.** We have never seen one. It only has to cover the last 36 months, so it could leave out the oldest cases. Making it public would not fix a building by itself.

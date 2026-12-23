@@ -4,7 +4,7 @@
 
 **Short answer:** "Active" most likely means the contract is still legally open. It does not mean anyone lives there, or that the government is still paying. A delay like this can be normal, and even good for tenants. We could not find out why it has lasted about two years at some buildings.
 
-**Who is who.** The [US Department of Housing and Urban Development](https://www.usa.gov/agencies/u-s-department-of-housing-and-urban-development) (HUD) signs a contract with a building's owner. Tenants pay part of the rent and HUD pays the owner the rest. HUD publishes [a list of these contracts](https://www.hud.gov/hud-partners/multifamily-assist-section8-database). [Eight buildings on it](lookups.md) are empty, or were emptied when last reported, and are still marked "Active."
+**Who is who.** The [US Department of Housing and Urban Development](https://www.usa.gov/agencies/u-s-department-of-housing-and-urban-development) (HUD) signs a contract with a building's owner. Tenants pay part of the rent and HUD pays the owner the rest. HUD publishes [a list of these contracts](https://www.hud.gov/hud-partners/multifamily-assist-section8-database). [Eight buildings on it](lookups.md) were reported empty, emptied or told to empty, and are still marked "Active."
 
 ## The good reasons a contract stays open
 
@@ -23,7 +23,7 @@
 
 ## What we counted
 
-HUD's file dated December 1, 2026 has 24,326 contracts: 23,689 Active, 605 Expired, 22 Pending, 6 Suspended, 3 Terminated and 1 Executed. Another 166 marked "Active" are past their own final end date, so the file runs behind in ordinary cases too.
+HUD's file dated December 1, 2026 has 24,326 contracts: 23,689 Active, 605 Expired, 22 Pending, 6 Suspended, 3 Terminated and 1 Executed. Of the Active ones, 166 are past the final end date the file itself gives. We do not know why.
 
 | Building | Contract | Homes | Current term ends | Final end date |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ HUD's file dated December 1, 2026 has 24,326 contracts: 23,689 Active, 605 Expir
 
 - **LIKELY:** "Active" means legally open. HUD's own data dictionary only says it is "the current status of the subsidy contract," copied from its payment system ([April 2022, page 305](https://www.hud.gov/sites/dfiles/Housing/documents/iREMS%20Screen%20Mapping%20and%20DED%202022.pdf)). It does not define the word. We worked out the meaning from HUD's steps.
 - **UNKNOWN:** whether any money is still going out, whether the rent help was moved to other buildings, and what the label should say once payments stop.
-- **We do not say HUD made a mistake.** Eight buildings, picked because they scored lowest, tell us nothing about the other 23,681.
+- **We do not say HUD made a mistake.** Eight buildings, picked because they scored lowest, tell us nothing about the other 23,681 contracts.
 - We found no study, news story or HUD statement on this exact question. The inspector general's and the Government Accountability Office's sites refused our tools, so we may have missed one there.
 
 Every quote here can be rechecked: `python scripts/audit_tools.py links audits/06-failing-apartments/why-active.json`. One comes up missing because the PDF runs two words together. We read that page by eye.

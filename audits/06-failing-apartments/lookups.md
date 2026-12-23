@@ -6,11 +6,11 @@
 
 Many Americans rent homes with help from the government. In some buildings the help is tied to the building itself: tenants pay part of the rent, and the government pays the owner the rest. The agency in charge is **HUD**, the [US Department of Housing and Urban Development](https://www.usa.gov/agencies/u-s-department-of-housing-and-urban-development).
 
-In return, the homes have to be safe. HUD sends inspectors, who score each property from 0 to 100. **Below 60 is failing.** At 30 or below, HUD's rules say the owner is [automatically referred for enforcement](https://www.ecfr.gov/current/title-24/section-5.711). Any score under 80 means another inspection [in about a year](https://www.ecfr.gov/current/title-24/section-5.705).
+In return, the homes have to be safe. HUD sends inspectors, who score each property from 0 to 100. **Below 60 is failing.** At 30 or below, HUD's rules automatically send the property to its [enforcement office for review](https://www.ecfr.gov/current/title-24/section-5.711). Any score under 80 means another inspection [in about a year](https://www.ecfr.gov/current/title-24/section-5.705).
 
-We found 80 properties that failed, were past the date for another inspection, and were still marked "Active" in HUD's public file. These are the 27 with the lowest scores, **30 or below**. We looked up each one to see what happened to the building and the people in it.
+We found 80 properties with a failing score more than 15 months old, no newer score, and a contract still marked "Active" in HUD's public file. These are the 27 with the lowest scores, **30 or below**. We looked up each one to see what happened to the building and the people in it.
 
-**What we found:** 8 of the 27 are empty, or had been emptied or were emptying when last reported. HUD's file still marks all 8 as active, with 845 homes.
+**What we found:** six of the 27 were reported empty. Two more were emptied or told to empty, with no recent news. HUD's file still marks all 8 as active, with 845 homes under contract. Most of this rests on local news and city records, so treat it as leads, not proof.
 
 **What that does not prove:** that HUD forgot them, or is still paying. HUD says its file ["does not purport to be complete"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database). There are good reasons a contract can stay open after a building empties. [Here is what we found](why-active.md).
 
@@ -33,7 +33,7 @@ We found 80 properties that failed, were past the date for another inspection, a
 | [Hawthorne Place and Beechwood Gardens](#hawthorne-place-and-beechwood-gardens-indianapolis-in) | Indianapolis, IN | 321 | 15 | Sold, repairs unknown |
 | [Blue Valley Court Apartments](#blue-valley-court-apartments-kansas-city-mo) | Kansas City, MO | 164 | 0 | Sold, repairs unknown |
 | [Benjamin Banneker Plaza](#benjamin-banneker-plaza-chester-pa) | Chester, PA | 70 | 8 | Court-ordered repairs, no recent news |
-| [Lakeview Apartments](#lakeview-apartments-fort-valley-ga) | Fort Valley, GA | 96 | 0 | Lived in, no sign of repairs |
+| [Lakeview Apartments](#lakeview-apartments-fort-valley-ga) | Fort Valley, GA | 96 | 0 | Lived in, repairs unknown |
 | [Paul G. Stewart III Townhomes](#paul-g-stewart-iii-townhomes-chicago-il) | Chicago, IL | 10 | 0 | Probably open |
 | [Shirley Bridge Bungalows](#shirley-bridge-bungalows-seattle-wa) | Seattle, WA | 6 | 0 | Probably open |
 | [Emerald Square](#emerald-square-grand-forks-nd) | Grand Forks, ND | 182 | 21 | Could not tell |
@@ -51,7 +51,7 @@ We found 80 properties that failed, were past the date for another inspection, a
 - **Homes:** apartments covered by the government's contract. A property can have more.
 - **Score of 0:** either the conditions were extremely bad, or the owner did not let inspectors in. HUD officials [said both happen](https://www.oversight.gov/sites/default/files/documents/reports/2026-08/2026-oe-0802_508.pdf). The public file does not say which.
 - **Section 8:** the common name for this rent help. The [contract](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) sets how many homes are covered and for how long.
-- **Voucher:** rent help that belongs to the family, not the building. They can use it anywhere a landlord [will take it](https://www.hud.gov/topics/housing_choice_voucher_program_section_8).
+- **Voucher:** rent help that belongs to the family, not the building. A family that qualifies can use it for another rental that the local housing agency approves, if the landlord [will take it](https://www.hud.gov/topics/housing_choice_voucher_program_section_8).
 - **Condemned:** the city has said nobody may live there.
 - **One look, two looks:** how many times we searched. On the second look, a new agent searched without seeing the first answer.
 - **Could not tell:** we found nothing recent. That does not mean nothing happened.
@@ -66,7 +66,7 @@ The scores come from [HUD's list dated December 1, 2026](https://www.hud.gov/sit
 
 Local TV reported HUD was pulling its Section 8 status, with payments to stop after February 2025. Families were told to leave in August 2025. By October 2026 it was offered at auction, fully vacant.
 
-- **Size and score:** 101 homes. Scored 0 out of 100 on September 4, 2024.
+- **Size and score:** 101 homes. Scored 0 out of 100. The score came out September 4, 2024.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** Whether the auction sale closed, and who bought it. We found no HUD document.
 - **Checked:** one look.
@@ -83,7 +83,7 @@ The proof, word for word:
 
 Known locally as Blossom Hill. Vacant, with four fire calls in 2026. The county wants a court to approve tearing it down.
 
-- **Size and score:** 22 homes. Scored 0 out of 100 on September 24, 2024.
+- **Size and score:** 22 homes. Scored 0 out of 100. The score came out September 24, 2024.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** When and why it emptied. One of our two looks missed this. The two names are tied by the street address and by the phone number in HUD's file.
 - **Checked:** two looks.
@@ -99,7 +99,7 @@ The proof, word for word:
 
 HUD stopped payments in February 2025 and it closed. New local owners are renovating it under a new name. It will no longer be HUD housing.
 
-- **Size and score:** 201 homes. Scored 0 out of 100 on October 29, 2024.
+- **Size and score:** 201 homes. Scored 0 out of 100. The score came out October 29, 2024.
 - **Where people went:** Tenants had days to leave in early 2025. Where they went was not found.
 - **What we are not sure about:** Whether the first renovated homes opened this fall, as planned.
 - **Checked:** one look.
@@ -115,7 +115,7 @@ The proof, word for word:
 
 Condemned after a city inspector found no water service in 2024. A $3.63 million renovation was meant to finish in August 2025. The city still called it condemned and vacant in December 2025. In June 2026 an inspector saw some progress. Still on the city's condemned list on December 23, 2026.
 
-- **Size and score:** 36 homes. Scored 0 out of 100 on April 9, 2024.
+- **Size and score:** 36 homes. Scored 0 out of 100. The score came out April 9, 2024.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** The last note that says vacant is a year old. Our first look missed the city's records.
 - **Checked:** two looks.
@@ -132,7 +132,7 @@ The proof, word for word:
 
 HUD canceled the contract. The towers closed on May 22, 2025. An arson fire in December 2026 caused about $700,000 in damage.
 
-- **Size and score:** 216 homes. Scored 23 out of 100 on October 3, 2023.
+- **Size and score:** 216 homes. Scored 23 out of 100. The score came out October 3, 2023.
 - **Where people went:** By June 2025, 144 tenants had moved to permanent housing and 6 to temporary housing.
 - **What we are not sure about:** Whether anyone will buy it.
 - **Checked:** one look.
@@ -149,7 +149,7 @@ The proof, word for word:
 
 The owner was foreclosed on, the city shut off the water over unpaid bills, and it was empty by January 2026. The housing authority wants to rebuild it and was waiting on money.
 
-- **Size and score:** 100 homes. Scored 0 out of 100 on October 16, 2024.
+- **Size and score:** 100 homes. Scored 0 out of 100. The score came out October 16, 2024.
 - **Where people went:** Residents were given Section 8 vouchers. The mayor said few places were available.
 - **What we are not sure about:** The move-out date. One story says early January 2026, another says about a year before September 2026. Our first look missed all of this.
 - **Checked:** two looks.
@@ -166,7 +166,7 @@ The proof, word for word:
 
 HUD ended the contract in January 2024 and moved tenants out that year. In June 2025 it was boarded up, with a new owner planning to reopen all 81 homes.
 
-- **Size and score:** 81 homes. Scored 20 out of 100 on October 17, 2023.
+- **Size and score:** 81 homes. Scored 20 out of 100. The score came out October 17, 2023.
 - **Where people went:** Tenants got vouchers. Where they went was not found.
 - **What we are not sure about:** Whether it reopened. The newest story we could open is 18 months old.
 - **Checked:** one look.
@@ -182,7 +182,7 @@ The proof, word for word:
 
 HUD ended the contract effective December 1, 2024. About 40 tenants had to move.
 
-- **Size and score:** 88 homes. Scored 22 out of 100 on June 25, 2024.
+- **Size and score:** 88 homes. Scored 22 out of 100. The score came out June 25, 2024.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** No page says the last tenant left, or what is there now.
 - **Checked:** one look.
@@ -197,7 +197,7 @@ The proof, word for word:
 
 Formerly Northeast Junior High Place. Bought in 2024, renovated and reopened in fall 2026 as 40 homes for people 55 and older.
 
-- **Size and score:** 37 homes. Scored 8 out of 100 on February 21, 2024.
+- **Size and score:** 37 homes. Scored 8 out of 100. The score came out February 21, 2024.
 - **Where people went:** Three residents were left when work began. Where they and earlier residents went was not found.
 - **What we are not sure about:** Most of the story comes from the developer.
 - **Checked:** one look.
@@ -212,7 +212,7 @@ The proof, word for word:
 
 Now the Leonard and Vera Van Dyke Apartments. All 120 homes were renovated, finished in 2025. The waiting list was open in December 2026.
 
-- **Size and score:** 48 homes. Scored 24 out of 100 on October 18, 2022.
+- **Size and score:** 48 homes. Scored 24 out of 100. The score came out October 18, 2022.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** No inspection score since the work.
 - **Checked:** one look.
@@ -228,7 +228,7 @@ The proof, word for word:
 
 Also called Cayce Place. The housing agency is building new homes on the site and tearing down the old ones in stages.
 
-- **Size and score:** 565 homes. Scored 21 out of 100 on April 23, 2024.
+- **Size and score:** 565 homes. Scored 21 out of 100. The score came out April 23, 2024.
 - **Where people went:** 115 homes in the newest building were set aside for current residents.
 - **What we are not sure about:** How many old homes are still lived in, and whether any were repaired.
 - **Checked:** one look.
@@ -243,7 +243,7 @@ The proof, word for word:
 
 The city housing agency sold it on January 15, 2026. A new company manages it.
 
-- **Size and score:** 307 homes. Scored 6 out of 100 on April 17, 2024.
+- **Size and score:** 307 homes. Scored 6 out of 100. The score came out April 17, 2024.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** Whether any repairs have been made.
 - **Checked:** one look.
@@ -259,7 +259,7 @@ The proof, word for word:
 
 The city housing agency sold it on January 15, 2026. A new company manages it.
 
-- **Size and score:** 321 homes. Scored 15 out of 100 on April 24, 2024.
+- **Size and score:** 321 homes. Scored 15 out of 100. The score came out April 24, 2024.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** Whether any repairs have been made.
 - **Checked:** one look.
@@ -275,7 +275,7 @@ The proof, word for word:
 
 HUD's file shows a new owner since September 2025. City records show requests naming the complex as late as November 2026, over heating, water, mold and structure. The city marks them resolved.
 
-- **Size and score:** 164 homes. Scored 0 out of 100 on May 6, 2025.
+- **Size and score:** 164 homes. Scored 0 out of 100. The score came out May 6, 2025.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** What was repaired. A request is what a resident reported, not what an inspector found.
 - **Checked:** two looks.
@@ -291,7 +291,7 @@ The proof, word for word:
 
 The city sued on August 14, 2025. The owner began repairs, and a court order on an agreed list followed in November 2025.
 
-- **Size and score:** 70 homes. Scored 8 out of 100 on January 14, 2025.
+- **Size and score:** 70 homes. Scored 8 out of 100. The score came out January 14, 2025.
 - **Where people went:** Residents appear to have stayed.
 - **What we are not sure about:** Whether the repairs were finished. Nothing newer than December 1, 2025 was found. The city site turned our checking script away later the same day, so these words come from the copy we opened that morning.
 - **Checked:** one look.
@@ -303,11 +303,11 @@ The proof, word for word:
 
 ## Lakeview Apartments, Fort Valley, GA
 
-**Lived in, no sign of repairs.** People were still living there when last reported.
+**Lived in, repairs unknown.** People were still living there when last reported.
 
 Residents told local TV about mold and water leaks. The station said it has not had a major renovation in decades.
 
-- **Size and score:** 96 homes. Scored 0 out of 100 on March 25, 2025.
+- **Size and score:** 96 homes. Scored 0 out of 100. The score came out March 25, 2025.
 - **Where people went:** Still there in June 2026.
 - **What we are not sure about:** The mold and leaks are what residents said, not an inspector's finding. Our first look missed this story.
 - **Checked:** two looks.
@@ -323,7 +323,7 @@ The proof, word for word:
 
 The owner's website still has a rent payment link for these 10 townhomes.
 
-- **Size and score:** 10 homes. Scored 0 out of 100 on July 18, 2024.
+- **Size and score:** 10 homes. Scored 0 out of 100. The score came out July 18, 2024.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** The townhomes' own street address. City violations at the mailing address are for a tower, not these homes.
 - **Checked:** two looks.
@@ -338,7 +338,7 @@ The proof, word for word:
 
 The city rental registration for all 6 homes was renewed on February 2, 2026.
 
-- **Size and score:** 6 homes. Scored 0 out of 100 on July 11, 2025.
+- **Size and score:** 6 homes. Scored 0 out of 100. The score came out July 11, 2025.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** A registration does not prove the homes are lived in or repaired.
 - **Checked:** two looks.
@@ -353,7 +353,7 @@ The proof, word for word:
 
 A new owner was gutting and rebuilding all 182 homes. The work was 75% done in January 2023.
 
-- **Size and score:** 182 homes. Scored 21 out of 100 on August 11, 2021.
+- **Size and score:** 182 homes. Scored 21 out of 100. The score came out August 11, 2021.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** Whether the work was finished. No dated page about it from the last 12 months.
 - **Checked:** two looks.
@@ -368,7 +368,7 @@ The proof, word for word:
 
 Now called Ballard Way. The water was cut off in August 2025 over an unpaid bill and restored the next day. It was the second time within a year.
 
-- **Size and score:** 21 homes. Scored 10 out of 100 on November 28, 2023.
+- **Size and score:** 21 homes. Scored 10 out of 100. The score came out November 28, 2023.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** No dated page about it from the last 12 months.
 - **Checked:** two looks.
@@ -384,7 +384,7 @@ The proof, word for word:
 
 The city said a new main owner and manager had taken over by October 2024.
 
-- **Size and score:** 121 homes. Scored 0 out of 100 on September 17, 2024.
+- **Size and score:** 121 homes. Scored 0 out of 100. The score came out September 17, 2024.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** No dated page about it from the last 12 months.
 - **Checked:** two looks.
@@ -399,7 +399,7 @@ The proof, word for word:
 
 Two failing scores in a row. Nothing since.
 
-- **Size and score:** 50 homes. Scored 22 out of 100 on March 21, 2023.
+- **Size and score:** 50 homes. Scored 22 out of 100. The score came out March 21, 2023.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** No dated page about it from the last 12 months.
 - **Checked:** two looks.
@@ -410,7 +410,7 @@ Two failing scores in a row. Nothing since.
 
 Three failing scores in a row, the last in 2021. Nothing since.
 
-- **Size and score:** 35 homes. Scored 29 out of 100 on November 16, 2021.
+- **Size and score:** 35 homes. Scored 29 out of 100. The score came out November 16, 2021.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** No dated page about it from the last 12 months.
 - **Checked:** two looks.
@@ -421,7 +421,7 @@ Three failing scores in a row, the last in 2021. Nothing since.
 
 HUD's file names Freddie Mac as the owner. We found no record of how that happened.
 
-- **Size and score:** 150 homes. Scored 0 out of 100 on April 8, 2025.
+- **Size and score:** 150 homes. Scored 0 out of 100. The score came out April 8, 2025.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** No dated page about it from the last 12 months.
 - **Checked:** two looks.
@@ -432,7 +432,7 @@ HUD's file names Freddie Mac as the owner. We found no record of how that happen
 
 It has been renamed at least once, to Majestic Gardens. The rental sites that list it refused us.
 
-- **Size and score:** 20 homes. Scored 4 out of 100 on July 3, 2025.
+- **Size and score:** 20 homes. Scored 4 out of 100. The score came out July 3, 2025.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** No dated page about it from the last 12 months.
 - **Checked:** two looks.
@@ -443,7 +443,7 @@ It has been renamed at least once, to Majestic Gardens. The rental sites that li
 
 Nothing found since the failing score.
 
-- **Size and score:** 100 homes. Scored 8 out of 100 on March 19, 2024.
+- **Size and score:** 100 homes. Scored 8 out of 100. The score came out March 19, 2024.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** No dated page about it from the last 12 months.
 - **Checked:** two looks.
@@ -454,7 +454,7 @@ Nothing found since the failing score.
 
 Nothing found since the failing score in 2022.
 
-- **Size and score:** 20 homes. Scored 7 out of 100 on June 7, 2022.
+- **Size and score:** 20 homes. Scored 7 out of 100. The score came out June 7, 2022.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** No dated page about it from the last 12 months.
 - **Checked:** two looks.
