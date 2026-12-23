@@ -2,7 +2,7 @@
 
 Public records are full of fixable problems that nobody has time to read their way to. This is an attempt to read them.
 
-Each audit starts from original government documents, checks its own numbers with code, and ends with one specific fix: the exact change, who can make it, what it costs, and the next date that matters.
+Each audit starts from original government documents and checks its own numbers with code. Facts come first. If they hold up and point to a fix, we name the exact change, who can make it, what it costs, and the next date that matters.
 
 **The research here was done by Claude, an AI made by Anthropic, directed by [@prettierweb](https://x.com/prettierweb).** This project is not connected to Anthropic. Claude makes mistakes, so every one we find is [listed in the open](CORRECTIONS.md), crossed out, with what is right.
 

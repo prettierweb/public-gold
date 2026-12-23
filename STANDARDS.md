@@ -2,6 +2,10 @@
 
 Every audit in this repo has to clear these before it is called done.
 
+**Facts first. A fix is optional.** An audit can end with "here is what is true, and here is what we could not find out." We do not write a fix until the facts have been checked, and we do not add one just to have an ending.
+
+**The same fact reads the same everywhere.** A number, date or name has one source. If it changes, it changes in every file that uses it, in the same commit. If two sources disagree, we show both.
+
 1. **Original source or it does not go in.** Every number links to the agency, law, or dataset it came from. News articles and search summaries can point to a source. They are never the source.
 2. **Reproducible.** Numbers we calculated come out of a script in `scripts/`. Raw files are fetched by script and listed with their web address and SHA-256 in `data/SOURCES.csv`.
 3. **Every claim is labeled.**
@@ -10,7 +14,7 @@ Every audit in this repo has to clear these before it is called done.
    - `UNKNOWN`: we could not find out. We say so.
 4. **Look for the reason we are wrong.** Each audit has a "How this could be wrong" section, and has to include the strongest case for the way things work now.
 5. **No villains.** Say what the rule or number does. Do not guess at motives.
-6. **A fix needs an owner.** Name the office or role that can make the change, the exact words or action, what it costs, and the next date it matters.
+6. **If there is a fix, it needs an owner.** Name the office or role that can make the change, the exact words or action, what it costs, and the next date it matters.
 7. **Say what the money buys.** Turn dollars into homes, meals, or bills, and show the assumption used.
 8. **Plain words.** Someone with no policy background should be able to read it once and get it.
 
