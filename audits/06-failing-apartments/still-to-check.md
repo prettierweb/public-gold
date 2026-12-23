@@ -28,7 +28,7 @@ All six done December 23, against the originals.
 
 ## Needs a person
 
-- [ ] Open the [Senate's 2027 draft, page 236](https://www.appropriations.senate.gov/wp-content/uploads/media/doc/thudfy2027.pdf#page=236). Does it keep the report, add scores of 60 to 69, and say nothing about making it public? A screenshot is enough. The site refuses our tools.
+- [x] ~~Open the [Senate's 2027 draft, page 236](https://www.appropriations.senate.gov/wp-content/uploads/media/doc/thudfy2027.pdf#page=236).~~ Done December 23, from a screenshot. It keeps the report, adds scores of 60 to 69, and that part says nothing about making it public. We read pages 236 and 237 only.
 - [ ] Someone who works in housing reads the audit before the letter goes to any office.
 - [ ] The [letter](../../outreach/hud-failed-inspections.md) says "I looked up." Before it goes out, Kani should have opened the main sources, or it should say who did the looking.
 

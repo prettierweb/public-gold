@@ -47,7 +47,7 @@ This is an idea, not a recommendation yet.
 
 3. **A committee could ask for it in the open.** A housing law from July 2026 makes HUD's secretary testify every year on "the physical condition of all public housing and other housing assisted by the Department." That is a public moment to ask where the report is. ([Public Law 119-101, section 701](https://www.govinfo.gov/content/pkg/PLAW-119publ101/html/PLAW-119publ101.htm))
 
-**Timing.** The housing budget for 2027 is not finished. HUD is running on a temporary law [until March 19, 2027](https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm). The [House bill from June 2026](https://www.govinfo.gov/content/pkg/BILLS-119hr9170rh/html/BILLS-119hr9170rh.htm) keeps the report and does not say to make it public. A new Congress starts in January, so that bill would have to be brought back.
+**Timing.** The housing budget for 2027 is not finished. HUD is running on a temporary law [until March 19, 2027](https://www.govinfo.gov/content/pkg/BILLS-119hr1520enr/html/BILLS-119hr1520enr.htm). The [House bill from June 2026](https://www.govinfo.gov/content/pkg/BILLS-119hr9170rh/html/BILLS-119hr9170rh.htm) keeps the report and does not say to make it public. The [Senate's draft, dated November 16, 2026, pages 236 and 237](https://www.appropriations.senate.gov/wp-content/uploads/media/doc/thudfy2027.pdf#page=236), keeps the report too. It adds properties with "substandard inspection scores of 60 to and including 69." That part does not say to make it public. The Senate's site refuses our tools, so a person opened it and we read the screenshot on December 23, 2026. A new Congress starts in January, so these would have to be brought back.
 
 Recheck every quote: `python scripts/audit_tools.py links audits/06-failing-apartments/public-reports.json`
 
@@ -82,6 +82,6 @@ Recheck every quote: `python scripts/audit_tools.py links audits/06-failing-apar
 - **A bill in the current Congress may already propose this.** We searched the bills on GovInfo and found none, but a search can miss one.
 - **We do not know if HUD sent this year's reports.** Not finding them does not mean they were not sent.
 - **We are not lawyers.** The exception sits under a heading about national security. Someone could argue it was never meant for housing. The words themselves do not say that.
-- **We have not read the Senate's 2027 draft ourselves.** The site refused our tools. An outside AI reviewer opened [the draft, page 236](https://www.appropriations.senate.gov/wp-content/uploads/media/doc/thudfy2027.pdf#page=236) and says it keeps the report, adds scores from 60 to 69, and has no line about making it public. A person should confirm that.
+- **We have read only two pages of the Senate's 2027 draft.** A line about making reports public could sit somewhere else in it, or in the report that goes with it.
 - **We do not know HUD's reason.** The exception explains why this report does not have to go online. It does not tell us why HUD has not posted it.
 - **The report may be thin.** We have never seen one. The law can be read as covering only the last 36 months, so it could leave out the oldest cases. Making it public would not fix a building by itself.
