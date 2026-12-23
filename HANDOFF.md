@@ -47,6 +47,12 @@ Work in this order, and stop after each step so Kani can question it:
 5. ~~Fix.~~ Drafted December 23. One ask: HUD makes its next report on failing properties public. It is not a new idea, and the page credits who asked before. The older, bigger ideas are kept below it.
 6. **Outside check. Half done.** On December 23 OpenAI's GPT-6.3 Astra tried to break it. Every count matched. It found wording that went too far, now fixed and logged. It would send the letter. **Next:** the points left over are in [still-to-check.md](audits/06-failing-apartments/still-to-check.md). Then someone who works in the field reads it before any office gets a letter.
 
+**Proposed December 23, waiting on Kani's yes: a better question.** 139 properties, 10,151 homes, are failing both of their latest two scores in HUD's file. What is happening to them? From `scripts/housing_03_repeat.py`; a blind look with its own code got the same counts. Not on the audit page yet.
+- Properties that failed both earlier times are failing now 23.7% of the time (44 of 186), against 2.3% for those that passed both. **Say "far more often," not "ten times."** Failing properties get inspected sooner, which stretches the gap. Matched for time and scoring system, the blind look put it at 23.7% against about 5.4%.
+- About three in four passed the next time.
+- 58 of the 139 have a score of exactly 59 in their latest two. HUD lowers some scores to 59 when the homes themselves lose too many points ([inspector general, 2026](https://www.oversight.gov/sites/default/files/documents/reports/2026-08/2026-oe-0802_508.pdf)), so some of these are close to passing.
+- It shows who fails again, not who gets emptied.
+
 **Still open, if there is time:** 9 of the 27 had one look only. The other 53 have not been looked up.
 
 **Proposed December 23, waiting on Kani's yes.** Google's Gemini 4 Neon read the whole project and gave a second opinion. Its main point: we research a lot and ask for very little. We agree. The proposal:
