@@ -1,0 +1,5 @@
+print('CA records share', 32029/(309574-169234), 17669/(197847-126045))
+print('CA rough w/ hand check', (17669+.14*(197847-143714))/(197847-126045))
+print('SD 2024 tested Medicaid kids w/o Medicaid-service claim', 1-2209/3710, 'SD 2023', 1-1416/2547)
+print('SD tested change', 6836/4694-1)
+print('OIG', (19599+5139+12070+4315+2758), (19599+5139+12070+4315+2758)/(63204+68077+46383+23671+8013))

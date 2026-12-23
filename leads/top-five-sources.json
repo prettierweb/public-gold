@@ -1,0 +1,731 @@
+{
+ "dams": [
+  {
+   "what": "National dam list used for the main counts",
+   "url": "https://nid.sec.usace.army.mil/api/nation/csv",
+   "quote": "Data Last Updated:,2026-12-17",
+   "publisher": "US Army Corps of Engineers",
+   "date": "2026-12-17",
+   "page": "First line; columns EAP Prepared, EAP Last Revision Date, Source Agency",
+   "script_found": true
+  },
+  {
+   "what": "What a national No is supposed to mean",
+   "url": "https://usace-cwbi-prod-il2-nld2-docs.s3-us-gov-west-1.amazonaws.com/ec51e2ba-daff-4dbe-95eb-af13b91066ba/NID%20Data%20Dictionary%202021-12-14.pdf",
+   "quote": "If an EAP is required and does not",
+   "publisher": "US Army Corps of Engineers",
+   "date": "2021-12-14 (from file name)",
+   "page": "EAP Prepared entry. Next line continues: \"have one, it will be listed as No.\"",
+   "script_found": true
+  },
+  {
+   "what": "What the plan revision date means. Maryland's 26 No dams all have one",
+   "url": "https://usace-cwbi-prod-il2-nld2-docs.s3-us-gov-west-1.amazonaws.com/ec51e2ba-daff-4dbe-95eb-af13b91066ba/NID%20Data%20Dictionary%202021-12-14.pdf",
+   "quote": "Date of the most recent revision of the Emergency Action Plan",
+   "publisher": "US Army Corps of Engineers",
+   "date": "2021-12-14 (from file name)",
+   "page": "PDF page 12",
+   "script_found": true
+  },
+  {
+   "what": "North Carolina's list by dam, with plan and status",
+   "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/dam_inv_20201012/FeatureServer/0",
+   "quote": "Yes, Not Approved",
+   "publisher": "North Carolina Department of Environmental Quality",
+   "date": "Last edited 2026-12-22",
+   "page": "Fields EAP, EAP_DATE, DAM_STATUS",
+   "script_found": false
+  },
+  {
+   "what": "North Carolina says drained dams still need a plan",
+   "url": "https://deq.nc.gov/energy-mineral-and-land-resources/land-quality/dam-safety/dam-safety-emergency-action-plan-frequently-asked-questions/open",
+   "quote": "Dams that are drained, which implies the potential to re-impound water, do require an EAP.",
+   "publisher": "North Carolina Department of Environmental Quality",
+   "date": "Revised September 2022",
+   "page": "Question: \"My dam is exempt/breached/drained.\"",
+   "script_found": true
+  },
+  {
+   "what": "North Carolina issued a simpler plan template",
+   "url": "https://www.deq.nc.gov/DamSafety",
+   "quote": "template which is designed for use only in",
+   "publisher": "North Carolina Department of Environmental Quality",
+   "date": "Notice dated March 9, 2026",
+   "page": "Program notices",
+   "script_found": true
+  },
+  {
+   "what": "Maryland requires a yearly update, one possible reason for its No marks",
+   "url": "https://mde.maryland.gov/programs/water/DamSafety/Pages/model_eap.aspx",
+   "quote": "Maryland law requires owners of High and Significant Hazard Potential dams to review and update their EAP on an annual basis.",
+   "publisher": "Maryland Department of the Environment",
+   "date": "Undated page, read 2026-12-23",
+   "page": "Web page",
+   "script_found": true
+  },
+  {
+   "what": "Federal law: a pending plan can count",
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title33/html/USCODE-2023-title33-chap9-subchapVII-sec467.htm",
+   "quote": "is in conformance with State law and pending approval by the relevant State dam safety agency",
+   "publisher": "US Government Publishing Office",
+   "date": "US Code, 2023 edition",
+   "page": "33 U.S.C. 467(4)(A)(iii)(II)",
+   "script_found": true
+  },
+  {
+   "what": "FEMA's 2026 grant notice repeats the rule",
+   "url": "https://files.simpler.grants.gov/opportunities/430a463e-011c-4199-8157-447cc0bbe052/attachments/65584b82-ddef-4312-a2af-e304abe9ce6a/FY2026_HHPD_NOFO_Final_508_07-31-2026.pdf",
+   "quote": "A dam is considered eligible if it meets all of these requirements (as defined in 33 U.S.C. § 467(4)(A)):",
+   "publisher": "FEMA",
+   "date": "2026-07-31 (from file name)",
+   "page": "PDF page 21, item 1.c",
+   "script_found": true
+  },
+  {
+   "what": "A state saying the rule kept dams out",
+   "url": "https://dem.ri.gov/sites/g/files/xkgbur861/files/2025-05/damrpt24.pdf",
+   "quote": "The remaining high hazard unsafe dams are not eligible",
+   "publisher": "Rhode Island Department of Environmental Management",
+   "date": "2025-05-05",
+   "page": "Grants section, just before Interagency Coordination. Next line continues: \"for funding as the dams all lack an approved EAP.\"",
+   "script_found": true
+  },
+  {
+   "what": "Texas tells owners the same rule",
+   "url": "https://www.tceq.texas.gov/downloads/p2/events/dam-safety/2026-dam-safety-updates.pdf",
+   "quote": "EAP must be on file",
+   "publisher": "Texas Commission on Environmental Quality",
+   "date": "2026 slides, dam counts as of 2026-09-01",
+   "page": "Slide 39",
+   "script_found": true
+  },
+  {
+   "what": "Someone has already published No counts by state for all high hazard dams",
+   "url": "https://pe-calc.com/dams/data/high-hazard-without-eap.html",
+   "quote": "computed from the USACE National Inventory of Dams extract stamped 2026-8-28",
+   "publisher": "PE-Calc",
+   "date": "Data dated 2026-08-28",
+   "page": "Introduction",
+   "script_found": true
+  }
+ ],
+ "school-meals": [
+  {
+   "what": "State list of every school's poverty share, enrollment and program status",
+   "url": "https://squaremeals.org/Portals/8/files/NSLP/Special%20Provisions/PY26%20CEP%20Notification%20Report_Update_05012026.xlsx",
+   "quote": "Updated on May 1, 2026 to be used for School Year 2026-2027",
+   "publisher": "Texas Department of Agriculture",
+   "date": "May 1, 2026 (reporting date April 1, 2026)",
+   "page": "Header rows, operator and site sheets",
+   "script_found": true
+  },
+  {
+   "what": "Schools in the Community Eligibility Provision this year",
+   "url": "https://squaremeals.org/Portals/8/files/NSLP/Eligibility/PY27_CEP_Special%20Provision%20Carryover_20261013.xlsx",
+   "quote": "Community Eligibility Provision (CEP) School Report SY 2026-2027",
+   "publisher": "Texas Department of Agriculture",
+   "date": "October 13, 2026",
+   "page": "First sheet, header rows",
+   "script_found": true
+  },
+  {
+   "what": "Schools in Provision 2, the other free-for-all option",
+   "url": "https://squaremeals.org/Portals/8/files/NSLP/Eligibility/PY27_Provison%202_Special%20Provision%20Carryover_20261013.xlsx",
+   "quote": "Provision 2 (P2) School Report SY 2026-2027",
+   "publisher": "Texas Department of Agriculture",
+   "date": "October 13, 2026",
+   "page": "First sheet, header rows",
+   "script_found": true
+  },
+  {
+   "what": "Whether each school charges for lunch in 2026-27",
+   "url": "https://data.texas.gov/resource/4fep-x89u.json",
+   "quote": "School Nutrition Programs - Contact Information and Site-Level Program Participation - Program Year 2026-2027",
+   "publisher": "Texas Department of Agriculture, Texas Open Data Portal",
+   "date": "Data updated December 19, 2026",
+   "page": "Dataset title; fields lunchpricing, breakfastpricing, cep, siteisp",
+   "script_found": false
+  },
+  {
+   "what": "Lunches served and students approved free, by school, 2025-26",
+   "url": "https://data.texas.gov/resource/hqb9-8dh4.json",
+   "quote": "School Nutrition Programs - Meal Reimbursement Information - Program Year 2025-2026",
+   "publisher": "Texas Department of Agriculture, Texas Open Data Portal",
+   "date": "Data updated October 8, 2026",
+   "page": "Dataset title; lunch, enrollment and eligibility fields",
+   "script_found": false
+  },
+  {
+   "what": "62.5 means every meal is paid at the free rate",
+   "url": "https://squaremeals.org/Portals/8/files/ARM/ARM_Section5_SpecProvision_260311.pdf",
+   "quote": "of 62.5% will result in 100% reimbursement at the free reimbursement rate.",
+   "publisher": "Texas Department of Agriculture",
+   "date": "March 11, 2026",
+   "page": "PDF page 15",
+   "script_found": true
+  },
+  {
+   "what": "Sign-up deadline each year",
+   "url": "https://squaremeals.org/Portals/8/files/ARM/ARM_Section5_SpecProvision_260311.pdf",
+   "quote": "CE must indicate participation in CEP by June 30 to operate CEP in the following",
+   "publisher": "Texas Department of Agriculture",
+   "date": "March 11, 2026",
+   "page": "PDF page 11, Mid-Year Change to CEP",
+   "script_found": true
+  },
+  {
+   "what": "Reduced-price Medicaid students may not be counted in the share",
+   "url": "https://squaremeals.org/Portals/8/files/ARM/ARM_Section5_SpecProvision_260311.pdf",
+   "quote": "Students identified as Medicaid Reduced cannot be included in the ISP.",
+   "publisher": "Texas Department of Agriculture",
+   "date": "March 11, 2026",
+   "page": "PDF page 14, footnote 15",
+   "script_found": true
+  },
+  {
+   "what": "The operator covers any shortfall",
+   "url": "https://squaremeals.org/Portals/8/files/ARM/ARM_Section5_SpecProvision_260311.pdf",
+   "quote": "CE must use non-federal funds to pay the difference.",
+   "publisher": "Texas Department of Agriculture",
+   "date": "March 11, 2026",
+   "page": "Section 5",
+   "script_found": true
+  },
+  {
+   "what": "Money at this poverty level, statewide, districts not named",
+   "url": "https://www.episcopalhealth.org/wp-content/uploads/2026/08/CEP-Report-Final.pdf",
+   "quote": "Districts above roughly 62% ISP (high poverty) generally report stable or revenue-positive",
+   "publisher": "Hosted by Episcopal Health Foundation",
+   "date": "August 2026 (from the web address)",
+   "page": "Page 19",
+   "script_found": true
+  },
+  {
+   "what": "The same report's survey found no one citing money, which its interviews contradict",
+   "url": "https://www.episcopalhealth.org/wp-content/uploads/2026/08/CEP-Report-Final.pdf",
+   "quote": "exactly zero respondents cited financial feasibility.",
+   "publisher": "Hosted by Episcopal Health Foundation",
+   "date": "August 2026 (from the web address)",
+   "page": "Page 18",
+   "script_found": true
+  },
+  {
+   "what": "Alief ISD's goal. Not a reason for staying out.",
+   "url": "https://files-backend.assets.thrillshare.com/documents/asset/uploaded_file/4448/Aisd/332f3c87-b1d0-4c2c-9dfa-e12c9414e73b/2026-27-Alief-ISD-Budget-Document.pdf?disposition=inline",
+   "quote": "Increase student participation in the federal meals program by increasing free and reduced",
+   "publisher": "Alief Independent School District",
+   "date": "2026-27 budget",
+   "page": "PDF page 31",
+   "script_found": true
+  },
+  {
+   "what": "What Alief ISD tells parents about payment",
+   "url": "https://www.aliefisd.net/o/aisd/page/apply-for-free-reduced-meals",
+   "quote": "Decisions regarding payment for school meals are at the national-government level, not by the school nutrition team or TDA.",
+   "publisher": "Alief Independent School District",
+   "date": "No posting date seen; opened December 23, 2026",
+   "page": "Apply for Free/Reduced Meals",
+   "script_found": true
+  },
+  {
+   "what": "Amarillo ISD posts a paid price of $2.80",
+   "url": "https://amaisd.org/47777_4",
+   "quote": "Paid $2.80",
+   "publisher": "Amarillo Independent School District",
+   "date": "No posting date seen; opened December 23, 2026",
+   "page": "Child nutrition page, price list",
+   "script_found": true
+  },
+  {
+   "what": "Earlier published count of this group, by state",
+   "url": "https://www.urban.org/sites/default/files/2026-07/Final_Expanding_the_Reach_and_Impact_of_School_Meals.pdf",
+   "quote": "Location of CEP-Eligible but Nonparticipating Schools with ISPs Above 62.5 Percent,",
+   "publisher": "Urban Institute",
+   "date": "July 2026 (from the web address; 2024-25 data)",
+   "page": "PDF page 63, Table D.2. Texas row: 287",
+   "script_found": true
+  }
+ ],
+ "evictions": [
+  {
+   "what": "City file used for my recount. Fresh download, 343,170 rows. Scripts: leads/top-five-scripts/evictions/recount.py and leads/top-five-scripts/evictions/drop.py. Input: notices.csv",
+   "url": "https://housingapp.lacity.org/cpradocs/Eviction%20Notice%20Workbook.xlsx.csv",
+   "quote": "Notice Date,Date Received,Eviction Category,Cause,Address,City,Zip,Bedroom,Notice Type,Apn,Council District,Rent Owed",
+   "publisher": "Los Angeles Housing Department",
+   "date": "Server date December 23, 2026",
+   "page": "Header row",
+   "script_found": true
+  },
+  {
+   "what": "The city says it tells the landlord when the debt is under the limit",
+   "url": "https://planning.lacity.gov/odocument/5bc6a2fa-4e41-4eca-9c62-995583e425f0/AFFH_Program_for_APR_2025_%28Revised%29_FD.pdf",
+   "quote": "informs the landlord that as of 2023 there is a threshold for nonpayment of rent that",
+   "publisher": "City of Los Angeles, Housing Element progress report",
+   "date": "Covers 2025, revised version",
+   "page": "26, continues on the next page",
+   "script_found": true
+  },
+  {
+   "what": "Filing is not a review",
+   "url": "https://housing.lacity.gov/wp-content/uploads/2024/01/Instructions_How-to-File-a-Copy-of-an-Eviction-Notice-with-LAHD.pdf",
+   "quote": "Filing with LAHD does not mean LAHD reviewed or approved the notice.",
+   "publisher": "Los Angeles Housing Department",
+   "date": "February 22, 2024 (date as given by both answers)",
+   "page": "1",
+   "script_found": true
+  },
+  {
+   "what": "The rule: the debt must be more than the limit. This is the text in the council file. I did not open the signed copy",
+   "url": "https://cityclerk.lacity.org/onlinedocs/2021/21-0042-S4_misc_2_03-27-2023.pdf",
+   "quote": "the amount due exceeds one month of fair market rent for the Los Angeles metro",
+   "publisher": "Los Angeles City Clerk, council file 21-0042-S4",
+   "date": "March 27, 2023 (from the file name)",
+   "page": "1, Section 1",
+   "script_found": true
+  },
+  {
+   "what": "Who the rule covers, in the city's words",
+   "url": "https://housing.lacity.gov/residents/just-cause-for-eviction-ordinance-jco",
+   "quote": "Effective March 27, 2023, landlords may not evict a tenant who falls behind in rent unless the tenant owes an amount higher than the Fair Market Rent (FMR).",
+   "publisher": "Los Angeles Housing Department",
+   "date": "Opened December 23, 2026",
+   "page": "Web page",
+   "script_found": true
+  },
+  {
+   "what": "Some tenancies fall outside the Just Cause rule",
+   "url": "https://housing.lacity.gov/residents/just-cause-for-eviction-ordinance-jco",
+   "quote": "it requires that the tenant either has lived in the same unit for at least six months or that their original lease expired, whichever comes first.",
+   "publisher": "Los Angeles Housing Department",
+   "date": "Opened December 23, 2026",
+   "page": "Web page",
+   "script_found": true
+  },
+  {
+   "what": "The city's paper form asks for the full debt, not just what the notice demands",
+   "url": "https://housing.lacity.gov/wp-content/uploads/2023/02/Eviction_Filing_Cover_Sheet.pdf",
+   "quote": "All rental debt, even if not requested in the attached notice.",
+   "publisher": "Los Angeles Housing Department",
+   "date": "February 6, 2026 (date as given by both answers)",
+   "page": "1, Tenant Rent Details",
+   "script_found": true
+  },
+  {
+   "what": "Tenants can file a complaint about this exact problem",
+   "url": "https://housing.lacity.gov/residents/file-a-rso-complaint",
+   "quote": "Received a written notice of eviction, and the rent owed is less than the FMR for your rental unit size.",
+   "publisher": "Los Angeles Housing Department",
+   "date": "Opened December 23, 2026",
+   "page": "Complaint types",
+   "script_found": true
+  },
+  {
+   "what": "A council member said the city could not check notices in 2024",
+   "url": "https://mynewsla.com/government/2024/10/15/la-aims-to-strengthen-enforcement-of-eviction-filing-requirements/",
+   "quote": "LAHD currently lacks the resources to make sure that the eviction notices that are filed are filed under the letter of the law",
+   "publisher": "MyNewsLA",
+   "date": "October 15, 2024",
+   "page": "News story",
+   "script_found": true
+  },
+  {
+   "what": "The council asked for a report",
+   "url": "https://mynewsla.com/government/2024/10/15/la-aims-to-strengthen-enforcement-of-eviction-filing-requirements/",
+   "quote": "The council voted 11-0 in favor of a motion",
+   "publisher": "MyNewsLA",
+   "date": "October 15, 2024",
+   "page": "News story",
+   "script_found": true
+  },
+  {
+   "what": "Complaint investigators were far over their target load in 2024",
+   "url": "https://cityclerk.lacity.org/onlinedocs/2021/21-0042-S8_rpt_cao_9-12-24.pdf",
+   "quote": "Housing Investigators are now carrying an average caseload of 150 investigations",
+   "publisher": "Housing Department report attached to a City Administrative Officer report",
+   "date": "September 12, 2024",
+   "page": "Housing Department report section on investigators",
+   "script_found": true
+  },
+  {
+   "what": "Earlier count by the Controller, for February to August 2023",
+   "url": "https://www.foxla.com/news/eviction-notices-los-angeles-county-skyrocketing",
+   "quote": "6,062 of eviction notices were filed where the amount of rent owned was below the Fair Market Rent limit, the controller's office noted.",
+   "publisher": "FOX 11 Los Angeles / City News Service",
+   "date": "September 26, 2023",
+   "page": "News story",
+   "script_found": true
+  },
+  {
+   "what": "A 2023 council motion already raised the problem",
+   "url": "https://laist.com/news/housing-homelessness/la-could-get-a-digital-dashboard-to-track-public-eviction-filings",
+   "quote": "A little more than 10% of this year’s eviction filings for unpaid rent do not follow the new law because the tenants owe less than fair market rent, according to the motion.",
+   "publisher": "LAist",
+   "date": "November 1, 2023",
+   "page": "News story",
+   "script_found": true
+  },
+  {
+   "what": "The appeals court upheld the limit",
+   "url": "https://publiccounsel.org/wp-content/uploads/2026/04/B336071_Opinion.pdf",
+   "quote": "creating a substantive precondition (i.e., nonpayment of rent in an amount equal to one month’s fair market value) that must be satisfied before a cause of action for unlawful detainer accrues.",
+   "publisher": "California Court of Appeal, Second District, B336071",
+   "date": "April 15, 2026 (date as given by both answers)",
+   "page": "16",
+   "script_found": true
+  },
+  {
+   "what": "Many notices do not become lawsuits. The report compares county court filings with city notices, which cover different areas",
+   "url": "https://www.saje.net/wp-content/uploads/2026/05/SAJE_A_Civil_Injustice-1.pdf",
+   "quote": "it is clear that not all landlords who express “intentions to evict” file eviction lawsuits.",
+   "publisher": "Strategic Actions for a Just Economy",
+   "date": "2026 (from the web address), covers 2010 to 2024",
+   "page": "Section on Los Angeles County filings",
+   "script_found": true
+  },
+  {
+   "what": "Limits for early 2023, on a law firm's copy of the notice",
+   "url": "https://www.fastevictionservice.com/wp-content/uploads/2023/09/la-notice.pdf",
+   "quote": "FY2023 $1,534.00 $1,747.00 $2,222.00 $2,888.00 $3,170.00",
+   "publisher": "City of Los Angeles notice, third-party copy",
+   "date": "2023",
+   "page": "Limit table",
+   "script_found": true
+  },
+  {
+   "what": "Limits for October 2023 to September 2024: $1,777, $2,006, $2,544, $3,263, $3,600",
+   "url": "https://housing.lacity.gov/wp-content/uploads/2025/08/econ-threshold.png",
+   "quote": "Effective October 2023 – September 2024",
+   "publisher": "Los Angeles Housing Department",
+   "date": "Covers October 2023 to September 2024",
+   "page": "Image",
+   "script_found": false
+  },
+  {
+   "what": "Limits for October 2024 to September 2025: $1,856, $2,081, $2,625, $3,335, $3,698",
+   "url": "https://housing.lacity.gov/wp-content/uploads/2023/05/LA-Renter-protections-Notification-Tagalog.pdf",
+   "quote": "May bisa mula Oktubre 2024 - Setyembre 2025",
+   "publisher": "Los Angeles Housing Department (Tagalog notice)",
+   "date": "July 1, 2025 (date as given by Answer B)",
+   "page": "Limit table",
+   "script_found": true
+  },
+  {
+   "what": "One and two-bedroom figures in use in March 2026, from a story on the county rule",
+   "url": "https://www.foxla.com/news/la-county-eviction-threshold-two-month-rule-approved",
+   "quote": "currently $2,085 for a one-bedroom and $2,601 for a two-bedroom unit",
+   "publisher": "FOX 11 Los Angeles",
+   "date": "March 18, 2026",
+   "page": "News story",
+   "script_found": true
+  },
+  {
+   "what": "Limits from May 21, 2026: $2,079, $2,328, $2,903, $3,681, $4,098",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-21/html/2026-07741.htm",
+   "quote": "The revised FY 2026 FMRs are effective on May 21, 2026.",
+   "publisher": "HUD, Federal Register",
+   "date": "April 21, 2026",
+   "page": "DATES, and Los Angeles row of the table",
+   "script_found": true
+  },
+  {
+   "what": "Current limits: $2,151, $2,402, $2,964, $3,760, $4,208",
+   "url": "https://housing.lacity.gov/wp-content/uploads/2023/06/LA-RENTER-Protections-Notification.pdf",
+   "quote": "Effective October 1, 2026 to September 30, 2027",
+   "publisher": "Los Angeles Housing Department",
+   "date": "October 1, 2026 (revision date as given by both answers)",
+   "page": "2",
+   "script_found": true
+  }
+ ],
+ "oil-wells": [
+  {
+   "what": "Kansas says it no longer uses its published priority database to choose plugging projects",
+   "url": "https://www.kcc.ks.gov/images/PDFs/legislative-reports/2026%20Abandoned%20Oil%20Gas%20Well%20Status%20Report.pdf",
+   "quote": "longer uses the AWD to compile projects for plugging because the standalone AWD contains records",
+   "publisher": "Kansas Corporation Commission",
+   "date": "2026 report (file last changed Dec 31, 2025)",
+   "page": "p. 3 (PDF page 4)",
+   "script_found": true
+  },
+  {
+   "what": "Kansas did not add wells to that database before plugging them",
+   "url": "https://www.kcc.ks.gov/images/PDFs/legislative-reports/2026%20Abandoned%20Oil%20Gas%20Well%20Status%20Report.pdf",
+   "quote": "staff did not add any unplugged abandoned well records to the database prior to plugging the",
+   "publisher": "Kansas Corporation Commission",
+   "date": "2026 report",
+   "page": "p. 3 (PDF page 4)",
+   "script_found": true
+  },
+  {
+   "what": "Kansas has picked about 2,330 more wells for the next federal grant",
+   "url": "https://www.kcc.ks.gov/images/PDFs/legislative-reports/2026%20Abandoned%20Oil%20Gas%20Well%20Status%20Report.pdf",
+   "quote": "KCC staff identified approximately 2,330 more abandoned wells to be plugged using",
+   "publisher": "Kansas Corporation Commission",
+   "date": "2026 report",
+   "page": "p. 5 (PDF page 6)",
+   "script_found": true
+  },
+  {
+   "what": "Kansas chose mostly wells outside its most serious class for the first federal grant",
+   "url": "https://oklahoma.gov/content/dam/ok/en/iogcc/documents/publications/prioritization_report_7.10.23.pdf",
+   "quote": "wells that fall primarily within the Priority IB, IC, and Priority II rankings listed above.",
+   "publisher": "Interstate Oil and Gas Compact Commission",
+   "date": "2023",
+   "page": "p. 12 (PDF page 14)",
+   "script_found": true
+  },
+  {
+   "what": "Inspector general checked that 122 sampled Kansas wells had a rating. The step listed does not say the ratings were tested.",
+   "url": "https://www.oversight.gov/sites/default/files/documents/reports/2025-12/Final%20Inspection%20Report_Orphaned%20Wells%20Program%20Office%20and%20Kansas%20Can%20Improve%20Spending%20Opportunities.pdf",
+   "quote": "That each well received a prioritization rating.",
+   "publisher": "Interior Office of Inspector General, 2024-ISP-018",
+   "date": "September 2025",
+   "page": "PDF page 18",
+   "script_found": true
+  },
+  {
+   "what": "Louisiana: 7 points",
+   "url": "https://oklahoma.gov/content/dam/ok/en/iogcc/documents/publications/prioritization_report_7.10.23.pdf",
+   "quote": "Within 300' of public building/facility used by public on a recurring basis, or a residence",
+   "publisher": "Interstate Oil and Gas Compact Commission, copying Louisiana's sheet updated 5/22",
+   "date": "2023",
+   "page": "p. 14, line 8b",
+   "script_found": true
+  },
+  {
+   "what": "Pennsylvania: 10 points (read from the page image)",
+   "url": "https://oklahoma.gov/content/dam/ok/en/iogcc/documents/publications/prioritization_report_7.10.23.pdf",
+   "quote": "Well within 200 feet of occupied building or water supply well",
+   "publisher": "Interstate Oil and Gas Compact Commission, copying Pennsylvania's workbook",
+   "date": "2023",
+   "page": "p. 23",
+   "script_found": false
+  },
+  {
+   "what": "New Mexico: up to 10 points, yes or no",
+   "url": "https://www.nmlegis.gov/Entity/LFC/Documents/Program_Evaluation_Reports/LFC%20Policy%20Spotlight%20-%20Orphaned%20Wells%20-%20Final.pdf",
+   "quote": "Within 300 ft of an occupied structure",
+   "publisher": "New Mexico Legislative Finance Committee",
+   "date": "June 24, 2025 (date from Answer A)",
+   "page": "p. 43 (PDF page 46)",
+   "script_found": true
+  },
+  {
+   "what": "California: a yes or no factor. The page prints 0 points for no. The 10 points for yes sits on the next page, where the table breaks.",
+   "url": "https://www.conservation.ca.gov/calgem/Documents/Final%20Orphan%20Well%20Prioritization%20Methodology.pdf",
+   "quote": "Located within 3200 feet of a residence, school, or",
+   "publisher": "California Geologic Energy Management Division",
+   "date": "February 2023 (date from both answers)",
+   "page": "pp. 9 to 10",
+   "script_found": true
+  },
+  {
+   "what": "California says tiers are only a first screen",
+   "url": "https://www.conservation.ca.gov/calgem/Documents/State%20Abandonment%20CSR%20V2_Final.pdf",
+   "quote": "The Tiers were never intended to be fully determinative of which wells will be",
+   "publisher": "California Geologic Energy Management Division",
+   "date": "October 2023 (file date, from Answer B)",
+   "page": "p. 6",
+   "script_found": true
+  },
+  {
+   "what": "Texas scores city limits, not distance to homes",
+   "url": "https://www.rrc.texas.gov/media/3hjhjroj/well-plugging-prioritization.pdf",
+   "quote": "Well located within city or town site limits.",
+   "publisher": "Railroad Commission of Texas",
+   "date": "No date shown",
+   "page": "p. 1",
+   "script_found": true
+  },
+  {
+   "what": "Interior leaves ranking to states",
+   "url": "https://doioig.gov/sites/default/files/2021-migration/Final%20Evaluation%20Report_Orphaned%20Wells%20Program%20Office%20IIJA%20Funding%20to%20States_122024.pdf",
+   "quote": "Prioritization of orphaned wells is based on each State’s policies and procedures.",
+   "publisher": "Interior Office of Inspector General, 2023-INF-025",
+   "date": "December 2024",
+   "page": "PDF page 8, footnote 9",
+   "script_found": true
+  },
+  {
+   "what": "Closest academic work opened. It counts plugged wells near homes. I found no comparison with wells left behind in a word search of the text.",
+   "url": "https://media.rff.org/documents/WP_26-07.pdf",
+   "quote": "296 wells within 100 meters of residential properties",
+   "publisher": "Resources for the Future, Working Paper 26-07",
+   "date": "April 2026 (updated May 18, 2026, per Answer B)",
+   "page": "PDF page 20",
+   "script_found": true
+  }
+ ],
+ "lead-tests": [
+  {
+   "what": "Newest state rates. Alaska's row, rate 18.0, 3,896 children",
+   "url": "https://download.medicaid.gov/data/2025-child-and-adult-health-care-quality-measures.csv",
+   "quote": "There may be underreporting due to the timely filing allowance.",
+   "publisher": "Centers for Medicare & Medicaid Services",
+   "date": "2025 Core Set, state reports as of April 28, 2026",
+   "page": "Measure LSC-CH, Alaska, State-Specific Comments",
+   "script_found": true
+  },
+  {
+   "what": "Alaska's earlier warning that tests are often not billed",
+   "url": "https://download.medicaid.gov/data/2024-child-and-adult-health-care-quality-measures.csv",
+   "quote": "Lead screenings are usually not billed through Medicaid because the state lab does not bill third party payers.",
+   "publisher": "Centers for Medicare & Medicaid Services",
+   "date": "2024 Core Set",
+   "page": "Measure LSC-CH, Alaska, rate 15.8",
+   "script_found": true
+  },
+  {
+   "what": "South Dakota matched lead tests to Medicaid",
+   "url": "https://doh.sd.gov/media/pt0nn1i1/blood-lead-annual-report-2024.pdf",
+   "quote": "However, only 2,209 of these children had claims indicating use of Medicaid-covered services.",
+   "publisher": "South Dakota Department of Health",
+   "date": "July 2026, covers 2024",
+   "page": "Page 4. The sentence runs over two lines",
+   "script_found": true
+  },
+  {
+   "what": "South Dakota tested more children in 2024, but names several reasons, including a reporting law change",
+   "url": "https://doh.sd.gov/media/pt0nn1i1/blood-lead-annual-report-2024.pdf",
+   "quote": "This increase likely reflects sustained provider engagement, changes in law that all lead levels to be reported, increased routine screening, and expanded statewide outreach and education efforts.",
+   "publisher": "South Dakota Department of Health",
+   "date": "July 2026, covers 2024",
+   "page": "Data section, about page 5. The count of children under 6 tested went from 4,694 in 2023 to 6,836 in 2024",
+   "script_found": true
+  },
+  {
+   "what": "California match of Medicaid data with state lead data",
+   "url": "https://www.cdph.ca.gov/Programs/CCDPHP/DEODC/CLPPB/CDPH%20Document%20Library/CDPH-DHCS_Cohort_Analysis.pdf",
+   "quote": "17,669 children were found to have been tested for lead.",
+   "publisher": "California Department of Public Health and Department of Health Care Services",
+   "date": "No date noted in what I read; covers children who turned 3 in federal fiscal year 2016",
+   "page": "Page 5, Table 2 and the text above it",
+   "script_found": true
+  },
+  {
+   "what": "California says its match misses some tests",
+   "url": "https://www.cdph.ca.gov/Programs/CCDPHP/DEODC/CLPPB/CDPH%20Document%20Library/CDPH-DHCS_Cohort_Analysis.pdf",
+   "quote": "This analysis likely underestimates the true rate of BLL testing in the population",
+   "publisher": "California Department of Public Health and Department of Health Care Services",
+   "date": "Same report",
+   "page": "Page 6, Discussion",
+   "script_found": true
+  },
+  {
+   "what": "Wisconsin gain, reported second hand",
+   "url": "https://sao.wa.gov/sites/default/files/audit_reports/PA_Lead_Testing_for_Children_Enrolled_in_Medicaid_ar-1033619_1.pdf",
+   "quote": "After implementing this provider outreach, the share of children who received an age-appropriate test increased from 46 percent to 55 percent.",
+   "publisher": "Office of the Washington State Auditor",
+   "date": "December 2023, per the two earlier answers",
+   "page": "Page 28",
+   "script_found": true
+  },
+  {
+   "what": "Wisconsin was still far from full testing in 2015",
+   "url": "https://wmjonline.org/wp-content/uploads/2019/118/1/16.pdf",
+   "quote": "in 2015, only 32% of Medicaid-enrolled children received the appropriate testing at both 1 and 2 years of age.",
+   "publisher": "WMJ, a Wisconsin medical journal",
+   "date": "2019, volume 118, number 1",
+   "page": "Section on children enrolled in Medicaid. The PDF hyphenates 'Medicaid-enrolled' across a line break",
+   "script_found": false
+  },
+  {
+   "what": "Maine: Medicaid children gained much less",
+   "url": "https://legislature.maine.gov/doc/11503",
+   "quote": "testing rates among children enrolled in MaineCare have improved far less than children not enrolled in MaineCare",
+   "publisher": "Maine Department of Health and Human Services",
+   "date": "2025 update; January 2025 per the earlier answer",
+   "page": "Page 8 and Figure 5",
+   "script_found": true
+  },
+  {
+   "what": "Indiana credits universal testing for more children tested, counting all children",
+   "url": "https://www.in.gov/health/leadsafe/files/2023-Childhood-Lead-Surveillance-Annual-Report-Final.pdf",
+   "quote": "majorly attributed to the implementation of universal testing which started in 2023",
+   "publisher": "Indiana Department of Health",
+   "date": "2023 annual report",
+   "page": "2023 Highlights, Testing",
+   "script_found": true
+  },
+  {
+   "what": "Indiana's gain among Medicaid children. Matched to the copy saved by the blind agent, because the page refused my own download",
+   "url": "https://www.cdc.gov/lead-prevention/success-stories/indiana-2025.html",
+   "quote": "Indiana increased blood lead testing rates among Medicaid-covered children from 49% in January 2024 to 58% by March 2025",
+   "publisher": "Centers for Disease Control and Prevention",
+   "date": "September 1, 2026",
+   "script_found": false
+  },
+  {
+   "what": "Indiana's own report gives almost the same share as the CDC page's starting point, but for February 2025, one month before CDC's 58%",
+   "url": "https://secure.in.gov/health/leadsafe/files/2024-Annual-Report-FINAL.pdf",
+   "quote": "321,874 children younger than age 7 enrolled in Medicaid. Of those children, 157,433 (48.91%) have received at least one blood lead test.",
+   "publisher": "Indiana Department of Health",
+   "date": "2024 annual report",
+   "page": "Medicaid Engagement, page 13 in the contents",
+   "script_found": true
+  },
+  {
+   "what": "Indiana 2026 bill removes the end date of the testing law. Committee version on a bill-text mirror, not the final signed act",
+   "url": "https://billtexts.s3.amazonaws.com/_data/in/https-iga-in-gov-pdf-documents-124-2026-house-bills-HB1358-HB1358-04-COMS-pdf.pdf",
+   "quote": "Removes the expiration of provisions concerning lead screening for children.",
+   "publisher": "Indiana General Assembly (mirror copy)",
+   "date": "Digest updated February 12, 2026",
+   "page": "Digest; Sections 40 and 41, bill pages 23 and 24",
+   "script_found": true
+  },
+  {
+   "what": "That Indiana bill was signed",
+   "url": "https://in.gov/gov/newsroom/2026-bill-watch",
+   "quote": "HEA 1358 Indiana department of health 3/2/2026 3/9/2026 3/4/2026",
+   "publisher": "Office of the Indiana Governor",
+   "date": "2026 bill watch page, opened December 23, 2026",
+   "page": "Table row; the last date is read as the signing date",
+   "script_found": true
+  },
+  {
+   "what": "Yearly reporting deadline. Matched to the copy saved by the blind agent, because the site refused my own download",
+   "url": "https://www.medicaid.gov/medicaid/quality-of-care/downloads/faq-mandatory-reporting.pdf",
+   "quote": "with all data required to be submitted by December 31st.",
+   "publisher": "Centers for Medicare & Medicaid Services",
+   "date": "December 2026, per the two earlier answers",
+   "page": "Answer A2",
+   "script_found": false
+  },
+  {
+   "what": "Yearly child checkup report deadline. Matched to the copy saved by the blind agent",
+   "url": "https://www.medicaid.gov/medicaid/benefits/downloads/cms-416-instructions.pdf",
+   "quote": "with submission of Form CMS-416 by April 1, 2027",
+   "publisher": "Centers for Medicare & Medicaid Services",
+   "date": "Instructions for federal fiscal year 2026",
+   "page": "Page 1",
+   "script_found": false
+  },
+  {
+   "what": "The watchdog's advice to target low states is marked done",
+   "url": "https://oig.hhs.gov/reports/all/2021/more-than-one-third-of-medicaid-enrolled-children-in-five-states-did-not-receive-required-blood-lead-screening-tests",
+   "quote": "22-E-07-001.01 to CMS - Closed Implemented Closed on 04/30/2025",
+   "publisher": "HHS Office of Inspector General",
+   "date": "Report October 18, 2021; status read December 23, 2026",
+   "page": "Recommendation Details. Two others are open, with updates expected August 5, 2027",
+   "script_found": true
+  },
+  {
+   "what": "Another federal watchdog says the lead data still need work",
+   "url": "https://files.gao.gov/reports/GAO-25-107570/index.html",
+   "quote": "further action is needed to fully implement the recommendation",
+   "publisher": "US Government Accountability Office",
+   "date": "Status as of June 2025",
+   "page": "Box on blood lead screening",
+   "script_found": true
+  },
+  {
+   "what": "Washington is already checking its own follow-up",
+   "url": "https://sao.wa.gov/sites/default/files/2026-02/PA_overview_Medicaid_Lead_Testing_Follow-up.pdf",
+   "quote": "What steps has the Health Care Authority taken to address recommendations",
+   "publisher": "Office of the Washington State Auditor",
+   "date": "Uploaded February 2026",
+   "page": "Page 1. The question goes on: made in our 2023 lead testing audit",
+   "script_found": true
+  }
+ ]
+}
