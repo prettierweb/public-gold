@@ -120,6 +120,9 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
 
 ### Audit 6, failing apartments
 
+- ~~We did not find anyone asking for HUD's failing-property reports to be public.~~
+  **Corrected 2026-12-23, found by a blind second look within the hour.** At least four bills asked for it, in 2017, 2019, 2022 and 2023, from both parties. [Who asked before us](audits/06-failing-apartments/public-reports.md#who-asked-before-us)
+
 - ~~HUD's contract file is out of date, because it calls empty buildings "active."~~
   **Corrected 2026-12-23, found while looking for reasons we were wrong.** "Active" most likely means the contract is still legally open, which can be proper after a building empties. The file does run behind in places, but these buildings do not prove it. [What we found](audits/06-failing-apartments/why-active.md)
 

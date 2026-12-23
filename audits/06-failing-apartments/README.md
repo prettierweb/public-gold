@@ -71,7 +71,7 @@ The rows overlap, so they do not add up to 80.
 
 **And HUD has been catching up fast.** HUD says it passed its goal of 13,000 inspections for 2026 by mid-July [2]. That is why this is the right moment. The big backlog is shrinking, so the small, hard list can go first.
 
-**It has been studied, but not this way.** Three inspector general reports cover late notices, late inspections and failing scores. In 2023 the newsroom [Streetlight](https://streetlightnews.org/hud-inspections-oversight/) counted thousands of late inspections. We did not find one that lists the failed buildings still waiting.
+**It has been studied, but not this way.** Three inspector general reports cover late notices, late inspections and failing scores. In 2023 the newsroom [Streetlight](https://streetlightnews.org/hud-inspections-oversight/) counted thousands of late inspections. We did not find one that lists the failed buildings still waiting. Lawmakers from both parties have [tried to make HUD's own reports public](public-reports.md#who-asked-before-us) since 2017.
 
 ## The fix
 
