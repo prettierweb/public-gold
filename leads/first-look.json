@@ -1,0 +1,3903 @@
+[
+ {
+  "id": 1,
+  "idea": "WIC food help",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.fna.usda.gov/sites/default/files/resource-files/wic-eer2023-report.pdf",
+    "quote": "About 56 percent of individuals who were eligible for WIC went on to participate in the program.",
+    "publisher": "USDA Food and Nutrition Administration",
+    "year": "published 2025, describes 2023",
+    "original": true,
+    "supports": "National share of eligible people reached; the next sentence on the page says it is the highest since before 2016"
+   },
+   {
+    "n": 2,
+    "url": "https://www.fna.usda.gov/sites/default/files/resource-files/wic-eer2023-report.pdf",
+    "quote": "Total 11,829,215 6,631,309 56.1",
+    "publisher": "USDA Food and Nutrition Administration",
+    "year": "published 2025, describes 2023",
+    "original": true,
+    "supports": "Number eligible, number taking part, and rate, used for the 5.2 million calculation"
+   },
+   {
+    "n": 3,
+    "url": "https://www.fna.usda.gov/sites/default/files/resource-files/wic-eer2023-report.pdf",
+    "quote": "Rates ranged from a high of 80 percent in Vermont to a low of 41 percent in Louisiana",
+    "publisher": "USDA Food and Nutrition Administration",
+    "year": "published 2025, describes 2023",
+    "original": true,
+    "supports": "Spread between states"
+   },
+   {
+    "n": 4,
+    "url": "https://www.fna.usda.gov/research/wic/eer/2023",
+    "quote": "Since approximately 1997, Congress has funded WIC at a level sufficient for the program to serve all eligible applicants.",
+    "publisher": "USDA Food and Nutrition Administration",
+    "year": "published 2025, updated 2026",
+    "original": true,
+    "supports": "Money is meant to cover everyone eligible who applies"
+   },
+   {
+    "n": 5,
+    "url": "https://www.fna.usda.gov/sites/default/files/resource-files/wic-eer2023-report.pdf",
+    "quote": "misclassification results in an overestimation of coverage rates for metropolitan areas and an underestimation of coverage rates for nonmetropolitan areas.",
+    "publisher": "USDA Food and Nutrition Administration",
+    "year": "published 2025, describes 2023",
+    "original": true,
+    "supports": "USDA's own warning that the rural rate is understated"
+   },
+   {
+    "n": 6,
+    "url": "https://www.cbpp.org/sites/default/files/3-31-22fa-brief-pilots.pdf",
+    "quote": "It is important to note that the results were mixed; not all outreach interventions resulted in certification",
+    "publisher": "Center on Budget and Policy Priorities",
+    "year": "2022",
+    "original": true,
+    "supports": "Outreach pilots were tried and results were mixed"
+   },
+   {
+    "n": 7,
+    "url": "https://www.cbpp.org/sites/default/files/7-18-24fa.pdf",
+    "quote": "At least 22 WIC state agencies conduct targeted outreach to WIC-eligible individuals",
+    "publisher": "Center on Budget and Policy Priorities",
+    "year": "2024",
+    "original": true,
+    "supports": "How many state agencies already do targeted outreach"
+   }
+  ]
+ },
+ {
+  "id": 2,
+  "idea": "Giving birth far from care",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://rhrc.umn.edu/publication/annual-overview-of-hospital-level-changes-in-obstetric-services-availability-2010-2024/",
+    "quote": "718 hospitals (14.3%) lost obstetric services between 2010 and 2024, with 67 of these losses occurring in the most recent year of data, between 2023 and 2024",
+    "publisher": "University of Minnesota Rural Health Research Center",
+    "year": "published 2026, describes 2010 to 2024",
+    "original": true,
+    "supports": "Newest count of hospitals that lost birth services"
+   },
+   {
+    "n": 2,
+    "url": "https://rhrc.umn.edu/publication/annual-overview-of-hospital-level-changes-in-obstetric-services-availability-2010-2024/",
+    "quote": "By 2024, among rural hospitals in the US, the percent without obstetric services was 57.5% (1133/1971)",
+    "publisher": "University of Minnesota Rural Health Research Center",
+    "year": "published 2026, describes 2024",
+    "original": true,
+    "supports": "Share of rural hospitals without birth services"
+   },
+   {
+    "n": 3,
+    "url": "https://rhrc.umn.edu/publication/annual-overview-of-hospital-level-changes-in-obstetric-services-availability-2010-2024/",
+    "quote": "Approximately 36,000 births occurred in these hospitals in 2023, prior to the loss of obstetric services in 2024",
+    "publisher": "University of Minnesota Rural Health Research Center",
+    "year": "published 2026, describes 2023",
+    "original": true,
+    "supports": "Births affected by one year of closures"
+   },
+   {
+    "n": 4,
+    "url": "https://rhrc.umn.edu/publication/2010-2024-county-level-hospital-based-obstetric-care-status/",
+    "quote": "This data resource is a county-level dataset containing the county FIPS code, state, and an indicator of whether each US county had hospital-based obstetrics care in each year, 2010-2024.",
+    "publisher": "University of Minnesota Rural Health Research Center",
+    "year": "2026",
+    "original": true,
+    "supports": "A free county list already exists; the spreadsheet linked there is the file we counted from"
+   },
+   {
+    "n": 5,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5885848",
+    "quote": "In rural US counties not adjacent to urban areas, obstetric services loss was associated with increased risk of birth in hospitals without obstetric units and preterm birth.",
+    "publisher": "JAMA, on PubMed Central",
+    "year": "published 2018, describes 2004 to 2014",
+    "original": true,
+    "supports": "Study finding harm in remote rural counties"
+   },
+   {
+    "n": 6,
+    "url": "https://docs.iza.org/dp15987.pdf",
+    "quote": "the effects on a range of maternal and infant health outcomes are negligible or slightly beneficial.",
+    "publisher": "IZA Institute of Labor Economics (discussion paper)",
+    "year": "2023",
+    "original": true,
+    "supports": "Study finding little harm or slight benefit"
+   },
+   {
+    "n": 7,
+    "url": "https://www.sph.umn.edu/news/rural-hospital-administrators-beliefs-on-offering-obstetric-care",
+    "quote": "Survey respondents reported the number of annual births they needed to safely provide obstetric care, and the median value was 200.",
+    "publisher": "University of Minnesota School of Public Health",
+    "year": "survey of hospitals offering birth services in 2021",
+    "original": false,
+    "supports": "Small units may not be safe to run"
+   },
+   {
+    "n": 8,
+    "url": "https://www.cms.gov/newsroom/fact-sheets/rural-health-transformation-program-year-2-awards",
+    "quote": "Each year $10 billion is awarded from fiscal year (FY) 2026 through FY 2030.",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "year": "2026",
+    "original": true,
+    "supports": "Federal rural health money exists"
+   },
+   {
+    "n": 9,
+    "url": "https://ccf.georgetown.edu/2026/03/20/maternal-and-infant-health-in-state-rural-health-transformation-proposals-set-promising-priorities-in-an-uncertain-landscape/",
+    "quote": "a smaller cluster of states are addressing the structural problem of L&D unit closures.",
+    "publisher": "Georgetown University Center for Children and Families",
+    "year": "2026",
+    "original": true,
+    "supports": "Few state plans target closures directly"
+   },
+   {
+    "n": 10,
+    "url": "https://rhrc.umn.edu/wp-content/uploads/2025/11/Methodology-brief_v2_11.06.25.pdf",
+    "quote": "have captured 61.0% of obstetric unit closures",
+    "publisher": "University of Minnesota Rural Health Research Center",
+    "year": "2025",
+    "original": true,
+    "supports": "The federal hospital file misses many closures when used alone"
+   }
+  ]
+ },
+ {
+  "id": 3,
+  "idea": "Where babies die most",
+  "from": "card",
+  "sources": [
+   {
+    "n": 5,
+    "url": "https://digitalcommons.library.tmc.edu/childrenatrisk/vol15/iss2/4",
+    "quote": "classifying 278 counties as hot spots",
+    "publisher": "Journal of Applied Research on Children",
+    "year": "published 2025, describes 2014 to 2023",
+    "original": true,
+    "supports": "A recent study already ranked counties over ten years"
+   },
+   {
+    "n": 6,
+    "url": "https://digitalcommons.library.tmc.edu/childrenatrisk/vol15/iss2/4",
+    "quote": "Hot spot counties were predominantly urban and had higher rates of poverty, gestational hypertension, unhealthy maternal weight, and inadequate prenatal care compared with non-hot spot counties.",
+    "publisher": "Journal of Applied Research on Children",
+    "year": "published 2025, describes 2014 to 2023",
+    "original": true,
+    "supports": "What the hot spot counties share"
+   },
+   {
+    "n": 7,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5378167",
+    "quote": "We pooled data from 2004 to 2011 to reduce the number of counties with zero births or deaths.",
+    "publisher": "Peer-reviewed study on PubMed Central",
+    "year": "describes 2004 to 2011",
+    "original": true,
+    "supports": "Earlier study already used pooling and small-number methods"
+   }
+  ]
+ },
+ {
+  "id": 4,
+  "idea": "Child care help that goes unused",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://files.gao.gov/reports/GAO-27-108090/index.html",
+    "quote": "While states spent more than 99 percent of pandemic child care funds, most reported that it was challenging to do so.",
+    "publisher": "US Government Accountability Office",
+    "year": "published November 2026, describes spending through fiscal year 2024",
+    "original": true,
+    "supports": "Pandemic child care money was almost all spent"
+   },
+   {
+    "n": 2,
+    "url": "https://www.npr.org/2026/08/19/nx-s1-5920326/childcare-assistance-waitlists",
+    "quote": "In the second half of last year, there were an estimated 400,000 children on waitlists for childcare assistance programs across the U.S.",
+    "publisher": "NPR, reporting a National Women's Law Center count",
+    "year": "published August 2026, describes second half of 2025",
+    "original": false,
+    "supports": "Size of waiting lists"
+   },
+   {
+    "n": 3,
+    "url": "https://www.npr.org/2026/08/19/nx-s1-5920326/childcare-assistance-waitlists",
+    "quote": "The program serves over 1.6 million children across the U.S. in a typical month.",
+    "publisher": "NPR",
+    "year": "2026",
+    "original": false,
+    "supports": "How many children the program serves"
+   },
+   {
+    "n": 4,
+    "url": "https://www.adn.com/nation-world/2026/09/03/hundreds-of-thousands-of-eligible-kids-are-waiting-for-childcare-assistance/",
+    "quote": "Hundreds of thousands of children were sitting on childcare assistance waitlists in 23 states and the District of Columbia as of this spring",
+    "publisher": "Associated Press, in Anchorage Daily News",
+    "year": "published September 2026, describes spring 2026",
+    "original": false,
+    "supports": "How many states have waiting lists"
+   },
+   {
+    "n": 5,
+    "url": "https://www.adn.com/nation-world/2026/09/03/hundreds-of-thousands-of-eligible-kids-are-waiting-for-childcare-assistance/",
+    "quote": "Many of the waitlists first started after $28 billion in pandemic aid expired in the fall of 2024.",
+    "publisher": "Associated Press, in Anchorage Daily News",
+    "year": "2026",
+    "original": false,
+    "supports": "Waiting lists tied to money running out"
+   },
+   {
+    "n": 6,
+    "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-10-01/title-45.xml?part=98&section=98.60",
+    "quote": "Any funds not obligated during the obligation period specified in paragraph (d) of this section will revert to the Federal government.",
+    "publisher": "Code of Federal Regulations, 45 CFR 98.60",
+    "year": "as of October 2026",
+    "original": true,
+    "supports": "Rule that uncommitted money goes back"
+   },
+   {
+    "n": 7,
+    "url": "https://www.adn.com/nation-world/2026/09/03/hundreds-of-thousands-of-eligible-kids-are-waiting-for-childcare-assistance/",
+    "quote": "This year, 40 congressional Republicans called for “robust” funding of the federal program that underwrites childcare assistance.",
+    "publisher": "Associated Press, in Anchorage Daily News",
+    "year": "2026",
+    "original": false,
+    "supports": "Range of political views"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "idea": "Kids never tested for lead",
+  "from": "card",
+  "sources": [
+   {
+    "n": 2,
+    "url": "https://download.medicaid.gov/data/2025-child-and-adult-health-care-quality-measures.csv",
+    "quote": "State,Domain,Reporting Program,Measure Name,Measure Abbreviation,Measure Type,Rate Definition,Core Set Year,Population,Methodology,Denominator,State Rate",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "year": "2025 Core Set, compiled April 2026",
+    "original": true,
+    "supports": "The state file we opened, with the columns used for the 339,000 calculation"
+   },
+   {
+    "n": 4,
+    "url": "https://oig.hhs.gov/reports/all/2021/more-than-one-third-of-medicaid-enrolled-children-in-five-states-did-not-receive-required-blood-lead-screening-tests",
+    "quote": "more than one third of the 1 million children who were required to receive a 12-month and a 24-month blood lead screening test received neither test.",
+    "publisher": "HHS Office of Inspector General",
+    "year": "published 2021, describes 2015 to 2018",
+    "original": true,
+    "supports": "Earlier federal finding in five states"
+   },
+   {
+    "n": 5,
+    "url": "https://oig.hhs.gov/reports/all/2021/more-than-one-third-of-medicaid-enrolled-children-in-five-states-did-not-receive-required-blood-lead-screening-tests",
+    "quote": "22-E-07-001.02 to CMS - Open Unimplemented",
+    "publisher": "HHS Office of Inspector General",
+    "year": "status shown December 2026",
+    "original": true,
+    "supports": "A recommendation is still listed as open"
+   },
+   {
+    "n": 6,
+    "url": "https://files.gao.gov/reports/GAO-25-107570/index.html",
+    "quote": "of June 2025, CMS had taken some action to improve blood lead screening data,",
+    "publisher": "US Government Accountability Office",
+    "year": "2025",
+    "original": true,
+    "supports": "GAO's 2019 request for better data was only partly met; the page goes on to say further action is needed"
+   },
+   {
+    "n": 10,
+    "url": "https://download.medicaid.gov/data/2024-child-and-adult-health-care-quality-measures.csv",
+    "quote": "Lead screenings are usually not billed through Medicaid because the state lab does not bill third party payers. State expects numbers to be low because of this",
+    "publisher": "Centers for Medicare & Medicaid Services, Alaska's note",
+    "year": "2024 Core Set, compiled April 2025",
+    "original": true,
+    "supports": "Some low rates reflect records, not testing; the same file holds the 2024 average of 53.7 and Wisconsin's 58.1"
+   },
+   {
+    "n": 11,
+    "url": "https://download.medicaid.gov/data/2025-child-and-adult-health-care-quality-measures.csv",
+    "quote": "The state described the \"\"other\"\" data sources used to calculate the measure as the following: \"\"Wisconsin Blood Lead Registry.\"\"",
+    "publisher": "Centers for Medicare & Medicaid Services, Wisconsin's note",
+    "year": "2025 Core Set, compiled April 2026",
+    "original": true,
+    "supports": "Wisconsin lists its lead registry as a data source in 2025; its 2024 notes that we read did not mention it"
+   },
+   {
+    "n": 13,
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2024/table-based-SF/data/1YRData/acsdt1y2024-b25034.dat",
+    "quote": "GEO_ID|B25034_E001|B25034_M001|B25034_E002|B25034_M002|B25034_E003",
+    "publisher": "US Census Bureau",
+    "year": "2024 American Community Survey",
+    "original": true,
+    "supports": "Housing age file used for our quick check of pre-1950 homes against testing rates"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "idea": "Free school meals for all, not used",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://frac.org/wp-content/uploads/CEP-Report-2026.pdf",
+    "quote": "73,939 schools were eligible to adopt",
+    "publisher": "Food Research & Action Center",
+    "year": "2026, describes school year 2025-26",
+    "original": true,
+    "supports": "How many schools could join"
+   },
+   {
+    "n": 2,
+    "url": "https://frac.org/wp-content/uploads/CEP-Report-2026.pdf",
+    "quote": "of those eligible, adopted CEP in the 2025–2026",
+    "publisher": "Food Research & Action Center",
+    "year": "2026, describes school year 2025-26",
+    "original": true,
+    "supports": "74.9 percent of eligible schools (55,362) joined; the figure is in the same sentence"
+   },
+   {
+    "n": 3,
+    "url": "https://www.urban.org/sites/default/files/2026-07/Final_Expanding_the_Reach_and_Impact_of_School_Meals.pdf",
+    "quote": "percent of such schools with ISPs from 62.5 to 100 percent. Those approximately 1,500 schools would be reimbursed at the federal free rate for 100 percent of meals served.",
+    "publisher": "Urban Institute and FRAC",
+    "year": "2026, describes school year 2024-25",
+    "original": true,
+    "supports": "About 1,500 very high poverty schools are out though all meals would be paid at the free rate"
+   },
+   {
+    "n": 4,
+    "url": "https://www.urban.org/sites/default/files/2026-07/Final_Expanding_the_Reach_and_Impact_of_School_Meals.pdf",
+    "quote": "We find that only 7 percent of newly eligible schools adopted CEP in 2024–25.",
+    "publisher": "Urban Institute and FRAC",
+    "year": "2026, describes school year 2024-25",
+    "original": true,
+    "supports": "Lowering the cutoff brought in few schools in the first year"
+   },
+   {
+    "n": 5,
+    "url": "https://frac.org/wp-content/uploads/CEP-Report-2026.pdf",
+    "quote": "representing 99.6 percent of all eligible schools at",
+    "publisher": "Food Research & Action Center",
+    "year": "2026, describes school year 2025-26",
+    "original": true,
+    "supports": "FRAC's report says nearly all of the poorest schools joined, which conflicts with its database"
+   },
+   {
+    "n": 6,
+    "url": "https://www.episcopalhealth.org/wp-content/uploads/2026/08/CEP-Report-Final.pdf",
+    "quote": "We do not participate in CEP because we do, like we qualify, but we would lose a lot of money.",
+    "publisher": "Report posted by Episcopal Health Foundation",
+    "year": "2026",
+    "original": true,
+    "supports": "A Texas district that qualifies says joining would cost it money"
+   },
+   {
+    "n": 7,
+    "url": "https://www.episcopalhealth.org/wp-content/uploads/2026/08/CEP-Report-Final.pdf",
+    "quote": "The primary driver of district decision-making is not eligibility, but financial feasibility.",
+    "publisher": "Report posted by Episcopal Health Foundation",
+    "year": "2026",
+    "original": true,
+    "supports": "Main reason Texas districts join or stay out"
+   },
+   {
+    "n": 8,
+    "url": "https://squaremeals.org/Programs/NationalSchoolLunchProgram/EligibilityandVerification/SpecialProvisions.aspx",
+    "quote": "List of schools operating the Community Eligibility Provision for SY 2026-2027",
+    "publisher": "Texas Department of Agriculture",
+    "year": "2026, lists for school years 2025-26 and 2026-27",
+    "original": true,
+    "supports": "Page that links the Texas school lists we opened and matched"
+   },
+   {
+    "n": 9,
+    "url": "https://www.fna.usda.gov/cn/cep",
+    "quote": "The deadline for local educational agencies to elect CEP for the following school year is June 30.",
+    "publisher": "USDA Food and Nutrition Administration",
+    "year": "2026",
+    "original": true,
+    "supports": "Yearly sign-up deadline"
+   },
+   {
+    "n": 10,
+    "url": "https://frac.org/community-eligibility-database/data.php?state=Texas&dist=858&isp=all&show=N",
+    "quote": "\"school\":\"C E KING H S\",\"isp\":\"0.7820\",\"participation\":null,\"enrollment\":\"3078\"",
+    "publisher": "Food Research & Action Center database",
+    "year": "2026, describes school year 2025-26",
+    "original": true,
+    "supports": "School-level data opens; example of a very high poverty school not marked as taking part"
+   }
+  ]
+ },
+ {
+  "id": 8,
+  "idea": "Lead in school water",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.epa.gov/node/301588",
+    "quote": "This investment has helped nearly 33,000 child care facilities and more than 18,000 schools test their water for lead while advancing work to address lead pipes or fixtures at over 2,400 child care facilities and 4,200 schools.",
+    "publisher": "US EPA",
+    "year": "2026, covers 2018 to 2026",
+    "original": true,
+    "supports": "Newest national count of schools tested and schools where work advanced"
+   },
+   {
+    "n": 2,
+    "url": "https://mde.maryland.gov/programs/water/water_supply/Documents/SLT/SummaryResults/SLT_First_Draw_Sample_Results_Summary_Public_Schools_as_of_2026-05-05.pdf",
+    "quote": "there were 884 (80.51%) schools with first-draw lead sample results exceeding 5 ppb",
+    "publisher": "Maryland Department of the Environment",
+    "year": "2026",
+    "original": true,
+    "supports": "Share of tested Maryland public schools with at least one high first sample"
+   },
+   {
+    "n": 3,
+    "url": "https://health.data.ny.gov/resource/rygk-rhum.json?$select=remediation_status,out_of_service_or_addressed,count(*)&$where=outlets_gt_5ppb!=%270%27%20AND%20outlets_gt_5ppb!=%27NA%27&$group=remediation_status,out_of_service_or_addressed",
+    "quote": "{\"remediation_status\":\"Ongoing\",\"out_of_service_or_addressed\":\"Yes\",\"count\":\"1218\"}",
+    "publisher": "New York State Department of Health",
+    "year": "2026, covers 2023 to 2025",
+    "original": true,
+    "supports": "New York schools with taps over the limit, by repair status"
+   },
+   {
+    "n": 4,
+    "url": "https://www.osc.ny.gov/files/local-government/audits/2025/pdf/school-districts-lead-in-water-testing-and-reporting-2025-ms-2.pdf",
+    "quote": "District officials were unable to support that they took appropriate remedial actions for the 260 water outlets (48 percent) that tested above the lead action level",
+    "publisher": "New York State Comptroller",
+    "year": "2025",
+    "original": true,
+    "supports": "Audit found missing proof of fixes in 21 districts"
+   },
+   {
+    "n": 5,
+    "url": "https://www.wamc.org/news/2026-09-18/new-york-school-drinking-water-lead-report",
+    "quote": "And the data showed plenty of these \"remediated outlets\" still had high levels of lead when they were tested later.",
+    "publisher": "WAMC",
+    "year": "2026",
+    "original": false,
+    "supports": "News account of the advocacy report's finding on repaired taps"
+   },
+   {
+    "n": 6,
+    "url": "https://healthweb-back.health.ny.gov/environmental/water/drinking/lead/docs/reimbursementleadschooldrinkingwater.pdf",
+    "quote": "Expenses for remediation of lead in school drinking water (performed for compliance period 2026- 2028) are fully reimbursable from New York State (NYS).",
+    "publisher": "New York State Department of Health",
+    "year": "2026",
+    "original": true,
+    "supports": "State money exists for repairs"
+   },
+   {
+    "n": 7,
+    "url": "https://www.epa.gov/dwcapacity/reducing-lead-where-children-learn-grant-program-summary-data",
+    "quote": "Total Number of Schools and Child Care Facilities Tested: The total number of schools and child care facilities tested for lead in drinking water via the Reducing Lead Where Children Learn Grant Program.",
+    "publisher": "US EPA",
+    "year": "2026",
+    "original": true,
+    "supports": "What the federal grant data counts: testing, not lead found or fixed"
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "idea": "Kids missing too much school",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://files.gao.gov/reports/GAO-26-107920/index.html",
+    "quote": "At least one-quarter of K-12 students were estimated to be chronically absent in recent years.",
+    "publisher": "US Government Accountability Office",
+    "year": "2026, describes recent years",
+    "original": true,
+    "supports": "Size of the problem"
+   },
+   {
+    "n": 2,
+    "url": "https://files.gao.gov/reports/GAO-26-107920/index.html",
+    "quote": "GAO also analyzed Education’s school year 2022–2023 chronic absenteeism data (the most recent available).",
+    "publisher": "US Government Accountability Office",
+    "year": "2026, describes 2022-23",
+    "original": true,
+    "supports": "The newest federal data GAO could use was 2022-23"
+   },
+   {
+    "n": 3,
+    "url": "https://www.chalkbeat.org/2026/06/30/chronic-absenteeism-crisis-not-just-due-to-pandemic-study-finds/",
+    "quote": "shows 22.6% of students in 44 states and the District of Columbia were chronically absent in the 2024-25 school year.",
+    "publisher": "Chalkbeat",
+    "year": "2026, describes 2024-25",
+    "original": false,
+    "supports": "Newer unofficial rate from the American Enterprise Institute"
+   },
+   {
+    "n": 5,
+    "url": "https://edsurge.com/news/how-some-small-rural-districts-are-winning-the-attendance-struggle",
+    "quote": "The researchers couldn’t find a clear reason as to why small and rural districts have bounced back quicker.",
+    "publisher": "EdSurge",
+    "year": "2026",
+    "original": false,
+    "supports": "The 'what did they do' part is still unexplained"
+   },
+   {
+    "n": 6,
+    "url": "https://eddataexpress.ed.gov/resources/reports-and-files/chronic-absenteeism-data",
+    "quote": "School Year 2022-2023 Chronic Absenteeism Zip File",
+    "publisher": "US Department of Education",
+    "year": "2024, describes 2022-23",
+    "original": true,
+    "supports": "The federal file we opened, and the newest one on that page"
+   },
+   {
+    "n": 7,
+    "url": "https://returntolearntracker.net/",
+    "quote": "remained elevated at 24% in 2024, & improved by less than 1 percentage point in 2025, in the 45 states with 2025 state data.",
+    "publisher": "American Enterprise Institute",
+    "year": "2026, describes 2024 and 2025",
+    "original": true,
+    "supports": "Progress slowed"
+   },
+   {
+    "n": 8,
+    "url": "https://files.gao.gov/reports/GAO-26-107920/index.html",
+    "quote": "this nationwide data source cannot be used to reliably track trends or evaluate the effectiveness of accountability efforts and interventions to address chronic absenteeism.",
+    "publisher": "US Government Accountability Office",
+    "year": "2026",
+    "original": true,
+    "supports": "Federal data is too weak to rank districts or judge what works"
+   }
+  ]
+ },
+ {
+  "id": 10,
+  "idea": "Old diesel school buses",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://files.gao.gov/reports/GAO-25-106887/index.html",
+    "quote": "Roughly 500,000 school buses transport students in the United States and rely primarily on diesel fuel, according to available data.",
+    "publisher": "US Government Accountability Office",
+    "year": "2025",
+    "original": true,
+    "supports": "Size of the national bus fleet"
+   },
+   {
+    "n": 2,
+    "url": "https://files.gao.gov/reports/GAO-25-106887/index.html",
+    "quote": "at least 23 percent of school buses predate the 2010 federal emission standards.",
+    "publisher": "US Government Accountability Office",
+    "year": "2025, describes 2022 records",
+    "original": true,
+    "supports": "Share of buses that are old; GAO is citing World Resources Institute data"
+   },
+   {
+    "n": 3,
+    "url": "https://www.oversight.gov/sites/default/files/documents/reports/2026-04/_epaoig_20260401-26-n-0021_cert.pdf",
+    "quote": "2022 rebate program $865 million 368 school districts 2,328",
+    "publisher": "EPA Office of Inspector General",
+    "year": "2026, as of November 2025",
+    "original": true,
+    "supports": "Buses paid for in the first round; the same table lists 2,696 and 3,241 for the next two"
+   },
+   {
+    "n": 4,
+    "url": "https://www.epa.gov/system/files/documents/2026-04/420r25004.pdf",
+    "quote": "millions of students likely ride school buses that are model year (MY) 2010 or older and predate the EPA’s latest emission standards",
+    "publisher": "US EPA",
+    "year": "2025, describes fiscal 2024",
+    "original": true,
+    "supports": "Rough number of students affected"
+   },
+   {
+    "n": 5,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10955349",
+    "quote": "districts that were awarded funding to replace the oldest and highest-polluting buses experienced significantly greater improvements in district-average student test scores compared with those not selected for replacement funding.",
+    "publisher": "JAMA Network Open, via PubMed Central",
+    "year": "2024, describes 2012 to 2016 lotteries",
+    "original": true,
+    "supports": "Replacing the oldest buses showed gains in a secondary analysis"
+   },
+   {
+    "n": 6,
+    "url": "https://www.wri.org/research/electrifying-us-school-bus-fleets-equitably-reduce-air-pollution-exposure-underserved",
+    "quote": "as of December 2022, most ESB commitments tend to be in districts with lower incomes, more residents of color, and the worst air quality",
+    "publisher": "World Resources Institute",
+    "year": "2024, describes December 2022",
+    "original": true,
+    "supports": "Someone has already compared electric bus commitments with local air"
+   },
+   {
+    "n": 7,
+    "url": "https://www.oversight.gov/sites/default/files/documents/reports/2026-04/_epaoig_20260401-26-n-0021_cert.pdf",
+    "quote": "In the beginning of fiscal year 2026, the Clean School Bus Program had $2.37 billion in funds remaining.",
+    "publisher": "EPA Office of Inspector General",
+    "year": "2026",
+    "original": true,
+    "supports": "Money left in the program"
+   },
+   {
+    "n": 8,
+    "url": "https://www.epa.gov/node/299020",
+    "quote": "EPA will not be awarding funds as part of the 2024 CSB Rebate Program.",
+    "publisher": "US EPA",
+    "year": "2026",
+    "original": true,
+    "supports": "Why the money has not gone out"
+   },
+   {
+    "n": 9,
+    "url": "https://www.epa.gov/cleanschoolbus",
+    "quote": "EPA will provide additional information on the new grant funding opportunity later in 2026.",
+    "publisher": "US EPA",
+    "year": "2026",
+    "original": true,
+    "supports": "A new round is planned"
+   },
+   {
+    "n": 10,
+    "url": "https://datasets.wri.org/dataset/school_bus_fleets",
+    "quote": "This dataset covers school bus fleets across 46 states and Washington, DC, including district, model year, fuel type, manufacturer, seating capacity, and ownership, from 2022 state records requests.",
+    "publisher": "World Resources Institute",
+    "year": "2024, describes 2022",
+    "original": true,
+    "supports": "Bus age by district exists as a dataset"
+   },
+   {
+    "n": 11,
+    "url": "https://www.oversight.gov/sites/default/files/documents/reports/2026-04/_epaoig_20260401-26-n-0021_cert.pdf",
+    "quote": "A random lottery process is used to select rebate recipients, whereas competitive grant programs select recipients based on an evaluation of the application materials.",
+    "publisher": "EPA Office of Inspector General",
+    "year": "2026",
+    "original": true,
+    "supports": "How rebate winners were picked"
+   },
+   {
+    "n": 12,
+    "url": "https://www.oversight.gov/sites/default/files/documents/reports/2026-04/_epaoig_20260401-26-n-0021_cert.pdf",
+    "quote": "the existing buses must be vehicle model year 2010 or older; have a gross vehicle weight rating of more than 10,000 pounds",
+    "publisher": "EPA Office of Inspector General",
+    "year": "2026, describes the 2022 round",
+    "original": true,
+    "supports": "Age was a cutoff for getting in"
+   },
+   {
+    "n": 13,
+    "url": "https://www.oversight.gov/sites/default/files/documents/reports/2026-04/_epaoig_20260401-26-n-0021_cert.pdf",
+    "quote": "prioritization criteria included high-need and low-income school districts, rural school districts, and tribal school districts.",
+    "publisher": "EPA Office of Inspector General",
+    "year": "2026, describes the 2022 round",
+    "original": true,
+    "supports": "Who got priority; local air is not on the list"
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "idea": "Schools without a nurse or counselor",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.edweek.org/leadership/what-the-latest-civil-rights-data-show-about-racial-disparities-in-schools/2025/01",
+    "quote": "approximately 42,700 public schools (44 percent) had at least one sworn law enforcement officer or security guard in 2021-22. Of these schools, 5,300, or 12 percent, did not have a school counselor.",
+    "publisher": "Education Week",
+    "year": "2025, describes 2021-22",
+    "original": false,
+    "supports": "Last published count of schools with security but no counselor"
+   },
+   {
+    "n": 2,
+    "url": "https://www.kqed.org/mindshift/66683/enrollment-discipline-disabilities-5-things-civil-rights-data-says-about-public-schools",
+    "quote": "When it finally did share the information on Aug. 31, collected from over 97,000 public schools",
+    "publisher": "KQED and NPR",
+    "year": "2026, describes 2023-24",
+    "original": false,
+    "supports": "Newer data was released on August 31, 2026"
+   },
+   {
+    "n": 4,
+    "url": "https://www.npr.org/2026/09/04/nx-s1-5955681/civil-rights-data-schools-trump",
+    "quote": "Thousands of schools have cops but no counselors. We know this from the CRDC which counts both down to the school level.",
+    "publisher": "NPR",
+    "year": "2026",
+    "original": false,
+    "supports": "Researchers already use this data for this question"
+   },
+   {
+    "n": 5,
+    "url": "https://civilrightsdata.ed.gov/assets/downloads/2023-24-crdc-school-form.pdf",
+    "quote": "full-time equivalent (FTE) nurses, psychologists, and social workers in preschool and grades K-12 (or the ungraded equivalent) who were employed at this school.",
+    "publisher": "US Department of Education, Office for Civil Rights",
+    "year": "2024 form, for 2023-24",
+    "original": true,
+    "supports": "How the form asks about nurses"
+   },
+   {
+    "n": 6,
+    "url": "https://civilrightsdata.ed.gov/assets/downloads/2023-24-crdc-school-form.pdf",
+    "quote": "Include staff regardless of how they were funded (i.e., federal, state, and/or local funds or funds from another entity).",
+    "publisher": "US Department of Education, Office for Civil Rights",
+    "year": "2024 form, for 2023-24",
+    "original": true,
+    "supports": "How the form asks about security staff, which is worded more broadly"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "idea": "College money left behind",
+  "from": "card",
+  "sources": [
+   {
+    "n": 2,
+    "url": "https://www.oregon.gov/highered/strategy-research/Documents/Financial-Aid-Outreach/Class-of-2026-FAFSAORSAA-Completion-Report-September-2026.pdf",
+    "quote": "The statewide FAFSA/ORSAA completion rate as of September 1st, 2026 was: 50.7%",
+    "publisher": "Oregon Higher Education Coordinating Commission",
+    "year": "2026",
+    "original": true,
+    "supports": "Newest official state number, and proof that school level data exists"
+   },
+   {
+    "n": 3,
+    "url": "https://ncan.org/Web/News/698621.aspx",
+    "quote": "NCAN estimates that among class of 2024 high school graduates there were around 830,000 Pell Grant-eligible FAFSA non-completers.",
+    "publisher": "National College Attainment Network",
+    "year": "2025, describes class of 2024",
+    "original": true,
+    "supports": "Estimate of students who may have missed Pell Grants"
+   },
+   {
+    "n": 4,
+    "url": "https://ncan.org/Web/News/698621.aspx",
+    "quote": "We assume that additional FAFSA completers would be Pell Grant-eligible at the same rate as FAFSA completers in the class of 2024.",
+    "publisher": "National College Attainment Network",
+    "year": "2025, describes class of 2024",
+    "original": true,
+    "supports": "The assumption behind the NCAN estimates"
+   },
+   {
+    "n": 5,
+    "url": "https://www.ncan.org/Web/News/Nation-Stays-On-Track-for-Record-High-FAFSA-Completion-in-2026.aspx",
+    "quote": "The Tracker uses the Federal Student Aid Data Center’s high school-level data on submissions and completions, which is updated each Friday.",
+    "publisher": "National College Attainment Network",
+    "year": "2026, describes December 2025",
+    "original": true,
+    "supports": "School level tracking already exists"
+   },
+   {
+    "n": 6,
+    "url": "https://www.illinois.gov/content/dam/soi/en/web/illinois/iisnewsattachments/32717-071426-isac-fafsa-rankings-release-final.pdf.pdf",
+    "quote": "requires every Illinois public high school student to complete a financial aid application or submit a waiver as part of their graduation requirements",
+    "publisher": "State of Illinois",
+    "year": "2026",
+    "original": true,
+    "supports": "Illinois filing rule"
+   },
+   {
+    "n": 7,
+    "url": "https://www.illinois.gov/content/dam/soi/en/web/illinois/iisnewsattachments/32717-071426-isac-fafsa-rankings-release-final.pdf.pdf",
+    "quote": "the highest position and the highest rate (71.4%) ever for an Illinois high school graduating class",
+    "publisher": "State of Illinois",
+    "year": "2026",
+    "original": true,
+    "supports": "Illinois completion rate"
+   },
+   {
+    "n": 8,
+    "url": "https://ies.ed.gov/ncee/WWC/study/92525",
+    "quote": "The researchers randomly assigned 39 schools to the intervention condition and 27 schools to the comparison condition. A total of 17,731 students in grade 12 were included in the study.",
+    "publisher": "US Department of Education, What Works Clearinghouse",
+    "year": "review of a study by Page and others, 2020",
+    "original": true,
+    "supports": "Size of the Texas text message trial"
+   },
+   {
+    "n": 9,
+    "url": "https://ies.ed.gov/ncee/WWC/study/92525",
+    "quote": "College Enrollment outcomes—Indeterminate effect found for the domain",
+    "publisher": "US Department of Education, What Works Clearinghouse",
+    "year": "review of a study by Page and others, 2020",
+    "original": true,
+    "supports": "No clear effect on college enrollment"
+   },
+   {
+    "n": 10,
+    "url": "https://www.brookings.edu/articles/fafsa-completion-rates-matter-but-mind-the-data",
+    "quote": "the FAFSA does not ask applicants to report whether they are seniors in high school, so calculating the completion rate among high school seniors requires some assumptions about who counts as a senior",
+    "publisher": "Brookings Institution",
+    "year": "2018",
+    "original": true,
+    "supports": "Why completion rates are estimates"
+   },
+   {
+    "n": 11,
+    "url": "https://www.brookings.edu/articles/fafsa-completion-rates-matter-but-mind-the-data",
+    "quote": "FSA suppresses data for schools with under 5 applications",
+    "publisher": "Brookings Institution",
+    "year": "2018",
+    "original": true,
+    "supports": "Gap in the federal school file"
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "idea": "Leaving foster care with nothing",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://files.gao.gov/reports/GAO-25-107154/index.html",
+    "quote": "In fiscal year 2022, 12 of 51 states returned Chafee funds, and 28 states returned ETV funds for a total of about $8.9 million.",
+    "publisher": "US Government Accountability Office",
+    "year": "2025, describes fiscal 2022",
+    "original": true,
+    "supports": "States do return this money"
+   },
+   {
+    "n": 2,
+    "url": "https://www.everycrsreport.com/files/2026-05-21_IF11070_01ba42353267aabd8ea77c2c05cda573ab18ed65.pdf",
+    "quote": "15,000 young people emancipated from care in FY2025",
+    "publisher": "Congressional Research Service, copy on EveryCRSReport",
+    "year": "2026, describes fiscal 2025",
+    "original": true,
+    "supports": "Number who aged out of care"
+   },
+   {
+    "n": 3,
+    "url": "https://files.gao.gov/reports/GAO-25-107154/index.html",
+    "quote": "approximately 440,000 youth were eligible for the Chafee program in fiscal year 2021",
+    "publisher": "US Government Accountability Office",
+    "year": "2025, describes fiscal 2021",
+    "original": true,
+    "supports": "Number eligible"
+   },
+   {
+    "n": 4,
+    "url": "https://files.gao.gov/reports/GAO-25-107154/index.html",
+    "quote": "As of October 2024, ACF did not have a documented plan to implement this initiative",
+    "publisher": "US Government Accountability Office",
+    "year": "2025, describes October 2024",
+    "original": true,
+    "supports": "What GAO found about the federal agency's follow-up"
+   },
+   {
+    "n": 5,
+    "url": "https://www.naco.org/news/congress-passes-bipartisan-bills-modernize-chafee-program-foster-youth",
+    "quote": "The bills were passed unanimously in the U.S. Senate and now await the president's signature.",
+    "publisher": "National Association of Counties",
+    "year": "2026",
+    "original": false,
+    "supports": "Status of the new law"
+   },
+   {
+    "n": 6,
+    "url": "https://files.gao.gov/reports/GAO-25-107154/index.html",
+    "quote": "a total of about $670,000 in federal Chafee funds ultimately went unused and were returned to the U.S. Treasury in fiscal year 2022",
+    "publisher": "US Government Accountability Office",
+    "year": "2025, describes fiscal 2022",
+    "original": true,
+    "supports": "Most unspent money was passed to others"
+   },
+   {
+    "n": 7,
+    "url": "https://files.gao.gov/reports/GAO-25-107154/index.html",
+    "quote": "reasons for state underspending included staff turnover, delays in state and county procurement processes, and issues with contracts such as serving fewer participants than budgeted for",
+    "publisher": "US Government Accountability Office",
+    "year": "2025",
+    "original": true,
+    "supports": "Reasons the money was not spent"
+   },
+   {
+    "n": 8,
+    "url": "https://waysandmeans.house.gov/wp-content/uploads/2026/04/One-Pager-HR7343.pdf",
+    "quote": "Some states have cited statutory barriers imposing limitations on where vouchers can be used as reason for returning ETV funds.",
+    "publisher": "House Ways and Means Committee",
+    "year": "2026",
+    "original": true,
+    "supports": "Limits on voucher use as a reason"
+   },
+   {
+    "n": 9,
+    "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_2302FLCETV_075/",
+    "quote": "\"total_loan_value\":0.0,\"total_obligation\":1299528.7,\"date_signed\":\"2023-03-09\"",
+    "publisher": "USAspending, US Treasury",
+    "year": "grant year 2023",
+    "original": true,
+    "supports": "Florida's 2023 voucher grant after the cut, and that the data opens"
+   },
+   {
+    "n": 10,
+    "url": "https://files.gao.gov/reports/GAO-25-107154/index.html",
+    "quote": "reallocations help to ensure funds remain available to meet the needs of older youth nationally, even if not used by the state originally allocated the funds",
+    "publisher": "US Government Accountability Office",
+    "year": "2025",
+    "original": true,
+    "supports": "The federal agency's view"
+   },
+   {
+    "n": 11,
+    "url": "https://cssp.org/wp-content/uploads/2026/03/CSSP-Chafee-Brief-March-2026.pdf",
+    "quote": "research shows that fewer than 25% of eligible youth accessed services",
+    "publisher": "Center for the Study of Social Policy",
+    "year": "2026",
+    "original": false,
+    "supports": "Advocates' view that need is unmet"
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "idea": "Programs that leave students worse off",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-01/pdf/2026-13286.pdf",
+    "quote": "5.2 percent under the final regulation",
+    "publisher": "US Department of Education, Federal Register",
+    "year": "2026",
+    "original": true,
+    "supports": "Share of all programs estimated to fail. The quote is short because the page is set in three columns and longer runs break in the saved text."
+   },
+   {
+    "n": 3,
+    "url": "https://peer-center.squarespace.com/research/how-college-programs-measure-up-obbba",
+    "quote": "we find that few programs will fall short of the new earnings requirements, and these programs enroll fewer than four in 100 students",
+    "publisher": "PEER Center",
+    "year": "2025",
+    "original": true,
+    "supports": "Share of students in programs that fall short, and that the work is already done"
+   },
+   {
+    "n": 7,
+    "url": "https://collegescorecard.ed.gov/data/",
+    "quote": "This data was last updated November 2, 2026.",
+    "publisher": "US Department of Education, College Scorecard",
+    "year": "2026",
+    "original": true,
+    "supports": "Where the data file comes from and how fresh it is"
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "idea": "Paid training for skilled trades",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.apprenticeship.gov/sites/default/files/DOL_IndustryFactsheet_AboutUs_20260825.pdf",
+    "quote": "U.S. Department of Labor, AS OF FY2025 Office of Apprenticeship 702K+",
+    "publisher": "US Department of Labor",
+    "year": "2026, describes fiscal 2025",
+    "original": true,
+    "supports": "Number of active apprentices. The label 'Active Apprentices' sits just below the number on the page."
+   },
+   {
+    "n": 2,
+    "url": "https://www.richmondfed.org/region_communities/regional_data_analysis/regional_matters/2026/tracking_decade_of_growth_in_rural_registered_apprenticeships",
+    "quote": "New Mexico, Mississippi, Hawaii, Alaska, and Oklahoma each have rural apprenticeship shares that fall more than 20 percentage points below what their rural employment shares would predict",
+    "publisher": "Federal Reserve Bank of Richmond",
+    "year": "2026, describes 2025",
+    "original": true,
+    "supports": "Rural gaps by state"
+   },
+   {
+    "n": 3,
+    "url": "https://www.richmondfed.org/region_communities/regional_data_analysis/regional_matters/2026/tracking_decade_of_growth_in_rural_registered_apprenticeships",
+    "quote": "the number of new apprentices in the United States has surpassed its prepandemic level, reaching just over 250,000 in 2025",
+    "publisher": "Federal Reserve Bank of Richmond",
+    "year": "2026, describes 2025",
+    "original": true,
+    "supports": "New apprentices in 2025"
+   },
+   {
+    "n": 4,
+    "url": "https://wispolicyforum.org/wp-content/uploads/2025/12/Taxpayer_25_07_Apprenticeships.pdf",
+    "quote": "Northwest and west central Wisconsin have fewer apprentices relative to projected regional job openings.",
+    "publisher": "Wisconsin Policy Forum",
+    "year": "2025, describes 2024",
+    "original": true,
+    "supports": "One state has already done this comparison"
+   },
+   {
+    "n": 5,
+    "url": "https://news.bloomberglaw.com/daily-labor-report/labor-department-losing-ground-on-key-trump-jobs-initiative",
+    "quote": "The number of registered apprenticeships in the program fell after Congress didn’t increase its funding.",
+    "publisher": "Bloomberg Law",
+    "year": "2026",
+    "original": false,
+    "supports": "Recent drop in apprenticeships"
+   },
+   {
+    "n": 7,
+    "url": "https://www.npr.org/2024/12/17/nx-s1-5223668/apprenticeships-are-a-trending-alternative-to-college-but-theres-a-hitch",
+    "quote": "Demand for apprenticeships is outpacing their availability.",
+    "publisher": "NPR",
+    "year": "2024",
+    "original": false,
+    "supports": "Too few employers offering spots"
+   },
+   {
+    "n": 8,
+    "url": "https://apprenticeship.gov/data-and-statistics/apprentices-by-state-dashboard",
+    "quote": "Only counties with apprenticeship data will display in the list.",
+    "publisher": "US Department of Labor",
+    "year": "page read December 2026",
+    "original": true,
+    "supports": "Empty counties are missing from the data"
+   },
+   {
+    "n": 9,
+    "url": "https://www.richmondfed.org/region_communities/regional_data_analysis/regional_matters/2026/tracking_decade_of_growth_in_rural_registered_apprenticeships",
+    "quote": "where the sponsor's location likely does not reflect the location of the apprentice",
+    "publisher": "Federal Reserve Bank of Richmond",
+    "year": "2026",
+    "original": true,
+    "supports": "Why a county map can mislead"
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "idea": "When someone calls 988",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://988lifeline.org/wp-content/uploads/2026/12/988-In-State-Monthly-Report.pdf",
+    "quote": "TX 26,495 18,614 70% 4,915 2,966 53.6 sec 17.1 min",
+    "publisher": "988 Suicide and Crisis Lifeline",
+    "year": "2026, describes November 2026",
+    "original": true,
+    "supports": "Texas calls sent, answered, rate, hung up, sent to backup, wait and talk time"
+   },
+   {
+    "n": 2,
+    "url": "https://988lifeline.org/wp-content/uploads/2026/12/988-In-State-Monthly-Report.pdf",
+    "quote": "AR 2,652 1,829 69% 253 570 25.6 sec 15.1 min",
+    "publisher": "988 Suicide and Crisis Lifeline",
+    "year": "2026, describes November 2026",
+    "original": true,
+    "supports": "Arkansas, the lowest state that month"
+   },
+   {
+    "n": 3,
+    "url": "https://files.gao.gov/reports/GAO-26-108114/index.html",
+    "quote": "Other factors that these officials identified included funding for staff, contact volume, and technology issues.",
+    "publisher": "US Government Accountability Office",
+    "year": "2026, describes July 2022 to September 2025",
+    "original": true,
+    "supports": "Reasons officials gave for answer rates"
+   },
+   {
+    "n": 4,
+    "url": "https://www.kff.org/mental-health/988-enters-its-fourth-year-as-demand-grows-and-the-mental-health-and-substance-use-landscape-shifts/",
+    "quote": "988 is now facilitating more local response by routing callers to the call center nearest to their location",
+    "publisher": "KFF",
+    "year": "2026",
+    "original": false,
+    "supports": "Calls are now routed by place"
+   },
+   {
+    "n": 7,
+    "url": "https://www.psychiatrictimes.com/view/state-funding-for-suicide-prevention-and-crisis-services-climbs-sharply-from-2021-to-2026",
+    "quote": "Mean per capita allocation was $7.73 (SD, $5.32) in states with an enacted fee, compared with $3.13 (SD, $8.38) in states without one",
+    "publisher": "Psychiatric Times, reporting a study of state budgets",
+    "year": "2026, describes 2021 to 2026",
+    "original": false,
+    "supports": "States with a phone fee budget more"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "idea": "Slow unemployment checks",
+  "from": "card",
+  "sources": [
+   {
+    "n": 6,
+    "url": "https://www.oig.dol.gov/public/oaprojects/Audit%20of%20COVID-19%20CARES%20Act%20UI%20ProgramsEngagement%20Ltr_012626.pdf",
+    "quote": "ETA’s assessment of the factors contributing to states’ inability to achieve",
+    "publisher": "US Department of Labor Office of Inspector General",
+    "year": "2026",
+    "original": true,
+    "supports": "The inspector general has asked for the causes of slow payment"
+   },
+   {
+    "n": 7,
+    "url": "https://www.auditor.nc.gov/documents/reports/performance/per-2026-4650a/open",
+    "quote": "Determining the root causes of untimely payments was not within the scope of this audit.",
+    "publisher": "North Carolina Office of the State Auditor",
+    "year": "2026, describes July 2024 through November 2025",
+    "original": true,
+    "supports": "A state audit measured lateness but did not test the cause"
+   },
+   {
+    "n": 9,
+    "url": "https://www.bostonfed.org/publications/research-department-working-paper/2024/the-impact-of-government-transfer-payment-frequency-on-consumption-evidence-from-delayed-ui.aspx",
+    "quote": "Spending by delay-affected individuals dropped by 46 percent of the income decline over the roughly five-week period that UI payments were delayed",
+    "publisher": "Federal Reserve Bank of Boston",
+    "year": "2024, describes the 2020 pandemic delays",
+    "original": true,
+    "supports": "Study of what waiting does to households"
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "idea": "Back pay nobody collected",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://capitolnewsillinois.com/news/back-wages-totaling-more-than-5-million-owed-to-thousands-of-illinois-workers/",
+    "quote": "Across the country over 222,000 workers can still claim more than $161.4 million in back wages, according to the Department of Labor.",
+    "publisher": "Capitol News Illinois",
+    "year": "2024",
+    "original": false,
+    "supports": "Newest total waiting that we found, from news"
+   },
+   {
+    "n": 3,
+    "url": "https://www.oig.dol.gov/public/reports/oa/2015/04-15-001-04-420.pdf",
+    "quote": "FY 2010 through FY 2014, WHD transferred $60.3 million to Treasury for unlocated employees",
+    "publisher": "US Department of Labor Office of Inspector General",
+    "year": "2015, describes fiscal 2010 to 2014",
+    "original": true,
+    "supports": "Past amount sent to the Treasury"
+   },
+   {
+    "n": 4,
+    "url": "https://www.oig.dol.gov/public/reports/oa/2015/04-15-001-04-420.pdf",
+    "quote": "WHD was unable to locate 7,491 of these",
+    "publisher": "US Department of Labor Office of Inspector General",
+    "year": "2015",
+    "original": true,
+    "supports": "Share of workers not found in the sampled cases, out of 9,696"
+   },
+   {
+    "n": 6,
+    "url": "https://www.oig.dol.gov/public/reports/oa/2015/04-15-001-04-420.pdf",
+    "quote": "FOH also states motor vehicle departments and the Internal Revenue Service locator service are other potentially useful resources for locating workers.",
+    "publisher": "US Department of Labor Office of Inspector General",
+    "year": "2015",
+    "original": true,
+    "supports": "The handbook already named other ways to find workers"
+   },
+   {
+    "n": 7,
+    "url": "https://capitolnewsillinois.com/news/back-wages-totaling-more-than-5-million-owed-to-thousands-of-illinois-workers/",
+    "quote": "The department also cannot send money to people using tax filing information received each year since not all employees have social security numbers or live at their listed addresses",
+    "publisher": "Capitol News Illinois",
+    "year": "2024",
+    "original": false,
+    "supports": "The department's stated limit on using tax records, as reported"
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "idea": "Lost pensions",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.pbgc.gov/documents/pbgc-fy-2025-annual-report",
+    "quote": "$700 million in undisbursed funds from the Missing Participants Program",
+    "publisher": "Pension Benefit Guaranty Corporation",
+    "year": "Fiscal 2025 report, as of September 30, 2025",
+    "original": true,
+    "supports": "Newest official amount held and not paid out"
+   },
+   {
+    "n": 2,
+    "url": "https://www.pbgc.gov/documents/pbgc-fy-2025-annual-report",
+    "quote": "The September 30, 2025, total combined PVFB for the MP Program was $519 million for the participants whose benefits were transferred to PBGC",
+    "publisher": "Pension Benefit Guaranty Corporation",
+    "year": "Fiscal 2025 report, as of September 30, 2025",
+    "original": true,
+    "supports": "Estimated value of benefits owed through the program"
+   },
+   {
+    "n": 3,
+    "url": "https://www.oversight.gov/sites/default/files/oig-reports/PBGC/EVAL-2022-04_0.pdf",
+    "quote": "We analyzed PBGC’s MPP data of over 87,000 missing participant records accumulated since the inception of the program.",
+    "publisher": "PBGC Office of Inspector General",
+    "year": "2022",
+    "original": true,
+    "supports": "Only count of missing people records we found"
+   },
+   {
+    "n": 4,
+    "url": "https://www.pbgc.gov/workers-retirees/find-unclaimed-retirement-benefits/search-unclaimed",
+    "quote": "Enter your last name and the last four digits of your Social Security number.",
+    "publisher": "Pension Benefit Guaranty Corporation",
+    "year": "Page current in December 2026",
+    "original": true,
+    "supports": "The tool searches one person at a time"
+   },
+   {
+    "n": 5,
+    "url": "https://www.pbgc.gov/workers-retirees/find-unclaimed-retirement-benefits/search-unclaimed",
+    "quote": "Please keep in mind that a match is not a confirmation that you are owed a benefit",
+    "publisher": "Pension Benefit Guaranty Corporation",
+    "year": "Page current in December 2026",
+    "original": true,
+    "supports": "Being listed is not the same as being owed"
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "idea": "The same workplaces, the same injuries",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.aiha.org/news/260514-osha-releases-severe-occupational-injury-report-statistics-for-2024",
+    "quote": "9,034 Severe Injury Reports, or roughly 25 SIRs per day, were submitted in 2024.",
+    "publisher": "American Industrial Hygiene Association",
+    "year": "Published 2026, describes 2024",
+    "original": false,
+    "supports": "Severe injury reports in 2024"
+   },
+   {
+    "n": 5,
+    "url": "https://www.oig.dol.gov/public/reports/oa/2018/02-18-203-10-105.pdf",
+    "quote": "Of the 12,364 7 investigations OSHA delegated to employers, our analysis found 906 Category 1 incidents that required an inspection by OSHA.",
+    "publisher": "US Department of Labor Office of Inspector General",
+    "year": "2018, describes 2015 to 2017",
+    "original": true,
+    "supports": "Some cases that required a visit were handed to employers (the 7 is a footnote mark)"
+   }
+  ]
+ },
+ {
+  "id": 22,
+  "idea": "Job training that does not lead to jobs",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.trainingproviderresults.gov/modules/about-page/about-page.template.html",
+    "quote": "Data on this website reflect training programs approved to be on states’ ETP list as of June 30, 2025, covering the period from July 1, 2021, through June 30, 2025.",
+    "publisher": "US Department of Labor",
+    "year": "Page current in December 2026, describes July 2021 to June 2025",
+    "original": true,
+    "supports": "What the site says it covers"
+   },
+   {
+    "n": 2,
+    "url": "https://www.trainingproviderresults.gov/modules/about-page/about-page.template.html",
+    "quote": "7,800,000+ Total Number of Individuals Served Since 2021",
+    "publisher": "US Department of Labor",
+    "year": "Page current in December 2026, describes since 2021",
+    "original": true,
+    "supports": "People served by listed programs"
+   },
+   {
+    "n": 3,
+    "url": "https://www.trainingproviderresults.gov/modules/about-page/about-page.template.html",
+    "quote": "Data submitted for the program contains sample sizes that are too small to protect Personally Identifiable Information (PII)",
+    "publisher": "US Department of Labor",
+    "year": "Page current in December 2026",
+    "original": true,
+    "supports": "One official reason results are blank"
+   },
+   {
+    "n": 4,
+    "url": "https://dataqualitycampaign.org/wp-content/uploads/2026/02/DQC-WIOA-Data-Analysis-Summary_December-2025.pdf",
+    "quote": "a total of 54,809 programs did not have sufficient data reported (the primary missing data component was earnings)",
+    "publisher": "Data Quality Campaign",
+    "year": "December 2025, describes program year 2022",
+    "original": true,
+    "supports": "An earlier analysis found most programs lacked data"
+   },
+   {
+    "n": 5,
+    "url": "https://pw.hks.harvard.edu/post/publicjobtraining",
+    "quote": "However, many states received waivers and therefore did not have to report program-level information.",
+    "publisher": "Harvard Kennedy School Project on Workforce",
+    "year": "Publication year not checked, describes a June 2021 download",
+    "original": true,
+    "supports": "Waivers are one reason for missing results"
+   },
+   {
+    "n": 6,
+    "url": "https://pw.hks.harvard.edu/post/publicjobtraining",
+    "quote": "the evidence on public workforce development training is mixed",
+    "publisher": "Harvard Kennedy School Project on Workforce",
+    "year": "Publication year not checked",
+    "original": true,
+    "supports": "What past studies say overall"
+   },
+   {
+    "n": 7,
+    "url": "https://dataqualitycampaign.org/wp-content/uploads/2026/02/DQC-WIOA-Data-Analysis-Summary_December-2025.pdf",
+    "quote": "as there is no real enforcement of reporting required data",
+    "publisher": "Data Quality Campaign",
+    "year": "December 2025",
+    "original": true,
+    "supports": "The group's view of why data is missing"
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "idea": "Keeping an older car running",
+  "from": "card",
+  "sources": [
+   {
+    "n": 3,
+    "url": "https://www.cbtnews.com/house-committee-advances-amended-repair-act/",
+    "quote": "establishes federal law based on existing right-to-repair agreements between automakers and independent repair organizations.",
+    "publisher": "CBT News",
+    "year": "2026",
+    "original": false,
+    "supports": "What the committee-approved bill does"
+   },
+   {
+    "n": 4,
+    "url": "https://www.nada.org/media/5429/download",
+    "quote": "orders the FTC to study the complex issues of vehicle privacy, cybersecurity, and safety, addressing stakeholder concerns that these issues need further study, and report their findings to Congress by 2030.",
+    "publisher": "National Automobile Dealers Association (truck dealer paper)",
+    "year": "2026",
+    "original": true,
+    "supports": "Dealers' position and their summary of the FTC study"
+   },
+   {
+    "n": 5,
+    "url": "https://www.insurancejournal.com/magazines/mag-features/2026/12/07/894415.htm",
+    "quote": "current limitations on just how and where vehicles are fixed has increased the cost of repairs",
+    "publisher": "Insurance Journal",
+    "year": "2026",
+    "original": false,
+    "supports": "Position of insurers, parts makers and independent shops"
+   },
+   {
+    "n": 6,
+    "url": "https://www.mema.org/system/files/MEMA_RolandBerger_Repair%20Rights%20at%20a%20Crossroads%20-%20The%20Consumer%20Perspective%20vF.pdf",
+    "quote": "while electronic parts      paying an extra $34 bn   55% to 30%, as the",
+    "publisher": "Roland Berger for MEMA, a parts makers' association",
+    "year": "Year not checked (forecast for 2035)",
+    "original": true,
+    "supports": "An industry-funded forecast of extra consumer cost. The quote is one printed line that runs across three columns."
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "idea": "Rent vouchers that go unused",
+  "from": "card",
+  "sources": [
+   {
+    "n": 4,
+    "url": "https://nlihc.org/resource/success-rates-housing-choice-voucher-program-declined-amid-tightening-rental-housing",
+    "quote": "In 2022, the national success rate fell to 57%, down from 66% in 2018.",
+    "publisher": "National Low Income Housing Coalition, summarizing the NYU Furman Center",
+    "year": "2025 (describes 2018 to 2022)",
+    "original": false,
+    "supports": "Share of new voucher holders who found a home"
+   },
+   {
+    "n": 5,
+    "url": "https://ternercenter.berkeley.edu/?p=6599",
+    "quote": "32 percent of PHAs used less than 95 percent of their budget in 2023, leaving more than $1 billion (about 3 percent of the total program budget) on the table.",
+    "publisher": "Terner Center, UC Berkeley",
+    "year": "2025 (describes 2023)",
+    "original": true,
+    "supports": "How many agencies underused their budget. The page also says the program's budget is the primary constraint to serving more households."
+   },
+   {
+    "n": 7,
+    "url": "https://www.hud.gov/sites/default/files/PIH/documents/2026-Budget-Management-Letter.pdf",
+    "quote": "Cease issuance of new vouchers (with the exception of HUD-VASH vouchers and Foster Youth to Independence (FYI) vouchers)",
+    "publisher": "HUD",
+    "year": "2026",
+    "original": true,
+    "supports": "HUD listed this among measures agencies should consider in order to avoid cutting off families. The letter also says HUD anticipates another offset of excess reserves."
+   }
+  ]
+ },
+ {
+  "id": 26,
+  "idea": "Homes with no working plumbing",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www2.census.gov/programs-surveys/acs/summary_file/2025/table-based-SF/data/1YRData/acsdt1y2025-b25049.dat",
+    "quote": "0100000US|134063422|130863|87511734|290818|87202169|289910|309565|12101|46551688|193219|46298384|190783|253304|13608",
+    "publisher": "U.S. Census Bureau, American Community Survey table B25049",
+    "year": "2026 (describes 2025)",
+    "original": true,
+    "supports": "U.S. row. 309565 is owned homes and 253304 is rented homes lacking complete plumbing, each followed by its margin of error."
+   },
+   {
+    "n": 2,
+    "url": "https://www2.census.gov/programs-surveys/acs/tech_docs/subject_definitions/2025_ACSSubjectDefinitions.pdf",
+    "quote": "Complete plumbing facilities include: (a) hot and cold running water and (b) a\n  bathtub or shower.",
+    "publisher": "U.S. Census Bureau",
+    "year": "2026 (2025 survey)",
+    "original": true,
+    "supports": "What the survey counts as complete plumbing. The document also says that in 2016 the survey stopped asking about flush toilets."
+   },
+   {
+    "n": 3,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8219686/",
+    "quote": "509 counties, representing over 13 million Americans, have an elevated level of the issue where >1% of household do not have complete indoor plumbing",
+    "publisher": "Nature Communications, on PubMed Central",
+    "year": "2021 (describes 2014 to 2018)",
+    "original": true,
+    "supports": "Earlier county mapping. The same paper lists the regional clusters."
+   },
+   {
+    "n": 4,
+    "url": "https://www.everycrsreport.com/files/2026-11-12_R47044_10d313847b2e3480451636440401c983e9512972.pdf",
+    "quote": "In FY2025, $10.7 million was obligated for 1,174 Section 504 loans,\nand $25.8 million was obligated for 2,968 Section 504 grants.",
+    "publisher": "Congressional Research Service, copy hosted by EveryCRSReport",
+    "year": "2026 (describes fiscal 2025)",
+    "original": true,
+    "supports": "Size of the USDA repair program. The same report says grant applicants must be age 62 or older."
+   },
+   {
+    "n": 5,
+    "url": "https://public-inspection.federalregister.gov/2024-12559.pdf",
+    "quote": "rescinded $28,000,000 of the unobligated balances that carried\nover from prior year appropriations.",
+    "publisher": "USDA Rural Housing Service, Federal Register",
+    "year": "2024",
+    "original": true,
+    "supports": "Congress took back unspent repair money. The notice also says the grant level fell from $32 million to $25 million and that an age waiver was ended for lack of funds."
+   },
+   {
+    "n": 6,
+    "url": "https://www.everycrsreport.com/files/2026-11-12_R47044_10d313847b2e3480451636440401c983e9512972.pdf",
+    "quote": "Section 504 Housing Repair Grants**                        32.0         32.0       25.0       25.0           6.0",
+    "publisher": "Congressional Research Service, copy hosted by EveryCRSReport",
+    "year": "2026 (fiscal 2022 to 2026)",
+    "original": true,
+    "supports": "Yearly grant funding in millions, ending with 6.0 for fiscal 2026"
+   }
+  ]
+ },
+ {
+  "id": 27,
+  "idea": "Fixing drafty homes",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.energy.gov/sites/default/files/2024-10/DOE-OIG-25-01.pdf",
+    "quote": "Eleven of the 37 states and territories that have weatherized units with IIJA funds as of\nDecember 31, 2023, exceeded the current Average Cost Per Unit (ACPU) limit of $8,497 by\nmore than 50 percent",
+    "publisher": "Energy Department Office of Inspector General",
+    "year": "2024 (describes end of 2023)",
+    "original": true,
+    "supports": "State cost differences. Table 1 lists Alaska at $93,588 for 6 homes and New York at $32,551 for 398. The report also says costs can be front-loaded."
+   },
+   {
+    "n": 2,
+    "url": "https://www.energy.gov/sites/default/files/2024-11/wap-briefing-book_102024.pdf",
+    "quote": "2022                         $15.0              29,733                             4,868,443",
+    "publisher": "Energy Department",
+    "year": "2024 (describes 2022)",
+    "original": true,
+    "supports": "Homes fixed with Energy Department money in 2022. The 2023 row is marked as still being reported."
+   },
+   {
+    "n": 3,
+    "url": "https://www.nclc.org/wp-content/uploads/2026/09/2026.04.17_Testimony_OWT-FY2027-DOE-Weatherization.pdf",
+    "quote": "WAP services 35,000 homes on average annually making the homes more efficient",
+    "publisher": "National Consumer Law Center",
+    "year": "2026",
+    "original": true,
+    "supports": "Advocates' figure for yearly output and their case for the program"
+   },
+   {
+    "n": 4,
+    "url": "https://www.energy.gov/sites/default/files/2026-05/DOE-OIG-26-33.pdf",
+    "quote": "In April 2025, the Department extended the grant period of performance to June 2029.",
+    "publisher": "Energy Department Office of Inspector General",
+    "year": "2026",
+    "original": true,
+    "supports": "Deadline extension. The report also states the $3.5 billion amount and the Wisconsin findings."
+   },
+   {
+    "n": 5,
+    "url": "https://www.povertyactionlab.org/print/pdf/node/1616",
+    "quote": "Recipients realized energy savings equaled only about half the cost of the improvements\nprovided, far less than projected.",
+    "publisher": "J-PAL, summarizing Fowlie, Greenstone and Wolfram",
+    "year": "Page year not checked (study period 2011 to 2014)",
+    "original": false,
+    "supports": "Result of the Michigan randomized trial"
+   },
+   {
+    "n": 6,
+    "url": "https://conference.nber.org/conf_papers/f146903/f146903.pdf",
+    "quote": "Heterogeneity in workmanship can also account for a large fraction\n       (43%) of the wedge, while the rebound effect can explain only 6%.",
+    "publisher": "Christensen, Francisco, Myers and Souza, NBER conference paper",
+    "year": "Year not checked",
+    "original": true,
+    "supports": "Workmanship differences explain part of the savings shortfall in Illinois"
+   },
+   {
+    "n": 7,
+    "url": "https://www.energy.gov/sites/default/files/2026-10/wap-wpn-26-4.pdf",
+    "quote": "DOE will measure ACPU compliance as an average over the full grant life cycle\n             instead of year by year.",
+    "publisher": "Energy Department",
+    "year": "2026",
+    "original": true,
+    "supports": "October 2026 change to the cost rule. The same notice covers handing out recovered money."
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "idea": "Evictions over small debts",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://housing.lacity.gov/renter-protections-2",
+    "quote": "Effective March 27, 2023, landlords may not evict a tenant who falls behind in rent unless the tenant owes an amount higher than the Fair Market Rent (FMR).",
+    "publisher": "Los Angeles Housing Department",
+    "year": "2026 (rule from 2023)",
+    "original": true,
+    "supports": "The rule"
+   },
+   {
+    "n": 3,
+    "url": "https://housingapp.lacity.org/cpradocs/Eviction%20Notice%20Workbook.xlsx.csv",
+    "quote": "Notice Date,Date Received,Eviction Category,Cause,Address,City,Zip,Bedroom,Notice Type,Apn,Council District,Rent Owed",
+    "publisher": "Los Angeles Housing Department",
+    "year": "2026 (2023 to December 2026)",
+    "original": true,
+    "supports": "Column names of the notice-level file behind our counts. The file is updated, so counts may shift."
+   },
+   {
+    "n": 4,
+    "url": "https://housing.lacity.gov/wp-content/uploads/2023/06/LA-RENTER-Protections-Notification.pdf",
+    "quote": "$2,151        $2,402         $2,964         $3,760           $4,208",
+    "publisher": "Los Angeles Housing Department",
+    "year": "2026 (October 1, 2026 to September 30, 2027)",
+    "original": true,
+    "supports": "Current limits for studio through four bedrooms. The page says Effective October 1, 2026 to September 30, 2027."
+   },
+   {
+    "n": 5,
+    "url": "https://spectrumlocalnews.com/ca/california/housing/2023/09/25/la-city-controller--nearly-50-000-evictions-filed-since-february",
+    "quote": "6,062 of eviction notices were filed where the amount of rent owned was below the Fair Market Rent limit, the controller's office noted.",
+    "publisher": "Spectrum News, reporting the city controller",
+    "year": "2023",
+    "original": false,
+    "supports": "Earlier city count of notices below the limit"
+   },
+   {
+    "n": 6,
+    "url": "https://www4.courts.ca.gov/opinions/nonpub/B336071.PDF",
+    "quote": "We conclude, as did\nthe superior court, the Eviction Threshold Ordinance established\na substantive defense to eviction rather than a procedural\nlimitation for landlords",
+    "publisher": "California Court of Appeal (unpublished opinion)",
+    "year": "2026",
+    "original": true,
+    "supports": "The limit was upheld and described as a defense. The opinion also sets out the landlord association's argument."
+   },
+   {
+    "n": 7,
+    "url": "https://bfi.uchicago.edu/working-papers/nonpayment-and-eviction-in-the-rental-housing-market/",
+    "quote": "Our data show that nonpayment is common, is frequently tolerated by landlords, and is often followed by recovery",
+    "publisher": "Becker Friedman Institute, University of Chicago",
+    "year": "2024",
+    "original": true,
+    "supports": "Study finding that landlords often wait before evicting"
+   },
+   {
+    "n": 8,
+    "url": "https://cdiaonline.org/?p=967",
+    "quote": "Across the 22 states, about a third of money judgments were for less than the local median rent.",
+    "publisher": "CDIA page carrying a news summary of Eviction Lab data",
+    "year": "Page year not checked (describes 2014 to 2016)",
+    "original": false,
+    "supports": "Older multi-state evidence on small debts. Second-hand, because the Eviction Lab site refused us."
+   },
+   {
+    "n": 9,
+    "url": "https://laist.com/news/housing-homelessness/los-angeles-city-eviction-map-controller-mejia-data-housing-homelessness-landlord-renter",
+    "quote": "But about 13% of non-payment eviction notices in the data are for amounts less than $1,534, the fair market rent for an L.A. studio apartment",
+    "publisher": "LAist",
+    "year": "2023",
+    "original": false,
+    "supports": "The 2023 studio limit that we used as a low cutoff for the year-by-year trend"
+   }
+  ]
+ },
+ {
+  "id": 29,
+  "idea": "Homes that flood over and over",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://files.gao.gov/reports/GAO-26-109045/index.html",
+    "quote": "the number grew by about 73 percent from about 131,000 in 2009 to 176,000 in 2018, and to 227,000 in 2026",
+    "publisher": "U.S. Government Accountability Office",
+    "year": "2026",
+    "original": true,
+    "supports": "Growth in repeatedly flooded properties that have not been protected or bought out"
+   },
+   {
+    "n": 2,
+    "url": "https://files.gao.gov/reports/GAO-26-109045/index.html",
+    "quote": "The 112,640 repetitive loss properties insured by NFIP as of January 2026",
+    "publisher": "U.S. Government Accountability Office",
+    "year": "2026",
+    "original": true,
+    "supports": "How many are still insured"
+   },
+   {
+    "n": 3,
+    "url": "https://www.nrdc.org/node/20602",
+    "quote": "in many, if not most of these cases, it would be cheaper to buy these properties than pay to rebuild them over and over again",
+    "publisher": "NRDC",
+    "year": "Not checked on page; describes FEMA records 1978 to 2015",
+    "original": true,
+    "supports": "The buyout versus rebuild question was already studied"
+   },
+   {
+    "n": 4,
+    "url": "https://e360.yale.edu/features/thousands-of-us-homes-keep-flooding-and-being-rebuilt-fema-insurance-louisiana",
+    "quote": "Nearly half of these repetitive loss properties have been paid more in flood insurance money than their houses are worth",
+    "publisher": "Yale Environment 360",
+    "year": "Not checked on page; describes NRDC's FEMA records",
+    "original": false,
+    "supports": "Share of worst cases paid more than home value"
+   },
+   {
+    "n": 5,
+    "url": "https://files.gao.gov/reports/GAO-26-109045/index.html",
+    "quote": "As of March 2026, FEMA has implemented four of these recommendations.",
+    "publisher": "U.S. Government Accountability Office",
+    "year": "2026",
+    "original": true,
+    "supports": "What has been done about past advice"
+   },
+   {
+    "n": 6,
+    "url": "https://files.gao.gov/reports/GAO-26-109045/index.html",
+    "quote": "is complex and typically takes at least 2 to 3 years, and often longer",
+    "publisher": "U.S. Government Accountability Office",
+    "year": "2026",
+    "original": true,
+    "supports": "How long buyouts take"
+   },
+   {
+    "n": 7,
+    "url": "https://files.gao.gov/reports/GAO-26-109045/index.html",
+    "quote": "As of February 2026, FEMA had approved 82 acquisitions of properties affected by Hurricane Helene",
+    "publisher": "U.S. Government Accountability Office",
+    "year": "2026",
+    "original": true,
+    "supports": "Approved buyouts after Helene"
+   },
+   {
+    "n": 8,
+    "url": "https://files.gao.gov/reports/GAO-26-109045/index.html",
+    "quote": "More than 575 additional acquisition applications had been submitted but not yet approved.",
+    "publisher": "U.S. Government Accountability Office",
+    "year": "2026",
+    "original": true,
+    "supports": "Buyout applications still waiting"
+   },
+   {
+    "n": 9,
+    "url": "https://www.fema.gov/api/open/v1/OpenFemaDataSets?$filter=name%20eq%20'NfipMultipleLossProperties'",
+    "quote": "This dataset provides information on structures that have had multiple National Flood Insurance (NFIP) claims across the history of the program.",
+    "publisher": "FEMA (OpenFEMA)",
+    "year": "2026",
+    "original": true,
+    "supports": "What the FEMA file contains"
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "idea": "Disaster help denied for paperwork",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://files.gao.gov/reports/GAO-26-108057/index.html",
+    "quote": "were approved for and received IA (46 percent) than applicants who reported no disability (50 percent)",
+    "publisher": "U.S. Government Accountability Office",
+    "year": "2026; describes 2022 to 2025",
+    "original": true,
+    "supports": "Newest official approval rates we found"
+   },
+   {
+    "n": 2,
+    "url": "https://www.fema.gov/api/open/v1/OpenFemaDataSetFields?$filter=openFemaDataSet%20eq%20'IndividualsAndHouseholdsProgramValidRegistrations'%20and%20name%20eq%20'ineligibleReason'",
+    "quote": "3 - Applicant did not respond to FEMA outreach or voluntarily withdrew application; 4 - Applicant needs to submit documentation; 5 - Duplicate application",
+    "publisher": "FEMA (OpenFEMA)",
+    "year": "2026",
+    "original": true,
+    "supports": "What the reason codes mean"
+   },
+   {
+    "n": 3,
+    "url": "https://www.fema.gov/api/open/v1/OpenFemaDataSets?$filter=name%20eq%20'IndividualsAndHouseholdsProgramValidRegistrations'",
+    "quote": "This dataset contains FEMA applicant-level data for the Individuals and Households Program (IHP).",
+    "publisher": "FEMA (OpenFEMA)",
+    "year": "2026; covers 2002 on",
+    "original": true,
+    "supports": "The file we used for our counts"
+   },
+   {
+    "n": 4,
+    "url": "https://nlihc.org/sites/default/files/Deemed_Ineligible_Garcia_2021.pdf",
+    "quote": "more than 77,000 households were denied assistance because they could not prove they own their home",
+    "publisher": "Garcia, journal article hosted by the National Low Income Housing Coalition",
+    "year": "2021; describes 2017",
+    "original": true,
+    "supports": "Earlier study of paperwork denials"
+   },
+   {
+    "n": 5,
+    "url": "https://nlihc.org/resource/study-shows-disaster-housing-assistance-applicants-faced-high-rejection-rates-and",
+    "quote": "many applicants were rejected for not having homeownership documentation",
+    "publisher": "National Low Income Housing Coalition",
+    "year": "2022",
+    "original": false,
+    "supports": "Summary of a Texas study on paperwork burden"
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "idea": "Nursing homes with the same violation",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.oversight.gov/sites/default/files/oig-reports/91802010.pdf",
+    "quote": "About 5,200 nursing homes nation-wide (31 percent) had at least 1 repeat deficiency for our review period, ranging from 1 percent in Rhode Island to 89 percent in the District of Columbia.",
+    "publisher": "HHS Office of Inspector General",
+    "year": "2019; describes 2013 to 2017",
+    "original": true,
+    "supports": "Official count of homes with repeat problems, and the state range"
+   },
+   {
+    "n": 2,
+    "url": "https://www.oversight.gov/sites/default/files/oig-reports/91802010.pdf",
+    "quote": "a deficiency type that was cited during five or more separate surveys at a nursing home as a",
+    "publisher": "HHS Office of Inspector General",
+    "year": "2019",
+    "original": true,
+    "supports": "How the report defined a repeat problem"
+   },
+   {
+    "n": 4,
+    "url": "https://oig.hhs.gov/reports/all/2025/cmss-special-focus-facility-program-for-nursing-homes-has-not-yielded-lasting-improvements",
+    "quote": "nearly two-thirds of the nursing homes that were in the SFF program improved enough to graduate but soon afterward showed the type of quality problems that put them in the SFF program in the first place",
+    "publisher": "HHS Office of Inspector General",
+    "year": "2025; describes 2013 to 2022",
+    "original": true,
+    "supports": "Homes slipping back after extra oversight"
+   },
+   {
+    "n": 5,
+    "url": "https://oig.hhs.gov/reports/all/2025/cmss-special-focus-facility-program-for-nursing-homes-has-not-yielded-lasting-improvements",
+    "quote": "CMS concurred with our second recommendation and did not concur with the first and third recommendations.",
+    "publisher": "HHS Office of Inspector General",
+    "year": "2025",
+    "original": true,
+    "supports": "CMS's answer"
+   },
+   {
+    "n": 6,
+    "url": "https://oig.hhs.gov/reports/all/2025/cmss-special-focus-facility-program-for-nursing-homes-has-not-yielded-lasting-improvements",
+    "quote": "26-E-01-004.01 to CMS - Closed Unimplemented Closed on 06/03/2026",
+    "publisher": "HHS Office of Inspector General",
+    "year": "2026",
+    "original": true,
+    "supports": "The recommendation for more penalties other than fines was closed without being done"
+   },
+   {
+    "n": 8,
+    "url": "https://rockinst.org/wp-content/uploads/2026/03/cmp-nursing-homes.pdf",
+    "quote": "whether a facility faced a penalty often depended more on the state it was in than on the quality of care itself",
+    "publisher": "Rockefeller Institute of Government",
+    "year": "2026; describes an earlier study",
+    "original": false,
+    "supports": "Penalties vary by state"
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "idea": "Help paying for Medicare, never claimed",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://a-us.storyblok.com/f/1022212/x/e76ef9b184/rising-msp-participation-signals-progress-but-significant-enrollment-gaps-remain.pdf",
+    "quote": "participation remains below 65 percent across programs, meaning more than one in three eligible individuals are still not enrolled",
+    "publisher": "Urban Institute",
+    "year": "2026; describes 2021 to 2023",
+    "original": true,
+    "supports": "Newest national estimate of the gap"
+   },
+   {
+    "n": 2,
+    "url": "https://data.cms.gov/data.json",
+    "quote": "CMS Program Statistics - Medicare-Medicaid Dual Enrollment : 2024-01-01",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "year": "2026; describes 2024",
+    "original": true,
+    "supports": "Catalog entry for the enrollment file we opened"
+   },
+   {
+    "n": 3,
+    "url": "https://www.aarp.org/medicare/medicare-savings-program/",
+    "quote": "Some 6 million people are likely eligible but are not enrolled.",
+    "publisher": "AARP",
+    "year": "2026",
+    "original": false,
+    "supports": "Rough number of people missing out"
+   },
+   {
+    "n": 4,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12495494/",
+    "quote": "56.7% of those eligible for the MSPs from 2018 to 2020 were enrolled",
+    "publisher": "JAMA Network Open",
+    "year": "2025; describes 2018 to 2020",
+    "original": true,
+    "supports": "Published national enrollment rate"
+   },
+   {
+    "n": 5,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12495494/",
+    "quote": "Take-up rates varied widely across states, ranging from 41.5% (95% CI, 25.7%-57.3%) in Ohio to 72.9% (95% CI, 67.6%-78.2%) in California.",
+    "publisher": "JAMA Network Open",
+    "year": "2025; describes 2018 to 2020",
+    "original": true,
+    "supports": "State differences are already published, with wide uncertainty"
+   },
+   {
+    "n": 6,
+    "url": "https://www.ncoa.org/benefits-participation-map?program=msp",
+    "quote": "This tool shows program participation rates for adults age 65+ nationally and by state and county.",
+    "publisher": "National Council on Aging",
+    "year": "Describes 2023",
+    "original": true,
+    "supports": "A public map already answers which states and counties enroll the fewest"
+   },
+   {
+    "n": 9,
+    "url": "https://www.aarp.org/medicare/medicare-savings-program/",
+    "quote": "expected to reduce the number of people in Medicare Savings Programs by 1.3 million, according to KFF",
+    "publisher": "AARP",
+    "year": "2026",
+    "original": false,
+    "supports": "Expected effect of the law changes"
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "idea": "Meals for seniors",
+  "from": "card",
+  "sources": [
+   {
+    "n": 2,
+    "url": "https://www.kff.org/medicare/what-to-know-about-the-older-americans-act-and-the-services-it-provides-to-older-adults/",
+    "quote": "including 1.3 million who received home-delivered meals and 1.3 million who received congregate meals, with 181 million home-delivered meals",
+    "publisher": "KFF",
+    "year": "2025; describes 2023",
+    "original": false,
+    "supports": "People served, and a check on our 2023 total of 180.7 million meals"
+   },
+   {
+    "n": 3,
+    "url": "https://acl.gov/sites/default/files/nutrition/informative-insights-for-better-wait-list-management.pdf",
+    "quote": "compared to 72% in 2023 and 77% in 2024",
+    "publisher": "Administration for Community Living, state workgroup",
+    "year": "Describes 2023 and 2024 surveys",
+    "original": true,
+    "supports": "Share of responding states reporting waiting lists for nutrition services"
+   },
+   {
+    "n": 4,
+    "url": "https://sph.brown.edu/news/2025-10-16/older-americans-act",
+    "quote": "A new study confirms that home-delivered meals reduce hunger, food insecurity and social isolation",
+    "publisher": "Brown University School of Public Health",
+    "year": "2025",
+    "original": false,
+    "supports": "Published research on what the meals do"
+   }
+  ]
+ },
+ {
+  "id": 35,
+  "idea": "Waiting on a disability hearing",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.oversight.gov/sites/default/files/documents/reports/2026-01/042513.pdf",
+    "quote": "the average processing time for hearings from 342 days in FY 2024 to 284 days in FY 2025, it still has not achieved its revised goal",
+    "publisher": "Social Security Administration Office of the Inspector General",
+    "year": "Published January 2026, describes fiscal 2025",
+    "original": true,
+    "supports": "Average hearing wait and missed goal"
+   },
+   {
+    "n": 2,
+    "url": "https://www.oversight.gov/sites/default/files/documents/reports/2026-01/042513.pdf",
+    "quote": "2025 377,915 359,081 279,857 284",
+    "publisher": "Social Security Administration Office of the Inspector General",
+    "year": "Published January 2026, describes fiscal 2025",
+    "original": true,
+    "supports": "Table row: requests received, decisions, pending, average days"
+   },
+   {
+    "n": 3,
+    "url": "https://www.aarp.org/social-security/inside-disability-hearings.html",
+    "quote": "As of September, the wait time was 287 days, compared to 450 days in 2023.",
+    "publisher": "AARP",
+    "year": "2026",
+    "original": false,
+    "supports": "Newest wait figure we could open, secondhand"
+   },
+   {
+    "n": 4,
+    "url": "https://www.aarp.org/social-security/inside-disability-hearings.html",
+    "quote": "to nearly 358,000, reversing a decade of progress in reducing the backlog",
+    "publisher": "AARP",
+    "year": "2026",
+    "original": false,
+    "supports": "People waiting in September 2026, secondhand"
+   },
+   {
+    "n": 5,
+    "url": "https://www.cbpp.org/sites/default/files/3-23-26socsec.pdf",
+    "quote": "Between January 2025 and January 2026, SSA lost 13 percent of its administrative law judges (ALJs).",
+    "publisher": "Center on Budget and Policy Priorities",
+    "year": "March 2026",
+    "original": true,
+    "supports": "Judge losses and the staffing explanation"
+   },
+   {
+    "n": 6,
+    "url": "https://www.aarp.org/social-security/inside-disability-hearings.html",
+    "quote": "An SSA spokesperson said the agency has “implemented new technology and improved processes”",
+    "publisher": "AARP",
+    "year": "2026",
+    "original": false,
+    "supports": "The agency's side"
+   },
+   {
+    "n": 7,
+    "url": "https://catalog.data.gov/dataset/hearing-office-average-processing-time-ranking-report-june-2026",
+    "quote": "A ranking of the Office of Hearings Operations (OHO) hearing offices by the average number of days until final disposition of the hearing request.",
+    "publisher": "Data.gov, for the Social Security Administration",
+    "year": "July 2026, describes June 2026",
+    "original": true,
+    "supports": "Office level data is listed as existing"
+   },
+   {
+    "n": 8,
+    "url": "https://www.cbpp.org/sites/default/files/3-23-26socsec.pdf",
+    "quote": "SSA abruptly stopped publishing more detailed monthly hearings data for the first time in years in September 2025",
+    "publisher": "Center on Budget and Policy Priorities",
+    "year": "March 2026",
+    "original": true,
+    "supports": "Possible gap in the data"
+   }
+  ]
+ },
+ {
+  "id": 36,
+  "idea": "Savings bonds nobody cashed",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://api.fiscaldata.treasury.gov/services/api/fiscal_service/v1/accounting/od/savings_bonds_report?filter=record_date:eq:2026-11-30&page%5Bsize%5D=100",
+    "quote": "\"matured_unredeemed_cnt\":\"103607088\"",
+    "publisher": "US Treasury, Bureau of the Fiscal Service",
+    "year": "November 2026",
+    "original": true,
+    "supports": "Count of matured bonds not cashed, total row"
+   },
+   {
+    "n": 2,
+    "url": "https://fiscaldata.treasury.gov/static-data/published-reports/mspd-entire/MonthlyStatementPublicDebt_Entire_202611.pdf",
+    "quote": "matured debt of $34,623 million",
+    "publisher": "US Treasury, Bureau of the Fiscal Service",
+    "year": "November 2026",
+    "original": true,
+    "supports": "Dollar value of matured nonmarketable debt. The same report lists $34,578 million as savings securities"
+   },
+   {
+    "n": 3,
+    "url": "https://www.treasurydirect.gov/files/savings-bonds/secure-2.0-act-2024-report-to-congress.pdf",
+    "quote": "Treasury has been able to digitize savings bond records dating back to October 1957, which includes 97% of all MUD.",
+    "publisher": "US Treasury",
+    "year": "Published March 2025, describes 2024",
+    "original": true,
+    "supports": "Records work already done"
+   },
+   {
+    "n": 4,
+    "url": "https://www.treasurydirect.gov/files/savings-bonds/secure-2.0-act-2024-report-to-congress.pdf",
+    "quote": "which led to Treasury mailing over 845,000 letters to veterans. As a result of these mailings, over 764,000 bonds have been redeemed for a total of more than $304 million.",
+    "publisher": "US Treasury",
+    "year": "Published March 2025, describes 2022 and 2024",
+    "original": true,
+    "supports": "Letters were tried and what followed"
+   },
+   {
+    "n": 5,
+    "url": "https://public-inspection.federalregister.gov/2026-09288.pdf",
+    "quote": "The SECURE 2.0 Act requires Treasury to share certain savings bond information with states for the purpose of locating bond owners.",
+    "publisher": "US Treasury, in the Federal Register",
+    "year": "2026",
+    "original": true,
+    "supports": "The law on sharing records with states"
+   },
+   {
+    "n": 6,
+    "url": "https://auditor.ar.gov/?p=2850",
+    "quote": "They are asking that Trump direct the U.S. Treasury to remove bureaucratic regulations that hinder federal-state cooperation.",
+    "publisher": "Arkansas Auditor of State",
+    "year": "July 2026",
+    "original": true,
+    "supports": "State officials' side"
+   },
+   {
+    "n": 7,
+    "url": "https://www.treasurydirect.gov/files/savings-bonds/secure-2.0-act-2024-report-to-congress.pdf",
+    "quote": "the state must enter into an information-sharing agreement prior to receiving the data",
+    "publisher": "US Treasury",
+    "year": "Published March 2025",
+    "original": true,
+    "supports": "Condition for states to get records"
+   },
+   {
+    "n": 8,
+    "url": "https://www.treasurydirect.gov/savings-bonds/treasury-hunt/",
+    "quote": "As of September 30, 2025, the Treasury Hunt® tool is no longer available.",
+    "publisher": "US Treasury, TreasuryDirect",
+    "year": "Opened December 2026",
+    "original": true,
+    "supports": "The public search tool is closed"
+   },
+   {
+    "n": 9,
+    "url": "https://auditor.ar.gov/?p=2850",
+    "quote": "An estimated $39 billion is owed to Americans in matured, unredeemed savings bonds; $234 million of that is owed to Arkansans.",
+    "publisher": "Arkansas Auditor of State",
+    "year": "July 2026",
+    "original": true,
+    "supports": "A state level figure exists. The $39 billion is higher than Treasury's November 2026 statement and we do not know why"
+   },
+   {
+    "n": 10,
+    "url": "https://www.treasurydirect.gov/files/savings-bonds/secure-2.0-act-2024-report-to-congress.pdf",
+    "quote": "Many bond owners choose to hold on to their matured bonds, and these bonds remain outstanding obligations",
+    "publisher": "US Treasury",
+    "year": "Published March 2025",
+    "original": true,
+    "supports": "Best reason we could be wrong"
+   },
+   {
+    "n": 11,
+    "url": "https://www.treasurydirect.gov/files/savings-bonds/secure-2.0-act-2024-report-to-congress.pdf",
+    "quote": "As of September 2024, Treasury has identified at least $50 million in known savings bond fraud.",
+    "publisher": "US Treasury",
+    "year": "Published March 2025, describes September 2024",
+    "original": true,
+    "supports": "Treasury's side"
+   }
+  ]
+ },
+ {
+  "id": 37,
+  "idea": "Waiting for a VA appointment",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.vaoig.gov/sites/default/files/reports/2026-06/advance_notification_-_report_25-01015-138.pdf",
+    "quote": "51 percent of VA consults and 49 percent of community care consults did not meet the standards for the time it took for veterans to receive care.",
+    "publisher": "VA Office of Inspector General",
+    "year": "Published June 2026, describes October to December 2024",
+    "original": true,
+    "supports": "Share of referrals missing the standard"
+   },
+   {
+    "n": 2,
+    "url": "https://www.vaoig.gov/sites/default/files/reports/2026-06/advance_notification_-_report_25-01015-138.pdf",
+    "quote": "conducted an additional analysis of consults from November 2025 through January 2026, which showed the timeliness challenges persisted",
+    "publisher": "VA Office of Inspector General",
+    "year": "Published June 2026, describes November 2025 to January 2026",
+    "original": true,
+    "supports": "Problem continued"
+   },
+   {
+    "n": 3,
+    "url": "https://www.accesstocare.va.gov/FacilityPerformanceData/FacilityDataResults?f=537",
+    "quote": "NEUROLOGY 15 days 79 days",
+    "publisher": "Department of Veterans Affairs",
+    "year": "Opened December 2026, past month of visits",
+    "original": true,
+    "supports": "Established and new patient waits at one hospital"
+   },
+   {
+    "n": 4,
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36006640&rettype=abstract&retmode=text",
+    "quote": "The final sample included 22 632 918 million appointments for 4 846 892 unique veterans",
+    "publisher": "JAMA Network Open, abstract from PubMed",
+    "year": "Published 2022, describes 2018 to June 2021",
+    "original": true,
+    "supports": "Size of the study"
+   },
+   {
+    "n": 5,
+    "url": "https://files.gao.gov/reports/GAO-26-109213/index.html",
+    "quote": "The agency has fully implemented 3 of 9 recommendations.",
+    "publisher": "US Government Accountability Office",
+    "year": "2026",
+    "original": true,
+    "supports": "Status of GAO's advice on scheduling"
+   },
+   {
+    "n": 6,
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=36006640&rettype=abstract&retmode=text",
+    "quote": "There was substantial geographic variation in appointment wait times.",
+    "publisher": "JAMA Network Open, abstract from PubMed",
+    "year": "Published 2022, describes 2018 to June 2021",
+    "original": true,
+    "supports": "Regional differences already studied"
+   },
+   {
+    "n": 7,
+    "url": "https://www.govexec.com/management/2026/04/va-appointment-wait-time-reductions-new-data/412883/",
+    "quote": "20 days for primary and mental health care, and 28 days for specialty treatment",
+    "publisher": "Government Executive",
+    "year": "April 2026",
+    "original": false,
+    "supports": "The wait rule, secondhand"
+   },
+   {
+    "n": 8,
+    "url": "https://www.govexec.com/management/2026/04/va-appointment-wait-time-reductions-new-data/412883/",
+    "quote": "for this group, average wait times are lower now than they were in FY2024 for primary care, specialty care and mental health care",
+    "publisher": "Government Executive, quoting a VA spokesperson",
+    "year": "April 2026",
+    "original": false,
+    "supports": "VA's side"
+   },
+   {
+    "n": 9,
+    "url": "https://www.govexec.com/management/2026/04/va-appointment-wait-time-reductions-new-data/412883/",
+    "quote": "In total, about 42% of specialties on a per facility basis saw patients waiting longer for an appointment, while 37% saw improvements.",
+    "publisher": "Government Executive",
+    "year": "April 2026, describes fiscal 2025 against 2024",
+    "original": false,
+    "supports": "New patient waits are mixed"
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "idea": "Coverage lost over forms",
+  "from": "card",
+  "sources": [
+   {
+    "n": 4,
+    "url": "https://download.medicaid.gov/data/renewal-dataset-december-2026-release.csv",
+    "quote": "IN,Indiana,202609,O,77455,,84642,,18623,,11748,,6875,,29935,,696,,29239,,36084,",
+    "publisher": "Centers for Medicare and Medicaid Services",
+    "year": "December 2026, describes September 2026",
+    "original": true,
+    "supports": "Indiana row: 84,642 due, 11,748 automatic, 29,239 paperwork cutoffs, 36,084 pending"
+   },
+   {
+    "n": 5,
+    "url": "https://download.medicaid.gov/data/renewal-dataset-december-2026-release.csv",
+    "quote": "IN,Indiana,202509,O,112784,,116660,,39833,,21577,,18256,,57832,,2419,,55413,,18995,",
+    "publisher": "Centers for Medicare and Medicaid Services",
+    "year": "December 2026 release, describes September 2025",
+    "original": true,
+    "supports": "First month of the second jump: 55,413 of 116,660, the 48 percent in the first monthly count"
+   },
+   {
+    "n": 7,
+    "url": "https://ccf.georgetown.edu/2026/08/24/h-r-1-readiness-tracker-update-strain-is-building-before-the-work-reporting-requirements-clock-starts/",
+    "quote": "In the first full quarter after the temporary unwinding waivers expired, ex parte renewal rates declined dramatically in two states that didn't continue most of these e-14 flexibilities",
+    "publisher": "Georgetown University Center for Children and Families",
+    "year": "August 2026, describes 2025",
+    "original": true,
+    "supports": "One possible explanation, shown for other states"
+   },
+   {
+    "n": 8,
+    "url": "https://www.governing.com/management-and-administration/indianas-medicaid-decline-previews-whats-ahead-for-other-states",
+    "quote": "FSSA did not provide details about the decline in automatic renewals or the number of cases ending procedurally",
+    "publisher": "Governing, from Indiana Capital Chronicle",
+    "year": "August 2026",
+    "original": false,
+    "supports": "The cause is not explained in public"
+   },
+   {
+    "n": 9,
+    "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/xml/CFR-2025-title42-vol4-sec435-916.xml",
+    "quote": "The agency must make a redetermination of eligibility for all Medicaid beneficiaries without requiring information from the individual if able to do so based on reliable information",
+    "publisher": "Code of Federal Regulations, 42 CFR 435.916",
+    "year": "2025 edition",
+    "original": true,
+    "supports": "The automatic renewal rule"
+   },
+   {
+    "n": 10,
+    "url": "https://download.medicaid.gov/data/renewal-dataset-december-2026-release.csv",
+    "quote": "IN,Indiana,202502,O,135635,,122328,,92227,,79059,,13168,,7493,,3520,,3973,,22608,",
+    "publisher": "Centers for Medicare and Medicaid Services",
+    "year": "December 2026 release, describes February 2025",
+    "original": true,
+    "supports": "Before the first jump: 122,328 due, 79,059 automatic, 3,973 paperwork cutoffs"
+   },
+   {
+    "n": 11,
+    "url": "https://secure.in.gov/gov/files/25-60.pdf",
+    "quote": "allowing ineligible enrollees to remain on Medicaid crowds out funding for",
+    "publisher": "Governor of Indiana, Executive Order 25-60",
+    "year": "2025",
+    "original": true,
+    "supports": "The state's side"
+   },
+   {
+    "n": 12,
+    "url": "https://www.in.gov/fssa/files/Medicaid-Forecast-Press-Release.pdf",
+    "quote": "These savings are driven by enrollment declines in key Medicaid programs, including the Healthy Indiana Plan (HIP) and Hoosier Healthwise (HHW), following strategic changes to eligibility redetermination procedures",
+    "publisher": "Indiana Family and Social Services Administration",
+    "year": "December 2025",
+    "original": true,
+    "supports": "The state says it changed its renewal process"
+   },
+   {
+    "n": 13,
+    "url": "https://www.governing.com/management-and-administration/indianas-medicaid-decline-previews-whats-ahead-for-other-states",
+    "quote": "More than 31,600 — about 55% of those whose coverage was slated to close — had returned within a year.",
+    "publisher": "Governing, from Indiana Capital Chronicle",
+    "year": "August 2026, describes September 2025 cases",
+    "original": false,
+    "supports": "Many people came back"
+   }
+  ]
+ },
+ {
+  "id": 39,
+  "idea": "Charity care people never hear about",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.hfma.org/revenue-cycle/charity-care/new-study-challenges-how-not-for-profit-hospital-charity-care-is-evaluated/",
+    "quote": "on average charity care accounted for 2.24% of operating expenses, whereas bad debt accounted for 5.31%",
+    "publisher": "Healthcare Financial Management Association, on a Health Affairs study",
+    "year": "November 2026, search results say the data covers 2013 to 2022",
+    "original": false,
+    "supports": "Average charity care share, secondhand"
+   },
+   {
+    "n": 2,
+    "url": "https://data.cms.gov/sites/default/files/2026-10/46b1f5a0-a9dd-4431-beee-2ee7194b4135/CostReport_2024_Final.csv",
+    "quote": "\"Cost of Charity Care\",\"Total Bad Debt Expense\",\"Cost of Uncompensated Care\"",
+    "publisher": "Centers for Medicare and Medicaid Services",
+    "year": "October 2026 release, describes 2024",
+    "original": true,
+    "supports": "The file has the needed columns. Our percentages are charity care divided by total operating expense for nonprofit general and critical access hospitals"
+   },
+   {
+    "n": 3,
+    "url": "https://www.kff.org/health-costs/hospital-charity-care-how-it-works-and-why-it-matters/",
+    "quote": "It is unclear what share of low-income patients are eligible for hospital charity care, let alone what share of eligible patients end up benefiting from these programs",
+    "publisher": "KFF",
+    "year": "Describes 2020 data",
+    "original": true,
+    "supports": "Why the number of people is unknown"
+   },
+   {
+    "n": 4,
+    "url": "https://www.hfma.org/revenue-cycle/charity-care/new-study-challenges-how-not-for-profit-hospital-charity-care-is-evaluated/",
+    "quote": "the realized provision of charity care is strongly shaped by community demand, particularly low-income uninsurance",
+    "publisher": "Healthcare Financial Management Association, quoting the study authors",
+    "year": "November 2026",
+    "original": false,
+    "supports": "The question has been studied, and local need matters"
+   },
+   {
+    "n": 5,
+    "url": "https://ifp.nyu.edu/2026/journal-article-abstracts/1475-6773-70170/",
+    "quote": "We reviewed 2418 hospitals from 50 US states, including non-profit, for-profit, and government-owned hospitals.",
+    "publisher": "Information for Practice at NYU, copy of a journal abstract",
+    "year": "October 2026, describes September 2023 to April 2025",
+    "original": false,
+    "supports": "Hospital aid policies have been compared"
+   },
+   {
+    "n": 6,
+    "url": "https://www.governing.com/policy/oregons-medical-debt-reform-is-working-but-at-a-cost",
+    "quote": "spending on free and discounted care increased to 2.7% of all operating expenses, on average, from 1.4%",
+    "publisher": "Governing, from KFF Health News",
+    "year": "2026",
+    "original": false,
+    "supports": "Oregon's screening law was tried and what followed, among about two-thirds of hospitals with data"
+   },
+   {
+    "n": 7,
+    "url": "https://www.kff.org/health-costs/hospital-charity-care-how-it-works-and-why-it-matters/",
+    "quote": "of the bad debt that they reported in 2019 (reflecting expenses in 2017 or an earlier year), about $2.7 billion came from patients who were likely eligible for charity care but did not receive it",
+    "publisher": "KFF",
+    "year": "Describes 2019 reports of 2017 or earlier costs",
+    "original": true,
+    "supports": "Help not reaching people who likely qualified. KFF calls it a rough estimate"
+   },
+   {
+    "n": 8,
+    "url": "https://www.oversight.gov/sites/default/files/documents/reports/2025-05/2025100019fr.pdf",
+    "quote": "Vague and Outdated Guidance Creates Challenges for Tax-Exempt Hospital Oversight",
+    "publisher": "Treasury Inspector General for Tax Administration",
+    "year": "May 2025",
+    "original": true,
+    "supports": "The rule is unclear and oversight is already under review"
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "idea": "No dentist, no doctor",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://data.hrsa.gov/Default/GenerateHPSAQuarterlyReport",
+    "quote": "Primary Medical 8,830 102,257,076 46.75 %(4) 17,675(7) HPSA Totals",
+    "publisher": "Health Resources and Services Administration (HRSA)",
+    "year": "Published October to December 2026; describes September 30, 2026",
+    "original": true,
+    "supports": "Primary care listings and people covered"
+   },
+   {
+    "n": 2,
+    "url": "https://data.hrsa.gov/Default/GenerateHPSAQuarterlyReport",
+    "quote": "Dental HPSA Totals 8,027 78,301,897 32.94 % 13,145(8)",
+    "publisher": "Health Resources and Services Administration (HRSA)",
+    "year": "Published October to December 2026; describes September 30, 2026",
+    "original": true,
+    "supports": "Dental listings and people covered"
+   },
+   {
+    "n": 3,
+    "url": "https://news.yale.edu/2023/11/09/efforts-attract-physicians-underserved-areas-arent-working",
+    "quote": "continued to experience physician shortages in the 10 years after their initial designation",
+    "publisher": "Yale University",
+    "year": "2023; study covers 1970 to 2018",
+    "original": false,
+    "supports": "Share of listed counties still short after 10 years"
+   },
+   {
+    "n": 4,
+    "url": "https://news.yale.edu/2023/11/09/efforts-attract-physicians-underserved-areas-arent-working",
+    "quote": "yielding no significant changes in physician density or county-level mortality rates",
+    "publisher": "Yale University",
+    "year": "2023",
+    "original": false,
+    "supports": "Study found little effect of the program"
+   },
+   {
+    "n": 5,
+    "url": "https://kffhealthnews.org/medicare/primary-care-health-professional-shortage-areas/",
+    "quote": "Costilla County is among more than 180 federally designated areas that have remained stuck on the primary care shortage list for at least 40 years, according to a KFF Health News analysis.",
+    "publisher": "KFF Health News",
+    "year": "Publication year not checked",
+    "original": false,
+    "supports": "The long-listed question has already been counted for primary care"
+   },
+   {
+    "n": 6,
+    "url": "https://data.hrsa.gov/DataDownload/DD_Files/BCD_HPSA_FCT_DET_DH.csv",
+    "quote": "HPSA Status,HPSA Designation Date,HPSA Designation Last Update Date,Metropolitan Indicator,HPSA Geography Identification Number,HPSA Degree of Shortage,Withdrawn Date",
+    "publisher": "Health Resources and Services Administration (HRSA)",
+    "year": "File dated December 22, 2026",
+    "original": true,
+    "supports": "The dental file has listing and withdrawal dates. The primary care file, BCD_HPSA_FCT_DET_PC.csv, sits in the same folder."
+   },
+   {
+    "n": 8,
+    "url": "https://public-inspection.federalregister.gov/2026-13309.pdf",
+    "quote": "HPSA designation offers access to potential federal assistance. Public or private nonprofit entities are eligible to apply for assignment of National Health Service Corps personnel",
+    "publisher": "Federal Register, HRSA notice",
+    "year": "2026",
+    "original": true,
+    "supports": "What a listing makes possible"
+   },
+   {
+    "n": 9,
+    "url": "https://kffhealthnews.org/medicare/primary-care-health-professional-shortage-areas/",
+    "quote": "it's up to state offices to identify populations and locations that might qualify as shortage areas and submit them to HRSA",
+    "publisher": "KFF Health News",
+    "year": "Publication year not checked",
+    "original": false,
+    "supports": "Areas must be submitted by states"
+   },
+   {
+    "n": 10,
+    "url": "https://public-inspection.federalregister.gov/2026-13309.pdf",
+    "quote": "HPSAs that did not pass the National Shortage Designation Update conducted in September 2025 will be maintained in a proposed for withdrawal status",
+    "publisher": "Federal Register, HRSA notice",
+    "year": "2026",
+    "original": true,
+    "supports": "Counts are affected by review timing"
+   },
+   {
+    "n": 11,
+    "url": "https://kffhealthnews.org/medicare/primary-care-health-professional-shortage-areas/",
+    "quote": "more than 80% of clinicians who get such scholarships or loan repayments continue to practice in shortage areas",
+    "publisher": "KFF Health News, reporting HRSA's spokesperson",
+    "year": "Publication year not checked",
+    "original": false,
+    "supports": "The agency's side"
+   }
+  ]
+ },
+ {
+  "id": 41,
+  "idea": "Overdose deaths and settlement money",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://data.cdc.gov/resource/xkb8-kh2a.csv?state=US&year=2026&indicator=Number%20of%20Drug%20Overdose%20Deaths",
+    "quote": "\"US\",\"2026\",\"July\",\"12 month-ending\",\"Number of Drug Overdose Deaths\",\"64229\",\"100\",\"0.276195459\",\"United States\",\"Underreported due to incomplete data.\",\"*\",\"65693\"",
+    "publisher": "CDC National Center for Health Statistics",
+    "year": "2026; 12 months ending July 2026, provisional",
+    "original": true,
+    "supports": "Newest reported and predicted overdose deaths"
+   },
+   {
+    "n": 2,
+    "url": "https://kffhealthnews.org/public-health/opioid-settlements-database-local-spending-control-addiction-advocates-2025/",
+    "quote": "State and local governments spent about $3.7 billion in opioid settlement funds last year.",
+    "publisher": "KFF Health News",
+    "year": "November 2026; describes 2025",
+    "original": true,
+    "supports": "Size of settlement spending"
+   },
+   {
+    "n": 3,
+    "url": "https://kffhealthnews.org/rural-health/rural-america-opioid-settlement-funds-inequity/",
+    "quote": "Pamlico County is set to receive about $773,000 over nearly two decades. By contrast, Wake County, home to the capital city of Raleigh, is set to receive $36 million during the same period, even though its opioid overdose death rate for the past decade ranked 87th in the state.",
+    "publisher": "KFF Health News",
+    "year": "December 2022",
+    "original": false,
+    "supports": "Example of payments not lining up with death rates"
+   },
+   {
+    "n": 4,
+    "url": "https://psu.edu/news/health-and-human-development/story/ensuring-fair-distribution-1-billion-opioid-settlement",
+    "quote": "Their first formula relied heavily on overdose-death statistics. That formula was less favorable to some counties because it did not account for costs related to overdoses where the patient may not have died.",
+    "publisher": "Penn State University",
+    "year": "Publication year not checked",
+    "original": false,
+    "supports": "Why formulas do not use deaths alone"
+   },
+   {
+    "n": 5,
+    "url": "https://kffhealthnews.org/public-health/opioid-settlements-database-local-spending-control-addiction-advocates-2025/",
+    "quote": "In 12 States, 30% or More of Opioid Settlement Money Is Untrackable via Public Reports",
+    "publisher": "KFF Health News",
+    "year": "November 2026; describes 2025",
+    "original": true,
+    "supports": "Gaps in public spending reports"
+   },
+   {
+    "n": 6,
+    "url": "https://data.cdc.gov/resource/gb4e-yj24.csv?$select=count(*),count(provisional_drug_overdose),max(monthendingdate),count(distinct%20fips)&year=2026&month=3",
+    "quote": "\"3144\",\"1515\",\"2026-03-31T00:00:00.000\",\"3142\"",
+    "publisher": "CDC National Center for Health Statistics",
+    "year": "File dated October 2026; 12 months ending March 2026",
+    "original": true,
+    "supports": "Rows, rows with a number shown, newest month, and counties in the county death file"
+   },
+   {
+    "n": 7,
+    "url": "https://data.cdc.gov/resource/gb4e-yj24.csv?$limit=5",
+    "quote": "One or more data cells have counts between 1-9 and have been suppressed in accordance with NCHS confidentiality standards.",
+    "publisher": "CDC National Center for Health Statistics",
+    "year": "File dated October 2026",
+    "original": true,
+    "supports": "Small county counts are hidden"
+   },
+   {
+    "n": 8,
+    "url": "https://kffhealthnews.org/public-health/opioid-settlements-database-local-spending-control-addiction-advocates-2025/",
+    "quote": "it does not represent all opioid settlement expenditures",
+    "publisher": "KFF Health News",
+    "year": "November 2026; describes 2025",
+    "original": true,
+    "supports": "Limits of the spending database"
+   },
+   {
+    "n": 9,
+    "url": "https://kffhealthnews.org/public-health/opioid-settlements-database-local-spending-control-addiction-advocates-2025/",
+    "quote": "Proponents of local control say these officials know their communities best and are closest to the problem.",
+    "publisher": "KFF Health News",
+    "year": "November 2026",
+    "original": false,
+    "supports": "The local control side"
+   }
+  ]
+ },
+ {
+  "id": 44,
+  "idea": "Wells going dry",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://data.cnra.ca.gov/dataset/2cf184d1-2d34-46cc-8bb0-1dec86b6caf6/resource/e1fd9f48-a613-4567-8042-3d2e064d77c8/download/householdwatersupplyshortagereportingsystemdata.csv",
+    "quote": "ID,CREATE DATE,Shortage Type,Primary Usages,Household Support,Water Issues,Approximate Issue Start Date,County,CITY,LATITUDE,LONGITUDE,Well Depth",
+    "publisher": "California Department of Water Resources",
+    "year": "Reports through December 22, 2026",
+    "original": true,
+    "supports": "The file we counted from: rows marked as dry wells for household use, by report year"
+   },
+   {
+    "n": 2,
+    "url": "https://neiwpcc.org/2026/04/06/when-wells-run-dry-facing-new-hampshires-drought/",
+    "quote": "that there are probably well over 1,000 wells that went dry",
+    "publisher": "NEIWPCC, quoting the New Hampshire Department of Environmental Services",
+    "year": "April 2026; describes fall 2025",
+    "original": false,
+    "supports": "New Hampshire's estimate of dry wells"
+   },
+   {
+    "n": 3,
+    "url": "https://catalog.data.gov/dataset/private-domestic-well-estimates-2010",
+    "quote": "an estimated 23 million housing units are being served by this water resource, 17 per cent of the population",
+    "publisher": "U.S. Environmental Protection Agency",
+    "year": "Updated 2022; describes 2010",
+    "original": true,
+    "supports": "Homes that rely on private wells"
+   },
+   {
+    "n": 4,
+    "url": "https://iopscience.iop.org/article/10.1088/1748-9326/ab6f10/meta",
+    "quote": "During the 2012–2016 drought, 2027 private domestic drinking water wells were reported dry in California's CV",
+    "publisher": "Environmental Research Letters",
+    "year": "2020; describes 2012 to 2016",
+    "original": true,
+    "supports": "Published study of home well failures in the Central Valley"
+   },
+   {
+    "n": 5,
+    "url": "https://bren.ucsb.edu/news/largest-global-groundwater-assessment-finds-wells-are-drying",
+    "quote": "\"and the big take home is that many wells are at risk of running dry.\" Up to one in five wells in their survey, to be exact.",
+    "publisher": "University of California, Santa Barbara",
+    "year": "2021",
+    "original": false,
+    "supports": "Global well study result"
+   },
+   {
+    "n": 6,
+    "url": "https://content.govdelivery.com/accounts/USDARD/bulletins/423b6f5",
+    "quote": "USDA expects to make approximately $11 million available through the Rural Decentralized Water System Grant program. Grants will be awarded to qualified non-profit organizations",
+    "publisher": "USDA Rural Development",
+    "year": "August 2026",
+    "original": true,
+    "supports": "Federal money for home wells"
+   },
+   {
+    "n": 7,
+    "url": "https://www.waterboards.ca.gov/water_issues/programs/grants_loans/sustainable_water_solutions/docs/2026/final_fy2026-27_fep.pdf",
+    "quote": "$12 million for DW/SSWS long-term solutions (i.e., household connections to PWSs, well replacements, and tank installations that are left in place as a long-term solution)",
+    "publisher": "California State Water Resources Control Board",
+    "year": "2026; plan for fiscal year 2026-27",
+    "original": true,
+    "supports": "State money for homes on wells and very small systems"
+   },
+   {
+    "n": 8,
+    "url": "https://neiwpcc.org/2026/04/06/when-wells-run-dry-facing-new-hampshires-drought/",
+    "quote": "This is the third activation of the program since 2020, and Diers anticipates it being fully allocated by the summer.",
+    "publisher": "NEIWPCC",
+    "year": "April 2026",
+    "original": false,
+    "supports": "New Hampshire's fund was expected to be used up"
+   },
+   {
+    "n": 9,
+    "url": "https://api.waterdata.usgs.gov/ogcapi/v0/collections/field-measurements/items?f=json&limit=2&parameter_code=72019",
+    "quote": "\"observing_procedure\":\"None\",\"value\":\"58.61\",\"unit_of_measure\":\"ft\",\"time\":\"1969-03-27T12:00:00+00:00\"",
+    "publisher": "U.S. Geological Survey",
+    "year": "Sample reading from 1969; service live in December 2026",
+    "original": true,
+    "supports": "The water level service opens and gives dated depth readings"
+   },
+   {
+    "n": 10,
+    "url": "https://mydrywell.water.ca.gov/report/publicpage",
+    "quote": "Dry wells can be caused by many drought and non-drought factors, including aging infrastructure like corroded wells, declining groundwater levels, changes to weather patterns and climate",
+    "publisher": "California Department of Water Resources",
+    "year": "Live page, opened December 2026",
+    "original": true,
+    "supports": "Wells go dry for more than one reason"
+   }
+  ]
+ },
+ {
+  "id": 45,
+  "idea": "Farm help and farms that close",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/795776/fnlo0226.txt",
+    "quote": "The number of farms in the United States for 2025 is estimated at 1,865,000, down 15,000 farms from 2024.",
+    "publisher": "USDA National Agricultural Statistics Service",
+    "year": "February 2026; describes 2025",
+    "original": true,
+    "supports": "Newest official farm count"
+   },
+   {
+    "n": 2,
+    "url": "https://www.fb.org/market-intel/over-140-000-farms-lost-in-5-years",
+    "quote": "Between 2017 and 2022 the number of farms in the $0 - $4,999 economic class dropped the most, by 120,970 (13%)",
+    "publisher": "American Farm Bureau Federation, using USDA census data",
+    "year": "2024; describes 2017 to 2022",
+    "original": false,
+    "supports": "Most lost farms were very small"
+   },
+   {
+    "n": 3,
+    "url": "https://www.fb.org/market-intel/over-140-000-farms-lost-in-5-years",
+    "quote": "Between 2017 and 2022, the number of farms in the U.S. declined by 141,733 or 7%, according to USDA's 2022 Census of Agriculture",
+    "publisher": "American Farm Bureau Federation, using USDA census data",
+    "year": "2024; describes 2017 to 2022",
+    "original": false,
+    "supports": "Five-year loss of farms"
+   },
+   {
+    "n": 4,
+    "url": "https://www.choicesmagazine.org/choices-magazine/submitted-articles/key-insights-from-the-2022-census-of-agriculture",
+    "quote": "The census counted 3.37 million farm producers",
+    "publisher": "Choices Magazine",
+    "year": "Describes 2017 to 2022",
+    "original": false,
+    "supports": "People running farms fell much less than farms"
+   },
+   {
+    "n": 5,
+    "url": "https://www.ers.usda.gov/amber-waves/2005/february/farm-programs-natural-amenities-and-rural-development",
+    "quote": "These counties lost farmers at a rate of 19 percent per decade in 1981-88, but in 1998-2003, their rate of loss was much lower (6 percent), about the same as in other rural counties.",
+    "publisher": "USDA Economic Research Service",
+    "year": "2005; describes 1981 to 2003",
+    "original": true,
+    "supports": "USDA compared high-payment counties with other rural counties"
+   },
+   {
+    "n": 6,
+    "url": "https://www.ers.usda.gov/publications/45935",
+    "quote": "higher payments per acre are associated with higher rates of farm survival and growth",
+    "publisher": "USDA Economic Research Service",
+    "year": "2007",
+    "original": true,
+    "supports": "Payments and farm survival"
+   },
+   {
+    "n": 7,
+    "url": "https://ers.usda.gov/media/30481/eib-317.pdf",
+    "quote": "In 2025, large-scale family farms received nearly half of government payments, approximately commensurate with their share of production value.",
+    "publisher": "USDA Economic Research Service",
+    "year": "2026; describes 2025",
+    "original": true,
+    "supports": "Who gets the payments"
+   },
+   {
+    "n": 8,
+    "url": "https://www.nass.usda.gov/Publications/AgCensus/2022/Online_Resources/Ag_Census_Web_Maps/Overview/",
+    "quote": "Download the U.S. county-level dataset of mapped values for all categories",
+    "publisher": "USDA National Agricultural Statistics Service",
+    "year": "2022 census",
+    "original": true,
+    "supports": "County data is offered. We did not open this spreadsheet."
+   },
+   {
+    "n": 9,
+    "url": "https://esmis.nal.usda.gov/sites/default/release-files/795776/fnlo0226.txt",
+    "quote": "In 2025, 48.0 percent of all farms had less than $10,000 in sales",
+    "publisher": "USDA National Agricultural Statistics Service",
+    "year": "February 2026; describes 2025",
+    "original": true,
+    "supports": "Many farms are very small"
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "idea": "Abandoned oil and gas wells",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.doi.gov/sites/default/files/documents/2026-11/owpo-annual-report-congress-202610092026.pdf",
+    "quote": "The August 2022 inventory documented 117,672 orphaned wells. Using the same methodology, USGS documented 130,122 orphaned wells.",
+    "publisher": "U.S. Department of the Interior",
+    "year": "November 2026; fiscal year 2026 report",
+    "original": true,
+    "supports": "Newest official count of documented orphaned wells"
+   },
+   {
+    "n": 2,
+    "url": "https://www.doi.gov/sites/default/files/documents/2026-11/owpo-annual-report-congress-202610092026.pdf",
+    "quote": "Since the State Program began, recipients have successfully plugged 12,658 wells across 27 states",
+    "publisher": "U.S. Department of the Interior",
+    "year": "November 2026; fiscal year 2026 report",
+    "original": true,
+    "supports": "Wells plugged by state programs with federal money"
+   },
+   {
+    "n": 3,
+    "url": "https://iopscience.iop.org/article/10.1088/1748-9326/acdae7",
+    "quote": "35% of the documented orphaned wells are located within 1 km of a domestic groundwater well",
+    "publisher": "Environmental Research Letters",
+    "year": "2023",
+    "original": true,
+    "supports": "Nearness to home water wells"
+   },
+   {
+    "n": 4,
+    "url": "https://iopscience.iop.org/article/10.1088/1748-9326/acdae7",
+    "quote": "We find that 4.6 million people live within 1 km of a documented orphaned well.",
+    "publisher": "Environmental Research Letters",
+    "year": "2023",
+    "original": true,
+    "supports": "People living nearby"
+   },
+   {
+    "n": 5,
+    "url": "https://gsa.confex.com/gsa/2024AM/webprogram/Paper403637.html",
+    "quote": "Most assign the highest weight to the proximity of sensitive receptors like population centers, water resources, etc., and the leaking status of the well.",
+    "publisher": "Geological Society of America meeting abstract",
+    "year": "2024",
+    "original": true,
+    "supports": "How 15 agencies rank wells"
+   },
+   {
+    "n": 6,
+    "url": "https://lla.la.gov/publicreports.nsf/0/ad6eb1c47f87a3cf86258bc00064c330/$file/00006297d.pdf",
+    "quote": "14.4% of the wells plugged by LORA in calendar years 2022 and 2023 had a high-priority rating, compared to 67.7% of the secured orphaned wells that had not yet been addressed as of October 2024.",
+    "publisher": "Louisiana Legislative Auditor",
+    "year": "2024; describes 2022 to October 2024",
+    "original": true,
+    "supports": "One contractor's plugged wells compared with those left"
+   },
+   {
+    "n": 7,
+    "url": "https://rrc.state.tx.us/media/xgtpvwhf/2025-oilfield-cleanup-program-annual-report_final.pdf",
+    "quote": "Priority 1 52 3,712 Priority 2H 451 8,092 Priority 2 217 12,785 Priority 3 380 10,260",
+    "publisher": "Railroad Commission of Texas",
+    "year": "Fiscal year 2025 report",
+    "original": true,
+    "supports": "Wells plugged by priority class; first number in each pair is fiscal 2025. The table total is 1,101."
+   },
+   {
+    "n": 8,
+    "url": "https://www.doi.gov/sites/default/files/documents/2026-11/owpo-annual-report-congress-202610092026.pdf",
+    "quote": "leaving $3.9 billion in direct funding for the State Program. As of September 30, 2026, the OWPO awarded almost $1.9 billion through the State Program",
+    "publisher": "U.S. Department of the Interior",
+    "year": "November 2026; as of September 30, 2026",
+    "original": true,
+    "supports": "Money available and awarded"
+   },
+   {
+    "n": 9,
+    "url": "https://www.doi.gov/sites/default/files/documents/2026-11/owpo-annual-report-congress-202610092026.pdf",
+    "quote": "The remaining Formula Grant funding became available in FY 2026 and will be awarded to eligible states through FY 2028.",
+    "publisher": "U.S. Department of the Interior",
+    "year": "November 2026",
+    "original": true,
+    "supports": "The unawarded money has a schedule"
+   },
+   {
+    "n": 10,
+    "url": "https://www.nmlegis.gov/handouts/ALFC%20062425%20Item%204%20Policy%20Spotlight%20Orphaned%20Wells.pdf",
+    "quote": "OCD has scored 271 or 39 percent of the 702 currently orphaned wells.",
+    "publisher": "New Mexico Legislative Finance Committee",
+    "year": "June 2025",
+    "original": true,
+    "supports": "Many wells had no priority score yet"
+   },
+   {
+    "n": 11,
+    "url": "https://catalog.data.gov/dataset/united-states-documented-unplugged-orphaned-oil-and-gas-well-dataset",
+    "quote": "(DOW) dataset contains 117,672 wells in 27 states. The definition of an orphaned oil or gas well varies across data sources",
+    "publisher": "U.S. Geological Survey",
+    "year": "2022",
+    "original": true,
+    "supports": "Size and limits of the unplugged well list"
+   },
+   {
+    "n": 12,
+    "url": "https://www.sciencebase.gov/catalog/file/get/62ebd67bd34eacf539724c56?f=__disk__11%2Fe9%2F27%2F11e927c652d995f46129f282b400063b5d262369",
+    "quote": "Well identifier,State,County,Well name,Well number,Type,Status,Latitude,Longitude,Prime meridian",
+    "publisher": "U.S. Geological Survey",
+    "year": "2022",
+    "original": true,
+    "supports": "The unplugged list opened and has map locations"
+   },
+   {
+    "n": 13,
+    "url": "https://rrc.state.tx.us/media/xgtpvwhf/2025-oilfield-cleanup-program-annual-report_final.pdf",
+    "quote": "The Commission uses a priority methodology to rank wells for plugging to ensure that those wells posing the greatest threat to public safety and the environment are plugged first.",
+    "publisher": "Railroad Commission of Texas",
+    "year": "Fiscal year 2025 report",
+    "original": true,
+    "supports": "Texas's own account of its order"
+   },
+   {
+    "n": 14,
+    "url": "https://media.rff.org/documents/WP_26-07.pdf",
+    "quote": "Prioritizing decommissioning for wells with the highest environmental impacts, such as high rates of methane emissions, would easily pass cost–benefit tests in most cases.",
+    "publisher": "Resources for the Future",
+    "year": "2026",
+    "original": true,
+    "supports": "The case for ranking by leaks"
+   },
+   {
+    "n": 15,
+    "url": "https://www.doi.gov/sites/default/files/documents/2026-11/owpo-annual-report-congress-202610092026.pdf",
+    "quote": "well name, well type, latitude and longitude, funding recipient, funding type, and well plugging witness date",
+    "publisher": "U.S. Department of the Interior",
+    "year": "November 2026",
+    "original": true,
+    "supports": "What the plugged well list holds. We opened the list itself at www.doi.gov/sites/default/files/data/owpopluggedwellsapr2026.xlsx."
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "idea": "Bridges everyone knows are bad",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0?f=json",
+    "quote": "The National Bridge Inventory dataset is as of June 20, 2025 from the Federal Highway Administration (FHWA)",
+    "publisher": "US Department of Transportation, Bureau of Transportation Statistics",
+    "year": "2025",
+    "original": true,
+    "supports": "Date and origin of the bridge file we queried"
+   },
+   {
+    "n": 2,
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query?returnCountOnly=true&f=json&where=BRIDGE_CONDITION%3D%27P%27",
+    "quote": "{\"count\":41685}",
+    "publisher": "US Department of Transportation, Bureau of Transportation Statistics",
+    "year": "2025",
+    "original": true,
+    "supports": "41,685 bridges rated poor"
+   },
+   {
+    "n": 3,
+    "url": "https://www.everycrsreport.com/files/2026-04-20_R47194_0f1eb5d76408f7e7cdb8913617fe19331d4b69f5.html",
+    "quote": "The number of bridges classified as poor has declined gradually for many years, but as of June 2025, about 42,000 remain.",
+    "publisher": "Congressional Research Service (copy on EveryCRSReport)",
+    "year": "published 2026, describes 2025",
+    "original": false,
+    "supports": "The number is falling"
+   },
+   {
+    "n": 4,
+    "url": "https://www.everycrsreport.com/files/2026-04-20_R47194_0f1eb5d76408f7e7cdb8913617fe19331d4b69f5.html",
+    "quote": "A bridge classified as poor is not necessarily unsafe but may require the posting of a vehicle weight restriction.",
+    "publisher": "Congressional Research Service (copy on EveryCRSReport)",
+    "year": "2026",
+    "original": false,
+    "supports": "Poor does not mean unsafe"
+   },
+   {
+    "n": 5,
+    "url": "https://infrastructurereportcard.org/wp-content/uploads/2025/03/Bridges.pdf",
+    "quote": "More than 168 million trips were taken across",
+    "publisher": "American Society of Civil Engineers",
+    "year": "published 2025, describes 2024",
+    "original": false,
+    "supports": "Daily trips over poor bridges"
+   },
+   {
+    "n": 6,
+    "url": "https://infrastructurereportcard.org/wp-content/uploads/2025/03/Bridges.pdf",
+    "quote": "response vehicles, commercial trucks, and school buses.",
+    "publisher": "American Society of Civil Engineers",
+    "year": "2025",
+    "original": false,
+    "supports": "Weight limits can add travel time for emergency vehicles and school buses"
+   },
+   {
+    "n": 7,
+    "url": "https://www.everycrsreport.com/files/2026-06-22_IF13252_904c132ba7e530187953f9e9870765047941ab5e.html",
+    "quote": "Average annual spending has been $12.04 billion in the IIJA period to date and $9.80 billion in the FAST Act period (FY2025 dollars).",
+    "publisher": "Congressional Research Service (copy on EveryCRSReport)",
+    "year": "published 2026, describes 2016 to 2025",
+    "original": false,
+    "supports": "Federal bridge spending rose"
+   },
+   {
+    "n": 9,
+    "url": "https://connect.ncdot.gov/projects/research/RNAProjDocs/RP2020-20_Final%20Report.pdf",
+    "quote": "sum of weighted traversal and weighted detour values and was used to rank weight-restricted bridges by",
+    "publisher": "North Carolina State University for the state transportation department",
+    "year": "2021",
+    "original": true,
+    "supports": "One state already ranked weight-limited bridges by traffic and detour"
+   },
+   {
+    "n": 10,
+    "url": "https://www.everycrsreport.com/files/2026-04-20_R47194_0f1eb5d76408f7e7cdb8913617fe19331d4b69f5.html",
+    "quote": "At least 15% of each state's funds must be spent on bridges not on the federal-aid system, so-called \"off-system bridges,\"",
+    "publisher": "Congressional Research Service (copy on EveryCRSReport)",
+    "year": "2026",
+    "original": false,
+    "supports": "Set-aside for local bridges"
+   },
+   {
+    "n": 11,
+    "url": "https://services.arcgis.com/xOi1kZaI0eWDREZv/arcgis/rest/services/NTAD_National_Bridge_Inventory/FeatureServer/0/query?returnCountOnly=true&f=json&where=BRIDGE_CONDITION%3D%27P%27+AND+DETOUR_KILOS_019%3E%3D32+AND+DETOUR_KILOS_019%3C199",
+    "quote": "{\"count\":4244}",
+    "publisher": "US Department of Transportation, Bureau of Transportation Statistics",
+    "year": "2025",
+    "original": true,
+    "supports": "Poor bridges listing a detour of 32 to 198 km"
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "idea": "Dams above people",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://files.simpler.grants.gov/opportunities/b98a1b7e-e629-4248-9ed7-d23a52072f29/attachments/8c8e07b9-b8f7-4b97-83f9-bbf55149a42d/FY2026_NDSP_NOFO_Final_08-18-2026_508.pdf",
+    "quote": "are classified as high- hazard potential. Of those, 2,636 are rated as poor or unsatisfactory condition. However, on the positive side, 12,929 of the high hazard dams have an Emergency Action Plan (EAP)",
+    "publisher": "FEMA",
+    "year": "2026",
+    "original": true,
+    "supports": "Newest published count of high hazard dams in poor or unsatisfactory condition"
+   },
+   {
+    "n": 2,
+    "url": "https://nid.sec.usace.army.mil/api/nation/csv",
+    "quote": "\"Hazard Potential Classification\",\"Condition Assessment\",\"Condition Assessment Date\",\"Operational Status\",\"Operational Status Date\",\"EAP Prepared\",\"EAP Last Revision Date\"",
+    "publisher": "US Army Corps of Engineers, National Inventory of Dams",
+    "year": "2026",
+    "original": true,
+    "supports": "The columns behind our own counts of 2,774 and 626 (High hazard; Poor or Unsatisfactory; EAP Prepared = No)"
+   },
+   {
+    "n": 3,
+    "url": "https://www.everycrsreport.com/reports/R45981.html",
+    "quote": "In 1999, 35% of state regulated high hazard potential dams had EAPs.",
+    "publisher": "Congressional Research Service (copy on EveryCRSReport)",
+    "year": "published 2023, describes 1999",
+    "original": false,
+    "supports": "Starting point for plan coverage"
+   },
+   {
+    "n": 4,
+    "url": "https://www.everycrsreport.com/reports/R45981.html",
+    "quote": "the percentage of high hazard potential dams in the United States with EAPs was 82% for state-",
+    "publisher": "Congressional Research Service (copy on EveryCRSReport)",
+    "year": "2023",
+    "original": false,
+    "supports": "Plan coverage in January 2023"
+   },
+   {
+    "n": 5,
+    "url": "https://infrastructurereportcard.org/dams",
+    "quote": "As of 2024, more than 11,000 state-regulated high hazard–potential dams (nearly 82% of state-regulated high hazard dams, about equal to 2021) have an EAP.",
+    "publisher": "American Society of Civil Engineers",
+    "year": "published 2025, describes 2024",
+    "original": false,
+    "supports": "Coverage about flat from 2021 to 2024"
+   },
+   {
+    "n": 6,
+    "url": "https://www.gpb.org/node/293271",
+    "quote": "But the ratings are subjective — varying by state and the interpretations of individual inspectors — and are not always publicly disclosed.",
+    "publisher": "Associated Press, on Georgia Public Broadcasting",
+    "year": "2019",
+    "original": false,
+    "supports": "Earlier investigation and the limits of condition ratings"
+   },
+   {
+    "n": 7,
+    "url": "https://deq.nc.gov/about/divisions/energy-mineral-and-land-resources/dam-safety-program-overview/planning-dam-emergency",
+    "quote": "requires that all owners of High and Intermediate hazard dams in North Carolina submit a proposed Emergency Action Plan",
+    "publisher": "North Carolina Department of Environmental Quality",
+    "year": "2026 page, 2014 law",
+    "original": true,
+    "supports": "North Carolina requires plans"
+   },
+   {
+    "n": 8,
+    "url": "https://des.sc.gov/sites/des/files/2025-10/2025State%20oftheDams.pdf",
+    "quote": "A current EAP is required for all High and Significant Hazard dams",
+    "publisher": "South Carolina Department of Environmental Services",
+    "year": "2025",
+    "original": true,
+    "supports": "South Carolina requires plans"
+   },
+   {
+    "n": 9,
+    "url": "https://files.simpler.grants.gov/opportunities/430a463e-011c-4199-8157-447cc0bbe052/attachments/65584b82-ddef-4312-a2af-e304abe9ce6a/FY2026_HHPD_NOFO_Final_508_07-31-2026.pdf",
+    "quote": "Has an emergency action plan (EAP) that— i. is approved by the relevant state dam safety agency; or ii. is in conformance with state law and pending approval",
+    "publisher": "FEMA",
+    "year": "2026",
+    "original": true,
+    "supports": "The repair grant only takes dams with a plan"
+   },
+   {
+    "n": 10,
+    "url": "https://files.simpler.grants.gov/opportunities/430a463e-011c-4199-8157-447cc0bbe052/attachments/65584b82-ddef-4312-a2af-e304abe9ce6a/FY2026_HHPD_NOFO_Final_508_07-31-2026.pdf",
+    "quote": "Expected Total Funding: $11,400,000",
+    "publisher": "FEMA",
+    "year": "2026",
+    "original": true,
+    "supports": "Size of the repair grant"
+   },
+   {
+    "n": 11,
+    "url": "https://files.simpler.grants.gov/opportunities/b98a1b7e-e629-4248-9ed7-d23a52072f29/attachments/8c8e07b9-b8f7-4b97-83f9-bbf55149a42d/FY2026_NDSP_NOFO_Final_08-18-2026_508.pdf",
+    "quote": "Development of new or updated Emergency Action Plan (EAP) of HH dams / dams of highest",
+    "publisher": "FEMA",
+    "year": "2026",
+    "original": true,
+    "supports": "State grant can pay for writing plans"
+   },
+   {
+    "n": 12,
+    "url": "https://des.sc.gov/sites/des/files/2025-10/2025State%20oftheDams.pdf",
+    "quote": "A poor condition is used when uncertainties exist as to critical analysis parameters, which identify a potential dam safety deficiency.",
+    "publisher": "South Carolina Department of Environmental Services",
+    "year": "2025",
+    "original": true,
+    "supports": "Poor can mean more study is needed"
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "idea": "Paying more for the same outages",
+  "from": "card",
+  "sources": [
+   {
+    "n": 2,
+    "url": "https://ideas.repec.org/a/eee/energy/v198y2020ics0360544220304941.html",
+    "quote": "We find that current year spending by utilities is correlated with worse reliability and that cumulative spending over the preceding three years is correlated with better reliability.",
+    "publisher": "Berkeley Lab authors in the journal Energy (abstract on IDEAS)",
+    "year": "2020",
+    "original": false,
+    "supports": "Published study on spending and outages"
+   },
+   {
+    "n": 3,
+    "url": "https://irps.illinoisstate.edu/downloads/research/student/Malla%20ECO%20300%20Paper%20091613.pdf",
+    "quote": "The results suggest that the presence of quality standards does improve quality of electricity service.",
+    "publisher": "Illinois State University student paper",
+    "year": "published 2013, describes 1998 to 2011",
+    "original": true,
+    "supports": "Study of standards at 62 private utilities"
+   },
+   {
+    "n": 4,
+    "url": "https://opc.maryland.gov/Portals/0/Files/Publications/Others/20250708%20-%20OPC%20Comments%20-%20CN%209353.pdf",
+    "quote": "Despite growth in CapEx over the past five years, the data show no consistent correlation between higher CapEx and improved grid performance.",
+    "publisher": "Maryland Office of People's Counsel",
+    "year": "published 2025, describes 2020 to 2024",
+    "original": true,
+    "supports": "State customer advocate's finding on spending and results"
+   },
+   {
+    "n": 5,
+    "url": "https://www.psc.state.md.us/wp-content/uploads/Order-No.-86990-Case-No.-9361-Exelon-PHI-Merger-Decision-with-Dissenting-Opinion-.pdf",
+    "quote": "then Delmarva and/or Pepco shall automatically make a compliance payment to the",
+    "publisher": "Maryland Public Service Commission",
+    "year": "2015",
+    "original": true,
+    "supports": "Automatic payments for missed targets in 2018 to 2020"
+   },
+   {
+    "n": 6,
+    "url": "https://www.psc.state.md.us/wp-content/uploads/2016-Annual-Reliability-Reports.pdf",
+    "quote": "we will not impose a penalty at this time. We accept Pepco’s Corrective Action Plan.",
+    "publisher": "Maryland Public Service Commission",
+    "year": "published 2017, describes 2016",
+    "original": true,
+    "supports": "What happened when Pepco missed a target"
+   },
+   {
+    "n": 7,
+    "url": "https://opc.maryland.gov/Portals/0/Files/Publications/Others/20250708%20-%20OPC%20Comments%20-%20CN%209353.pdf",
+    "quote": "Pepco’s 2024 SAIDI was 48 minutes in 2024, well below the company’s target of 72 minutes",
+    "publisher": "Maryland Office of People's Counsel",
+    "year": "published 2025, describes 2024",
+    "original": true,
+    "supports": "Pepco's result against its target"
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "idea": "Trains blocking the only road",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.fra.dot.gov/blockedcrossings/api/incidents?city=&state=&railroad=&startDateTime=2025-12-23&endDateTime=2026-12-22&pageSize=1&page=1",
+    "quote": "\"totalIncidents\":34972",
+    "publisher": "Federal Railroad Administration",
+    "year": "2026",
+    "original": true,
+    "supports": "Number of public reports in the past year. Late reports could raise it slightly"
+   },
+   {
+    "n": 3,
+    "url": "https://www.dot.ga.gov/InvestSmart/Freight/GeorgiaFreight/BlockedRailroadCrossingsStudy.pdf",
+    "quote": "53% of local government survey respondents indicated the impact of blocked rail crossings on emergency services as their biggest concern",
+    "publisher": "Georgia Department of Transportation",
+    "year": "2026",
+    "original": true,
+    "supports": "Local governments' concern"
+   },
+   {
+    "n": 4,
+    "url": "https://www.dot.ga.gov/InvestSmart/Freight/GeorgiaFreight/BlockedRailroadCrossingsStudy.pdf",
+    "quote": "FRA Complaint Database: 168 crossings with documented blockage issues in the state between January 2024 - December 2024",
+    "publisher": "Georgia Department of Transportation",
+    "year": "published 2026, describes 2024",
+    "original": true,
+    "supports": "A state already used the reports to rank crossings"
+   },
+   {
+    "n": 8,
+    "url": "https://public-inspection.federalregister.gov/2026-08234.pdf",
+    "quote": "The total funding available for awards under the NOFO is up to $1,146,528,000.",
+    "publisher": "Federal Railroad Administration, Federal Register",
+    "year": "2026",
+    "original": true,
+    "supports": "Grant money offered for crossings"
+   },
+   {
+    "n": 10,
+    "url": "https://data.transportation.gov/resource/m2f8-22s6.json?$select=emergencyservicesroute,count(*)&$group=emergencyservicesroute&$where=crossingclosed='No'%20and%20crossingposition='At%20Grade'%20and%20crossingtype='Public'",
+    "quote": "{\"emergencyservicesroute\":\"Yes\",\"count\":\"8415\"}",
+    "publisher": "US Department of Transportation, Crossing Inventory",
+    "year": "2026",
+    "original": true,
+    "supports": "Emergency route column: 8,415 yes, 43,339 no, 74,318 blank"
+   },
+   {
+    "n": 11,
+    "url": "https://www.dot.ga.gov/InvestSmart/Freight/GeorgiaFreight/BlockedRailroadCrossingsStudy.pdf",
+    "quote": "with some reported incidents not matching recorded train",
+    "publisher": "Georgia Department of Transportation",
+    "year": "2026",
+    "original": true,
+    "supports": "Some reports may be wrong"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "idea": "Kids never tested for lead",
+  "from": "agent told to knock it down",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.cdph.ca.gov/Programs/CCDPHP/DEODC/CLPPB/CDPH%20Document%20Library/CDPH-DHCS_Cohort_Analysis.pdf",
+    "quote": "an additional 32,029 children were found to have received a BLL test",
+    "supports": "[1] California already separated missing records from untested children"
+   },
+   {
+    "n": 2,
+    "url": "https://oig.hhs.gov/oei/reports/OEI-07-18-00371.asp",
+    "quote": "we reviewed Medicaid claims data and supplemental health department data",
+    "supports": "[2] Federal review already combined both kinds of records in five states"
+   },
+   {
+    "n": 3,
+    "url": "https://sao.wa.gov/node/2000",
+    "quote": "only 26 percent of children enrolled in Medicaid received a blood test for lead between their first and sixth birthday",
+    "supports": "[3] State audit of a low-testing state"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "idea": "Free school meals for all, not used",
+  "from": "agent told to knock it down",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.episcopalhealth.org/wp-content/uploads/2026/08/CEP-Report-Final.pdf",
+    "quote": "The primary driver of district decision-making is not eligibility, but financial feasibility.",
+    "supports": "[1] General reasons already studied, which makes the 100 percent group a sharper puzzle"
+   },
+   {
+    "n": 2,
+    "url": "https://www.episcopalhealth.org/wp-content/uploads/2026/08/CEP-Report-Final.pdf",
+    "quote": "meals claimed at the federal free rate equals the ISP rate multiplied by 1.6, capped at 100 percent",
+    "supports": "Claim (c)"
+   },
+   {
+    "n": 3,
+    "url": "https://frac.org/wp-content/uploads/CEP-Fact-Sheets_1025_TX44.pdf",
+    "quote": "In the 2024–2025 school year, 74 percent of eligible schools nationwide adopted CEP.",
+    "supports": "[2] Earlier public count of eligible against participating schools (read in the page text, not run through the quote checker)"
+   }
+  ]
+ },
+ {
+  "id": 13,
+  "idea": "Leaving foster care with nothing",
+  "from": "agent told to knock it down",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.everycrsreport.com/files/2026-05-21_IF11070_e5a878394b2aab1409a14dc3ffc9637df1b48d5a.html",
+    "quote": "Nearly all of this initially unspent funding was subsequently redistributed to other grantees and used for Chafee or ETV purposes",
+    "supports": "[1] The innocent explanation"
+   },
+   {
+    "n": 2,
+    "url": "https://cssp.org/wp-content/uploads/2026/03/CSSP-Chafee-Brief-March-2026.pdf",
+    "quote": "28 returned Education and Training Voucher (ETV) funds",
+    "supports": "[2] The issue is already publicized in total"
+   },
+   {
+    "n": 3,
+    "url": "https://www.naco.org/news/congress-passes-bipartisan-bills-modernize-chafee-program-foster-youth",
+    "quote": "The bills were passed unanimously in the U.S. Senate and now await the president's signature.",
+    "supports": "Claim (d): passed, not shown as signed"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "idea": "Slow unemployment checks",
+  "from": "agent told to knock it down",
+  "sources": [
+   {
+    "n": 2,
+    "url": "https://www.auditor.ca.gov/reports-coming-soon/2026-117/",
+    "quote": "determine the cause or causes of backlogged claims",
+    "supports": "[2] Audit of causes in progress"
+   },
+   {
+    "n": 3,
+    "url": "https://www.auditor.nc.gov/documents/reports/performance/per-2026-4650a/open",
+    "quote": "Determining the root causes of untimely payments was not within the scope of this audit.",
+    "supports": "[3] Causes remain open even after an audit"
+   },
+   {
+    "n": 4,
+    "url": "https://www.nextgov.com/digital-government/2021/06/legacy-tech-hindered-delivery-of-unemployment-benefits-during-the-pandemic-ig-finds/258323",
+    "quote": "was hampered by antiquated IT, staffing shortages and unclear guidance to states from the Department of Labor",
+    "supports": "[4] Pandemic-era causes (read in the page text, not run through the quote checker)"
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "idea": "Evictions over small debts",
+  "from": "agent told to knock it down",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://laist.com/news/housing-homelessness/los-angeles-city-eviction-map-controller-mejia-data-housing-homelessness-landlord-renter",
+    "quote": "about 13% of non-payment eviction notices in the data are for amounts less than $1,534",
+    "supports": "[1] Same measure done in 2023"
+   },
+   {
+    "n": 2,
+    "url": "https://www4.courts.ca.gov/opinions/nonpub/B336071.PDF",
+    "quote": "sets a monetary threshold that must be satisfied before a",
+    "supports": "[2] Court reading of the rule. The opinion is not published, so it cannot be cited as precedent"
+   },
+   {
+    "n": 3,
+    "url": "https://housing.lacity.gov/wp-content/uploads/2023/06/LA-RENTER-Protections-Notification.pdf",
+    "quote": "owes an amount higher than the Fair Market Rent",
+    "supports": "The rule and the October 2026 limits used"
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "idea": "Disaster help denied for paperwork",
+  "from": "agent told to knock it down",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.texastribune.org/2025/10/16/texas-floods-fema-aid-kerr-county-nonprofits/",
+    "quote": "the top reason is failing to respond to the agency or voluntary withdrawal",
+    "supports": "[1] Main finding already reported for this disaster"
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "idea": "Coverage lost over forms",
+  "from": "agent told to knock it down",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://medicaidmonitor.org/analysis/data-briefs/procedural-renewal-endings-2026-03",
+    "quote": "Indiana ended about 580,000 renewals for procedural reasons between April 2025 and March 2026",
+    "supports": "[1] Same finding already published"
+   },
+   {
+    "n": 2,
+    "url": "https://medicaidmonitor.org/analysis/data-briefs/procedural-renewal-endings-2026-03",
+    "quote": "enrollment began to decline in March 2025 which may be driven by a change in FSSA's policy",
+    "supports": "[1] Quotes the state's own explanation"
+   },
+   {
+    "n": 3,
+    "url": "https://secure.in.gov/gov/files/25-60.pdf",
+    "quote": "far above the national average",
+    "supports": "[2] State leadership publicly objected to the automatic renewal rate"
+   },
+   {
+    "n": 4,
+    "url": "https://www.larryinfishers.com/2026/08/09/indiana-medicaid-eligibility-changes-draw-scrutiny-as-disabled-families-report-abrupt-coverage-losses/",
+    "quote": "the highest reported state rate that month",
+    "supports": "[3] The top rank was already reported for April 2026 (read in the page text, not run through the quote checker)"
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "idea": "Abandoned oil and gas wells",
+  "from": "agent told to knock it down",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://iopscience.iop.org/article/10.1088/1748-9326/acdae7",
+    "quote": "highlights the importance of rapidly developing a framework",
+    "supports": "[1] Closest prior study, points to the open question"
+   },
+   {
+    "n": 2,
+    "url": "https://pubs.usgs.gov/publication/dr1167/full",
+    "quote": "Well-by-well location verification using satellite imagery or political boundaries",
+    "supports": "[2] The text goes on to say this check was not performed"
+   },
+   {
+    "n": 3,
+    "url": "https://www.sciencebase.gov/catalog/item/62ebd67bd34eacf539724c56",
+    "quote": "a newer version of this data has been released",
+    "supports": "The 2022 list named in the idea is out of date"
+   },
+   {
+    "n": 4,
+    "url": "https://catalog.data.gov/harvest_record/1913540d-fcab-44f6-969c-46eb2fb74d68/raw",
+    "quote": "All data is “as reported” by the funding recipients.",
+    "supports": "Plugged locations are self-reported"
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "idea": "Dams above people",
+  "from": "agent told to knock it down",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://wtop.com/national/2019/11/ap-investigation-aging-us-dams-pose-risk-to-thousands/",
+    "quote": "About 20% of state-regulated high-hazard dams nationwide still lack emergency plans",
+    "supports": "[1] Closest earlier investigation"
+   },
+   {
+    "n": 2,
+    "url": "https://files.simpler.grants.gov/opportunities/430a463e-011c-4199-8157-447cc0bbe052/attachments/65584b82-ddef-4312-a2af-e304abe9ce6a/FY2026_HHPD_NOFO_Final_508_07-31-2026.pdf",
+    "quote": "is in conformance with state law and pending approval by the relevant state dam",
+    "supports": "A pending plan can still qualify"
+   },
+   {
+    "n": 3,
+    "url": "https://files.hawaii.gov/dlnr/reports-to-the-legislature/2026/EN26-Dam-Safety-Report-FY25.pdf",
+    "quote": "All regulated dams except one low hazard dam and two newly added dams have EAPs",
+    "supports": "One state where the federal marks roughly agree with state records"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "idea": "Kids never tested for lead",
+  "from": "blind second look",
+  "sources": [
+   {
+    "n": 2,
+    "url": "https://download.medicaid.gov/data/2025-child-and-adult-health-care-quality-measures.csv",
+    "quote": "There may be underreporting due to the timely filing allowance.",
+    "page_date": "[2] Dataset modified September 22, 2026; state reports as of April 28, 2026"
+   },
+   {
+    "n": 4,
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13454906/",
+    "quote": "Percentages of children receiving a blood lead test at ages 12 months, 24 months, and at least once by 3 years were 43%, 28%, and 63%, respectively",
+    "page_date": "[4] Pediatrics, August 1, 2026"
+   },
+   {
+    "n": 5,
+    "url": "https://www.cdph.ca.gov/Programs/CCDPHP/DEODC/CLPPB/CDPH%20Document%20Library/CDPH-DHCS_Cohort_Analysis.pdf",
+    "quote": "an additional 32,029 children were found to have received a BLL test",
+    "page_date": "[5] No date seen in the text; file created September 9, 2019"
+   },
+   {
+    "n": 6,
+    "url": "https://oig.hhs.gov/documents/evaluation/3086/OEI-07-18-00371-Complete%20Report.pdf",
+    "quote": "38 percent of the approximately 1 million children who should have received a 12-month test and a 24-month test received neither test",
+    "page_date": "[6] October 2021"
+   },
+   {
+    "n": 8,
+    "url": "https://doh.sd.gov/media/pt0nn1i1/blood-lead-annual-report-2024.pdf",
+    "quote": "only 2,209 of these children had claims indicating use of Medicaid-covered services",
+    "page_date": "[8] July 2026, data for 2024"
+   },
+   {
+    "n": 10,
+    "url": "https://sao.wa.gov/sites/default/files/audit_reports/PA_Lead_Testing_for_Children_Enrolled_in_Medicaid_ar-1033619_1.pdf",
+    "quote": "we matched these two data sources to identify Medicaid-enrolled children who had been tested twice",
+    "page_date": "[10] December 12, 2023"
+   },
+   {
+    "n": 11,
+    "url": "https://health.maryland.gov/mmcp/Documents/JCRs/2016/leadJCRfinal11-16.pdf",
+    "quote": "indicates that 59.3 percent of HealthChoice children aged 12 to 23 months received a lead test",
+    "page_date": "[11] 2016, data for 2015"
+   },
+   {
+    "n": 14,
+    "url": "https://omb.report/icr/202604-0938-013/doc/168035000.pdf",
+    "quote": "the number of eligible individuals who received a blood lead screening rather than the number of screening blood lead tests provided to eligible individuals",
+    "page_date": "[14] 2026 request to revise Form CMS-416; a third-party site's copy of the federal filing"
+   },
+   {
+    "n": 15,
+    "url": "https://cdph.ca.gov/Programs/CCDPHP/DEODC/CLPPB/CDPH%20Document%20Library/CLPPBReport2022.pdf",
+    "quote": "In 2020, CLPPB and DHCS partnered to combine data from both departments' databases",
+    "page_date": "[15] 2022 report, Medi-Cal managed care data for 2019"
+   }
+  ]
+ },
+ {
+  "id": 7,
+  "idea": "Free school meals for all, not used",
+  "from": "blind second look",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://squaremeals.org/Portals/8/files/NSLP/Special%20Provisions/PY26%20CEP%20Notification%20Report_Update_05012026.xlsx?ver=qu29PWWqKsTZi-IuF5hHaQ%3d%3d",
+    "quote": "Updated on May 1, 2026 to be used for School Year 2026-2027",
+    "page_date": "Reporting date April 1, 2026; updated May 1, 2026"
+   },
+   {
+    "n": 2,
+    "url": "https://data.texas.gov/api/views/4fep-x89u.json",
+    "quote": "Identified Student Percentage (ISP) reported April of the previous program year.",
+    "page_date": "Data updated December 19, 2026"
+   },
+   {
+    "n": 3,
+    "url": "https://data.texas.gov/resource/3qgy-p3sr.csv?$limit=200000",
+    "quote": "2025-2026",
+    "page_date": "Data updated October 8, 2026"
+   },
+   {
+    "n": 4,
+    "url": "https://squaremeals.org/Portals/8/files/NSLP/Eligibility/PY27_CEP_Special%20Provision%20Carryover_20261013.xlsx?ver=5hq2Wnb-MUdtUR_o11WIIw%3d%3d",
+    "quote": "Community Eligibility Provision (CEP) School Report SY 2026-2027",
+    "page_date": "October 13, 2026"
+   },
+   {
+    "n": 5,
+    "url": "https://squaremeals.org/Portals/8/files/NSLP/Special%20Provisions/Special%20Provision%20Carryover_CEP_PY26_20250909.xlsx?ver=OAxkY2ExTAVenkuyMo2ZuQ%3d%3d",
+    "quote": "Community Eligibility Provision (CEP) School Report SY 2025-2026",
+    "page_date": "September 9, 2025"
+   },
+   {
+    "n": 6,
+    "url": "https://www.law.cornell.edu/cfr/text/7/245.9",
+    "quote": "multiply the applicable identified student percentage by a factor of 1.6. The product of this calculation may not exceed 100 percent.",
+    "page_date": "No date seen on the page text; opened December 23, 2026"
+   },
+   {
+    "n": 7,
+    "url": "https://data.texas.gov/resource/kafz-hjpy.csv",
+    "quote": "lunchservedpaid",
+    "page_date": "Claims through November 2026; opened December 23, 2026"
+   },
+   {
+    "n": 8,
+    "url": "https://www.aliefisd.net/o/aisd/page/nutrition-frequently-asked-questions",
+    "quote": "Will all children eat free in 2026-2027 school year?",
+    "page_date": "Refers to 2026-2027; opened December 23, 2026"
+   },
+   {
+    "n": 9,
+    "url": "https://amaisd.org/47777_4",
+    "quote": "In the 2026-27 school year, students who qualify for reduced-price meals will receive breakfast and lunch at no cost.",
+    "page_date": "Prices headed 2026-2027; opened December 23, 2026"
+   },
+   {
+    "n": 10,
+    "url": "https://data.texas.gov/api/views/hqb9-8dh4.json",
+    "quote": "Number of participants enrolled at site that are eligible for free meals in claim month.",
+    "page_date": "Data updated October 8, 2026"
+   },
+   {
+    "n": 11,
+    "url": "https://frac.org/wp-content/uploads/CEP-Report-2026.pdf",
+    "quote": "3,142       2,886           91.9%",
+    "page_date": "July 2026"
+   },
+   {
+    "n": 12,
+    "url": "https://frac.org/community-eligibility-database/index.php",
+    "quote": "compiled a comprehensive list of eligible and participating schools and districts for the 2025-2026 school year",
+    "page_date": "School year 2025-2026; opened December 23, 2026"
+   },
+   {
+    "n": 13,
+    "url": "https://www.lbb.texas.gov/Documents/Publications/Staff_Report/2019/4991_CEP_School_Meals.pdf",
+    "quote": "Approximately 525 of these schools",
+    "page_date": "April 2019"
+   },
+   {
+    "n": 14,
+    "url": "https://www.episcopalhealth.org/wp-content/uploads/2026/08/CEP-Report-Final.pdf",
+    "quote": "Several reported being CEP-eligible but choosing not to apply because reimbursement, given their ISP and current food costs, would not cover operations.",
+    "page_date": "2026 (web address shows August 2026)"
+   },
+   {
+    "n": 15,
+    "url": "https://www.law.cornell.edu/cfr/text/7/245.9",
+    "quote": "The term does not include students who are categorically eligible based on submission of an application for free and reduced price school meals.",
+    "page_date": "No date seen on the page text; opened December 23, 2026"
+   },
+   {
+    "n": 16,
+    "url": "https://www.squaremeals.org/Portals/8/files/NSLP%20Resources/CEP%20Reporting%20Update_2024.02.13.pdf",
+    "quote": "Only RCCIs are exempt from reporting.",
+    "page_date": "Updated March 15, 2024"
+   },
+   {
+    "n": 17,
+    "url": "https://www.squaremeals.org/Portals/8/files/NSLP/SNP%20Waivers/2026-2027%20Universal%20Breakfast%20Waiver%20Letter.pdf",
+    "quote": "all students if 80 percent or more of the enrolled students are eligible for free or reduced-price meals",
+    "page_date": "January 16, 2026"
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "idea": "Evictions over small debts",
+  "from": "blind second look",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://housingapp.lacity.org/cpradocs/Eviction%20Notice%20Workbook.xlsx.csv",
+    "quote": "Notice Date,Date Received,Eviction Category,Cause,Address,City,Zip,Bedroom,Notice Type,Apn,Council District,Rent Owed",
+    "page_date": "[1] Los Angeles Housing Department download, linked from its public dashboard; last modified December 23, 2026 (UTC); 343,170 rows"
+   },
+   {
+    "n": 2,
+    "url": "https://www.hcd.ca.gov/sites/default/files/docs/grants-and-funding/2023-home-rent-limits.pdf",
+    "quote": "Fair Market Rent $1,534 $1,747 $2,222 $2,888 $3,170 $3,646 $4,121",
+    "page_date": "[2] Effective June 15, 2023 (state table, Los Angeles row; studio to 6-bedroom)"
+   },
+   {
+    "n": 3,
+    "url": "https://lahousingdev.lacity.org/AAHRStage//Documents/AMI%20Income%20and%20Rent%20Limits.pdf",
+    "quote": "$1,777 $2,006 $2,544 $3,263 $3,600",
+    "page_date": "[3] July 1, 2024 (city rent schedule)"
+   },
+   {
+    "n": 4,
+    "url": "https://publiccounsel.org/wp-content/uploads/2026/02/Complaint-Jonathan-Jager.pdf",
+    "quote": "1,856 for an efficiency unit",
+    "page_date": "[4] Filed December 19, 2024 (complaint by landlords, quoting the city's page)"
+   },
+   {
+    "n": 5,
+    "url": "https://www.govinfo.gov/content/pkg/FR-2026-04-21/html/2026-07741.htm",
+    "quote": "The revised FY 2026 FMRs are effective on May 21, 2026",
+    "page_date": "[5] April 21, 2026"
+   },
+   {
+    "n": 6,
+    "url": "https://cityclerk.lacity.org/onlinedocs/2021/21-0042-S4_misc_2_03-27-2023.pdf",
+    "quote": "is limited to defaults in payment where the amount due exceeds one month of fair market rent for the Los Angeles metro area set annually by the U.S. Department of Housing and Urban Development for an equivalent sized rental unit as that occupied by the tenant",
+    "page_date": "[6] March 27, 2023, per the file name (ordinance text in the council file, no number on it)"
+   },
+   {
+    "n": 7,
+    "url": "https://publiccounsel.org/wp-content/uploads/2026/04/B336071_Opinion.pdf",
+    "quote": "that must be satisfied before a cause of action for unlawful detainer accrues",
+    "page_date": "[7] April 15, 2026 (unpublished opinion, generally not citable in California courts)"
+   },
+   {
+    "n": 8,
+    "url": "https://cityclerk.lacity.org/onlinedocs/2024/24-1225_ord_188685_08-4-25.pdf",
+    "quote": "tenant may raise as an affirmative defense the failure of the landlord to comply with this article",
+    "page_date": "[8] August 4, 2025, per the file name (Ordinance 188685, Just Cause article)"
+   },
+   {
+    "n": 9,
+    "url": "https://cityclerk.lacity.org/onlinedocs/2021/21-0042-S3_ord_187737_1-27-23.pdf",
+    "quote": "Housing accommodations owned and operated by the Los Angeles City Housing Authority",
+    "page_date": "[9] January 27, 2023 (Ordinance 187737, list of exemptions)"
+   },
+   {
+    "n": 10,
+    "url": "https://heysocal.com/2023/09/25/la-city-controller-nearly-50000-evictions-filed-since-february",
+    "quote": "6,062 of evictions were filed where the amount of rent owned was below the Fair Market Rent limit",
+    "page_date": "[10] September 25, 2023"
+   },
+   {
+    "n": 11,
+    "url": "https://housing.lacity.gov/wp-content/uploads/2023/06/LA-RENTER-Protections-Notification.pdf",
+    "quote": "Effective October 1, 2026 to September 30, 2027",
+    "page_date": "[11] Current city notice; lists $2,151, $2,402, $2,964, $3,760 and $4,208"
+   },
+   {
+    "n": 12,
+    "url": "https://laist.com/news/housing-homelessness/los-angeles-city-eviction-map-controller-mejia-data-housing-homelessness-landlord-renter",
+    "quote": "about 13% of non-payment eviction notices in the data are for amounts less than $1,534",
+    "page_date": "[12] August 22, 2023"
+   },
+   {
+    "n": 13,
+    "url": "https://mynewsla.com/government/2024/10/15/la-aims-to-strengthen-enforcement-of-eviction-filing-requirements/",
+    "quote": "She said some eviction notices are for undue rent or for unpaid rent for an amount that does not meet the threshold for eviction.",
+    "page_date": "[13] October 15, 2024"
+   },
+   {
+    "n": 14,
+    "url": "https://www.govinfo.gov/content/pkg/FR-2025-08-22/html/2025-16060.htm",
+    "quote": "Areas where valid reevaluation requests are submitted may continue to use FY 2025 FMRs or may use the FY 2026 FMRs",
+    "page_date": "[14] August 22, 2025"
+   },
+   {
+    "n": 15,
+    "url": "https://housing.lacity.gov/renter-protections-2",
+    "quote": "FY 2026 is valid from May 21, 2026, to September 30, 2026",
+    "page_date": "[15] Undated page, read December 23, 2026"
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "idea": "Abandoned oil and gas wells",
+  "from": "blind second look",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://services.arcgis.com/4OV0eRKiLAYkbH2J/ArcGIS/rest/services/DOI_BIL_OWP_St_Program_Data/FeatureServer?f=json",
+    "quote": "Date updated: 09/15/2026 Final data version including only Plugged wells.",
+    "page_date": "[1] Data updated 2026-09-15"
+   },
+   {
+    "n": 2,
+    "url": "https://doi.org/10.5066/P13FHBYG",
+    "quote": "contains 130,121 unplugged oil and gas wells in 28 states",
+    "page_date": "[2] 2026-09-30"
+   },
+   {
+    "n": 4,
+    "url": "https://www.doi.gov/sites/default/files/documents/2024-11/fy-2024-owpo-annual-congressional-reportfinal-publishing.pdf",
+    "quote": "44 percent of the 9,437 wells plugged with Bipartisan Infrastructure Law funds by states are in disadvantaged communities",
+    "page_date": "[4] November 2024, data as of 2024-09-30"
+   },
+   {
+    "n": 5,
+    "url": "https://media.rff.org/documents/WP_26-07.pdf",
+    "quote": "We find that 296 of the wells in our dataset were within 100 meters of a residential property",
+    "page_date": "[5] April 2026"
+   },
+   {
+    "n": 6,
+    "url": "https://iopscience.iop.org/article/10.1088/1748-9326/acdae7",
+    "quote": "At least 4.6 million people live within 1 km of at least one documented orphaned well",
+    "page_date": "[6] 2023"
+   },
+   {
+    "n": 7,
+    "url": "https://www.doi.gov/sites/default/files/documents/2026-11/owpo-annual-report-congress-202610092026.pdf",
+    "quote": "Since the State Program began, recipients have successfully plugged 12,658 wells across 27 states",
+    "page_date": "[7] November 2026"
+   },
+   {
+    "n": 8,
+    "url": "https://doioig.gov/sites/default/files/2021-migration/Final%20Evaluation%20Report_Orphaned%20Wells%20Program%20Office%20IIJA%20Funding%20to%20States_122024.pdf",
+    "quote": "OWPO did direct States to include in their quarterly technical reports data on the proximity of wells plugged using IIJA funding to disadvantaged communities, States are not reporting this information either.",
+    "page_date": "[8] December 2024"
+   },
+   {
+    "n": 9,
+    "url": "https://www.sciencebase.gov/catalog/item/62ebd67bd34eacf539724c56",
+    "quote": "117,672",
+    "page_date": "[9] 2022-08-22"
+   },
+   {
+    "n": 10,
+    "url": "https://www.nmlegis.gov/Entity/LFC/Documents/Program_Evaluation_Reports/LFC%20Policy%20Spotlight%20-%20Orphaned%20Wells%20-%20Final.pdf",
+    "quote": "score include if it is within 300 feet of an occupied structure",
+    "page_date": "[10] June 24, 2025 (date from the search listing)"
+   },
+   {
+    "n": 11,
+    "url": "https://www.rrc.state.tx.us/media/kjrlyfqd/rrc-formula-grant-phase-1-application.pdf",
+    "quote": "then multiplied by the estimated population within a half mile of the well site",
+    "page_date": "[11] Date not checked"
+   },
+   {
+    "n": 12,
+    "url": "https://uscode.house.gov/us/usc/t42/s15907/",
+    "quote": "ranking those orphaned wells for priority in plugging, remediation, and reclamation",
+    "page_date": "[12] Laws in effect through December 12, 2026"
+   }
+  ]
+ },
+ {
+  "id": 48,
+  "idea": "Dams above people",
+  "from": "blind second look",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://nid.sec.usace.army.mil/api/nation/csv",
+    "quote": "Data Last Updated:,2026-12-17",
+    "page_date": "[1] National Inventory of Dams, US Army Corps of Engineers, 2026-12-17"
+   },
+   {
+    "n": 2,
+    "url": "https://usace-cwbi-prod-il2-nld2-docs.s3-us-gov-west-1.amazonaws.com/ec51e2ba-daff-4dbe-95eb-af13b91066ba/NID%20Data%20Dictionary%202021-12-14.pdf",
+    "quote": "If there is not an EAP and one is not required, it will be listed as Not Required.",
+    "page_date": "[2] NID Data Dictionary, 2021-12-14"
+   },
+   {
+    "n": 3,
+    "url": "https://dem.ri.gov/sites/g/files/xkgbur861/files/2025-05/damrpt24.pdf",
+    "quote": "The remaining high hazard unsafe dams are not eligible for funding as the dams all lack an approved EAP.",
+    "page_date": "[3] Rhode Island DEM dam safety report on 2024, posted May 2025"
+   },
+   {
+    "n": 4,
+    "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/dam_inv_20201012/FeatureServer/0/query?where=NID_ID%3D%27NC00038%27&outFields=NID_ID,Dam_Name,EAP,EAP_DATE,CONDITION_ASSESSMENT&returnGeometry=false&f=json",
+    "quote": "\"EAP\":\"Yes, Not Approved\"",
+    "page_date": "[4] North Carolina Dam Inventory layer, last edited 2026-12-22; example record Simpson Lake Dam, marked Yes in the NID"
+   },
+   {
+    "n": 5,
+    "url": "https://kalchikee.github.io/dam-failure-explorer/",
+    "quote": "2,470 No Emergency Action Plan",
+    "page_date": "[5] undated page; a search summary says it uses the March 2026 NID download, not confirmed on the page"
+   },
+   {
+    "n": 6,
+    "url": "https://www.govinfo.gov/link/uscode/33/467",
+    "quote": "is in conformance with State law",
+    "page_date": "[6] 33 U.S.C. 467(4)(A)(iii); the text includes a 2025 amendment note"
+   },
+   {
+    "n": 7,
+    "url": "https://files.simpler.grants.gov/opportunities/430a463e-011c-4199-8157-447cc0bbe052/attachments/65584b82-ddef-4312-a2af-e304abe9ce6a/FY2026_HHPD_NOFO_Final_508_07-31-2026.pdf",
+    "quote": "is in conformance with state law and pending approval by the relevant state dam safety agency",
+    "page_date": "[7] FEMA FY2026 grant notice, 2026-07-31"
+   },
+   {
+    "n": 8,
+    "url": "https://arcgis.water.nv.gov/arcgis/rest/services/NDWR/Dam_Sites/FeatureServer/0?f=json",
+    "quote": "EAP_Revision_Date",
+    "page_date": "[8] Nevada dam layer, no date shown, read 2026-12-23. Field name seen in the file, not run through the quote checker"
+   },
+   {
+    "n": 9,
+    "url": "https://sdgis.sd.gov/host/rest/services/Hosted/Safety_of_Dams_Inventory_/FeatureServer/0?f=json",
+    "quote": "Emergency Action Plan",
+    "page_date": "[9] South Dakota Safety of Dams layer, read 2026-12-23. Field label seen in the file, not run through the quote checker"
+   },
+   {
+    "n": 10,
+    "url": "https://www.osc.ny.gov/files/state-agencies/audits/pdf/sga-2025-23s16.pdf",
+    "quote": "456 of the 685 (67%) dams that had an Emergency Plan did not have a recent annual update",
+    "page_date": "[10] New York State Comptroller audit 2023-S-16, February 2025"
+   },
+   {
+    "n": 11,
+    "url": "https://wtop.com/national/2019/11/ap-investigation-aging-us-dams-pose-risk-to-thousands/",
+    "quote": "About 20% of state-regulated high-hazard dams nationwide still lack emergency plans",
+    "page_date": "[11] Associated Press, November 2019"
+   },
+   {
+    "n": 12,
+    "url": "https://www.ksat.com/news/politics/2022/05/05/ap-analysis-finds-growing-number-of-poor-high-hazard-dams/",
+    "quote": "tallied more than 2,200 high-hazard dams in poor or unsatisfactory condition",
+    "page_date": "[12] Associated Press, 2022-05-05"
+   },
+   {
+    "n": 13,
+    "url": "https://www.asce.org/publications-and-news/civil-engineering-source/article/2026/03/12/aging-us-dams-pose-rising-safety-risks-how-can-civil-engineers-help",
+    "quote": "2,522 – about 15% – of the nation’s high-hazard potential dams",
+    "page_date": "[13] ASCE, 2026-03-12"
+   },
+   {
+    "n": 14,
+    "url": "https://dmoul.github.io/us-dams/risk.html",
+    "quote": "Dam hazard level and Emergency Action Plan",
+    "page_date": "[14] Daniel Moul, copyright 2026, data date not found. Read on the page, not run through the quote checker"
+   },
+   {
+    "n": 15,
+    "url": "https://news.agu.org/press-release/exposing-the-most-dangerous-dams-in-the-us/",
+    "quote": "with a lack of Emergency Action Plans or resources in the event of a flood",
+    "page_date": "[15] AGU press release, date not noted"
+   },
+   {
+    "n": 16,
+    "url": "https://www.everycrsreport.com/reports/R47383.html",
+    "quote": "must have an EAP that is approved or is seeking state approval",
+    "page_date": "[16] Congressional Research Service R47383, January 2023, as posted on EveryCRSReport"
+   }
+  ]
+ }
+]

@@ -1,0 +1,901 @@
+[
+ {
+  "id": 3,
+  "idea": "Where babies die most",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-03.pdf",
+    "quote": "Results—A total of 20,048 infant deaths were reported in",
+    "publisher": "CDC National Center for Health Statistics",
+    "year": "published June 2026, describes 2024",
+    "original": true,
+    "supports": "Number of infant deaths, final 2024 data",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 2,
+    "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-03.pdf",
+    "quote": "was 5.52 deaths per 1,000 live births in 2024",
+    "publisher": "CDC National Center for Health Statistics",
+    "year": "published June 2026, describes 2024",
+    "original": true,
+    "supports": "National rate",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 3,
+    "url": "https://www.cdc.gov/nchs/data/nvsr/nvsr75/nvsr75-03.pdf",
+    "quote": "2024 ranged from a low of 2.97 in New Hampshire to a high of",
+    "publisher": "CDC National Center for Health Statistics",
+    "year": "published June 2026, describes 2024",
+    "original": true,
+    "supports": "State range; the next line on the page reads 9.65 in Mississippi",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 4,
+    "url": "https://www.cdc.gov/nchs/products/databriefs/db534.htm",
+    "quote": "During 2021–2023, total infant, neonatal, and postneonatal mortality rates were higher in rural and small and medium metropolitan counties compared with large metropolitan counties.",
+    "publisher": "CDC National Center for Health Statistics",
+    "year": "describes 2021 to 2023",
+    "original": true,
+    "supports": "Rural and smaller metro areas have higher rates",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 8,
+    "url": "https://wonder.cdc.gov/wonder/help/lbd-expanded.html",
+    "quote": "All counties with fewer than 250,000 persons are shown combined together for the state, under the label \"Unidentified Counties,\" due to privacy and confidentiality concerns.",
+    "publisher": "CDC WONDER",
+    "year": "current help page, covers 2017 to 2024 data",
+    "original": true,
+    "supports": "Public data hides most small counties",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 9,
+    "url": "https://www.cdc.gov/nchs/nvss/nvss-restricted-data.htm",
+    "quote": "Access to, and use of, restricted versions of national vital statistics files require research proposal review and approval by the National Center for Health Statistics (NCHS).",
+    "publisher": "CDC National Center for Health Statistics",
+    "year": "current page",
+    "original": true,
+    "supports": "Full county records need approval",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "idea": "Kids never tested for lead",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.medicaid.gov/medicaid/quality-of-care/downloads/summary-performance-table-child-2025.pdf",
+    "quote": "Lead Screening in Children Percentage who had One or More Capillary or Venous Lead 52 58.5 63.3 40.1 73.9",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "year": "2025 Core Set, compiled April 2026",
+    "original": true,
+    "supports": "52 places reporting, average 58.5, middle 63.3, bottom quarter 40.1, top quarter 73.9",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 3,
+    "url": "https://medicaid.gov/medicaid/benefits/early-and-periodic-screening-diagnostic-and-treatment/lead-screening",
+    "quote": "are required to receive blood lead screening tests at ages 12 months and 24 months.",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "year": "current page",
+    "original": true,
+    "supports": "The testing rule for children in Medicaid",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 7,
+    "url": "https://stacks.cdc.gov/view/cdc/124414/cdc_124414_DS1.pdf",
+    "quote": "proof of testing for school enrollment (β = .12, P = .03) and metrics (β = .06, P = .01),",
+    "publisher": "University of Georgia and CDC authors, on CDC Stacks",
+    "year": "describes 2017 and 2018 testing",
+    "original": true,
+    "supports": "Policies linked with higher testing",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 8,
+    "url": "https://www.cdc.gov/lead-prevention/success-stories/indiana-2025.html",
+    "quote": "Indiana increased blood lead testing rates among Medicaid-covered children from 49% in January 2024 to 58% by March 2025",
+    "publisher": "CDC",
+    "year": "2025",
+    "original": true,
+    "supports": "A state effort and its reported result",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 9,
+    "url": "https://medicaid.gov/medicaid/benefits/early-and-periodic-screening-diagnostic-and-treatment/lead-screening",
+    "quote": "In 2012, CMS expanded its lead screening policy to allow states to request approval from CMS to implement a targeted lead screening program.",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "year": "current page",
+    "original": true,
+    "supports": "States can ask for an exception to testing everyone",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 12,
+    "url": "https://www.cdc.gov/lead-prevention/php/data/national-surveillance-data.html",
+    "quote": "Not all children are at risk for lead exposure and, therefore, not all children need to receive a blood lead test.",
+    "publisher": "CDC",
+    "year": "current page, data 2017 to 2022",
+    "original": true,
+    "supports": "The case for not testing everyone",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 9,
+  "idea": "Kids missing too much school",
+  "from": "card",
+  "sources": [
+   {
+    "n": 4,
+    "url": "https://www.k12dive.com/news/for-chronic-absenteeism-pandemic-recovery-is-possible-but-still-uncommon/824868/",
+    "quote": "just 13% of districts studied had reverted to their pre-pandemic chronic absenteeism levels by the 2024-25 school year",
+    "publisher": "K-12 Dive",
+    "year": "2026, describes 2024-25",
+    "original": false,
+    "supports": "A district recovery study already exists",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 11,
+  "idea": "Schools without a nurse or counselor",
+  "from": "card",
+  "sources": [
+   {
+    "n": 3,
+    "url": "https://civilrightsdata.ed.gov/data",
+    "quote": "Data collected through CRDC allows researchers, analysts, and journalists to identify new and important insights into the state of civil rights in education.",
+    "publisher": "US Department of Education, Office for Civil Rights",
+    "year": "2026, includes 2023-24",
+    "original": true,
+    "supports": "Page that links the 2023-24 file we opened and counted",
+    "script_result": "MISSING"
+   }
+  ]
+ },
+ {
+  "id": 12,
+  "idea": "College money left behind",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.highereddive.com/news/fafsa-completion-rate-for-class-of-2026-highest-on-record/820295/",
+    "quote": "The rate of high school seniors completing the Free Application for Federal Student Aid hit an all-time high — at 54.7% — with the class of 2026",
+    "publisher": "Higher Ed Dive, reporting NCAN",
+    "year": "2026",
+    "original": false,
+    "supports": "Record national completion rate for the class of 2026",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 14,
+  "idea": "Programs that leave students worse off",
+  "from": "card",
+  "sources": [
+   {
+    "n": 2,
+    "url": "https://ticas.org/accountability/earnings-metric-final-rule-blog/",
+    "quote": "programs enrolling 31 percent of undergraduate certificate students are projected to fail the earnings premium test, compared with programs enrolling four percent of associate degree students and less than one percent of bachelor’s degree students",
+    "publisher": "The Institute for College Access and Success",
+    "year": "2026",
+    "original": false,
+    "supports": "Which students are most affected",
+    "script_result": "BLOCKED 000"
+   },
+   {
+    "n": 4,
+    "url": "https://ticas.org/accountability/earnings-metric-final-rule-blog/",
+    "quote": "a 2023 study that found most certificate-granting institutions left more than half of their students earning less than their peers with only a high school diploma",
+    "publisher": "The Institute for College Access and Success",
+    "year": "2026, describes a 2023 study",
+    "original": false,
+    "supports": "Earlier research on the same question",
+    "script_result": "BLOCKED 000"
+   },
+   {
+    "n": 5,
+    "url": "https://ticas.org/accountability/earnings-metric-final-rule-blog/",
+    "quote": "giving schools a way to voluntarily forgo access to federal student loans and keep receiving unlimited Pell Grant funds even for programs that repeatedly fail the earnings test",
+    "publisher": "The Institute for College Access and Success",
+    "year": "2026",
+    "original": false,
+    "supports": "Critics' view of a gap in the rule",
+    "script_result": "BLOCKED 000"
+   },
+   {
+    "n": 6,
+    "url": "https://ticas.org/accountability/earnings-metric-final-rule-blog/",
+    "quote": "the rule delays the consequences of failing the earnings test for any program associated with a list of 20 fields primarily in cosmetology, massage therapy, and somatic bodywork—occupations where a substantial number of workers report tipped income",
+    "publisher": "The Institute for College Access and Success",
+    "year": "2026",
+    "original": false,
+    "supports": "Delay for fields with tipped work",
+    "script_result": "BLOCKED 000"
+   }
+  ]
+ },
+ {
+  "id": 15,
+  "idea": "Paid training for skilled trades",
+  "from": "card",
+  "sources": [
+   {
+    "n": 6,
+    "url": "https://www.stlouisfed.org/on-the-economy/2026/oct/exploring-apprenticeship-growth-past-two-economic-expansions",
+    "quote": "programs receive $3,500 per apprentice who successfully completes",
+    "publisher": "Federal Reserve Bank of St. Louis",
+    "year": "2026",
+    "original": false,
+    "supports": "Federal incentive money for manufacturing apprentices",
+    "script_result": "BLOCKED 000"
+   }
+  ]
+ },
+ {
+  "id": 16,
+  "idea": "When someone calls 988",
+  "from": "card",
+  "sources": [
+   {
+    "n": 5,
+    "url": "https://www.hhs.texas.gov/sites/default/files/documents/988-funding-evaluation-2026.pdf",
+    "quote": "Texas currently relies exclusively on federal SAMHSA grants to fund 988 operations.",
+    "publisher": "Texas Health and Human Services Commission",
+    "year": "2026",
+    "original": true,
+    "supports": "How Texas pays for 988",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 6,
+    "url": "https://www.hhs.texas.gov/sites/default/files/documents/988-funding-evaluation-2026.pdf",
+    "quote": "HHSC estimates that 988 in Texas would need approximately $37 million to achieve a 90 percent in-state answer rate",
+    "publisher": "Texas Health and Human Services Commission",
+    "year": "2026, describes fiscal 2027",
+    "original": true,
+    "supports": "The state's own cost estimate",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 8,
+    "url": "https://www.hhs.texas.gov/sites/default/files/documents/988-funding-evaluation-2026.pdf",
+    "quote": "number of calls answered increased by 40% over this same period",
+    "publisher": "Texas Health and Human Services Commission",
+    "year": "2026, describes March 2024 to August 2026",
+    "original": true,
+    "supports": "Texas answered more calls even as its rate fell",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 9,
+    "url": "https://www.hhs.texas.gov/sites/default/files/documents/988-funding-evaluation-2026.pdf",
+    "quote": "Florida 229,322 ✓ ✓ 74.2%",
+    "publisher": "Texas Health and Human Services Commission",
+    "year": "2026, describes fiscal 2026",
+    "original": true,
+    "supports": "Florida has federal and state funds and a similar rate to Texas",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "idea": "Slow unemployment checks",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.dol.gov/sites/dolgov/files/general/budget/2027/FY2025APR-FY2027APP.pdf",
+    "quote": "The first payment timeliness was 76.20 percent, above the FY 2025 target of 76.01 percent",
+    "publisher": "US Department of Labor",
+    "year": "Published 2026, describes fiscal 2025",
+    "original": true,
+    "supports": "Newest official national on-time rate we found stated in a report",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 2,
+    "url": "https://oui.doleta.gov/unemploy/csv/ar9050.csv",
+    "quote": "\"MA\",\"2026-09-30\",11485,11439,25,21,295,294,0,1,4850,4837,6,7,95,95,0,0,1897,1891",
+    "publisher": "US Department of Labor, Employment and Training Administration",
+    "year": "Updated daily, data through November 2026",
+    "original": true,
+    "supports": "The monthly state file used for our calculations",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 3,
+    "url": "https://oui.doleta.gov/dmstree/handbooks/402/402_4/4024c6/4024c6.pdf",
+    "quote": "ETA 9050 - TIME LAPSE OF ALL FIRST PAYMENTS EXCEPT WORKSHARE",
+    "publisher": "US Department of Labor",
+    "year": "Year not checked",
+    "original": true,
+    "supports": "The column guide that says which columns are 7 days or less, 8 to 14, 15 to 21 and over 70",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 4,
+    "url": "https://www.dol.gov/sites/dolgov/files/general/budget/2027/FY2025APR-FY2027APP.pdf",
+    "quote": "On May 22, 2025, all active ARPA grants were terminated because they no longer aligned with DOL’s priorities.",
+    "publisher": "US Department of Labor",
+    "year": "Published 2026, describes 2025",
+    "original": true,
+    "supports": "Grants to states were ended, with the reason given",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 5,
+    "url": "https://www.dol.gov/sites/dolgov/files/general/budget/2027/FY2025APR-FY2027APP.pdf",
+    "quote": "with 14 states identified as requiring enhanced on-site engagement",
+    "publisher": "US Department of Labor",
+    "year": "Published 2026, describes fiscal 2025",
+    "original": true,
+    "supports": "The department is already working with states",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 8,
+    "url": "https://www.mass.gov/info-details/department-of-unemployment-assistance-finding-2",
+    "quote": "The ETA timeliness standards for claimant first benefit payments are outdated and do not account for the complexity of processing unemployment claims in 2026",
+    "publisher": "Massachusetts Office of the State Auditor, quoting the state unemployment agency",
+    "year": "2026, describes July 2022 through June 2024",
+    "original": true,
+    "supports": "The state agency's side",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 19,
+  "idea": "Back pay nobody collected",
+  "from": "card",
+  "sources": [
+   {
+    "n": 2,
+    "url": "https://www.dol.gov/sites/dolgov/files/general/budget/2027/CBJ-2027-V2-09.pdf",
+    "quote": "WHD recovered more than $259,000,000 in back wages for 176,957 employees nationwide in FY 2025",
+    "publisher": "US Department of Labor, Wage and Hour Division",
+    "year": "Published 2026, describes fiscal 2025",
+    "original": true,
+    "supports": "Newest official count of back wages recovered, not uncollected",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 5,
+    "url": "https://www.dol.gov/agencies/whd/wow",
+    "quote": "we hold their back wages for three years while we continue our efforts to locate them. After this period, if we remain unable to find the person, we are required to send the money to the U.S. Treasury.",
+    "publisher": "US Department of Labor, Wage and Hour Division",
+    "year": "Page current in December 2026",
+    "original": true,
+    "supports": "The three-year rule",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 20,
+  "idea": "Lost pensions",
+  "from": "card",
+  "sources": [
+   {
+    "n": 6,
+    "url": "https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/fact-sheets/ebsa-monetary-results",
+    "quote": "EBSA’s enforcement program helped 8,015 terminated vested participants in defined benefit pension plans collect benefits of $512.5 million owed to them.",
+    "publisher": "US Department of Labor, Employee Benefits Security Administration",
+    "year": "Fiscal 2025 results",
+    "original": true,
+    "supports": "Active recovery work by another agency",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 21,
+  "idea": "The same workplaces, the same injuries",
+  "from": "card",
+  "sources": [
+   {
+    "n": 2,
+    "url": "https://www.dol.gov/sites/dolgov/files/general/budget/2027/CBJ-2027-V2-12.pdf",
+    "quote": "Severe Injury Reporting – Severe Injury Inspections 10 2,900 3,444 3,250 3,250",
+    "publisher": "US Department of Labor, OSHA",
+    "year": "Published 2026, describes fiscal 2025 result and later targets",
+    "original": true,
+    "supports": "3,444 severe injury inspections in fiscal 2025",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 3,
+    "url": "https://www.dol.gov/sites/dolgov/files/general/budget/2027/CBJ-2027-V2-12.pdf",
+    "quote": "8,700[p] 9,334 9,750[p]",
+    "publisher": "US Department of Labor, OSHA",
+    "year": "Published 2026, describes fiscal 2025 result and later projections",
+    "original": true,
+    "supports": "9,334 rapid response investigations in fiscal 2025",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 4,
+    "url": "https://www.dol.gov/sites/dolgov/files/general/budget/2027/CBJ-2027-V2-12.pdf",
+    "quote": "The agency estimates that about 75 percent of SIRs will be addressed through rapid response investigations (RRIs) and 25 percent will result in inspections",
+    "publisher": "US Department of Labor, OSHA",
+    "year": "Published 2026, describes fiscal 2027 plans",
+    "original": true,
+    "supports": "Most reports are not expected to lead to a visit",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 6,
+    "url": "https://stacks.cdc.gov/view/cdc/261503/cdc_261503_DS1.pdf",
+    "quote": "The cumulative reporting rate for non-fatal injuries was 39.7%",
+    "publisher": "University of Illinois Chicago, in Occupational and Environmental Medicine",
+    "year": "2025, describes Illinois 2017 to 2023",
+    "original": true,
+    "supports": "Many severe injuries are never reported",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 7,
+    "url": "https://stacks.cdc.gov/view/cdc/212872/cdc_212872_DS1.pdf",
+    "quote": "Of the 465 inspections, 246 (52.9%) of the employers had not corrected the hazard before the inspection.",
+    "publisher": "Michigan State University, in American Journal of Industrial Medicine",
+    "year": "2023, describes Michigan 2016 to 2018",
+    "original": true,
+    "supports": "Visits found hazards still there",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 23,
+  "idea": "Keeping an older car running",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CUSR0000SETD",
+    "quote": "2026-10-01,471.387\n2026-11-01,474.429",
+    "publisher": "Bureau of Labor Statistics data, served by the St. Louis Fed",
+    "year": "2026 (November 2026)",
+    "original": true,
+    "supports": "Newest price index for vehicle maintenance and repair. The same file has 2025-11-01,445.325 and 2021-11-01,325.076.",
+    "script_result": "BLOCKED 000"
+   },
+   {
+    "n": 2,
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CXUCAREPAIRLB0101M",
+    "quote": "2023-01-01,975\n2024-01-01,984\n2025-01-01,1241",
+    "publisher": "Bureau of Labor Statistics Consumer Expenditure Survey, served by the St. Louis Fed",
+    "year": "2026 (describes 2023 to 2025)",
+    "original": true,
+    "supports": "Average yearly household spending on vehicle maintenance and repair",
+    "script_result": "BLOCKED 000"
+   }
+  ]
+ },
+ {
+  "id": 25,
+  "idea": "Rent vouchers that go unused",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://app.powerbigov.us/view?r=eyJrIjoiM2Y2OTQ2MTAtODVkNC00YmM2LThhOWEtZWY4MGU5YWFmZDFmIiwidCI6IjYxNTUyNGM1LTIyZTktNGJjZC1hODkzLTExODBhNTNmYzdiMiJ9&pageName=ReportSectionf75ebe4a10dd0efd6abb",
+    "quote": "Current Units under ACC\n2,827,204\nCurrent Reported Leasing\n2,363,682\n2026 YTD Leasing Percentage\n84.28%",
+    "publisher": "HUD Housing Choice Voucher dashboard",
+    "year": "2026 (September 2026)",
+    "original": true,
+    "supports": "Vouchers allowed, vouchers in use, and the share in use",
+    "script_result": "MISSING"
+   },
+   {
+    "n": 2,
+    "url": "https://app.powerbigov.us/view?r=eyJrIjoiM2Y2OTQ2MTAtODVkNC00YmM2LThhOWEtZWY4MGU5YWFmZDFmIiwidCI6IjYxNTUyNGM1LTIyZTktNGJjZC1hODkzLTExODBhNTNmYzdiMiJ9&pageName=ReportSection5bfe15b70a952b0ca9cb",
+    "quote": "2026 YTD Spending as a Percentage of Annual Budget Authority\n97.73%",
+    "publisher": "HUD Housing Choice Voucher dashboard",
+    "year": "2026 (September 2026)",
+    "original": true,
+    "supports": "Share of the budget being used",
+    "script_result": "MISSING"
+   },
+   {
+    "n": 3,
+    "url": "https://app.powerbigov.us/view?r=eyJrIjoiM2Y2OTQ2MTAtODVkNC00YmM2LThhOWEtZWY4MGU5YWFmZDFmIiwidCI6IjYxNTUyNGM1LTIyZTktNGJjZC1hODkzLTExODBhNTNmYzdiMiJ9&pageName=ReportSection4e575c8abb0ca2e1b6ab",
+    "quote": "Leasing Potential\n17,533",
+    "publisher": "HUD Housing Choice Voucher dashboard",
+    "year": "2026 (September 2026)",
+    "original": true,
+    "supports": "HUD's estimate of additional vouchers that could be leased. The same page shows Units Remaining under ACC 463,522.",
+    "script_result": "MISSING"
+   },
+   {
+    "n": 6,
+    "url": "https://app.powerbigov.us/view?r=eyJrIjoiM2Y2OTQ2MTAtODVkNC00YmM2LThhOWEtZWY4MGU5YWFmZDFmIiwidCI6IjYxNTUyNGM1LTIyZTktNGJjZC1hODkzLTExODBhNTNmYzdiMiJ9&pageName=ReportSectionf2abffbd38089aeeab2b",
+    "quote": "HCV Total Reserves as of 12/31/2025 (includes MS\nreserves of $82,886,532)\n$1,908,602,617",
+    "publisher": "HUD Housing Choice Voucher dashboard",
+    "year": "2026 (end of 2025)",
+    "original": true,
+    "supports": "Reserves held",
+    "script_result": "MISSING"
+   }
+  ]
+ },
+ {
+  "id": 28,
+  "idea": "Evictions over small debts",
+  "from": "card",
+  "sources": [
+   {
+    "n": 2,
+    "url": "https://app.powerbigov.us/view?r=eyJrIjoiZjA4MzRkNzYtMWIxOC00ZWFiLWI0ODgtNDdkZjEyOWM1YWYwIiwidCI6ImVmNzM5MTQ4LWQ1YWEtNGVkYS1hNzk1LTQ4ZTY0NTgyM2Y2MyJ9",
+    "quote": "Data as of 12/20/2026\n$1,384,336,969\nRent Owed\n344,471\nEviction Notice Count",
+    "publisher": "Los Angeles Housing Department dashboard",
+    "year": "2026 (notices received since early 2023)",
+    "original": true,
+    "supports": "Total notices. The dashboard updates, so the numbers will change.",
+    "script_result": "MISSING"
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "idea": "Disaster help denied for paperwork",
+  "from": "card",
+  "sources": [
+   {
+    "n": 6,
+    "url": "https://www.npr.org/2021/06/29/1004347023/why-femaaid-is-unavailable-to-many-who-need-it-the-most",
+    "quote": "The poorest renters were 23% less likely than higher-income renters to get housing help.",
+    "publisher": "NPR",
+    "year": "2021; describes 2014 to 2018",
+    "original": false,
+    "supports": "FEMA's own income analysis, as reported by NPR",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 32,
+  "idea": "Nursing homes with the same violation",
+  "from": "card",
+  "sources": [
+   {
+    "n": 3,
+    "url": "https://data.cms.gov/provider-data/api/1/metastore/schemas/dataset/items/r5ix-sfxw",
+    "quote": "A list of nursing home health citations in the last three years, including the nursing home that received the citation",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "year": "2026",
+    "original": true,
+    "supports": "The citation file we downloaded and counted",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 7,
+    "url": "https://data.cms.gov/provider-data/api/1/datastore/query/g6vv-u9sr/0?limit=1",
+    "quote": "\"penalty_type\":\"Fine\"",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "year": "2026",
+    "original": true,
+    "supports": "The penalties file we opened and matched",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 33,
+  "idea": "Help paying for Medicare, never claimed",
+  "from": "card",
+  "sources": [
+   {
+    "n": 7,
+    "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11182025.pdf",
+    "quote": "that instituted new requirements for states to expand eligibility and streamline enrollment processes for the Medicare Savings",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "year": "2025",
+    "original": true,
+    "supports": "What the 2023 rule did",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 8,
+    "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/cib11182025.pdf",
+    "quote": "The moratorium on these amendments ends on September 30, 2034.",
+    "publisher": "Centers for Medicare & Medicaid Services",
+    "year": "2025",
+    "original": true,
+    "supports": "The rule is paused until 2034",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 34,
+  "idea": "Meals for seniors",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://agid.acl.gov/data-explorer",
+    "quote": "AGID currently uses the numeric value zero (0) to represent null, blank, and true zero.",
+    "publisher": "Administration for Community Living",
+    "year": "2026; data for 2019 to 2024",
+    "original": true,
+    "supports": "The tool we used for the meal counts, and its warning about zeros. The counts come from filling in its public form, so they are not on the page itself.",
+    "script_result": "MISSING"
+   }
+  ]
+ },
+ {
+  "id": 38,
+  "idea": "Coverage lost over forms",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.medicaid.gov/resources-for-states/downloads/eligib-oper-and-enrol-snap-sep2026.pdf",
+    "quote": "In September 2026, of the 5.3 million individuals due for renewal, 69 percent had their coverage successfully renewed, 19 percent were disenrolled, and 12 percent had their renewals pending at the end of the month.",
+    "publisher": "Centers for Medicare and Medicaid Services",
+    "year": "December 2026, describes September 2026",
+    "original": true,
+    "supports": "National renewal results",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 2,
+    "url": "https://www.medicaid.gov/resources-for-states/downloads/eligib-oper-and-enrol-snap-sep2026.pdf",
+    "quote": "13 percent were disenrolled for procedural reasons, and 6 percent were disenrolled based on a form",
+    "publisher": "Centers for Medicare and Medicaid Services",
+    "year": "December 2026, describes September 2026",
+    "original": true,
+    "supports": "Paperwork cutoffs against ineligible findings",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 3,
+    "url": "https://www.medicaid.gov/resources-for-states/downloads/eligib-oper-and-enrol-snap-sep2026.pdf",
+    "quote": "states' rates of disenrollment at renewal ranged from 6 to 35 percent and procedural disenrollment rates ranged from less than 0.5 to 35 percent",
+    "publisher": "Centers for Medicare and Medicaid Services",
+    "year": "December 2026, describes September 2026",
+    "original": true,
+    "supports": "35 percent is the top of the state range. The state file shows it is Indiana",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 6,
+    "url": "https://www.healthcaredive.com/news/Study-Auto-renewals-in-Medicaid-prevented-coverage-losses/877478/",
+    "quote": "procedural denials for missing paperwork and other administrative errors decreased by 8.3 percentage points",
+    "publisher": "Healthcare Dive, on a Health Affairs study",
+    "year": "Published after the November 2025 study",
+    "original": false,
+    "supports": "Automatic renewal help was tried and worked in four states, secondhand",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 40,
+  "idea": "No dentist, no doctor",
+  "from": "card",
+  "sources": [
+   {
+    "n": 7,
+    "url": "https://cdc.gov/pcd/issues/2024/23_0315.htm",
+    "quote": "our analysis provides some evidence to suggest that current dental HPSA designations are appropriately placed",
+    "publisher": "Preventing Chronic Disease (CDC journal)",
+    "year": "2024; uses 2021 to 2022 data",
+    "original": true,
+    "supports": "Published study of dental listings",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 47,
+  "idea": "Bridges everyone knows are bad",
+  "from": "card",
+  "sources": [
+   {
+    "n": 8,
+    "url": "https://rosap.ntl.bts.gov/view/dot/94153/dot_94153_DS1.pdf",
+    "quote": "Bridges with the highest systemic consequences are not always those in the poorest structural condition.",
+    "publisher": "FAMU-FSU College of Engineering, held by the National Transportation Library",
+    "year": "2025",
+    "original": true,
+    "supports": "Study on ranking bridges by more than condition",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 49,
+  "idea": "Paying more for the same outages",
+  "from": "card",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.eia.gov/electricity/annual/html/epa_11_03.html",
+    "quote": "262.6 611.3 1.338 1.521 196.3 401.9 120.8 126 1.053 1.043",
+    "publisher": "US Energy Information Administration",
+    "year": "published 2026, describes 2025 and 2024",
+    "original": true,
+    "supports": "US Total row. The 7th and 8th numbers are minutes without power, major events left out, 2025 then 2024",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 8,
+    "url": "https://www.eia.gov/electricity/data/eia861/",
+    "quote": "If collected, utilities report the system average interruption duration index (SAIDI), the system average interruption frequency index (SAIFI), and the conditions under which these metrics are collected.",
+    "publisher": "US Energy Information Administration",
+    "year": "2026 page",
+    "original": true,
+    "supports": "What the outage file holds; the same page gives 2013 to present",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 50,
+  "idea": "Trains blocking the only road",
+  "from": "card",
+  "sources": [
+   {
+    "n": 2,
+    "url": "https://www.fra.dot.gov/blockedcrossings/",
+    "quote": "FRA does not confirm the accuracy of the blocked crossing reports submitted to this portal. This collection is not designed to provide a representative sample",
+    "publisher": "Federal Railroad Administration",
+    "year": "2026 page",
+    "original": true,
+    "supports": "Limits of the reports",
+    "script_result": "MISSING"
+   },
+   {
+    "n": 5,
+    "url": "https://www.nationalacademies.org/news/2024/09/congress-should-empower-regulatory-agencies-to-address-challenges-presented-by-long-trains-says-new-report",
+    "quote": "Congress should authorize and direct the FRA to obtain and publicly share data on blocked crossings",
+    "publisher": "National Academies of Sciences, Engineering, and Medicine",
+    "year": "2024",
+    "original": true,
+    "supports": "Outside experts' recommendation",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 6,
+    "url": "https://rosap.ntl.bts.gov/view/dot/79344/dot_79344_DS1.pdf",
+    "quote": "The literature review yielded few examples of research or previous work related to quantifying first responder delays at rail crossings",
+    "publisher": "Federal Railroad Administration, held by the National Transportation Library",
+    "year": "2025",
+    "original": true,
+    "supports": "Few studies measure the delays",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 7,
+    "url": "https://rosap.ntl.bts.gov/view/dot/93428",
+    "quote": "the team specifically studied potential delays caused by railroad grade crossing blockages",
+    "publisher": "University of South Carolina for the Federal Railroad Administration",
+    "year": "published 2026, describes work in 2021 to 2023",
+    "original": true,
+    "supports": "Routing tool for 911 dispatch",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 9,
+    "url": "https://www.fra.dot.gov/blockedcrossings/",
+    "quote": "There are no federal laws or regulations pertaining to blocked crossings. Therefore, this information is only being used to track the location and impacts of blocked crossings.",
+    "publisher": "Federal Railroad Administration",
+    "year": "2026 page",
+    "original": true,
+    "supports": "No federal limit on blocking a crossing",
+    "script_result": "MISSING"
+   }
+  ]
+ },
+ {
+  "id": 18,
+  "idea": "Slow unemployment checks",
+  "from": "agent told to knock it down",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.mass.gov/info-details/department-of-unemployment-assistance-finding-2",
+    "quote": "Five claims were delayed because of identification verification issues, which required manual review.",
+    "supports": "[1] Causes already examined in the state with the most very late payments",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 30,
+  "idea": "Disaster help denied for paperwork",
+  "from": "agent told to knock it down",
+  "sources": [
+   {
+    "n": 2,
+    "url": "https://www.fema.gov/openfema-data-page/individuals-and-households-program-valid-registrations-v2",
+    "quote": "Applicant did not respond to FEMA outreach or voluntarily withdrew application",
+    "supports": "The code mixes two groups",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 5,
+  "idea": "Kids never tested for lead",
+  "from": "blind second look",
+  "sources": [
+   {
+    "n": 1,
+    "url": "https://www.medicaid.gov/medicaid/quality-of-care/downloads/summary-performance-table-child-2025.pdf",
+    "quote": "Percentage who had One or More Capillary or Venous Lead",
+    "page_date": "[1] 2025 Child Core Set summary table; the data release is dated September 2026",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 3,
+    "url": "https://www.medicaid.gov/medicaid/benefits/downloads/fy-2024-data.zip",
+    "quote": "Total Number of Screening Blood Lead Tests",
+    "page_date": "[3] Fiscal year 2024; report generated August 6, 2025",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 7,
+    "url": "https://cdc.gov/lead-prevention/success-stories-by-state/south-dakota.html",
+    "quote": "2,442 tests were reported to SD-DSS, and 1573 claims for payment were submitted",
+    "page_date": "[7] Data for 2022; page shows a review date of August 27, 2026",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 9,
+    "url": "https://www.cdc.gov/lead-prevention/success-stories-by-state/minnesota.html",
+    "quote": "98% of claims for blood lead tests in the two rounds of matching were matched to test results in BLIS",
+    "page_date": "[9] Page date not checked; matching done in 2022. The figure of roughly 100,000 claims is from Minnesota's 2022 Blood Lead Surveillance Report, https://www.lrl.mn.gov/docs/2023/other/231516.pdf",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 12,
+    "url": "https://www.medicaid.gov/medicaid/quality-of-care/downloads/summary-performance-table-child-2024.pdf",
+    "quote": "Blood Test for Lead Poisoning by their Second Birthday",
+    "page_date": "[12] 2024 Core Set",
+    "script_result": "BLOCKED 403"
+   },
+   {
+    "n": 13,
+    "url": "https://www.medicaid.gov/medicaid/quality-of-care/downloads/2025-core-set-reporting.pdf",
+    "quote": "One or more blood tests for lead poisoning by age 2",
+    "page_date": "[13] September 2026",
+    "script_result": "BLOCKED 403"
+   }
+  ]
+ },
+ {
+  "id": 46,
+  "idea": "Abandoned oil and gas wells",
+  "from": "blind second look",
+  "sources": [
+   {
+    "n": 3,
+    "url": "https://gis-fema.hub.arcgis.com/pages/usa-structures",
+    "quote": "USA Structures is a national geospatial dataset of building footprints for structures larger than 450 square feet",
+    "page_date": "[3] No page date seen; state files used are dated 2025-06-06 to 2026-09-13, Pennsylvania 2025-09-13. Needs --render",
+    "script_result": "MISSING"
+   }
+  ]
+ }
+]

@@ -14,7 +14,7 @@
 **How we work changed on December 23.** Read [How we research and check](STANDARDS.md#how-we-research-and-check). Claims that matter now need a blind second look, and quotes have to pass a script.
 - Summer food is getting its blind look now, on Kani's laptop.
 - Worker credit has not had one. It needs one before its letter goes out.
-- The first look at the 44 ideas in MENU.md, on the `first-look` branch once it is pushed, gives leads and not findings. Run the quote check on it. The best few need a blind second look before anyone calls them real.
+- The first look at the 44 ideas in MENU.md is done: [leads/first-look.md](leads/first-look.md), on the `first-look` branch. These are leads, not findings. The top 5 had a blind second look: dams, school meals, Los Angeles eviction notices, oil wells, lead tests. 64 quotes on the cards did not pass the script and need a person with a normal browser. Nothing starts until Kani picks, and the six audits come first.
 
 **In progress on Kani's laptop, do not redo:** the 27 lowest-scoring apartment properties have been looked up. 13 came back "unknown" and are getting a second look. Results will be added here.
 
