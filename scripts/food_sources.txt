@@ -67,3 +67,4 @@ sebt_2025_noi.pdf | https://web.archive.org/web/2025id_/https://fns-prod.azureed
 usda_forms_2025_wayback.html | https://web.archive.org/web/20241220160125id_/https://www.fns.usda.gov/summer/sunbucks/implementing-agency/toolkit/templates-2025 | USDA forms page for 2025 as it stood 2024-12-20 (Internet Archive copy)
 usda_forms_2026_wayback.html | https://web.archive.org/web/20260208084114id_/https://www.fns.usda.gov/summer/sunbucks/implementing-agency/toolkit/templates | USDA forms page for 2026 as it stood 2026-02-08 (Internet Archive copy)
 farm_bill_2026_enrolled.html | https://www.govinfo.gov/content/pkg/BILLS-119hr11270enr/html/BILLS-119hr11270enr.htm | 2026 farm bill, H.R. 11270, as passed by both chambers
+uscode_42_1761_current.html | https://uscode.house.gov/us/usc/t42/s1761/ | Current official text of 42 U.S.C. 1761, through Public Law 119-162, December 12, 2026, except 119-155

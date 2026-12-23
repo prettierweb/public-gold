@@ -70,7 +70,7 @@
   "label": "PROVEN",
   "claim": "The law sets January 1 as the date for states to notify USDA about Summer EBT. USDA's rule says August 15. For 2025, USDA's form, forms page and a memo all accepted January 1. Its pages for 2026 and 2027 do not mention January 1.",
   "evidence": [
-   "data/raw/food/nsla_comps_2026-01.pdf sec. 13(n)(2)",
+   "data/raw/food/uscode_42_1761_current.html (n)(2)",
    "data/raw/food/ecfr_292.xml 292.8(a)",
    "data/raw/food/sebt_2025_noi.pdf",
    "data/raw/food/usda_forms_2025_wayback.html",
@@ -78,7 +78,7 @@
    "data/raw/food/usda_forms_2026_wayback.html",
    "data/raw/food/fna_templates.html"
   ],
-  "would_be_false_if": "The law was amended after January 14, 2026, or USDA states the January date for 2027 somewhere we did not look."
+  "would_be_false_if": "The law was amended after December 12, 2026 or by Public Law 119-155, or USDA states the January date for 2027 somewhere we did not look."
  },
  {
   "id": "02-b",

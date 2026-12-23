@@ -16,7 +16,7 @@ The law gives states until **January 1** to send a notice. USDA's rule asks for 
 
 | What we say | The exact line | Where |
 |---|---|---|
-| The law says January 1 | "shall notify the Secretary by January 1 of each year of its intent" | [School lunch law](https://www.govinfo.gov/content/pkg/COMPS-10333/pdf/COMPS-10333.pdf), section 13(n)(2) |
+| The law says January 1 | "shall notify the Secretary by January 1 of each year of its intent" | [42 U.S.C. 1761(n)(2)](https://uscode.house.gov/us/usc/t42/s1761/), current through December 12, 2026 |
 | The rule says August 15, for the notice and an interim plan | "Not later than August 15 of each year, the Summer EBT agency must submit to the FNS Regional Office its intent to administer" | [7 CFR 292.8(a)](https://www.ecfr.gov/current/title-7/section-292.8) |
 | USDA's 2025 form used the law's date | "must notify the Secretary by January 1 of each year of its intent to do so" | [2025 notice form](https://web.archive.org/web/2025/https://fns-prod.azureedge.us/sites/default/files/resource-files/sebt-2025-noi.pdf), first line |
 | So did its 2025 forms page | "The 2025 Notice of Intent must be submitted no later than Jan. 1, 2025." | [Saved copy, December 2024](https://web.archive.org/web/20241220160125/https://www.fns.usda.gov/summer/sunbucks/implementing-agency/toolkit/templates-2025) |
@@ -62,7 +62,7 @@ USDA had a fair reason for August: it [wrote](https://www.govinfo.gov/content/pk
 - **The deadline may not have been the only reason Indiana was out.** News reports say the state had decided in July not to join. We did not find that in an official document.
 - **Indiana may have sent more than the public can see,** including a full notice.
 - **The rule may win.** We are not lawyers. A federal rule and a law can disagree, and we cannot say how USDA would settle it.
-- **The law may have changed.** Our copy runs through January 14, 2026. The 2026 farm bill, as passed, does not mention this program. We did not check every other 2026 law.
+- **One new law is unchecked.** The official text above is current through December 12, 2026, except for Public Law 119-155, which is not posted yet. The 2026 farm bill, as passed, does not mention this program.
 
 ## Sources
 

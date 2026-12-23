@@ -6,7 +6,8 @@ def text(f):
         with pdfplumber.open(R+f) as p: s=" ".join((g.extract_text() or "") for g in p.pages)
     else: s=html.unescape(re.sub(r'<[^>]+>',' ',open(R+f,encoding="utf8",errors="replace").read()))
     return re.sub(r'\s+',' ',s).replace('\u2019',"'")
-C={"ga_congress_letter_2026-08.pdf":["Notice of Intent (NOI) to participate no later than January 1, 2027"],
+C={"uscode_42_1761_current.html":["shall notify the Secretary by January 1 of each year of its intent","laws in effect through Public Law 119-162 (December 12, 2026), except for Public Law 119-155"],
+"ga_congress_letter_2026-08.pdf":["Notice of Intent (NOI) to participate no later than January 1, 2027"],
 "sebt_2025_noi.pdf":["must notify the Secretary by January 1 of each year of its intent to do so","This notice will not bind the State or ITO to administer the Program in 2025 should unforeseen challenges present an absolute barrier to implementation","the NOI must name the Summer EBT coordinating agency and any partner agencies and include the authorized signatory for both"],
 "usda_forms_2025_wayback.html":["The 2025 Notice of Intent must be submitted no later than Jan. 1, 2025."],
 "usda_forms_2026_wayback.html":["no later than Aug. 15, 2025"],
