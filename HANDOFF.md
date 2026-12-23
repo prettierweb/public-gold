@@ -29,6 +29,13 @@ Work in this order, and stop after each step so Kani can question it:
 
 **Still open, if there is time:** 11 of the 27 had one look only. The other 53 have not been looked up.
 
+**Proposed December 23, waiting on Kani's yes.** Google's Gemini 4 Neon read the whole project and gave a second opinion. Its main point: we research a lot and ask for very little. We agree. The proposal:
+- Pause new research. The 44 leads stay parked on the `first-look` branch, which is pushed but not merged.
+- One live problem at a time, tied to a real date. Each week, one small step that leaves the repo.
+- Apartments: offer it to a group that already asked for this, such as a national tenant group, instead of pushing it alone.
+- Next one to finish: [Oklahoma water](audits/04-upstream-water/README.md). The state takes public comments on its yearly loan plan, likely in May or June 2027. First find the final 2027 plan, and check whether any of the seven suppliers already has work underway.
+- A model we liked: in 2014 one person used [New York's open parking ticket data](https://iquantny.tumblr.com/post/87573867759/success-how-nyc-open-data-and-reddit-saved-new) to show two confusing parking spots. News outlets picked it up and the city repainted them within weeks. Small, visible, easy to say yes to.
+
 **After that:** water, lead pipes and heating help, the same way. Only then new audits. The best lead is [the power grid](leads/power-grid.md).
 
 **Waiting on Kani**
