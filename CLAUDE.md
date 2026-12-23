@@ -6,6 +6,8 @@ The person directing this is **Kani**. The words below are Kani's rules.
 
 - **Never contact anyone.** No emails, posts, replies, messages or forms. Kani sends everything. You can draft.
 - **This repo is public.** The people we write about may read it. Nothing personal about Kani or anyone else goes in, and nobody's private replies.
+- **Follow [How we research and check](STANDARDS.md#how-we-research-and-check).** In short: bring the exact words and link, pass `python scripts/audit_tools.py links findings.json`, then have a fresh agent answer the same question without seeing your answer. Subagents may not see this file, so put the rules they need in their instructions.
+- **Check for newer advice.** At the start of a work session, compare [claude.dev/blog](https://claude.dev/blog/) with the "Last read" line in STANDARDS.md.
 - **Open the original.** A search result or a summary only helps you find a source. If a page will not open, say so. Do not try to get around it.
 - **Say what you did not check.** "We did not find it" is not "it does not exist."
 - **Mistakes** go in [CORRECTIONS.md](CORRECTIONS.md), crossed out, with what is right. Do not fix them quietly.

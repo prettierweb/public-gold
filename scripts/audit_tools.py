@@ -1,8 +1,10 @@
 """Shared by audits 5 and up.
   python scripts/audit_tools.py fetch  audits/05-worker-credit    download what is missing, write sources.csv with fingerprints
   python scripts/audit_tools.py quotes audits/05-worker-credit    check that every quoted phrase is in the original file
-Each audit folder holds sources.txt (file | address | what it is) and quotes.txt (file | exact words)."""
-import csv,datetime,hashlib,html,os,re,subprocess,sys
+  python scripts/audit_tools.py links  findings.json              reopen every link in a research file and look for its quote
+Each audit folder holds sources.txt (file | address | what it is) and quotes.txt (file | exact words).
+A findings file is any JSON where a source looks like {"url": "...", "quote": "exact words"}."""
+import csv,datetime,hashlib,html,json,os,re,subprocess,sys
 from concurrent.futures import ThreadPoolExecutor
 UA="Mozilla/5.0 (compatible; research)"
 def lines(p,n): return [[x.strip() for x in l.split("|",n)] for l in open(p,encoding="utf8") if l.strip() and l[0]!="#"]
@@ -44,4 +46,35 @@ def quotes(a):
         bad+=not ok; print("ok  " if ok else "MISSING",f,"|",q[:90])
     if bad: sys.exit(f"{bad} quotes not found")
     print("ALL QUOTES FOUND")
-if __name__=="__main__": {"fetch":fetch,"quotes":quotes}[sys.argv[1]](sys.argv[2].rstrip("/"))
+def found(x):
+    if isinstance(x,list): return [y for v in x for y in found(v)]
+    if isinstance(x,dict): return ([(x["url"],x["quote"])] if x.get("url") and x.get("quote") else [])+[y for v in x.values() for y in found(v)]
+    return []
+def sheet(p):
+    import openpyxl
+    return norm(" ".join(str(c) for ws in openpyxl.load_workbook(p,read_only=True) for r in ws.iter_rows(values_only=True) for c in r if c is not None))
+def page(u):
+    """Returns (status, readable text, page code). Always downloads again, so a changed page shows up."""
+    R="data/raw/_links/"; os.makedirs(R,exist_ok=True); p=R+hashlib.md5(u.encode()).hexdigest()
+    if os.path.exists(p): os.remove(p)
+    c=subprocess.run(["curl","-sSL","--compressed","-A",UA,"--max-time","90","-o",p,"-w","%{http_code}",u],capture_output=True,text=True).stdout
+    if c!="200" or not os.path.exists(p): return c,"",""
+    h=open(p,"rb").read(4); ext=".pdf" if h==b"%PDF" else ".xlsx" if h==b"PK\x03\x04" else ".html"
+    os.replace(p,p+ext); p+=ext
+    try: t=sheet(p) if ext==".xlsx" else text(p)
+    except Exception as e: return f"unreadable: {type(e).__name__}","",""
+    return c,t,norm(html.unescape(open(p,encoding="utf8",errors="ignore").read())) if ext==".html" else ""
+def words(s): return " "+" ".join(re.findall(r"[a-z0-9]+",norm(s).lower().replace("'","")))+" "  # ignore spacing and punctuation, keep every word and number
+def links(f):
+    E=list(dict.fromkeys(found(json.load(open(f,encoding="utf8"))))); n={"ok":0,"MISSING":0,"BLOCKED":0}
+    if not E: sys.exit("no sources with both a url and a quote")
+    us=list(dict.fromkeys(u for u,_ in E))
+    with ThreadPoolExecutor(4) as x: P={u:(c,words(t),words(k)) for u,(c,t,k) in zip(us,x.map(page,us))}
+    for u,q in E:
+        c,t,code=P[u]; k=words(q)
+        s="BLOCKED" if not t.strip() else "ok" if k.strip() and (k in t or k in code) else "MISSING"
+        n[s]+=1
+        if s!="ok": print(s,c,u,"|",q[:120])
+    print(n["ok"],"of",len(E),"quotes found.",n["MISSING"],"missing.",n["BLOCKED"],"on pages this script could not open: read those by hand or drop them.")
+    if n["ok"]!=len(E): sys.exit(1)
+if __name__=="__main__": {"fetch":fetch,"quotes":quotes,"links":links}[sys.argv[1]](sys.argv[2].rstrip("/"))

@@ -10,3 +10,4 @@ Quick: `git status data/clean` after a rebuild. Any changed table is either expl
 - touches "still" or "keeps" -> check for a violation in the last two years (Dec 22: 25 of 95 towns had none)
 - changes any number in a README -> search the repo for the old number (RESULTS, claims.json, outreach, front page)
 - touches a script that writes `data/clean` -> only one script may write each table, and sorts need a tie-breaker (Dec 22: two water scripts wrote the same file)
+- touches the quote checker in `scripts/audit_tools.py` -> run `links` on one real quote and one with a changed number. The changed one has to fail (Dec 23: it first missed real quotes because of spacing around links)

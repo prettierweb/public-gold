@@ -48,10 +48,33 @@ Every one of these is here because we got it wrong once. See [CORRECTIONS.md](CO
 11. **Could acting on this hurt the person who acts?** Say so before they act. (Late filers, the sworn statement on Schedule 3-A.)
 12. **Could chance explain it?** Test that, and say how. (Towns behind shared suppliers.)
 
+## How we research and check
+
+Written December 23, 2026, from what went wrong that day and from Anthropic's newest advice. It applies to every agent, on any machine.
+
+1. **Give the goal, not the steps.** Tell an agent the question, why it matters, what a good answer looks like, and what it must not do. Let it choose how. Ask it to keep searches narrow and print only the lines it needs.
+2. **Every finding brings its proof.** The link, the exact words, and the page's own date.
+3. **The quote check has to pass.** Save findings as JSON and run `python scripts/audit_tools.py links findings.json`. It reopens every page and looks for the words. Read a blocked page by hand in a normal browser, or drop it.
+4. **Then a blind second look, for claims that matter:** anything in a letter, in a headline, or about a named place or person. A fresh agent gets the question and never sees the first answer. The quote check cannot do this job. It proves we copied correctly, not that we found everything. On December 23 we looked up three buildings twice, and two came back different.
+5. **If the two disagree, open the originals.** The newest dated record usually settles it. If it does not, write UNKNOWN or ask Kani.
+6. **"One search found nothing" is all one search can say.** Unknown is a real answer.
+7. **Check finished work once, against this page.** Do not add review rounds in the middle, or keep rechecking what passed.
+8. **A person looks where it counts:** where two looks disagree, before anything leaves this repo, and at any three claims Kani picks.
+9. **Stay current.** At the start of a work session, look for posts on [claude.dev/blog](https://claude.dev/blog/) newer than the last one below. Read the post itself, not a summary. If it changes how we should work, update this section and say why.
+
+**Last read: December 21, 2026.** What the newest posts say, in short:
+
+- [Getting the most out of Opus 5.6](https://claude.dev/blog/getting-the-most-out-of-opus-5-6/) (December 21). Hand over the whole problem, say how it will be judged, and leave the steps open. This model already checks itself, so say how much checking you want. In research it reads more than it needs, so ask for narrow searches and small outputs. Have a fresh agent critique finished work. Do not simply obey other agents.
+- [Rethinking Claude Code best practices](https://claude.dev/blog/rethinking-claude-code-best-practices/) (December 16). A written rule can be skipped. A check that must pass is safer. Say why a rule exists, and drop shouting and old rules. The agent that did the work should not be the one that approves it.
+- [How code review kept up](https://claude.dev/blog/our-prs-doubled-every-45-days/) (December 8). Decide what a person must look at by studying what really went wrong before. For us that record is [CORRECTIONS.md](CORRECTIONS.md).
+- [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8). "Double-check everything" instructions and reviews at every step add cost, and in their small test did not improve results. Check finished work against clear criteria.
+
+These posts are mostly about code. The blind second look for missed facts is our own addition.
+
 ## Draft or ready
 
 - **Draft:** where every audit starts.
-- **Ready to send:** passes every check on this page, every claim has its exact line and link, a fresh reviewer has tried to break it, and being wrong would harm no one.
+- **Ready to send:** passes every check on this page, every claim has its exact line and link, a fresh reviewer has tried to break it, a blind second look agreed or the difference was settled, and being wrong would harm no one.
 - **Confirmed:** someone who works on the subject has read it and agreed. Claude cannot give this label.
 
 These checks are not edited in the same commit as an audit they judge.
