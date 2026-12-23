@@ -11,14 +11,23 @@
 - Donated food moved out to [leads/donated-food.md](leads/donated-food.md).
 - On December 23 Kani emailed the Food Research & Action Center and Feeding Indiana's Hungry about summer food, and used State Senator Shelli Yoder's public form. The Indiana letter went to the state's Department of Education the same day, and a short version to Indy Hunger Network. **The other five letters have not been sent.** The log is in [outreach/README.md](outreach/README.md).
 
-**Next, in order**
-1. Failing apartments: second review of the rewritten version, same way as the first two.
-2. Then water, lead pipes and heating help.
-3. Have a different company's model try to break each one, and say so in the open.
-4. Only then, new audits. The best lead is [the power grid](leads/power-grid.md).
+**Next: failing apartments.** Question: 80 buildings failed inspection, are overdue for another one, and are still listed as active. Did anyone go back?
+
+The weak spot: only a handful of the 80 were looked up one by one. The list is [data/clean/housing_past_due.csv](data/clean/housing_past_due.csv) (the 80 are the rows where `homes_active_contract` is above 0), and the ones already looked up are in [known_outcomes.csv](audits/06-failing-apartments/known_outcomes.csv).
+
+Work in this order, and stop after each step so Kani can question it:
+
+1. **Question only.** What we think is true, and what would prove it wrong. No fix yet.
+2. **Look up the first 10**, lowest scores first. For each: open, sold, being repaired, closed, or unknown, with a link and its date. Show Kani before doing the other 70.
+3. **History.** Who tried to fix this, what happened, and HUD's newest word on it. Look for published studies too, not only government reports.
+4. **Proof.** Kani picks any three claims. Show the exact line in the original. If one fails, recheck them all.
+5. **Fix.** Only now write it.
+6. **Outside check.** Another company's model tries to break it, and we say so in the open. Then someone who works in the field reads it before any office gets a letter.
+
+**After that:** water, lead pipes and heating help, the same way. Only then new audits. The best lead is [the power grid](leads/power-grid.md).
 
 **Waiting on Kani**
-- Any replies about Indiana. Next check: Monday, December 28, when offices reopen. Look for news from USDA or the state first. Do not write to the same people again before then.
+- Any replies about Indiana. On December 22 the governor said the state would pay for it if USDA says no. Next check: Monday, December 28, when offices reopen. Look for news from USDA or the state first. Do not write to the same people again before then.
 - The [worker credit letter](outreach/irs-worker-credit.md). It is ready, and there is no deadline.
 - Edits to NOTE-TO-ANTHROPIC.md, which is in his voice.
 - Who could be the outside expert for each audit. Nobody is contacted without his yes.
