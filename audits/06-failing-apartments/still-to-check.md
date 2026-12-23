@@ -8,12 +8,12 @@ On December 23, 2026 OpenAI's GPT-6.3 Astra tried to break this audit. The big m
 
 These lines are written in `scripts/housing_02_lookups.py` and `lookups.json`. Change them there and rerun, not in `lookups.md`.
 
-- [ ] **Cloverleaf, Kansas City.** The [new owners' site](https://www.enclavesouth.com/) is said to read "Now Pre-Leasing" and "Renovated, Move-In Ready." If so, our "Empty" may be out of date. Neither line proves anyone lives there.
-- [ ] **South Park Village, Laurel.** Our proof is the mayor saying "I think it's completely empty now." Say "the mayor thought it was empty in January 2026," not a flat "Empty."
-- [ ] **Bry Mard, Pittsburgh.** Same care. "Still condemned & vacant" is dated December 2025. Keep the date next to the claim.
-- [ ] **Shirley Bridge, Seattle.** HUD's file is said to list it under PRAC/811, a different housing program from Section 8. If so, do not call all 27 "Section 8."
-- [ ] **Stuyvesant, Kingston.** Swap the news source for [New York's housing agency board book, page 161](https://hcr.ny.gov/system/files/documents/2026/05/may-13-2026-board-book-1_0.pdf#page=161). That page refused our tool on December 23, so Kani may need to open it. Make clear that 48 homes are under the contract and 120 were renovated.
-- [ ] **All of them.** Look for a HUD notice, a city order or a court record to replace each news story. Our own rule says news is a lead, not the source.
+- [x] ~~**Cloverleaf, Kansas City.**~~ Done December 23. The site does say both, but also "First homes available Fall & Winter 2026" and asks people to join a waitlist. [City permits](https://data.kcmo.org/resource/w8jz-wjgn.json?main_parcel_number=74967) show five of 17 buildings under renovation permits, none marked finished. A blind second look agreed: no sign anyone lives there, and no record that says so either way.
+- [x] ~~**South Park Village, Laurel.**~~ Done December 23. It now says the mayor thought so in January 2026. We found no city, court or HUD record.
+- [x] ~~**Bry Mard, Pittsburgh.**~~ Done December 23. The December 9, 2025 date now sits next to the claim. City notes since then do not say if it is still vacant.
+- [x] ~~**Shirley Bridge, Seattle.**~~ Done December 23. True. HUD's file says PRAC/811. The page now says so.
+- [x] ~~**Stuyvesant, Kingston.**~~ Done December 23, another way. The board book still refuses our tool, so we did not read it. The [governor's office](https://governor.ny.gov/news/governor-hochul-announces-start-construction-112-million-kingston-housing-authority) says the same thing: 120 homes, finished in 2025. The page now says the contract covers 48. A blind second look agreed, and found roof work scheduled for November 2026.
+- [ ] **All of them.** Look for a HUD notice, a city order or a court record to replace each news story. Our own rule says news is a lead, not the source. **Started December 23:** three searches each for six of the emptied buildings. Only Timberlee had a real one, [city committee minutes](https://cot-wp-uploads.s3.us-east-1.amazonaws.com/wp-content/uploads/citycouncil/PublicHealth/03-19-2025+Public+Health+and+Safety+Committee+Agenda.pdf). Nothing useful for Serenity, South Park Village, Elm Terrace, Victory Square or Villa West. We did not search court dockets or deeds. The other 19 have not been tried.
 
 ## Wording on the pages
 

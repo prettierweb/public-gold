@@ -10,7 +10,7 @@ In return, the homes have to be safe. HUD sends inspectors, who score each prope
 
 We found 80 properties with a failing score more than 15 months old, no newer score, and a contract still marked "Active" in HUD's public file. These are the 27 with the lowest scores, **30 or below**. We looked up each one to see what happened to the building and the people in it.
 
-**What we found:** six of the 27 were reported empty. Two more were emptied or told to empty, with no recent news. HUD's file still marks all 8 as active, with 845 homes under contract. Most of this rests on local news and city records, so treat it as leads, not proof.
+**What we found:** six of the 27 were reported empty. Two more were emptied or told to empty, with no recent news. Some of those reports are a year old or more, and one of the six is being renovated. HUD's file still marks all 8 as active, with 845 homes under contract. Most of this rests on local news and city records, so treat it as leads, not proof.
 
 **What that does not prove:** that HUD forgot them, or is still paying. HUD says its file ["does not purport to be complete"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database). There are good reasons a contract can stay open after a building empties. [Here is what we found](why-active.md).
 
@@ -20,10 +20,10 @@ We found 80 properties with a failing score more than 15 months old, no newer sc
 |---|---|---|---|---|
 | [Timberlee Apartments](#timberlee-apartments-topeka-ks) | Topeka, KS | 101 | 0 | Empty |
 | [Villa West Apartments](#villa-west-apartments-macon-ga) | Macon, GA | 22 | 0 | Empty |
-| [Cloverleaf Apartments](#cloverleaf-apartments-kansas-city-mo) | Kansas City, MO | 201 | 0 | Empty, being renovated by new owners |
-| [Bry Mard Apartments](#bry-mard-apartments-pittsburgh-pa) | Pittsburgh, PA | 36 | 0 | Empty |
+| [Cloverleaf Apartments](#cloverleaf-apartments-kansas-city-mo) | Kansas City, MO | 201 | 0 | Reported empty in March 2025, being renovated now |
+| [Bry Mard Apartments](#bry-mard-apartments-pittsburgh-pa) | Pittsburgh, PA | 36 | 0 | Vacant in December 2025, by a city record |
 | [Serenity Housing](#serenity-housing-memphis-tn) | Memphis, TN | 216 | 23 | Empty |
-| [South Park Village Apartments](#south-park-village-apartments-laurel-ms) | Laurel, MS | 100 | 0 | Empty |
+| [South Park Village Apartments](#south-park-village-apartments-laurel-ms) | Laurel, MS | 100 | 0 | The mayor thought it was empty, January 2026 |
 | [Victory Square Apartments](#victory-square-apartments-canton-oh) | Canton, OH | 81 | 20 | Emptied, no recent news |
 | [Elm Terrace Apartments](#elm-terrace-apartments-duncan-ok) | Duncan, OK | 88 | 22 | Probably empty, no recent news |
 | [Legacy at Northeast](#legacy-at-northeast-kansas-city-ks) | Kansas City, KS | 37 | 8 | Renovated |
@@ -50,7 +50,8 @@ We found 80 properties with a failing score more than 15 months old, no newer sc
 
 - **Homes:** apartments covered by the government's contract. A property can have more.
 - **Score of 0:** either the conditions were extremely bad, or the owner did not let inspectors in. HUD officials [said both happen](https://www.oversight.gov/sites/default/files/documents/reports/2026-08/2026-oe-0802_508.pdf). The public file does not say which.
-- **Section 8:** the common name for this rent help. The [contract](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) sets how many homes are covered and for how long.
+- **Section 8:** the common name for most of this rent help. The [contract](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) sets how many homes are covered and for how long.
+- **Section 811:** a HUD program for people with disabilities. One of the 27, Shirley Bridge in Seattle, is under this [kind of contract](https://www.hud.gov/program_offices/housing/mfh/progdesc/disab811) and not Section 8.
 - **Voucher:** rent help that belongs to the family, not the building. A family that qualifies can use it for another rental that the local housing agency approves, if the landlord [will take it](https://www.hud.gov/topics/housing_choice_voucher_program_section_8).
 - **Condemned:** the city has said nobody may live there.
 - **One look, two looks:** how many times we searched. On the second look, a new agent searched without seeing the first answer.
@@ -68,7 +69,7 @@ Local TV reported HUD was pulling its Section 8 status, with payments to stop af
 
 - **Size and score:** 101 homes. Scored 0 out of 100. The score came out September 4, 2024.
 - **Where people went:** We could not find out.
-- **What we are not sure about:** Whether the auction sale closed, and who bought it. We found no HUD document.
+- **What we are not sure about:** Whether the auction sale closed, and who bought it. City minutes back up the loss of HUD money, but we found no HUD document.
 - **Checked:** one look.
 
 The proof, word for word:
@@ -76,12 +77,13 @@ The proof, word for word:
 - "multifamily community offered fully vacant via REO auction" [Auction listing, October 2026](https://rimarketplace.com/auction/3386/multifamily/topeka/ks)
 - "This has prompted the agency to pull its designation as Section 8 Housing, forcing residents to find a new place to live." [WIBW TV, Topeka, August 5, 2025](https://www.wibw.com/2025/08/05/timberlee-apartments-residents-forced-move-out-due-poor-conditions/)
 - "That housing assistance payment, or HAP, is going to stop after February." [WIBW TV, Topeka, January 4, 2025](https://www.wibw.com/2025/01/04/timberlee-apartment-residents-have-options-after-loss-hud-funding/)
+- "HUD has officially decided to drop the property from its subsidy program" [City of Topeka committee minutes, February 26, 2025](https://cot-wp-uploads.s3.us-east-1.amazonaws.com/wp-content/uploads/citycouncil/PublicHealth/03-19-2025+Public+Health+and+Safety+Committee+Agenda.pdf)
 
 ## Villa West Apartments, Macon, GA
 
 **Empty.** Nobody lives there, by the newest record we found.
 
-Known locally as Blossom Hill. Vacant, with four fire calls in 2026. The county wants a court to approve tearing it down.
+Known locally as Blossom Hill. Vacant, with four fire calls in 2026. HUD's data says the property has 112 homes in all, with 22 under the contract. The county wants a court to approve tearing it down.
 
 - **Size and score:** 22 homes. Scored 0 out of 100. The score came out September 24, 2024.
 - **Where people went:** We could not find out.
@@ -95,25 +97,28 @@ The proof, word for word:
 
 ## Cloverleaf Apartments, Kansas City, MO
 
-**Empty, being renovated by new owners.** It emptied, and new owners are fixing it up.
+**Reported empty in March 2025, being renovated now.** It was emptied and closed. New owners are fixing it up, and we found no sign that anyone lives there yet.
 
-HUD stopped payments in February 2025 and it closed. New local owners are renovating it under a new name. It will no longer be HUD housing.
+HUD stopped payments in February 2025 and the buildings were emptied and closed. New owners are renovating them under a new name, and say they will not be HUD housing. In June 2026 the city issued renovation permits for five of the 17 buildings. On December 23, 2026 only Building 1 showed inspections, the latest on December 18, and none of the five permits was marked finished. The owners' website was taking names for a waitlist.
 
 - **Size and score:** 201 homes. Scored 0 out of 100. The score came out October 29, 2024.
 - **Where people went:** Tenants had days to leave in early 2025. Where they went was not found.
-- **What we are not sure about:** Whether the first renovated homes opened this fall, as planned.
-- **Checked:** one look.
+- **What we are not sure about:** Whether anyone lives there yet. Two looks found no sign of it, and no record that says so either way. The website says both "First homes available Fall & Winter 2026" and "Move-In Ready." Two rental listing sites would not open for our tools.
+- **Checked:** two looks.
 
 The proof, word for word:
 
+- "permit_type":"CPPU - Building (Commercial)","work_class":"Renovation","permit_status":"Issued" [Kansas City public records, December 17, 2026](https://data.kcmo.org/resource/w8jz-wjgn.json?permit_number=CPBC-2026-00476)
+- "First homes available Fall & Winter 2026" [The new owners' website, opened December 23, 2026](https://www.enclavesouth.com/)
 - "The plan is to modernize every unit under the new name, The Enclave South. The property will not be HUD-designated housing." [KSHB TV, Kansas City, June 24, 2026](https://www.kshb.com/news/local-news/missouri/kansas-city/new-local-owners-plan-to-transform-former-cloverleaf-apartments-in-south-kansas-city)
 - "has ceased payments to Cloverleaf Apartments as of Feb. 1." [KSHB TV, Kansas City, February 17, 2025](https://www.kshb.com/news/local-news/hud-halts-payments-shuts-down-cloverleaf-apartments-over-unsafe-living-conditions)
+- "The Cloverleaf Apartments in Kansas City now sit empty" [KCTV, Kansas City, March 4, 2025](https://www.kctv5.com/2025/03/05/cloverleaf-apartments-officially-closed-after-multiple-problems-discovered/)
 
 ## Bry Mard Apartments, Pittsburgh, PA
 
-**Empty.** Nobody lives there, by the newest record we found.
+**Vacant in December 2025, by a city record.** A city inspector called it condemned and vacant on December 9, 2025. We found no newer note on whether it is still vacant.
 
-Condemned after a city inspector found no water service in 2024. A $3.63 million renovation was meant to finish in August 2025. The city still called it condemned and vacant in December 2025. In June 2026 an inspector saw some progress. Still on the city's condemned list on December 23, 2026.
+Condemned after a city inspector found no water service in 2024. A $3.63 million renovation was meant to finish in August 2025. A city inspector called it condemned and vacant on December 9, 2025. In June 2026 an inspector saw some progress, but the work was not finished. It was still on the city's condemned list on December 23, 2026.
 
 - **Size and score:** 36 homes. Scored 0 out of 100. The score came out April 9, 2024.
 - **Where people went:** We could not find out.
@@ -145,19 +150,20 @@ The proof, word for word:
 
 ## South Park Village Apartments, Laurel, MS
 
-**Empty.** Nobody lives there, by the newest record we found.
+**The mayor thought it was empty, January 2026.** In January 2026 the mayor said, "I think it's completely empty now." In September the housing authority said everybody had been moved out.
 
-The owner was foreclosed on, the city shut off the water over unpaid bills, and it was empty by January 2026. The housing authority wants to rebuild it and was waiting on money.
+The mayor said the owner was foreclosed on and the city shut off the water over unpaid bills. The housing authority wants to redevelop it and was waiting on money in September 2026.
 
 - **Size and score:** 100 homes. Scored 0 out of 100. The score came out October 16, 2024.
 - **Where people went:** Residents were given Section 8 vouchers. The mayor said few places were available.
-- **What we are not sure about:** The move-out date. One story says early January 2026, another says about a year before September 2026. Our first look missed all of this.
+- **What we are not sure about:** The move-out date. One story says early January 2026, another says about a year before September 2026. We found no city, court or HUD record. Our first look missed all of this.
 - **Checked:** two looks.
 
 The proof, word for word:
 
 - "The city had to turn the water off because they were not paying for the water, so I think it's completely empty now" [WDAM TV, Mississippi, January 20, 2026](https://www.wdam.com/2026/01/20/laurel-housing-authority-hopes-acquire-redevelop-south-park-village-apartments/)
 - "All former residents of the apartment were issued Section 8 housing vouchers, but Magee said the availability in Laurel is very limited." [WDAM TV, Mississippi, January 20, 2026](https://www.wdam.com/2026/01/20/laurel-housing-authority-hopes-acquire-redevelop-south-park-village-apartments/)
+- "It recently closed about a year ago and had to move everybody out" [WDAM TV, Mississippi, September 2, 2026](https://www.wdam.com/2026/09/02/laurel-housing-authority-looks-redevelop-2-properties-additional-housing/)
 - "The Laurel Housing Authority does not have the funding for South Park Village yet, but they are confident about receiving it." [WDAM TV, Mississippi, September 2, 2026](https://www.wdam.com/2026/09/02/laurel-housing-authority-looks-redevelop-2-properties-additional-housing/)
 
 ## Victory Square Apartments, Canton, OH
@@ -208,19 +214,20 @@ The proof, word for word:
 
 ## Stuyvesant Charter, Kingston, NY
 
-**Renovated.** The work is finished.
+**Renovated.** The state says the renovation was finished in 2025.
 
-Now the Leonard and Vera Van Dyke Apartments. All 120 homes were renovated, finished in 2025. The waiting list was open in December 2026.
+Now the Leonard and Vera Van Dyke Apartments. The state says all 120 homes were renovated, finished in 2025. HUD's contract covers 48 of them. The housing authority was taking applications in fall 2026.
 
 - **Size and score:** 48 homes. Scored 24 out of 100. The score came out October 18, 2022.
 - **Where people went:** We could not find out.
-- **What we are not sure about:** No inspection score since the work.
-- **Checked:** one look.
+- **What we are not sure about:** No inspection score since the work. The housing authority also scheduled roof work there from November 9, 2026, and we do not know why or if it is done.
+- **Checked:** two looks.
 
 The proof, word for word:
 
-- "Phase one was completed in 2025 with financing from HCR and rehabilitated 120 apartments at Leonard & Vera Van Dyke Apartments." [New York YIMBY, building news, August 10, 2026](https://newyorkyimby.com/2026/08/phase-two-of-kingston-housing-authority-redevelopment-breaks-ground-in-kingston-ulster-county.html)
-- "is open, as of December 12, 2026" [Affordable Housing Online, waiting list page, December 12, 2026](https://affordablehousingonline.com/housing-waiting-lists/Project-Based-Voucher/Kingston-New-York-Leonard-and-Vera-Van-Dyke-Apartments-1-and-2-Bedroom/114382)
+- "Phase I, completed in 2025 with financing from HCR, entailed the rehabilitation of 120 apartments at Leonard & Vera Van Dyke Apartments." [New York governor's office, July 28, 2026](https://governor.ny.gov/news/governor-hochul-announces-start-construction-112-million-kingston-housing-authority)
+- "Applications Available: September 15, 2026" [Kingston Housing Authority, September 15, 2026](https://www.kingstonhousing.org/documents/VanDykeAdEnglish.pdf)
+- "contractors are scheduled to begin roofing work on Monday, November 9, 2026" [Kingston Housing Authority, November 6, 2026](https://www.kingstonhousing.org/meetings.aspx)
 
 ## Boscobel Heights, also called Cayce Place, Nashville, TN
 
@@ -282,8 +289,8 @@ HUD's file shows a new owner since September 2025. City records show requests na
 
 The proof, word for word:
 
-- "Blue Valley Court Townhomes" [Kansas City request records, November 13, 2026](https://data.kcmo.org/resource/d4px-6rwg.json?reported_issue=3508163)
-- "Heating or Ventilation| Water| Mold| Structural" [Kansas City request records, September 15, 2026](https://data.kcmo.org/resource/d4px-6rwg.json?reported_issue=3424972)
+- "Blue Valley Court Townhomes" [Kansas City public records, November 13, 2026](https://data.kcmo.org/resource/d4px-6rwg.json?reported_issue=3508163)
+- "Heating or Ventilation| Water| Mold| Structural" [Kansas City public records, September 15, 2026](https://data.kcmo.org/resource/d4px-6rwg.json?reported_issue=3424972)
 
 ## Benjamin Banneker Plaza, Chester, PA
 
@@ -336,7 +343,7 @@ The proof, word for word:
 
 **Probably open.** A record suggests it is running, but does not prove it.
 
-The city rental registration for all 6 homes was renewed on February 2, 2026.
+The city rental registration for all 6 homes was renewed on February 2, 2026. These are homes for people with disabilities, under a different HUD program from Section 8, called Section 811.
 
 - **Size and score:** 6 homes. Scored 0 out of 100. The score came out July 11, 2025.
 - **Where people went:** We could not find out.
@@ -346,6 +353,7 @@ The city rental registration for all 6 homes was renewed on February 2, 2026.
 The proof, word for word:
 
 - "registereddate":"2026-02-02","expiresdate":"2028-03-19","statuscurrent":"Active Registration" [City of Seattle rental records, February 2, 2026](https://data.seattle.gov/resource/j2xh-c7vt.json?permitnum=001-0150139)
+- "PRAC PRAC/811 PRAC PRAC 202/811" [HUD's contract file, December 1, 2026](https://www.hud.gov/sites/default/files/Housing/documents/MF-Assistance-Sec8-Contracts1.xlsx)
 
 ## Emerald Square, Grand Forks, ND
 

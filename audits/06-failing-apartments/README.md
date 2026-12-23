@@ -14,7 +14,7 @@ But some never show a new score. HUD's rules call for another inspection about a
 
 **"Active" does not mean open.** We found news reports that HUD had already ended the contract, stopped paying or said it would stop at six of those 80. One closed in early 2025 and still says "active."
 
-**So we looked up the 27 that scored lowest, one by one.** Six were reported empty. Two more were emptied or told to empty, with no recent news. HUD's file still lists all eight as active, with 845 homes under contract. These outcomes rest mostly on local news, so treat them as leads until a notice or a local record backs them up. For nine, two separate searches could not tell what happened. **[See all 27, in plain words, with the proof](lookups.md).** HUD says this file ["does not purport to be complete,"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) and there are good reasons a contract can stay open after a building empties. **[Why it still says "active"](why-active.md).**
+**So we looked up the 27 that scored lowest, one by one.** Six were reported empty. Two more were emptied or told to empty, with no recent news. Some of those reports are a year old or more, and one of the six is being renovated. HUD's file still lists all eight as active, with 845 homes under contract. These outcomes rest mostly on local news, so treat them as leads until a notice or a local record backs them up. For nine, two separate searches could not tell what happened. **[See all 27, in plain words, with the proof](lookups.md).** HUD says this file ["does not purport to be complete,"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) and there are good reasons a contract can stay open after a building empties. **[Why it still says "active"](why-active.md).**
 
 So from the public files, nobody can tell a building that was closed, one that was fixed and one that was forgotten. A family, a mayor or a reporter would have to look up each one.
 
@@ -40,7 +40,7 @@ The rows overlap, so they do not add up to 80.
 
 | What we found | Properties | Homes in HUD's file |
 |---|---|---|
-| Empty (one is being renovated, and will not be HUD housing) | 6 | 676 |
+| Reported empty (one is being renovated, and its owners say it will not be HUD housing) | 6 | 676 |
 | Emptied, or probably empty, with no recent news | 2 | 169 |
 | Renovated | 2 | 85 |
 | Old homes being replaced in stages | 1 | 565 |
@@ -51,7 +51,7 @@ The rows overlap, so they do not add up to 80.
 | **Could not tell** | **9** | **699** |
 
 - **LIKELY,** because it rests mostly on local news and city records, not on HUD's own notices.
-- 16 of the 27 were looked up twice, by agents that did not see each other's answers. In four of those, one of the two missed the main story. So the 11 with one look may have gaps too.
+- 18 of the 27 were looked up twice, by agents that did not see each other's answers. In four of those, one of the two missed the main story. So the 9 with one look may have gaps too.
 - "Active" in HUD's file does not prove HUD is still paying, and we do not say it is.
 - These are the lowest scores. **They do not tell us what the other 53 look like.**
 

@@ -5,7 +5,7 @@
 **Working from the Claude phone app until Kani says "I'm back."** The laptop is off. Everything needed is in this repo, and `main` is the only branch to work on.
 
 **Do this next, in order. Stop after each one, show Kani what you found in a few plain lines, and wait.**
-1. Finish the building checks in [still-to-check.md](audits/06-failing-apartments/still-to-check.md). Start with Cloverleaf, because our "Empty" may be out of date.
+1. ~~The building checks in [still-to-check.md](audits/06-failing-apartments/still-to-check.md).~~ The five named ones are done December 23, and waiting for Kani to question them. Cloverleaf is being renovated, and we found no sign anyone lives there yet. Official records to replace the news stories: found for one of six tried. Kani decides if we keep looking.
 2. The wording checks on the same page.
 3. Give Kani the Senate draft link from that page and ask for a screenshot.
 4. The blind second look for worker credit.
@@ -41,13 +41,13 @@ Public Gold looks at public data and asks a simple question: could the money and
 Work in this order, and stop after each step so Kani can question it:
 
 1. ~~Question only.~~ Done.
-2. ~~Look up the worst ones.~~ Done December 23 for the 27 that scored 30 or lower. Results: [lookups.md](audits/06-failing-apartments/lookups.md). Six were reported empty and two emptied or told to empty, 845 homes, and HUD's file still says active. Nine could not be told after two looks, so leave those.
+2. ~~Look up the worst ones.~~ Done December 23 for the 27 that scored 30 or lower. Results: [lookups.md](audits/06-failing-apartments/lookups.md). Six were reported empty (some a year ago or more, one now being renovated) and two emptied or told to empty, 845 homes, and HUD's file still says active. Nine could not be told after two looks, so leave those.
 3. ~~Proof.~~ Done. Kani picked Laurel, Pittsburgh and Lakeview, and the lines were in the originals. Two wording limits: the Laurel move-out date is unclear, and Pittsburgh was last noted "vacant" in December 2025.
 4. **History. Half done.** Why empty buildings still say "active": [why-active.md](audits/06-failing-apartments/why-active.md). The contract is most likely still legally open, and there are good reasons for that. Nobody has shown HUD is still paying. The twice-a-year reports to Congress are not online, and the law that puts reports online leaves this one out: [public-reports.md](audits/06-failing-apartments/public-reports.md). A blind second look agreed, and found four earlier bills that asked for it to be public. We searched current bills on GovInfo and found none that asks for this. **Still open:** the Senate's 2027 draft, which refused our tools. Kani can open it. In January, check whether South Park Village still says "active" after its contract's final end date, December 31, 2026.
 5. ~~Fix.~~ Drafted December 23. One ask: HUD makes its next report on failing properties public. It is not a new idea, and the page credits who asked before. The older, bigger ideas are kept below it.
 6. **Outside check. Half done.** On December 23 OpenAI's GPT-6.3 Astra tried to break it. Every count matched. It found wording that went too far, now fixed and logged. It would send the letter. **Next:** the points left over are in [still-to-check.md](audits/06-failing-apartments/still-to-check.md). Then someone who works in the field reads it before any office gets a letter.
 
-**Still open, if there is time:** 11 of the 27 had one look only. The other 53 have not been looked up.
+**Still open, if there is time:** 9 of the 27 had one look only. The other 53 have not been looked up.
 
 **Proposed December 23, waiting on Kani's yes.** Google's Gemini 4 Neon read the whole project and gave a second opinion. Its main point: we research a lot and ask for very little. We agree. The proposal:
 - Finish one before digging into the next. New ideas are welcome and go on the list. The 44 leads stay parked on the `first-look` branch, which is pushed but not merged.

@@ -129,6 +129,11 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
 - ~~Lakeview shows no sign of repairs.~~
   **Corrected 2026-12-23, same reviewer.** The news story said no major renovation in decades. Whether there were repairs is unknown.
 
+- ~~Cloverleaf, South Park Village and Bry Mard are "empty."~~
+  **Corrected 2026-12-23, raised by GPT-6.3 Astra and checked in the originals.** We wrote it as if it were true today. Cloverleaf was reported empty in March 2025 and is being renovated. South Park Village was the mayor's belief in January 2026. Bry Mard was called vacant by a city inspector in December 2025. Each date now sits next to the claim.
+- ~~All 27 are "Section 8."~~
+  **Corrected 2026-12-23, same reviewer.** HUD's file puts Shirley Bridge in Seattle under Section 811, a program for people with disabilities.
+
 - ~~We did not find anyone asking for HUD's failing-property reports to be public.~~
   **Corrected 2026-12-23, found by a blind second look within the hour.** At least four bills asked for it, in 2017, 2019, 2022 and 2023, from both parties. [Who asked before us](audits/06-failing-apartments/public-reports.md#who-asked-before-us)
 

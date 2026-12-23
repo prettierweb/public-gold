@@ -17,7 +17,7 @@
 ## What those reasons do not explain
 
 - **Two contracts were reported as ended long ago.** Elm Terrace in Oklahoma, effective December 1, 2024 ([Oklahoma Watch, December 13, 2024](https://oklahomawatch.org/2024/12/13/hud-ends-section-8-at-duncan-apartments-residents-told-to-leave/)). Serenity Towers in Memphis, by March 2025 ([WREG on Yahoo, March 14, 2025](https://www.yahoo.com/news/serenity-towers-seniors-move-receive-204339718.html)). Reporters may have written "ended" when only the payments stopped. We have not seen HUD's own notices.
-- **One building has new owners with other plans.** Cloverleaf in Kansas City "will not be HUD-designated housing." ([KSHB TV, June 24, 2026](https://www.kshb.com/news/local-news/missouri/kansas-city/new-local-owners-plan-to-transform-former-cloverleaf-apartments-in-south-kansas-city))
+- **One building has new owners with other plans.** Local TV reported that Cloverleaf in Kansas City "will not be HUD-designated housing." ([KSHB TV, June 24, 2026](https://www.kshb.com/news/local-news/missouri/kansas-city/new-local-owners-plan-to-transform-former-cloverleaf-apartments-in-south-kansas-city))
 - **The dates keep running.** For seven of the eight, the file shows a current term that ends in 2027. We do not know if a person renewed them or a computer rolls them forward.
 - **There is a "Suspended" label, and none of the eight has it.** Six contracts in the whole file do.
 
