@@ -1,5 +1,7 @@
 # Draft, not sent
 
+**No expert has checked this, and nobody has received it.** It is here so anyone can point out what is wrong first.
+
 *Before sending: open each link and read the quoted lines yourself, so every "I" in this letter is true.*
 
 **To:** EPA Drinking Water Infrastructure Development Division, at the contact named in the [2026 allotment memo](https://www.epa.gov/system/files/documents/2026-05/fy26-dwsrf-lslr-allotments-memorandum_may-2026.pdf)

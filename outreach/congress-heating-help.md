@@ -1,5 +1,7 @@
 # Draft, not sent
 
+**No expert has checked this, and nobody has received it.** It is here so anyone can point out what is wrong first.
+
 *Before sending: open each link and read the quoted lines yourself, so every "I" in this letter is true. This one asks Congress to move money between states, so some states would get less. Read the "How this could be wrong" part of [the audit](../audits/03-heat/README.md) first.*
 
 **To:** your own two senators and your representative, for the Appropriations subcommittees on Labor, Health and Human Services, and Education

@@ -1,5 +1,7 @@
 # Audit 4: Start at the plant upstream
 
+**Status: draft. Do not rely on it yet.** Reviewers found mistakes in an earlier version, and no outside expert has checked this one. It names real places, and records can be out of date or wrong. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
+
 ## The short version
 
 Many small towns do not treat their own water. They buy it from a bigger system nearby. When that supplier has a problem, the towns can inherit it, and each town gets the violation on its own record.

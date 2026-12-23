@@ -1,5 +1,7 @@
 # Audit 6: The building failed. Did anyone go back?
 
+**Status: draft. Do not rely on it yet.** Reviewers found mistakes in an earlier version, and no outside expert has checked this one. It names real places, and records can be out of date or wrong. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
+
 *Corrected December 22, 2026, after a reviewer broke parts of the first version. What was wrong is crossed out in [CORRECTIONS.md](../../CORRECTIONS.md).*
 
 ## The short version

@@ -1,18 +1,6 @@
-# Indiana: who could move this before January 1
+# Indiana: the short message
 
-Written December 23, 2026. Nothing here is sent unless [the log](README.md) says so.
-
-**The clock.** Indiana state offices are [closed December 24 and 25](https://www.in.gov/spd/benefits/state-holidays/). Federal offices are [closed December 24](https://www.whitehouse.gov/wp-content/uploads/2026/12/eo-14444.pdf) and on Christmas Day. That leaves December 23, 28, 29, 30 and 31.
-
-| Order | Who | Why them | How |
-|---|---|---|---|
-| 1 | Feeding Indiana's Hungry, the state food bank association. Emily Weikert Bryant, executive director | Not a political office, and works on food policy in Indiana all year | Address on its [contact page](https://feedingindianashungry.org/contact-us/) |
-| 2 | Indiana Department of Education, and FSSA | They have to send the notice | [Our letter](indiana-summer-food.md), through their two forms |
-| 3 | State Senator Shelli Yoder, Senate Democratic leader | Asked in public for USDA's answer and a timeline | [Contact form](https://indianasenatedemocrats.org/member/contact-yoder/). It may ask for an Indiana address. If it does, skip it |
-
-**Hold off on reporters** until someone who knows the program has said the January 1 point is right. A wrong headline would hurt the families this is for.
-
-## The short message, for 1 and 3
+Sent on December 23, 2026 to groups and an office that could pass it on. Who, and any answer, is in [the log](README.md). The wording varied a little. No expert had checked it.
 
 **Subject: SUN Bucks 2027: January 1 may still count**
 

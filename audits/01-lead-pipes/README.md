@@ -1,5 +1,7 @@
 # Audit 1: Lead pipe money is following old pipe counts
 
+**Status: draft. Do not rely on it yet.** Reviewers found mistakes in an earlier version, and no outside expert has checked this one. It names real places, and records can be out of date or wrong. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
+
 ## The short version
 
 EPA estimates that about 4 million US homes and buildings still get water through a lead or lead-coated pipe. Congress set aside about $15 billion to replace them. When a state does not use its share, EPA hands that share to other states.

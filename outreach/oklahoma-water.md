@@ -1,5 +1,7 @@
 # Draft, not sent
 
+**No expert has checked this, and nobody has received it.** It is here so anyone can point out what is wrong first.
+
 *Before sending: open each link and read the quoted lines yourself, so every "I" in this letter is true.*
 
 **To:** Oklahoma Department of Environmental Quality, Water Quality Division

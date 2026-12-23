@@ -20,14 +20,13 @@
 **Waiting on Kani**
 - Any replies about Indiana. Next check: Monday, December 28, when offices reopen. Look for news from USDA or the state first. Do not write to the same people again before then.
 - The [worker credit letter](outreach/irs-worker-credit.md). It is ready, and there is no deadline.
-- Edits to NOTE-TO-ANTHROPIC.md. It is a draft in his voice.
+- Edits to NOTE-TO-ANTHROPIC.md, which is in his voice.
 - Who could be the outside expert for each audit. Nobody is contacted without his yes.
-- When to make this repo public.
 
 ## Rules for whoever picks this up
 
 - Never contact anyone, post, or fill in a form. Kani does that.
-- Keep the repo private until Kani says otherwise.
+- This repo is public since December 23, 2026. The people we write about may read it. Put nothing here you would not say to them, and post nobody's private words.
 - Search results are for finding sources. They are never the source.
 - When something is wrong, cross it out in CORRECTIONS.md and say what is right. Do not quietly fix it.
 - No em dashes. Plain words. Do not guess at motives.

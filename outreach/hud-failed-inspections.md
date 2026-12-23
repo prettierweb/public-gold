@@ -1,5 +1,7 @@
 # Draft, not sent
 
+**No expert has checked this, and nobody has received it.** It is here so anyone can point out what is wrong first.
+
 *Before sending: open each link and read the quoted lines yourself, so every "I" in this letter is true. Check HUD's newest files first, because some of these may have new scores.*
 
 **To:** HUD Office of Multifamily Housing Programs, and the Assessment, Recovery and Oversight Center
