@@ -1,5 +1,6 @@
-"""Download the EPA files behind audit 1 and record where each came from and its fingerprint."""
-import urllib.request,hashlib,csv,os,datetime
+"""Download the EPA files behind audit 1 and record where each came from and its fingerprint.
+Stops if a download fails, or if a file no longer matches its saved fingerprint (add --accept after a person has looked)."""
+import audit_tools as T
 B="https://www.epa.gov/system/files/documents/"; D="data/raw/epa/"
 F=[("fy22_combined_memo.pdf",B+"2022-03/combined_srf-implementation-memo_final_03.2022.pdf","FY2022 allotments"),
 ("fy22_bil_realloc_2023-11.pdf",B+"2023-11/fy22-bil-reallotment-memo-nov-2023.pdf","FY2022 money reallotted, November 2023"),
@@ -16,14 +17,9 @@ F=[("fy22_combined_memo.pdf",B+"2022-03/combined_srf-implementation-memo_final_0
 ("proj_2025.xlsx",B+"2025-09/2025-updated-service-line-projections.xlsx","2025 lead line counts by state"),
 ("reallot_procedure_2020.pdf",B+"2025-05/state-revolving-fund-capitalization-grant-reallotment-procedure_0.pdf","EPA's reallotment procedure"),
 ("crs_R47717.pdf","https://www.congress.gov/crs_external_products/R/PDF/R47717/R47717.3.pdf","CRS report: rule and EPA cost range")]
-os.makedirs(D,exist_ok=True); old={}
-if os.path.exists("data/SOURCES.csv"): old={r["file"]:r for r in csv.DictReader(open("data/SOURCES.csv",encoding="utf8"))}
-rows=[]
+old=T.pinned("data/SOURCES.csv"); rows=[]
 for n,u,w in F:
     p=D+n
-    if not os.path.exists(p):
-        q=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}); open(p,"wb").write(urllib.request.urlopen(q,timeout=90).read())
-    h=hashlib.sha256(open(p,"rb").read()).hexdigest()
-    if n in old and old[n]["sha256"]!=h: print("WARNING: source changed since our audit:",n)
-    rows.append(dict(file=n,what=w,url=u,sha256=h,retrieved=old.get(n,{}).get("retrieved",datetime.date.today().isoformat())))
-w=csv.DictWriter(open("data/SOURCES.csv","w",newline="",encoding="utf8"),rows[0].keys()); w.writeheader(); w.writerows(rows); print(len(rows),"source files ready")
+    if not T.have(p): T.download(p,u)
+    h=T.sha(p); rows.append(dict(file=n,what=w,url=u,sha256=h,retrieved=T.when(old,n,h,p)))
+T.pin("data/SOURCES.csv",rows); print(len(rows),"source files ready")

@@ -27,8 +27,8 @@ with pdfplumber.open(R+"fy23_memo.pdf") as p: t=p.pages[11].extract_tables()[0]
 c=[q.split('\n') for q in [r for r in t if (r[0] or '').startswith('Alabama')][0]]
 put("allot_fy23",[(c[a][k].strip(),x.num(v)) for a in(0,3) for k,v in enumerate(c[a+1])])
 put("allot_fy24",x.table("fy24_lslr",2)); put("allot_fy25",x.table("fy25_tables",0)); put("allot_fy26",x.table("fy26_tables",0))
-b=dict((r[0],r[1]) for r in x.table("fy26_tables",1))
-bad=[n for n in b if abs(b[n]-.49*d.loc[n,"allot_fy26"])>1]; print("FY26 49% cross-check mismatches:",bad)
+b=dict((r[0],r[1]) for r in x.table("fy26_tables",1))  # EPA leaves DC out of this second table
+bad=[n for n in names if n!="District of Columbia" and (n not in b or abs(b[n]-.49*d.loc[n,"allot_fy26"])>1)]; assert not bad,("FY26 money does not match EPA's second table for",bad)
 put("reallot_fy23_dec2025",x.table("fy23_24_realloc_2025-11",2)); put("reallot_fy24_dec2025",x.table("fy23_24_realloc_2025-11",4))
 put("reallot_fy22_nov2023",x.table("fy22_bil_realloc_2023-11",2)); put("reallot_fy22_may2026",x.table("fy22_realloc_2026-05",2))
 d.index.name="state"; d.to_csv("data/clean/state_lead_lines.csv"); print(d.sum().map("{:,.0f}".format).to_string())

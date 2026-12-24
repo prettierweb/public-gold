@@ -2,7 +2,9 @@
 
 ## Now (December 24, 2026)
 
-**Scope tightened December 24.** Public Gold is now framed explicitly as a multi-model project (Claude, Gemini, and GPT cross-examining each other), with `HOW-AGENTS-FAIL.md` documenting the 57 mistakes caught across six audits and the verification harness that caught them. `NOTE-TO-ANTHROPIC.md` was removed so the repo stays lab-agnostic. The front page leads only with active work (Summer food, Worker credit, and Oklahoma water next); Failing apartments, Lead pipes, and Heating help are clearly separated under "Workshop and parked drafts."
+**Scope tightened December 24.** Public Gold is now framed explicitly as a multi-model project (Claude, Gemini, and GPT cross-examining each other), with `HOW-AGENTS-FAIL.md` documenting the 60 mistakes caught across six audits and the verification harness that caught them. `NOTE-TO-ANTHROPIC.md` was removed so the repo stays lab-agnostic. The front page leads only with active work (Summer food, Worker credit, and Oklahoma water next); Failing apartments, Lead pipes, and Heating help are clearly separated under "Workshop and parked drafts."
+
+**Audit 6 counts corrected December 24:** 112 properties, 79 still listed as active, 7,649 homes. The old figures were 113, 80 and 7,703. HUD's score columns are not in date order, and one property had a newer, passing score. The download, quote and total checks were tightened the same day, with tests in `tests/`.
 
 **Active order of work:**
 1. **Summer food (Indiana):** On Monday, December 28, check for a public announcement from Indiana or USDA. Do not post private email replies.
@@ -38,7 +40,7 @@
 - Worker credit had its blind look too. The main point held.
 - The first look at the 44 ideas in MENU.md, on the `first-look` branch, gives leads and not findings. Its quotes were rerun on December 23: 373 of 412 passed, 19 were blocked, and no made-up quotes turned up in the ones we could trace. It stays parked and unmerged. The best few need a blind second look before anyone calls them real.
 
-**Next: failing apartments.** Question: 80 properties have a failing score more than 15 months old, no newer one, and a contract still listed as active. Did anyone go back?
+**Next: failing apartments.** Question: 79 properties have a failing score more than 15 months old, no newer one, and a contract still listed as active. Did anyone go back?
 
 Work in this order, and stop after each step so Kani can question it:
 
@@ -57,7 +59,7 @@ Work in this order, and stop after each step so Kani can question it:
 
 **Why did they fall apart?** Parked. A first look at HUD's map data was taken off this page because nobody has checked it. It is in the history, commit `80aed61`.
 
-**Still open, if there is time:** 9 of the 27 had one look only. The other 53 have not been looked up.
+**Still open, if there is time:** 9 of the 27 had one look only. The other 52 have not been looked up.
 
 **Proposed December 23, waiting on Kani's yes.** Google's Gemini 4 Neon read the whole project and gave a second opinion. Its main point: we research a lot and ask for very little. We agree. The proposal:
 - Finish one before digging into the next. New ideas are welcome and go on the list. The 44 leads stay parked on the `first-look` branch, which is pushed but not merged.

@@ -3,3 +3,4 @@ __pycache__/
 data/raw/
 scripts/_t.py
 scripts/probe.py
+swarm/

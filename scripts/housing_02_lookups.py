@@ -1,7 +1,7 @@
 """Audit 6. Turns the 27 lookups into a page a stranger can read, and counts them.
 Reads audits/06-failing-apartments/lookups.json, writes lookups.md next to it.
 Check the quotes with: python scripts/audit_tools.py links audits/06-failing-apartments/lookups.json"""
-import datetime,json,re
+import csv,datetime,json,re
 from collections import Counter
 from urllib.parse import urlparse
 D="audits/06-failing-apartments/"
@@ -18,6 +18,7 @@ def main():
     for o in n: print(f"{n[o]:>3} properties {h[o]:>5} homes  {o}")
     gone=[r for r in L if r["outcome"].startswith(("empty","emptied","probably empty"))]; G=sum(r["homes"] for r in gone)
     print("empty, emptied or probably empty:",len(gone),"properties,",G,"homes | looked up twice:",sum(r["looks"]==2 for r in L),"of",len(L))
+    active=sum(int(r["homes_active_contract"])>0 for r in csv.DictReader(open("data/clean/housing_past_due.csv",encoding="utf8")))
     o=[f"""# 27 apartment buildings failed badly. What happened to them?
 
 *Looked up December 23, 2026. Part of a [draft audit](README.md). No outside expert has checked it. Records can be wrong or out of date, so if you know one of these places and we have it wrong, please [tell us](https://github.com/prettierweb/public-gold/issues).*
@@ -28,7 +29,7 @@ Many Americans rent homes with help from the government. In some buildings the h
 
 In return, the homes have to be safe. HUD sends inspectors, who score each property from 0 to 100. **Below 60 is failing.** At 30 or below, HUD's rules automatically send the property to its [enforcement office for review](https://www.ecfr.gov/current/title-24/section-5.711). Any score under 80 means another inspection [in about a year](https://www.ecfr.gov/current/title-24/section-5.705).
 
-We found 80 properties with a failing score more than 15 months old, no newer score, and a contract still marked "Active" in HUD's public file. These are the 27 with the lowest scores, **30 or below**. We looked up each one to see what happened to the building and the people in it.
+We found {active} properties with a failing score more than 15 months old, no newer score, and a contract still marked "Active" in HUD's public file. These are the 27 with the lowest scores, **30 or below**. We looked up each one to see what happened to the building and the people in it.
 
 **What we found:** six of the 27 were reported empty. Two more were emptied or told to empty, with no recent news. Some of those reports are a year old or more, and one of the six is being renovated. HUD's file still marks all {len(gone)} as active, with {G} homes under contract. Most of this rests on local news and city records, so treat it as leads, not proof.
 

@@ -1,8 +1,8 @@
-# How AI agents fail on public records (and the checks that caught 57 mistakes)
+# How AI agents fail on public records (and the checks that caught 60 mistakes)
 
 Public Gold started as a civic research project, and turned into an empirical stress test of frontier AI agents working on messy, real-world government data.
 
-Across six audits, we logged **64 entries in [CORRECTIONS.md](CORRECTIONS.md), including 57 wrong claims** caught before or after publication. Nearly all of the initial research was done by Claude, and the errors were caught by three mechanisms that do not rely on trusting a model's first answer:
+Across six audits, we logged **67 entries in [CORRECTIONS.md](CORRECTIONS.md), including 60 wrong claims** caught before or after publication. Nearly all of the initial research was done by Claude, and the errors were caught by three mechanisms that do not rely on trusting a model's first answer:
 
 1. **Automated source and quote verification** ([scripts/audit_tools.py](scripts/audit_tools.py) and SHA-256 source pinning in `data/SOURCES.csv`).
 2. **Blind second looks** where a fresh agent receives only the original question and never sees the first answer.
@@ -21,7 +21,7 @@ Copying plain text out of EPA's 2026 lead-pipe allotment PDF shifted dollar amou
 
 ### 3. Conflating what a file says with what is true on the ground
 - HUD's contract file lists buildings as `"active"` even after residents were moved out or news reports showed payments stopped. The first draft treated `"active"` as proof of active occupancy or payment.
-- HUD's inspection dataset dates when a score was **released**, not when inspectors visited. An outside check by GPT-6.3 Astra caught that calling 113 properties "past due" overclaimed what the column actually measures.
+- HUD's inspection dataset dates when a score was **released**, not when inspectors visited. An outside check by GPT-6.3 Astra caught that calling 113 properties "past due" (112 after a later fix) overclaimed what the column actually measures.
 
 ### 4. Recommending actions an agency already tried or already took
 - Our first Indiana summer-food letter told the state to send USDA a formal notice of intent. Rechecking Indiana's own December 16 release (which we already had saved) showed the state had already notified USDA.
@@ -41,7 +41,7 @@ A model reviewing its own reasoning chain tends to inherit its framing. Separati
 
 Instead of telling agents "be careful" or "double-check everything," we encoded the failures into hard gates:
 
-- **Reproducible math:** Every calculated number comes from a script in `scripts/` that fails loudly on mismatch (`python scripts/run_all.py`).
+- **Reproducible math:** Calculated numbers come from scripts in `scripts/` (`python scripts/run_all.py`). The main totals are compared with the agency's own printed totals or with what our pages say, and a mismatch stops the run. Not every number on every page is covered yet.
 - **Quote verification:** Findings are saved as JSON and checked programmatically against live or cached original sources (`python scripts/audit_tools.py links findings.json`).
 - **Blind second look:** Claims that matter (letters, headlines, named buildings or offices) must be answered independently by a fresh agent that never sees the first answer.
 - **Cross-model critique:** Models from different labs (Claude, Gemini, GPT) review and try to break each other's work.

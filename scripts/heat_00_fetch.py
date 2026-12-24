@@ -1,6 +1,7 @@
 """Fetch every raw file for audits/03-heat, one plain request each, and write audits/03-heat/sources.csv with SHA-256.
-Files already here are not fetched again; pass --all to refetch. If a site says no, stop there: we do not work around blocks."""
-import csv,hashlib,os,sys,time,datetime,urllib.request
+Files already here are not fetched again; pass --all to refetch. A changed file stops the script; add --accept after a person has looked. If a site says no, stop there: we do not work around blocks."""
+import os,sys,time,audit_tools as T
+UA="Mozilla/5.0 (compatible; research-audit/1.0)"
 R="data/raw/heat/"; A="https://acf.gov/sites/default/files/documents/ocs/"; G="https://www.govinfo.gov/content/pkg/"
 S=[("usc_8623_govinfo.htm",G+"USCODE-2023-title42/html/USCODE-2023-title42-chap94-subchapII-sec8623.htm","LIHEAP allotment law, 42 USC 8623"),
 ("pl119-75.htm",G+"PLAW-119publ75/html/PLAW-119publ75.htm","FY2026 spending law; LIHEAP paragraph has the 1981-percentage override"),
@@ -21,13 +22,15 @@ S=[("usc_8623_govinfo.htm",G+"USCODE-2023-title42/html/USCODE-2023-title42-chap9
 ("mit_brief_2026-01.pdf","https://mitsloan.mit.edu/sites/default/files/2026-06/MIT%20CPC%20Policy%20Insight_Energy%20Poverty%20and%20LIHEAP.pdf","Earlier work making a related point (MIT, Jan 2026); not used for numbers"),
 ("acs2024_pums_hus.zip","https://www2.census.gov/programs-surveys/acs/data/pums/2024/1-Year/csv_hus.zip","Census ACS 2024 1-year household microdata"),
 ("eep_eia112_2024.xlsx","https://docs.google.com/spreadsheets/d/1V70ARdg6Zo6Pkuchllf6iIHEEUDEPpmh/export?format=xlsx","SECOND HAND: Energy Equity Project copy of EIA Form 112 utility file, 2024 (eia.gov returned 403 to our request)")]
-old={r["file"]:r for r in csv.DictReader(open("audits/03-heat/sources.csv",encoding="utf8"))} if os.path.exists("audits/03-heat/sources.csv") else {}
-os.makedirs(R,exist_ok=True); out=[]
+OUT="audits/03-heat/sources.csv"; old=T.pinned(OUT); os.makedirs(R,exist_ok=True); out=[]; changed=[]
 for f,u,w in S:
-    p=R+f; d=old.get(R+f,{}).get("retrieved")
-    if "--all" in sys.argv or not os.path.exists(p):
-        q=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0 (compatible; research-audit/1.0)"}); open(p,"wb").write(urllib.request.urlopen(q,timeout=600).read()); d=None; time.sleep(1)
-    d=d or datetime.date.fromtimestamp(os.path.getmtime(p)).isoformat()
-    out.append(dict(file=p,url=u,sha256=hashlib.sha256(open(p,"rb").read()).hexdigest(),retrieved=d,what_it_is=w))
-with open("audits/03-heat/sources.csv","w",newline="",encoding="utf8") as h: w=csv.DictWriter(h,out[0].keys()); w.writeheader(); w.writerows(out)
+    p=R+f
+    if not T.have(p): T.download(p,u,600,UA); time.sleep(1)
+    elif "--all" in sys.argv:  # fetch next to the good copy, and swap only if it is the same or a person said yes
+        n=R+"_new/"+f; T.download(n,u,600,UA); time.sleep(1)
+        if p in old and T.sha(n)!=old[p]["sha256"] and "--accept" not in sys.argv: changed.append(n); continue
+        os.replace(n,p)
+    h=T.sha(p); out.append(dict(file=p,url=u,sha256=h,retrieved=T.when(old,p,h,p),what_it_is=w))
+if changed: sys.exit("CHANGED since we read it: "+", ".join(changed)+". The old copies and the source list were left alone. Look at what changed, then rerun with --all --accept.")
+T.pin(OUT,out)
 print(len(out),"files listed; stray files:",sorted(set(os.listdir(R))-{f for f,_,_ in S}))

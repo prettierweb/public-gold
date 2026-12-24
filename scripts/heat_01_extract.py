@@ -1,7 +1,7 @@
 """Pull LIHEAP tables out of the HHS PDFs into data/clean/heat_allotments.csv (one row per state).
 State amounts in the ACF tables are AFTER tribal set-asides, so tribal rows are added back by state
 to get the gross state allotment the formula actually produced. Totals are checked against printed totals."""
-import pdfplumber,re,pandas as pd
+import pdfplumber,re,sys,pandas as pd
 R="data/raw/heat/"
 ST="Alabama,Alaska,Arizona,Arkansas,California,Colorado,Connecticut,Delaware,District of Columbia,Florida,Georgia,Hawaii,Idaho,Illinois,Indiana,Iowa,Kansas,Kentucky,Louisiana,Maine,Maryland,Massachusetts,Michigan,Minnesota,Mississippi,Missouri,Montana,Nebraska,Nevada,New Hampshire,New Jersey,New Mexico,New York,North Carolina,North Dakota,Ohio,Oklahoma,Oregon,Pennsylvania,Rhode Island,South Carolina,South Dakota,Tennessee,Texas,Utah,Vermont,Virginia,Washington,West Virginia,Wisconsin,Wyoming".split(",")
 assert len(ST)==51
@@ -26,6 +26,10 @@ def tribes(f,cols):
         if not m: continue
         for i,c in enumerate(cols): g[m[0]][i]+=num(x[c]); tot[i]+=num(x[c])
     return g,tot
+# One tribe, Jamestown S'Klallam in Washington, is split across two pages of the FY2026 file and is missed. Any other gap stops the script.
+KNOWN_GAP={("26","cr"):10783,("26","final"):1199}
+def total(y,n,what,got,printed,gap=0):
+    if abs(printed-got-gap)>1: sys.exit(f"FY{y} {n}: {what} add up to {got:,.0f}, but HHS printed {printed:,.0f}")
 if __name__=="__main__":
     d=pd.DataFrame(index=pd.Index(ST,name="state"))
     # FY2026: CR release, IIJA, final release. FY2027: 90% release. FY2025: CR, IIJA, returned IIJA, full-year.
@@ -37,6 +41,7 @@ if __name__=="__main__":
         miss=[x for x in ST if x not in s]; assert not miss,(y,miss)
         for i,n in enumerate(names):
             a=sum(s[x][i] for x in ST); print(f"FY{y} {n}: states sum {a:,.0f} | printed {s['Total to States'][i]:,.0f} | tribes sum {tt[i]:,.0f} | printed {s.get('Total to All Tribes',[0]*9)[i]:,.0f}")
+            total(y,n,"states",a,s["Total to States"][i]); total(y,n,"tribes",tt[i],s["Total to All Tribes"][i],KNOWN_GAP.get((y,n),0))
             d[f"fy{y}_{n}_state"]=[s[x][i] for x in ST]; d[f"fy{y}_{n}_tribal"]=[t[x][i] for x in ST]
     for y,n in(("26",("cr","final")),("25",("cr","final"))): d[f"fy{y}_regular_gross"]=sum(d[f"fy{y}_{k}_{w}"] for k in n for w in("state","tribal"))
     d["fy26_iija_gross"]=d.fy26_iija_state+d.fy26_iija_tribal
@@ -49,5 +54,6 @@ if __name__=="__main__":
                 m=re.search(rf"^{re.escape(n)} ([\d.]+)% ([\d.]+)% (Yes|No) ",pg.extract_text() or "",re.M)
                 if m and n not in p21: p21[n],p81[n]=float(m[1]),float(m[2])
     print("table14 rows",len(p21),[x for x in ST if x not in p21],"sums",round(sum(p81.values()),3),round(sum(p21.values()),3))
+    assert len(p21)==51 and abs(sum(p81.values())-100)<.01 and abs(sum(p21.values())-100)<.01,"Table 14 shares were not read correctly"
     d["pct_1981"]=pd.Series(p81); d["pct_need_fy21"]=pd.Series(p21)
     d.to_csv("data/clean/heat_allotments.csv"); print(d.sum().round(2).to_string())

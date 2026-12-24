@@ -19,7 +19,7 @@ These lines are written in `scripts/housing_02_lookups.py` and `lookups.json`. C
 
 All six done December 23, against the originals.
 
-- [x] ~~The 77% line.~~ Now gives the count: 520 of 672 follow-up scores.
+- [x] ~~The 77% line.~~ Now gives the count: 531 of 685 follow-up scores, or 78%, after the December 24 correction.
 - [x] ~~The 60 days.~~ Read in the rule, 24 CFR 5.711(h). It is how long the papers are kept, not the notice. The page now says so.
 - [x] ~~"No new spending."~~ Taken out. We have no estimate, and the page says that.
 - [x] ~~The 166 contracts.~~ Now says they are included in the 23,689.

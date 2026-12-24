@@ -38,7 +38,7 @@ These drafts remain in the repo for transparency and reproducibility, but are pa
 
 | Draft | Why it is parked |
 |---|---|
-| [**Failing apartments (HUD)**](audits/06-failing-apartments/README.md) | 113 properties have a failing score older than 15 months with no newer one; we mapped the 27 worst and found HUD's twice-a-year reports to Congress are not public. Four bipartisan bills since 2017 already tried to publish them and stalled, so this is a slow federal lift |
+| [**Failing apartments (HUD)**](audits/06-failing-apartments/README.md) | 112 properties have a failing score older than 15 months with no newer one; we mapped the 27 worst and found HUD's twice-a-year reports to Congress are not public. Four bipartisan bills since 2017 already tried to publish them and stalled, so this is a slow federal lift |
 | [**Lead pipes (EPA)**](audits/01-lead-pipes/README.md) | $1.13 billion in December 2025 reallotments followed older pipe counts (about $164 million shifted). 2025 and 2026 funds already use newer counts; the remaining check is whether seven states decline 2026 funds before September 30, 2027 |
 | [**Heating help (LIHEAP)**](audits/03-heat/README.md) | 77.5% of states' FY2026 energy aid still follows 1981 percentages. Congress keeps the override intentionally because changing it is a zero-sum fight between states (28 states and DC lose) |
 

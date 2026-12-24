@@ -8,7 +8,7 @@ Many Americans rent homes with help from the government. In some buildings the h
 
 In return, the homes have to be safe. HUD sends inspectors, who score each property from 0 to 100. **Below 60 is failing.** At 30 or below, HUD's rules automatically send the property to its [enforcement office for review](https://www.ecfr.gov/current/title-24/section-5.711). Any score under 80 means another inspection [in about a year](https://www.ecfr.gov/current/title-24/section-5.705).
 
-We found 80 properties with a failing score more than 15 months old, no newer score, and a contract still marked "Active" in HUD's public file. These are the 27 with the lowest scores, **30 or below**. We looked up each one to see what happened to the building and the people in it.
+We found 79 properties with a failing score more than 15 months old, no newer score, and a contract still marked "Active" in HUD's public file. These are the 27 with the lowest scores, **30 or below**. We looked up each one to see what happened to the building and the people in it.
 
 **What we found:** six of the 27 were reported empty. Two more were emptied or told to empty, with no recent news. Some of those reports are a year old or more, and one of the six is being renovated. HUD's file still marks all 8 as active, with 845 homes under contract. Most of this rests on local news and city records, so treat it as leads, not proof.
 

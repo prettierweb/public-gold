@@ -1,0 +1,549 @@
+"""Checks for Public Gold's own pipeline. Reads the repo, never writes to it. Standard library only.
+
+  python -m pytest tests/test_pipeline_invariants.py
+  python -B tests/test_pipeline_invariants.py            the same without pytest. Known bugs show as "skipped"
+  python -B tests/test_pipeline_invariants.py --strict   known bugs count as failures
+  set PUBLIC_GOLD=C:/path/to/repo                  if this file is moved out of the repo
+
+A known bug that stops reproducing FAILS on purpose: remove its @known_bug marker so the test guards the fix.
+Tests that need data/raw skip on a fresh clone. A few also need the packages in requirements.txt, and skip without them."""
+import collections, contextlib, csv, functools, hashlib, html, io, json, os, re, runpy, shutil, subprocess, sys, tempfile, unittest, urllib.request
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+STRICT = "--strict" in sys.argv
+REPO = Path(os.environ.get("PUBLIC_GOLD") or next(p for p in Path(__file__).resolve().parents if (p / "scripts/audit_tools.py").exists()))
+sys.path.insert(0, str(REPO / "scripts"))
+import audit_tools as T
+
+EMPTY_SHA = hashlib.sha256(b"").hexdigest()
+START = os.getcwd()
+
+
+def known_bug(number, what):
+    def deco(f):
+        @functools.wraps(f)
+        def run(self):
+            if STRICT:
+                return f(self)
+            try:
+                f(self)
+            except AssertionError:
+                self.skipTest(f"KNOWN BUG {number}: {what}")
+            self.fail(f"Bug {number} no longer reproduces. Remove its @known_bug marker.")
+        return run
+    return deco
+
+
+def rows(rel):
+    with open(REPO / rel, encoding="utf8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def clean(name):
+    return rows(f"data/clean/{name}.csv")
+
+
+def num(v):
+    return float(v) if v != "" else 0.0
+
+
+def text(rel):
+    return (REPO / rel).read_text(encoding="utf8")
+
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, "rb") as f:
+        for b in iter(lambda: f.read(1 << 22), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def quiet(f, *a):
+    """Run f, return (exit code, printed text). 0 means it did not stop."""
+    b = io.StringIO()
+    with contextlib.redirect_stdout(b):
+        try:
+            f(*a)
+            code = 0
+        except SystemExit as e:
+            code = e.code if isinstance(e.code, int) else (0 if e.code is None else 1)
+    return code, b.getvalue()
+
+
+class Sandbox(unittest.TestCase):
+    """Each test runs inside its own empty temp folder, so relative writes never land in the repo."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp(prefix="pg_")
+        os.chdir(self.d)
+
+    def tearDown(self):
+        os.chdir(START)
+        shutil.rmtree(self.d, ignore_errors=True)
+
+    def quotes(self, page, *q):
+        os.makedirs("data/raw/a", exist_ok=True)
+        os.makedirs("audits/a", exist_ok=True)
+        Path("data/raw/a/p.html").write_text(page, encoding="utf8")
+        Path("audits/a/quotes.txt").write_text("# header\n" + "".join(f"p.html | {x}\n" for x in q), encoding="utf8")
+        return quiet(T.quotes, "audits/a")[0] == 0
+
+    def links(self, page, *sources):
+        Path("p.html").write_text(page, encoding="utf8")
+        Path("f.json").write_text(json.dumps([s if isinstance(s, dict) else {"url": "u", "quote": s} for s in sources]), encoding="utf8")
+        old = T.page
+        T.page = lambda u: ("200", T.text("p.html"), T.norm(html.unescape(page)))  # same three values page() returns, no network
+        try:
+            return quiet(T.links, "f.json")[0] == 0
+        finally:
+            T.page = old
+
+    def rejects(self, mode, cases):
+        passed = [name for name, page, quote in cases if getattr(self, mode)(page, quote)]
+        self.assertEqual([], passed, f"{mode} accepted altered text")
+
+
+class QuoteChecker(Sandbox):
+    def test_controls(self):
+        page = "<p>The IRS counted 452,000 returns worth <b>$848 million</b>.</p>"
+        for m in (self.quotes, self.links):
+            self.assertTrue(m(page, "counted 452,000 returns"))
+            self.assertFalse(m(page, "counted 453,000 returns"))
+            self.assertFalse(m(page, "counted 452,000 people"))
+
+    def test_links_stops_when_there_is_nothing_to_check(self):
+        self.assertFalse(self.links("x"))
+
+    def test_links_reports_unopened_page(self):
+        Path("f.json").write_text('[{"url":"u","quote":"q"}]')
+        old, T.page = T.page, lambda u: ("403", "", "")
+        try:
+            code, out = quiet(T.links, "f.json")
+        finally:
+            T.page = old
+        self.assertEqual(1, code)
+        self.assertIn("BLOCKED", out)
+
+    def test_quotes_truncated_numbers(self):
+        self.rejects("quotes", [("front", "counted 452,000 returns", "52,000 returns"), ("end", "paid $1,531 each", "paid $1,53"),
+                                ("thousands", "paid $1,531,000 total", "paid $1,531"), ("decimals", "rate of 14.9% overall", "rate of 14")])
+
+    def test_quotes_signs(self):
+        self.rejects("quotes", [("minus lost", "changed -7.1 percent", "changed 7.1 percent"), ("minus added", "changed 7.1 percent", "changed -7.1 percent"),
+                                ("range", "ages 19-23 only", "ages 1923 only")])
+
+    def test_links_altered_numbers(self):
+        self.rejects("links", [("thousands", "paid $1,531,000 total", "paid $1,531"), ("point for comma", "about 2.500 homes", "about 2,500 homes"),
+                               ("sign", "changed -7.1 percent", "changed 7.1 percent"), ("percent to dollars", "fell 16% in 2010", "fell $16 in 2010"),
+                               ("direction", "score \u2264 60 fails", "score \u2265 60 fails"), ("decimals", "rate of 14.9% overall", "rate of 14")])
+
+    def test_quotes_blank(self):
+        self.assertEqual([False, False, False], [self.quotes("anything", ""), self.quotes("anything", "-"), self.quotes("anything")])
+
+    def test_links_skipped_sources(self):
+        self.assertFalse(self.links("the cat sat", "the cat sat", {"url": "v", "quote": ""}, {"url": "w"}))
+
+    def test_links_hidden_text(self):
+        self.rejects("links", [("comment", "<p>x</p><!-- the rule was repealed -->", "the rule was repealed"),
+                               ("script", "<p>x</p><script>var a='the rule was repealed'</script>", "the rule was repealed")])
+
+    def test_struck_text(self):
+        for m in ("quotes", "links"):
+            self.rejects(m, [("struck", "<del>the fee is $5</del> the fee is $9", "the fee is $5")])
+
+    def test_hidden_other_ways(self):
+        q = "the rule was repealed"
+        for m in ("quotes", "links"):
+            self.rejects(m, [("s", f"<p><s>{q}</s></p>", q), ("s with no end tag, next paragraph", f"<p><s>x</p><p>{q}</p>", q), ("strike", f"<strike><b>{q}</b></strike>", q),
+                             ("display none", f"<div style='color:red; DISPLAY : none'><p>{q}</p></div>", q), ("hidden", f"<div hidden><br>{q}</div>", q), ("line through", f"<span style='text-decoration:line-through'>{q}</span>", q),
+                             ("template", f"<template>{q}</template>", q), ("attribute", f"<img alt='{q}'>", q), ("comment", f"<!-- {q} -->x", q), ("style", f"<style>{q}</style>x", q)])
+
+    def test_text_after_hidden_part_still_counts(self):
+        q = "the fee is $9"
+        for page in (f"<del>the fee is $5</del> {q}", f"<p hidden>x<p>{q}", f"<ul><li style='display:none'>x<li>{q}</ul>", f"<input hidden>{q}", f"<div hidden><p>x</div>{q}",
+                     f"<script>if(a<b)'</p>'</script>{q}", f"<p>the <a href=x>fee</a> is <b>$9</b>", f"<!-- a > b -->{q}", f"<table><tr><td><s>x<td>{q}</table>", "the fee is &#36;9"):
+            for m in (self.quotes, self.links):
+                self.assertTrue(m(page, q), page)
+
+    def test_tag_inside_a_number(self):
+        for m in ("quotes", "links"):
+            self.rejects(m, [("thousands", "paid $1,531<b>,000</b> total", "paid $1,531"), ("digits", "about 45<span>2</span> homes", "about 45"), ("percent", "rate 14<i>.9%</i>", "rate 14")])
+
+    def test_footnote_after_a_price(self):
+        for m in (self.quotes, self.links):
+            self.assertTrue(m("an adjustment is $2.02.34 The cost", "an adjustment is $2.02"))
+            self.assertTrue(m("an adjustment is $2.02<sup>34</sup> now", "an adjustment is $2.02"))
+            self.assertFalse(m("an adjustment is $2.023 now", "an adjustment is $2.02"))
+
+    def test_quote_checker_needs_no_extra_packages(self):
+        code = ("import sys\nfor m in ('lxml','bs4','html5lib'): sys.modules[m]=None\n"
+                "sys.path.insert(0,sys.argv[1]); import audit_tools as T; assert T.visible('<p>a<del>b</del> c</p>').split()==['a','c']")
+        r = subprocess.run([sys.executable, "-B", "-c", code, str(REPO / "scripts")], capture_output=True, text=True)
+        self.assertEqual(0, r.returncode, r.stderr)
+
+    def test_links_glued_word(self):
+        self.assertTrue(self.links("The current status of the subsidy contractfrom TRACS.", "The current status of the subsidy contract"))
+
+
+class FetchAndRun(Sandbox):
+    def test_00_fetch_failure_does_not_repin(self):
+        os.makedirs("data")
+        shutil.copy(REPO / "data/SOURCES.csv", "data/SOURCES.csv")
+        old = urllib.request.urlopen
+        def dead(*a, **k):
+            raise OSError("no network")
+        urllib.request.urlopen = dead
+        try:
+            for _ in range(20):
+                try:
+                    quiet(lambda: runpy.run_path(str(REPO / "scripts/00_fetch.py"), run_name="__main__"))
+                    break
+                except OSError:
+                    pass
+        finally:
+            urllib.request.urlopen = old
+        with open("data/SOURCES.csv", encoding="utf8") as f:
+            self.assertNotIn(EMPTY_SHA, {r["sha256"] for r in csv.DictReader(f)})
+
+    def test_fetch_keeps_pin(self):
+        os.makedirs("data/raw/a")
+        os.makedirs("audits/a")
+        Path("audits/a/sources.txt").write_text("p.html | http://127.0.0.1:9/ | t\n")
+        Path("data/raw/a/p.html").write_text("one")
+        quiet(T.fetch, "audits/a")
+        Path("data/raw/a/p.html").write_text("two")
+        first, second = quiet(T.fetch, "audits/a"), quiet(T.fetch, "audits/a")
+        self.assertIn("CHANGED", first[1])
+        self.assertTrue(second[0] != 0 or "CHANGED" in second[1])
+
+    def test_food_fetch_failure(self):
+        os.makedirs("data/raw/food")
+        os.makedirs("audits/02-food")
+        os.makedirs("scripts")
+        Path("data/raw/food/a.html").write_text("a")
+        Path("scripts/food_sources.txt").write_text("a.html|http://127.0.0.1:9/a|A\nb.html|http://127.0.0.1:9/b|B\n")
+        r = subprocess.run([sys.executable, "-B", str(REPO / "scripts/food_00_fetch.py")], capture_output=True, text=True)
+        self.assertNotEqual(0, r.returncode)
+
+    def test_run_all_finds_the_repo_from_any_folder(self):
+        """A stand-in repo with one tiny script, so the real tables are never rebuilt here."""
+        os.makedirs("repo/scripts")
+        os.makedirs("elsewhere")
+        shutil.copy(REPO / "scripts/run_all.py", "repo/scripts/run_all.py")
+        run = lambda k: subprocess.run([sys.executable, "-B", "../repo/scripts/run_all.py", k], cwd="elsewhere", capture_output=True, text=True)
+        self.assertNotEqual(0, run("food").returncode, "nothing to run has to be an error")
+        Path("repo/scripts/food_00_x.py").write_text("open('ran.txt','w').write('x')")
+        r = run("food")
+        self.assertEqual(0, r.returncode, r.stderr)
+        self.assertTrue(Path("repo/ran.txt").exists())
+        Path("repo/scripts/food_00_x.py").write_text("raise SystemExit(1)")
+        self.assertNotEqual(0, run("food").returncode)
+
+    def test_failed_download_leaves_nothing_and_keeps_the_old_copy(self):
+        class Reply(io.BytesIO):
+            def __init__(self, body, status=200, size=None):
+                super().__init__(body)
+                self.status, self.headers = status, {"Content-Length": str(len(body) if size is None else size)}
+        old = urllib.request.urlopen
+        try:
+            for name, body, status, size in (("empty", b"", 200, None), ("error page as a PDF", b"<html>403</html>", 200, None), ("blocked", b"%PDF-1.7", 403, None), ("cut short", b"%PDF-1.7", 200, 99)):
+                urllib.request.urlopen = lambda *a, **k: Reply(body, status, size)
+                Path("old.pdf").write_bytes(b"%PDF good")
+                for p in ("new.pdf", "old.pdf"):
+                    self.assertNotEqual(0, quiet(T.download, p, "http://x/")[0], name)
+                self.assertEqual(["old.pdf"], sorted(os.listdir(".")), name)
+                self.assertEqual(b"%PDF good", Path("old.pdf").read_bytes(), name)
+            urllib.request.urlopen = lambda *a, **k: Reply(b"%PDF-1.7 fine")
+            self.assertEqual(0, quiet(T.download, "new.pdf", "http://x/")[0])
+            self.assertEqual(b"%PDF-1.7 fine", Path("new.pdf").read_bytes())
+        finally:
+            urllib.request.urlopen = old
+
+    def test_changed_source_stops_every_fetcher(self):
+        """Each list gets one wrong saved fingerprint. The script has to stop and leave the list alone."""
+        for script, out, base in (("00_fetch", "data/SOURCES.csv", "data/raw/epa/"), ("heat_00_fetch", "audits/03-heat/sources.csv", ""),
+                                  ("water_00_fetch", "audits/04-upstream-water/sources.csv", ""), ("food_00_fetch", "audits/02-food/sources.csv", "")):
+            R = rows(out)
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            os.makedirs("scripts", exist_ok=True)
+            shutil.copy(REPO / "scripts/food_sources.txt", "scripts/food_sources.txt")
+            for r in R:  # small stand-ins, so nothing is downloaded
+                p = Path(base + r["file"])
+                p.parent.mkdir(parents=True, exist_ok=True)
+                p.write_bytes(r["file"].encode())
+                r["sha256"] = sha(p)
+            R[0]["sha256"] = "0" * 64
+            with open(out, "w", newline="", encoding="utf8") as f:
+                w = csv.DictWriter(f, list(R[0]))
+                w.writeheader()
+                w.writerows(R)
+            before = Path(out).read_bytes()
+            for _ in range(2):
+                r = subprocess.run([sys.executable, "-B", str(REPO / f"scripts/{script}.py")], capture_output=True, text=True)
+                self.assertNotEqual(0, r.returncode, script)
+                self.assertIn("CHANGED", r.stdout, script)
+                self.assertEqual(before, Path(out).read_bytes(), script)
+            r = subprocess.run([sys.executable, "-B", str(REPO / f"scripts/{script}.py"), "--accept"], capture_output=True, text=True)
+            self.assertEqual(0, r.returncode, script + r.stderr)
+            self.assertNotIn("0" * 64, Path(out).read_text(encoding="utf8"), script)
+
+
+def needs(*mods):
+    import importlib.util
+    gone = [m for m in mods if importlib.util.find_spec(m) is None]
+    return unittest.skipIf(gone, "needs " + ", ".join(gone))
+
+
+class LoudChecks(Sandbox):
+    @needs("pdfplumber")
+    def test_absent_needs_the_right_page(self):
+        import food_03_check_quotes as F
+        os.makedirs(F.R)
+        fails = lambda f: [m for ok, m in F.check(f) if not ok]
+        for f in F.ABSENT:
+            Path(F.R + f).write_text("<html><body><h1>403 Forbidden</h1></body></html>")
+            self.assertTrue([m for m in fails(f) if m.startswith("CANNOT TELL")], f)
+        f = "farm_bill_2026_enrolled.html"
+        good = "<pre>" + " x ".join(F.C[f])
+        Path(F.R + f).write_text(good)
+        self.assertEqual([], fails(f))
+        Path(F.R + f).write_text(good + " summer EBT")
+        self.assertTrue(fails(f))
+
+    @needs("pdfplumber")
+    def test_food_numbers_match_whole(self):
+        import food_03_check_quotes as F
+        os.makedirs(F.R)
+        F.C["n.html"] = ["902.7"]
+        try:
+            Path(F.R + "n.html").write_text("total 1,902.75")
+            self.assertFalse(F.check("n.html")[0][0])
+            Path(F.R + "n.html").write_text("total 902.7 more")
+            self.assertTrue(F.check("n.html")[0][0])
+        finally:
+            del F.C["n.html"]
+
+    @needs("pdfplumber", "pandas")
+    def test_heat_totals_stop_on_a_gap(self):
+        import heat_01_extract as H
+        self.assertEqual(0, quiet(H.total, "26", "cr", "states", 100, 100)[0])
+        self.assertNotEqual(0, quiet(H.total, "26", "cr", "states", 98, 100)[0])
+        self.assertNotEqual(0, quiet(H.total, "26", "cr", "tribes", 100, 100, 10783)[0])
+
+    @needs("pandas")
+    def test_housing_notices_a_stale_page(self):
+        import housing_01_overdue as H
+        Path("page.md").write_text("113 properties", encoding="utf8")
+        self.assertEqual([], H.stale({"page.md": ["113 properties"]}))
+        self.assertEqual(1, len(H.stale({"page.md": ["112 properties"]})))
+
+    @needs("pandas")
+    def test_housing_puts_newest_score_first(self):
+        import pandas as pd
+        import housing_01_overdue as H
+        d = pd.Timestamp
+        x = H.newest_first(pd.DataFrame([[1, 0, "Y", 9, "59b", d("2024-12-06"), 8, "96a", d("2026-10-01"), 7, "62c", d("2022-01-01"), "a", "b", "c", "d"],
+                                         [2, 0, "Y", 9, "70b", d("2024-12-06"), 8, None, None, 7, None, None, "a", "b", "c", "d"]]))
+        self.assertEqual([96, 59, 62], x.loc[0, ["n1", "n2", "n3"]].tolist())
+        self.assertEqual(["96a", 8], x.loc[0, ["s1", "i1"]].tolist())
+        self.assertEqual(70, x.loc[1, "n1"])
+
+
+class Claims(unittest.TestCase):
+    def setUp(self):
+        self.c = json.loads(text("claims.json"))
+
+    def test_shape(self):
+        for c in self.c:
+            self.assertIn(c["label"], ("PROVEN", "LIKELY", "UNKNOWN"))
+            self.assertTrue((REPO / c["audit"] / "README.md").exists(), c["id"])
+            self.assertTrue(c["evidence"] and c["claim"] and c["would_be_false_if"])
+
+    def test_ids_unique(self):
+        self.assertEqual([], [k for k, n in collections.Counter(c["id"] for c in self.c).items() if n > 1])
+
+    def test_evidence_paths(self):
+        bad = [(c["id"], e) for c in self.c for e in c["evidence"]
+               if not e.startswith("http") and not e.startswith("data/raw/") and not (REPO / e.split(" ")[0]).exists()]
+        self.assertEqual([], bad)
+
+    def test_corrections_count_matches_failure_page(self):
+        t = text("CORRECTIONS.md")
+        page = text("HOW-AGENTS-FAIL.md")
+        self.assertIn(f"{len(re.findall(r'^- ', t, re.M))} entries", page)
+        self.assertIn(f"{len(re.findall(r'^- ~~', t, re.M))} wrong claims", page)
+
+
+class Sources(unittest.TestCase):
+    LISTS = [("data/SOURCES.csv", "data/raw/epa/"), ("audits/02-food/sources.csv", ""), ("audits/03-heat/sources.csv", ""),
+             ("audits/04-upstream-water/sources.csv", ""), ("audits/05-worker-credit/sources.csv", "data/raw/05-worker-credit/"),
+             ("audits/06-failing-apartments/sources.csv", "data/raw/06-failing-apartments/")]
+
+    def test_listed_once_with_real_fingerprints(self):
+        for f, _ in self.LISTS:
+            R = rows(f)
+            self.assertEqual(len(R), len({r["file"] for r in R}), f)
+            for r in R:
+                self.assertRegex(r["sha256"], r"^[0-9a-f]{64}$")
+                self.assertNotEqual(EMPTY_SHA, r["sha256"], r["file"])
+                self.assertTrue(r["url"].startswith("https://"), r["file"])
+
+    def test_local_files_match(self):
+        n = 0
+        for f, base in self.LISTS:
+            for r in rows(f):
+                p = REPO / (base + r["file"])
+                if p.exists():
+                    n += 1
+                    self.assertEqual(r["sha256"], sha(p), p.name)
+        if not n:
+            self.skipTest("no data/raw here")
+
+
+class CleanTables(unittest.TestCase):
+    KEYS = dict(heat_formula_check=("fy", "state"), water_ok_projects=("id", "system", "points", "amount"))
+
+    def test_shape_and_keys(self):
+        for p in sorted((REPO / "data/clean").glob("*.csv")):
+            with open(p, encoding="utf8", newline="") as f:
+                R = list(csv.reader(f))
+            self.assertEqual({len(R[0])}, {len(r) for r in R}, p.name)
+            self.assertFalse([v for r in R for v in r if v.lower() in ("nan", "inf", "-inf", "none")], p.name)
+            key = [R[0].index(k) for k in self.KEYS.get(p.stem, (R[0][0],))]
+            k = [tuple(r[i] for i in key) for r in R[1:]]
+            self.assertEqual(len(k), len(set(k)), p.name)
+
+    def test_state_tables_have_every_state(self):
+        want = {r["state"] for r in clean("heat_allotments")}
+        self.assertEqual(51, len(want))
+        for t in ("heat_census_need", "heat_hhs_fy2019_bills", "heat_need_share_vintages", "heat_shutoffs", "heat_state_split", "food_summer_ebt_by_state"):
+            self.assertEqual(want, {r["state"] for r in clean(t)}, t)
+        for t in ("state_lead_lines", "reallotment_gap_by_state"):
+            self.assertEqual(want | {"Puerto Rico"}, {r["state"] for r in clean(t)}, t)
+
+    def test_lead(self):
+        R = clean("state_lead_lines")
+        s = lambda k: sum(num(r[k]) for r in R)
+        self.assertEqual(9188545, s("lines_2021_survey"))
+        self.assertEqual(3956383 - 329, s("lines_2025_inventory"))  # EPA's total less the Virgin Islands
+        self.assertEqual(1132031000, s("reallot_fy23_dec2025") + s("reallot_fy24_dec2025"))
+        for y in ("fy23", "fy24", "fy25", "fy26"):
+            low = min(num(r["allot_" + y]) for r in R)
+            self.assertAlmostEqual(.01, low / s("allot_" + y) * (.985 if y != "fy26" else 1), delta=.0003, msg=y)  # 1% legal minimum
+        g = clean("reallotment_gap_by_state")
+        for r in g:
+            self.assertAlmostEqual(num(r["total"]), num(r["fy23"]) + num(r["fy24"]), delta=.01)
+        self.assertAlmostEqual(0, sum(num(r["total"]) for r in g), delta=5)
+        self.assertEqual(164, round(sum(max(num(r["total"]), 0) for r in g) / 1e6))
+
+    def test_heat(self):
+        A = clean("heat_allotments")
+        for k in ("pct_1981", "pct_need_fy21"):
+            self.assertAlmostEqual(100, sum(num(r[k]) for r in A), delta=.01)
+        for r in A:
+            for y in ("25", "26"):
+                self.assertAlmostEqual(num(r[f"fy{y}_regular_gross"]), sum(num(r[f"fy{y}_{a}_{b}"]) for a in ("cr", "final") for b in ("state", "tribal")), delta=1)
+        S = clean("heat_state_split")
+        for k in ("paid_share", "pct_need_census24"):
+            self.assertAlmostEqual(100, sum(num(r[k]) for r in S), delta=.01)
+        for k in ("override_removed", "straight_need_hhs21", "straight_need_census24"):  # money moves, none appears
+            self.assertAlmostEqual(0, sum(num(r["chg_" + k]) for r in S), delta=20000)  # need shares are stored to 4 decimals of a percent
+        self.assertEqual(29, sum(num(r["chg_override_removed"]) < 0 for r in S))  # README: 28 states and DC
+
+    def test_heat_state_totals_match_printed(self):
+        A = clean("heat_allotments")
+        for k, want in (("fy26_cr_state", 3554500706), ("fy26_final_state", 414657319), ("fy27_first90_state", 3569741735), ("fy25_cr_tribal", 41088527), ("fy27_first90_tribal", 43965767)):
+            self.assertEqual(want, sum(num(r[k]) for r in A), k)
+
+    @known_bug(12, "one Washington tribe split across a page break is dropped, so FY2026 tribal money misses the printed total")
+    def test_heat_fy26_tribal_totals_match_printed(self):
+        A = clean("heat_allotments")
+        self.assertEqual((41289948, 4803963), tuple(sum(num(r[k]) for r in A) for k in ("fy26_cr_tribal", "fy26_final_tribal")))
+
+    def test_food(self):
+        E = {r["state"].lower().replace(" ", "-").replace("district-of-columbia", "dc"): r for r in clean("food_summer_ebt_by_state")}
+        M = {r["state"]: r for r in clean("food_usda_map_by_date")}
+        self.assertEqual(set(E), set(M))
+        for s, r in E.items():
+            self.assertAlmostEqual(120 * num(r["eligible_children_usda"]), num(r["benefit_dollars_usda"]), delta=60000, msg=s)
+            self.assertEqual(r["status_2024"], M[s]["2024-08-01"])
+            self.assertEqual(r["status_2026"], M[s]["live 2026-12-22"])
+            self.assertEqual(r["status_2026"] == "Not participating", r["scaled_dollars_2026"] != "", s)
+        self.assertEqual(11, sum(r["status_2026"] == "Not participating" for r in E.values()))
+        self.assertTrue(M["oklahoma"]["live 2026-12-22"].startswith("Tribes"))
+
+    def test_water(self):
+        W = clean("water_repeat")
+        for r in W:
+            self.assertRegex(r["pwsid"], r"^([A-Z]{2}|\d\d)[A-Z0-9]{7}$")  # nine characters, leading zeros kept
+            self.assertTrue(1 <= int(r["years"]) <= 11 and int(r["since2022"]) <= int(r["years"]) and 2016 <= int(r["last"]) <= 2026)
+        five = [r for r in W if int(r["years"]) >= 5]
+        self.assertEqual(1604, len(five))
+        self.assertAlmostEqual(6.9, sum(int(r["people"]) for r in five) / 1e6, delta=.05)
+        U = clean("water_upstream")
+        self.assertTrue(all(0 < int(r["failing_buyers"]) <= int(r["buyers"]) for r in U))
+        ok = {r["supplier"]: r for r in U if r["state"] == "OK"}
+        P = clean("water_ok_priority")
+        self.assertEqual(set(ok), {r["supplier"] for r in P})
+        self.assertEqual(43, len(P))
+        for r in P:
+            self.assertEqual(r["failing_buyers"], ok[r["supplier"]]["failing_buyers"])
+            self.assertLessEqual(int(r["still_failing_since_2024"]), int(r["failing_seen"]))
+            self.assertFalse(r["on_general_list"] == "True" and r["on_any_list"] == "False")
+        two = [r for r in P if int(r["still_failing_since_2024"]) >= 2]
+        self.assertEqual((13, 7), (len(two), sum(r["on_any_list"] == "False" for r in two)))
+        L = [r for r in clean("water_ok_projects") if r["fundable"] == "True"]
+        self.assertEqual((76, 216903537), (len(L), round(sum(num(r["amount"]) for r in L))))
+
+    @known_bug(15, "water_repeat.csv has no tie-breaker, which VERIFY.md asks for")
+    def test_water_sort_is_total(self):
+        W = clean("water_repeat")
+        self.assertTrue(W == sorted(W, key=lambda r: (-int(r["years"]), -int(r["people"]), r["pwsid"])))  # assertEqual would diff 14,804 rows and hang
+
+    def test_grid(self):
+        for r in clean("grid_utilities"):
+            self.assertAlmostEqual(num(r["change"]), num(r["minutes_2022_25"]) / num(r["minutes_2013_16"]) - 1, delta=.01, msg=r["utility"])
+
+    def test_housing(self):
+        H = clean("housing_past_due")
+        ids = {r["id"]: r for r in H}
+        self.assertTrue(all(num(r["score"]) < 60 and int(r["months_since"]) >= 15 for r in H))
+        A = [r for r in H if int(r["homes_active_contract"])]
+        page = text("audits/06-failing-apartments/README.md")
+        for n in (f"**{len(H)} properties had a failing score", f"| **{len(A)}** | **{sum(int(r['homes_active_contract']) for r in A):,}** |"):
+            self.assertIn(n, page)
+        L = json.loads(text("audits/06-failing-apartments/lookups.json"))
+        self.assertEqual({r["id"] for r in A if num(r["score"]) <= 30}, {str(r["id"]) for r in L})
+        for r in L:
+            self.assertEqual((r["homes"], float(r["score"]), r["failed_on"]), (int(ids[str(r["id"])]["homes_active_contract"]), num(ids[str(r["id"])]["score"]), ids[str(r["id"])]["failed_on"]))
+        self.assertLessEqual({r["id"] for r in rows("audits/06-failing-apartments/known_outcomes.csv")}, set(ids))
+
+    def test_housing_no_newer_score_in_hud_file(self):
+        f = REPO / "data/raw/06-failing-apartments/mf_scores.xls"
+        try:
+            import pandas as pd, xlrd  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest("needs pandas and xlrd")
+        if not f.exists():
+            raise unittest.SkipTest("no data/raw here")
+        import warnings
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore")
+            x = pd.read_excel(f)
+        x = x[x["REMS Property Id"].astype(str).isin({r["id"] for r in clean("housing_past_due")})]
+        newer = x[(x["Release Date 2"] > x["Release Date 1"]) | (x["Release Date 3"] > x["Release Date 1"])]
+        self.assertEqual([], newer["Property Name"].str.strip().tolist())
+        newest = x.set_index(x["REMS Property Id"].astype(str))[["Release Date 1", "Release Date 2", "Release Date 3"]].max(axis=1).dt.date.astype(str)
+        self.assertEqual({r["id"]: r["failed_on"] for r in clean("housing_past_due")}, newest.to_dict())
+
+
+if __name__ == "__main__":
+    watch = [p for d in ("scripts", "data/clean") for p in sorted((REPO / d).glob("*.*"))] + sorted(REPO.glob("*.md")) + [REPO / "claims.json", REPO / "data/SOURCES.csv"]
+    before = {p: sha(p) for p in watch}
+    r = unittest.main(argv=[a for a in sys.argv if a != "--strict"], verbosity=2, exit=False, warnings="ignore").result
+    changed = [p.name for p in watch if not p.exists() or sha(p) != before[p]]
+    known = [w for _, w in r.skipped if w.startswith("KNOWN BUG")]
+    print(f"\n{r.testsRun} tests | {len(r.failures) + len(r.errors)} failed | {len(known)} known-bug tests still reproduce | {len(r.skipped) - len(known)} skipped for missing files or packages")
+    print("Repo files changed by this run:", changed or "none")
+    sys.exit(bool(r.failures or r.errors or changed))

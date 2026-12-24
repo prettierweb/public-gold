@@ -1,13 +1,25 @@
 """Audit 6. Which rent-assisted buildings failed their last published inspection and have no newer score after 15 months?
-Reads HUD's own files. "As of" is the newest score in the file, not the date on the page, because new scores are published late."""
-import pandas as pd,warnings; from concurrent.futures import ProcessPoolExecutor
+Reads HUD's own files. "As of" is the newest score in the file, not the date on the page, because new scores are published late.
+Stops if the audit page, claims.json or the draft letter no longer say what this script counts."""
+import sys,numpy as np,pandas as pd,warnings; from concurrent.futures import ProcessPoolExecutor
 R="data/raw/06-failing-apartments/"
 def load(a): f,k=a; warnings.filterwarnings("ignore"); return pd.read_excel(R+f,**k)
 strip=lambda v:v.strip() if isinstance(v,str) else v
+def newest_first(x):
+    """HUD orders its three score columns by inspection ID, not by date. Put each property's scores in release order, newest first."""
+    x=x.copy(); x.columns=["id","fin","asst","i1","s1","d1","i2","s2","d2","i3","s3","d3","name","state","city","st"]
+    for k in "123": x["n"+k]=pd.to_numeric(x["s"+k].astype(str).str.extract(r"^\s*(\d+)")[0]); x["d"+k]=pd.to_datetime(x["d"+k],errors="coerce")
+    days=x[["d1","d2","d3"]].apply(lambda c:(c-pd.Timestamp("1970-01-01")).dt.days).fillna(-1e9).to_numpy(); o=np.argsort(-days,axis=1,kind="stable")
+    for c in "isdn": v=x[[c+k for k in "123"]].to_numpy(dtype=object); v=np.take_along_axis(v,o,axis=1); [x.__setitem__(c+k,v[:,j]) for j,k in enumerate("123")]
+    for k in "123": x["n"+k]=pd.to_numeric(x["n"+k]); x["d"+k]=pd.to_datetime(x["d"+k])
+    assert not ((x.d2>x.d1)|(x.d3>x.d2)|(x.d1.isna()&x.d2.notna())).any(),"scores are not newest first"
+    return x
+def stale(says):
+    """Which of our own pages do not contain a sentence they should, given today's counts?"""
+    return [f"{f}: {q}" for f,Q in says.items() for t in [open(f,encoding="utf8").read()] for q in Q if q not in t]
 def main():
     with ProcessPoolExecutor(3) as e: x,c,p=e.map(load,[("mf_scores.xls",{}),("contracts.xlsx",{"usecols":["property_id","tracs_status_name","assisted_units_count"]}),("properties.xlsx",{"usecols":["property_id","is_insured_ind","ownership_effective_date"]})])
-    x.columns=["id","fin","asst","i1","s1","d1","i2","s2","d2","i3","s3","d3","name","state","city","st"]
-    for k in "123": x["n"+k]=pd.to_numeric(x["s"+k].astype(str).str.extract(r"^\s*(\d+)")[0]); x["d"+k]=pd.to_datetime(x["d"+k],errors="coerce")
+    x=newest_first(x)
     for k in("name","city","st"): x[k]=x[k].map(strip)
     c["st"]=c.tracs_status_name.map(strip); act=c[c.st=="Active"].groupby("property_id").assisted_units_count.sum()
     own=pd.to_datetime(p.drop_duplicates("property_id").set_index("property_id").ownership_effective_date,errors="coerce"); p["is_insured_ind"]=p.is_insured_ind.map(strip); ins=p.drop_duplicates("property_id").set_index("property_id").is_insured_ind
@@ -26,4 +38,11 @@ def main():
     Y=A[A.d1>asof-pd.DateOffset(months=12)]; print("scores published in the last 12 months of the file",len(Y),"| of those, last score was 90 or better",(Y.n2>=90).sum())
     L=L.assign(new_owner_since=(L.id.map(own)>L.d1).map({True:"Y",False:"N"}),failed_on=L.d1.dt.date,months_since=((asof-L.d1).dt.days/30.44).round().astype(int)).sort_values(["d1","id"])
     L[["id","name","city","st","homes","n1","n2","n3","failed_on","months_since","insured","new_owner_since"]].rename(columns=dict(st="state",homes="homes_active_contract",n1="score",n2="score_before",n3="score_before_that",insured="insured_loan")).to_csv("data/clean/housing_past_due.csv",index=False)
+    # Our pages have to say what we just counted
+    a,v,h,g,ps=len(L),len(V),f"{V.homes.sum():,}",len(got),(got.nn>=60).sum(); pct=lambda m:f"{m.mean():.0%}"; W="audits/06-failing-apartments/README.md"
+    bad=stale({W:[f"{len(F)} had failed their latest inspection",f"Of the {g} follow-up scores in our sample, {ps} passed. That is **{pct(got.nn>=60)}.**",f"**{a} properties had a failing score",f"still lists {v} of the {a} as active, covering {h} homes",f"newest score in them is from {asof:%B} {asof.day}, {asof.year}",
+        f"| **{v}** | **{h}** |",f"more than 3 years old | {len(old)} | {old.homes.sum():,} |",f"expired or suspended | {a-v} |",f"Of {len(T)} failing scores since October 2023, at {T.id.nunique()} properties, that are old enough to judge, {pct(ok)} had",f"{ps} passed and {g-ps} failed again",f"{(V.d1+pd.DateOffset(years=1)<='2025-12-31').sum()} of the {v} were due by the end of 2025"],
+        "claims.json":[f"{a} failed properties had no newer score after 15 months, and {v} of them ({h} homes)",f"Of the {g} follow-up scores in our sample, {ps} passed, or {pct(got.nn>=60)}"],
+        "outreach/hud-failed-inspections.md":[f"shows {a} properties with a failing score"],"README.md":[f"{a} properties have a failing score older than 15 months"]})
+    if bad: sys.exit("The table was rebuilt, but these pages do not say what it says:\n  "+"\n  ".join(bad))
 if __name__=="__main__": main()

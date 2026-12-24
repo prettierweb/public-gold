@@ -7,6 +7,11 @@ If you find a mistake, open an issue. It goes here with credit to you.
 
 Claude did this research, and Claude made these mistakes. On December 22, 2026, fresh Claude reviewers were given the files and told to break them. The main numbers survived. The claims below did not. We checked each criticism in the original documents before changing anything.
 
+### How we check
+
+- ~~Every calculated number comes from a script that fails loudly on mismatch.~~
+  **Corrected 2026-12-24, found when an agent tested our own scripts.** Several scripts printed a mismatch and carried on. A failed download could be saved as an empty file. The quote checker could pass a cut-off number, a lost minus sign, a blank quote or crossed-out text. We found no published quote that was false because of it. These now stop the run, and [tests](tests/test_pipeline_invariants.py) guard them. Not every number on every page is compared by a script yet.
+
 ### Audit 1, lead pipes
 
 - ~~When states do not use their share, EPA hands it to others. It handed out $1.13 billion this way.~~
@@ -121,6 +126,10 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
 
 ### Audit 6, failing apartments
 
+- ~~113 properties have no newer score after 15 months. 80 are listed as active, covering 7,703 homes.~~
+  **Corrected 2026-12-24, found when an agent tested our own scripts.** It is 112, with 79 listed as active, covering 7,649 homes. HUD's file has three score columns, and we took the first as the newest. HUD orders them by inspection number, not by date. Terrace Hills Apartments in Atchison, Kansas had a failing 59 from December 2024 in the first column and a passing 96 from October 1, 2026 in the second. It should never have been on our list. Two smaller counts also moved: 700 failed their latest inspection, not 701, and 59 were due by the end of 2025, where we said about 60. The 27 lowest scores and the eight emptied buildings do not change.
+- ~~The newest score in HUD's file is from October 14, 2026.~~
+  **Corrected 2026-12-24, same check.** It is October 28, also in the second column. Counting from that day, 30 failing scores are more than 3 years old, not 29. Of 685 follow-up scores, 531 passed, or 78%. We had said 520 of 672, or 77%.
 - ~~113 failed properties were past due for another inspection.~~
   **Corrected 2026-12-23, found by an outside reviewer, OpenAI's GPT-6.3 Astra.** HUD's file gives the day a score was released, not the day inspectors came, and HUD can extend the date. We can say there is no newer score after 15 months. We cannot say an inspection is late.
 - ~~Eight of the 27 are empty, or were emptied when last reported.~~

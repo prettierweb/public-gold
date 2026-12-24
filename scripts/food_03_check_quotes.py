@@ -1,5 +1,6 @@
-"""Check that each quote or typed-in number in the README is really in the raw file it is credited to."""
-import re,html,pdfplumber
+"""Check that each quote or typed-in number in the README is really in the raw file it is credited to.
+Numbers have to match whole, and quotes have to be visible on the page. "Not in this file" only counts if the file is the right page."""
+import re,html,pdfplumber,audit_tools as T
 R="data/raw/food/"
 def text(f):
     if f.endswith(".pdf"):
@@ -22,7 +23,7 @@ C={"uscode_42_1761_current.html":["shall notify the Secretary by January 1 of ea
 "wy_final_report_2026-10.pdf":["38,241 children","on July 2, issued the first round","or 61%, of food benefits have been redeemed","($711k)","(13 days) of breakfast, lunch, and a snack"],
 "wy_dfs_bulletin_4167e9f.html":["submitted an updated POM to the USDA on Wednesday, May 6"],
 "wy_dfs_bulletin_41bc81f.html":["USDA approved the Plan for Operations and Management (POM), on June 3"],
-"tx_senate_journal_2025-06-02.html":["$60,000,000 out of the General Revenue Fund","significant uncertainty regarding federal matching rates"],
+"tx_senate_journal_2025-06-02.html":["significant uncertainty regarding federal matching rates"],
 "ga_hb974_vetoes_2026-05-12.pdf":["page 60, line 1964","page 80, line 2580","maintain a structurally balanced budget"],
 "ok_sb194_fiscal.pdf":["$3,500,000"],"ak_sb13_fiscal_2025.pdf":["902.7"],
 "estimated_eligible_2024-12-14_wayback.html":["USDA cautions against summing these figures","upper estimates for some states"],
@@ -34,15 +35,22 @@ C={"uscode_42_1761_current.html":["shall notify the Secretary by January 1 of ea
 "usc_42_1791.html":["donates in good faith to a needy individual at zero cost"],"usc_26_170.html":["only to food that is apparently wholesome food"],
 "farm_bill_2018.html":["support and promote Federal programs to measure and reduce the incidence of food loss"],
 "pl_119-21.html":["for fiscal year 2027 and each fiscal year thereafter, 25 percent"]}
+# The start and end of the 2026 farm bill, so an error page or half a file cannot pass the check below.
+C["farm_bill_2026_enrolled.html"]=["H.R. 11270 Enrolled Bill (ENR)","This Act may be cited as the","President of the Senate"]
+# Quotes that are crossed out in the original, and should be: the Texas governor's veto strikes this item.
+STRUCK={"tx_senate_journal_2025-06-02.html":["$60,000,000 out of the General Revenue Fund"]}
 # Things we say are NOT in a file. These must stay absent.
 JAN=r"notice of intent|Jan(uary|\.)\s*1\b"
 ABSENT={"usda_forms_2026_wayback.html":JAN,"fna_templates.html":JAN,
 "farm_bill_2026_enrolled.html":r"summer EBT|summer electronic benefit|42 U\.S\.C\. 176[12]\b"}
 def check(f):
-    t=text(f); out=[]
-    for q in C.get(f,[]): out.append((q in t,"NOT FOUND "+f+" | "+q))
+    t=text(f); seen=t if f.endswith(".pdf") else T.visible(open(R+f,encoding="utf8",errors="replace").read())
+    S,A=T.spaced(seen),T.spaced(t); has=lambda q,s:T.match(q,s,loose=True,fold=False)
+    out=[(has(q,S),"NOT FOUND "+f+" | "+q) for q in C.get(f,[])]
+    right=bool(out) and all(ok for ok,_ in out)
+    for q in STRUCK.get(f,[]): out.append((has(q,A) and not has(q,S),"SHOULD BE THERE, CROSSED OUT "+f+" | "+q))
     if f in ABSENT:
-        m=re.search(ABSENT[f],t,re.I); out.append((not m,"SHOULD BE ABSENT "+f+" | "+(m.group(0) if m else "")))
+        m=re.search(ABSENT[f],t,re.I); out.append((right and not m,("SHOULD BE ABSENT "+f+" | "+m.group(0)) if m else "CANNOT TELL, this does not look like the right page: "+f))
     return out
 if __name__=="__main__":
     from concurrent.futures import ProcessPoolExecutor

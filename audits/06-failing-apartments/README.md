@@ -2,17 +2,17 @@
 
 **Status: draft. Do not rely on it yet.** Reviewers found mistakes in an earlier version, and no outside expert has checked this one. It names real places, and records can be out of date or wrong. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
 
-*Corrected December 22, 2026, after a reviewer broke parts of the first version. What was wrong is crossed out in [CORRECTIONS.md](../../CORRECTIONS.md).*
+*Corrected December 22, 2026, after a reviewer broke parts of the first version. What was wrong is crossed out in [CORRECTIONS.md](../../CORRECTIONS.md). Counts corrected December 24, 2026: one property on the list had a newer, passing score.*
 
 ## The short version
 
-The government helps pay the rent in about 21,700 apartment properties, mostly privately owned. In return, the homes have to be safe. The [US Department of Housing and Urban Development](https://www.usa.gov/agencies/u-s-department-of-housing-and-urban-development) (HUD) inspects them and scores them from 0 to 100. Below 60 is failing. **Most pass.** At last count, 701 had failed their latest inspection, about 3 in 100.
+The government helps pay the rent in about 21,700 apartment properties, mostly privately owned. In return, the homes have to be safe. The [US Department of Housing and Urban Development](https://www.usa.gov/agencies/u-s-department-of-housing-and-urban-development) (HUD) inspects them and scores them from 0 to 100. Below 60 is failing. **Most pass.** At last count, 700 had failed their latest inspection, about 3 in 100.
 
-Of the 672 follow-up scores in our sample, 520 passed. That is **77%.**
+Of the 685 follow-up scores in our sample, 531 passed. That is **78%.**
 
-But some never show a new score. HUD's rules call for another inspection about a year after a low score. In HUD's newest public file, **113 properties had a failing score that came out more than 15 months earlier, and no newer one.** That does not prove an inspection is late. The file shows when a score was released, not when inspectors came, and HUD can give more time. HUD's contract file still lists 80 of the 113 as active, covering 7,703 homes.
+But some never show a new score. HUD's rules call for another inspection about a year after a low score. In HUD's newest public file, **112 properties had a failing score that came out more than 15 months earlier, and no newer one.** That does not prove an inspection is late. The file shows when a score was released, not when inspectors came, and HUD can give more time. HUD's contract file still lists 79 of the 112 as active, covering 7,649 homes.
 
-**"Active" does not mean open.** We found news reports that HUD had already ended the contract, stopped paying or said it would stop at six of those 80. One closed in early 2025 and still says "active."
+**"Active" does not mean open.** We found news reports that HUD had already ended the contract, stopped paying or said it would stop at six of those 79. One closed in early 2025 and still says "active."
 
 **So we looked up the 27 that scored lowest, one by one.** Six were reported empty. Two more were emptied or told to empty, with no recent news. Some of those reports are a year old or more, and one of the six is being renovated. HUD's file still lists all eight as active, with 845 homes under contract. These outcomes rest mostly on local news, so treat them as leads until a notice or a local record backs them up. For nine, two separate searches could not tell what happened. **[See all 27, in plain words, with the proof](lookups.md).** HUD says this file ["does not purport to be complete,"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) and there are good reasons a contract can stay open after a building empties. **[Why it still says "active"](why-active.md).**
 
@@ -22,19 +22,19 @@ So from the public files, nobody can tell a building that was closed, one that w
 
 ## What we found
 
-Counts come from HUD's files dated December 1, 2026. The newest score in them is from October 14, 2026, so we counted from that day.
+Counts come from HUD's files dated December 1, 2026. The newest score in them is from October 28, 2026, so we counted from that day.
 
 | Failed, and no newer score after 15 months | Properties | Homes in HUD's file |
 |---|---|---|
-| Listed as active | **80** | **7,703** |
+| Listed as active | **79** | **7,649** |
 | ... contract ended, or payments stopped or due to stop, per news reports | 6 | 993 |
 | ... changed owners after failing | 21 | 1,890 |
 | ... scored 30 or lower | 27 | 3,168 |
 | ... scored zero, which can mean the owner refused entry | 11 | 1,007 |
-| ... failing score is more than 3 years old | 29 | 2,584 |
+| ... failing score is more than 3 years old | 30 | 2,665 |
 | Listed as expired or suspended | 33 | not counted |
 
-The rows overlap, so they do not add up to 80.
+The rows overlap, so they do not add up to 79.
 
 **What happened to the 27 that scored 30 or lower.** Looked up December 23, 2026.
 
@@ -53,12 +53,12 @@ The rows overlap, so they do not add up to 80.
 - **LIKELY,** because it rests mostly on local news and city records, not on HUD's own notices.
 - 18 of the 27 were looked up twice, by agents that did not see each other's answers. In four of those, one of the two missed the main story. So the 9 with one look may have gaps too.
 - "Active" in HUD's file does not prove HUD is still paying, and we do not say it is.
-- These are the lowest scores. **They do not tell us what the other 53 look like.**
+- These are the lowest scores. **They do not tell us what the other 52 look like.**
 
 - **PROVEN.** Any score under 80 means another inspection in a year, with three months of leeway on either side [1]. We counted a property only when its failing score had been public for more than 15 months. That is our stand-in for the real date, which HUD does not publish.
-- **PROVEN.** Of 742 failing scores since October 2023, at 684 properties, that are old enough to judge, 62% had a new score within 15 months. Another 28% got one later. 9% had none yet.
-- **PROVEN.** When a new score came, 520 passed and 152 failed again.
-- **LIKELY.** By our stand-in date, about 60 of the 80 were due by the end of 2025. HUD's 2026 plan put those first. The inspector general still wrote that overdue repeat visits "were of lower priority" [2]. **UNKNOWN:** which one happened here.
+- **PROVEN.** Of 754 failing scores since October 2023, at 692 properties, that are old enough to judge, 63% had a new score within 15 months. Another 28% got one later. 9% had none yet.
+- **PROVEN.** When a new score came, 531 passed and 154 failed again.
+- **LIKELY.** By our stand-in date, 59 of the 79 were due by the end of 2025. HUD's 2026 plan put those first. The inspector general still wrote that overdue repeat visits "were of lower priority" [2]. **UNKNOWN:** which one happened here.
 - **PROVEN.** The law tells HUD to send tenants a copy of the default notice after a failed score, and to report to Congress twice a year on failing properties, what is being done, and which ones fail repeatedly [3]. In 2024 the inspector general found HUD could not show it had sent 11 of 18 of those reports [4].
 
 ## If it is this obvious, why isn't it fixed?
@@ -81,7 +81,7 @@ The rows overlap, so they do not add up to 80.
 - **A second chance to raise it:** since July 2026, HUD's secretary has to testify to Congress every year on "the physical condition of all public housing and other housing assisted by the Department." ([Public Law 119-101, section 701](https://www.govinfo.gov/content/pkg/PLAW-119publ101/html/PLAW-119publ101.htm)) A committee can ask for the report there.
 - **What it costs:** unknown. The report is already required, but someone has to check it for private details, fix errors and post it.
 - **How we will know:** the report is online, or it is not. We will look again in April 2027.
-- **What it will not do:** repair a building by itself. It may also leave out properties whose failing score is more than 36 months old. That is 29 of the 80.
+- **What it will not do:** repair a building by itself. It may also leave out properties whose failing score is more than 36 months old. That is 30 of the 79.
 
 ### If more is possible
 
@@ -89,7 +89,7 @@ These came first. They still make sense, but they ask for more work.
 
 **Owners:** HUD's Office of Multifamily Housing, which handles the contracts, and its Assessment, Recovery and Oversight Center, which runs the inspections. We found nothing that says steps 1 to 3 need a new law. We have no cost estimate for them.
 
-1. **Answer for each of the 80.** An inspection date, or one line on why there is none: closed, rebuilding, sold, extension. It is under 1% of a year's inspections. [Our list](../../data/clean/housing_past_due.csv) and [what we know happened](known_outcomes.csv) are a starting point.
+1. **Answer for each of the 79.** An inspection date, or one line on why there is none: closed, rebuilding, sold, extension. It is under 1% of a year's inspections. [Our list](../../data/clean/housing_past_due.csv) and [what we know happened](known_outcomes.csv) are a starting point.
 2. **Put failing scores first among the overdue.** One line in the 2027 inspection plan: *of the properties past their date, inspect the ones with a failing score first.*
 3. **Add three columns to the public score file:** date the next inspection is due, current step (repairs, new owner, contract moved, closed), and date of that step. HUD already has to gather some of this for Congress. **Say in the contract file whether HUD is still paying,** because "active" does not tell you.
 4. **Congress: make the report clear and public.** Older laws limited it to failing scores from the last 36 months [4]. The 2026 wording can be read either way [3]. HUD's 2027 budget request keeps it [6]. Say plainly that it covers every property whose latest score is failing, and that it goes online. [Congress already does that for Defense and State](public-reports.md).
@@ -105,7 +105,7 @@ These came first. They still make sense, but they ask for more work.
 
 **How it stays lean.** Three columns, one list, one person who owns it.
 
-**What could stall it.** Hand-calculated dates and thin staffing. Answering for 80 properties should not need a new system or a new team, but we have not asked HUD.
+**What could stall it.** Hand-calculated dates and thin staffing. Answering for 79 properties should not need a new system or a new team, but we have not asked HUD.
 
 ## If this is your building
 
@@ -113,16 +113,16 @@ You have a right to see the inspection report, the owner's plan to fix things, a
 
 ## How this could be wrong
 
-- **The file runs late.** A property may have been inspected since October 14, or have a new score under appeal.
+- **The file runs late.** A property may have been inspected since October 28, or have a new score under appeal.
 - **HUD can give extra time** for a good reason [1]. The file does not show when it has.
-- **More of the 80 are probably explained.** We looked up 27, not all 80. A sale does not replace an inspection.
+- **More of the 79 are probably explained.** We looked up 27, not all 79. A sale does not replace an inspection.
 - **We do not know that rechecks cause repairs.** Properties that get a new score may be the ones already being fixed.
-- **28 of the 80 failed under the older scoring system,** which was different.
+- **28 of the 79 failed under the older scoring system,** which was different.
 - **This leaves out regular public housing.** It does include a few former public housing properties that switched to this kind of contract.
 
 ## What we could not find out
 
-- What happened to nine of the 27 we looked up, and to the other 53.
+- What happened to nine of the 27 we looked up, and to the other 52.
 - Where most of the families went. We found numbers for only one building, in Memphis.
 - HUD's own notices ending or stopping payment on those six contracts. That part rests on news reports.
 - Whether HUD is still paying on any empty building, or has moved that rent help somewhere else.
@@ -141,6 +141,6 @@ Links and fingerprints: [sources.csv](sources.csv). Exact words checked: [quotes
 6. `cj2027.pdf`, HUD 2027 budget request, page 38-7
 7. `rule_711.html`, 24 CFR 5.711(h)
 
-The oldest of the 113 is Forest Cove in Atlanta, listed as expired. HUD wrote in November 2022 that every resident had been moved: `forest_cove.html`.
+The oldest of the 112 is Forest Cove in Atlanta, listed as expired. HUD wrote in November 2022 that every resident had been moved: `forest_cove.html`.
 
 Rebuild: `python scripts/run_all.py housing`. Check the lookups: `python scripts/audit_tools.py links audits/06-failing-apartments/lookups.json`
