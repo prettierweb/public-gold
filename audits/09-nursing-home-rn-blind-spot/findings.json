@@ -1,0 +1,525 @@
+{
+ "audit": "audits/09-nursing-home-rn-blind-spot",
+ "as_of": "2026-12-24",
+ "status": "DRAFT. Needs human review",
+ "sent": false,
+ "claims": "claims.json, ids starting with 09-",
+ "verdict": "PROVEN: the counts of reported hours, the citation rates and what the cited documents say. LIKELY: that a check related to short RN days affects the high performing icon. UNKNOWN: what a real report in a state account shows, whether any home broke the rule, what a second line would cost, and what it would change.",
+ "measure": "A short RN day has residents and fewer than 7.5 reported RN hours, zeros included. Zero group: 4 or more days with zero RN hours in a quarter. Additional group: 4 or more short days and fewer than 4 zero days.",
+ "counts_are": "[count, out of]. Each one is described in data/clean/nursing_home_rn_summary.csv",
+ "counts": {
+  "zero_2022Q2": [
+   1033,
+   14694
+  ],
+  "additional_2022Q2": [
+   885,
+   14694
+  ],
+  "zero_2022Q4": [
+   1013,
+   14703
+  ],
+  "additional_2022Q4": [
+   804,
+   14703
+  ],
+  "zero_2025Q1": [
+   396,
+   14551
+  ],
+  "additional_2025Q1": [
+   418,
+   14551
+  ],
+  "zero_2025Q3": [
+   351,
+   14487
+  ],
+  "additional_2025Q3": [
+   450,
+   14487
+  ],
+  "zero_2025Q4": [
+   306,
+   14362
+  ],
+  "additional_2025Q4": [
+   418,
+   14362
+  ],
+  "zero_2026Q1": [
+   283,
+   14487
+  ],
+  "additional_2026Q1": [
+   362,
+   14487
+  ],
+  "zero_2026Q2": [
+   269,
+   14474
+  ],
+  "additional_2026Q2": [
+   357,
+   14474
+  ],
+  "test_positive_days_only": [
+   226,
+   14474
+  ],
+  "test_under_8_positive_only": [
+   554,
+   14474
+  ],
+  "test_under_8": [
+   690,
+   14474
+  ],
+  "test_no_empty_days_zero": [
+   237,
+   14474
+  ],
+  "test_no_empty_days_additional": [
+   360,
+   14474
+  ],
+  "test_no_empty_days_kept": [
+   356,
+   357
+  ],
+  "overlap_licensed": [
+   40,
+   357
+  ],
+  "inspected_zero": [
+   338,
+   396
+  ],
+  "cited_zero": [
+   111,
+   338
+  ],
+  "inspected_additional": [
+   351,
+   418
+  ],
+  "cited_additional": [
+   44,
+   351
+  ],
+  "inspected_some": [
+   1622,
+   1840
+  ],
+  "cited_some": [
+   93,
+   1622
+  ],
+  "inspected_none": [
+   10457,
+   11897
+  ],
+  "cited_none": [
+   152,
+   10457
+  ],
+  "later_all_additional": [
+   38,
+   320
+  ],
+  "later_all_none": [
+   107,
+   8241
+  ],
+  "later_2026_additional": [
+   32,
+   276
+  ],
+  "later_2026_none": [
+   96,
+   7043
+  ],
+  "christmas_zero": [
+   216,
+   14355
+  ],
+  "christmas_empty": [
+   22,
+   216
+  ],
+  "christmas_some_staff": [
+   194,
+   216
+  ],
+  "thursday_zero_median": [
+   42,
+   null
+  ],
+  "thursday_some_staff_mean": [
+   28.5,
+   null
+  ],
+  "thursday_some_staff_median": [
+   28,
+   null
+  ],
+  "sunday_zero_median": [
+   141,
+   null
+  ],
+  "icon_oct08_0_to_3": [
+   1664,
+   2069
+  ],
+  "icon_oct08_exactly_3": [
+   0,
+   21
+  ],
+  "icon_oct08_4_plus": [
+   0,
+   38
+  ],
+  "icon_oct08_4_plus_no_zero": [
+   0,
+   26
+  ],
+  "icon_oct08_4_plus_other_quarter": [
+   28,
+   62
+  ],
+  "icon_oct28_0_to_3": [
+   1683,
+   2168
+  ],
+  "icon_oct28_exactly_3": [
+   14,
+   20
+  ],
+  "icon_oct28_4_plus": [
+   0,
+   37
+  ],
+  "icon_oct28_4_plus_no_zero": [
+   0,
+   23
+  ],
+  "icon_oct28_4_plus_other_quarter": [
+   10,
+   51
+  ],
+  "icon_dec02_0_to_3": [
+   1972,
+   2178
+  ],
+  "icon_dec02_exactly_3": [
+   17,
+   20
+  ],
+  "icon_dec02_4_plus": [
+   0,
+   38
+  ],
+  "icon_dec02_4_plus_no_zero": [
+   0,
+   23
+  ],
+  "icon_dec02_4_plus_other_quarter": [
+   25,
+   51
+  ]
+ },
+ "rate_ratio": {
+  "value": 8.62,
+  "rough_95_percent_range": [
+   6.3,
+   11.9
+  ],
+  "note": "Homes in the additional group against homes with no short day. Assumes homes are independent of each other."
+ },
+ "privacy": "National and state totals only. No home, chain, address, map point or provider number. States with fewer than 11 homes in either group are pooled.",
+ "sources": [
+  {
+   "id": "aid",
+   "date": "2026-07-01",
+   "location": "Figure 5, printed page 4",
+   "url": "https://qtso.cms.gov/system/files/qtso/iQIESPBJStaffingDataJobAidv1.007012026-final508Cleared.pdf",
+   "quote": "Four or More Days Within the Quarter with no RN Hours",
+   "note": "Read in the official PDF by GPT-6.3 Astra through its own web tool. The site refused our script (403), so there is no saved copy or fingerprint. A person should open it."
+  },
+  {
+   "id": "guide",
+   "date": "2026-08-03",
+   "location": "Figure 10, printed page 22",
+   "url": "https://qtso.cms.gov/system/files/qtso/iQIES%20Reports%20Guide%20PBJ%20v1.0.pdf",
+   "quote": "Four or More Days Within the Quarter with no RN Hours",
+   "note": "Read in the official PDF by GPT-6.3 Astra through its own web tool. The site refused our script (403), so there is no saved copy or fingerprint. A person should open it."
+  },
+  {
+   "id": "memo",
+   "date": "2026-09-11",
+   "location": "Page 3, item 5",
+   "url": "https://www.cms.gov/files/document/qso-26-12-nh-revised-2026-09-11.pdf",
+   "quote": "1705D PBJ STAFFING DATA REPORT"
+  },
+  {
+   "id": "memo",
+   "date": "2026-09-11",
+   "location": "Page 3, item 5",
+   "url": "https://www.cms.gov/files/document/qso-26-12-nh-revised-2026-09-11.pdf",
+   "quote": "Differences from CASPER report: None"
+  },
+  {
+   "id": "oig",
+   "date": "2025-06",
+   "location": "Report OEI-04-22-00550",
+   "url": "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf",
+   "quote": "Zero RN hours (on at least 4 days)"
+  },
+  {
+   "id": "oig",
+   "date": "2025-06",
+   "location": "Report OEI-04-22-00550",
+   "url": "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf",
+   "quote": "801 nursing homes (5.3 percent)"
+  },
+  {
+   "id": "oig",
+   "date": "2025-06",
+   "location": "Report OEI-04-22-00550",
+   "url": "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf",
+   "quote": "reported at least 7.5 RN hours as having at least 8 RN hours"
+  },
+  {
+   "id": "oig",
+   "date": "2025-06",
+   "location": "Report OEI-04-22-00550",
+   "url": "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf",
+   "quote": "Q4=1,020"
+  },
+  {
+   "id": "oig",
+   "date": "2025-06",
+   "location": "Report OEI-04-22-00550",
+   "url": "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf",
+   "quote": "N=15,076"
+  },
+  {
+   "id": "oig",
+   "date": "2025-06",
+   "location": "Report OEI-04-22-00550",
+   "url": "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf",
+   "quote": "CMS non-concurs with this recommendation"
+  },
+  {
+   "id": "oig",
+   "date": "2025-06",
+   "location": "Report OEI-04-22-00550",
+   "url": "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf",
+   "quote": "overly burdensome on surveyors"
+  },
+  {
+   "id": "status",
+   "date": "read 2026-12-24",
+   "location": "Recommendation status",
+   "url": "https://oig.hhs.gov/reports/all/2025/cms-use-of-staffing-data-to-inform-state-oversight-of-nursing-homes",
+   "quote": "25-E-04-030.01 to CMS - Open Unimplemented"
+  },
+  {
+   "id": "status",
+   "date": "read 2026-12-24",
+   "location": "Recommendation status",
+   "url": "https://oig.hhs.gov/reports/all/2025/cms-use-of-staffing-data-to-inform-state-oversight-of-nursing-homes",
+   "quote": "Update expected on 06/11/2027"
+  },
+  {
+   "id": "faq",
+   "date": "2026-08",
+   "location": "Questions 4 and 18",
+   "url": "https://www.cms.gov/files/document/pbj-policy-manual-faq-update-082026.pdf",
+   "quote": "deducted for each 8-hour shift worked"
+  },
+  {
+   "id": "faq",
+   "date": "2026-08",
+   "location": "Questions 4 and 18",
+   "url": "https://www.cms.gov/files/document/pbj-policy-manual-faq-update-082026.pdf",
+   "quote": "report 7.5 hours after removing 30 minutes for lunch"
+  },
+  {
+   "id": "faq",
+   "date": "2026-08",
+   "location": "Questions 4 and 18",
+   "url": "https://www.cms.gov/files/document/pbj-policy-manual-faq-update-082026.pdf",
+   "quote": "should not be cited if they can show proof"
+  },
+  {
+   "id": "rule",
+   "date": "as of 2026-12-01",
+   "location": "42 CFR 483.35(b)",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-42.xml?part=483&section=483.35",
+   "quote": "at least 8 consecutive hours a day, 7 days a week"
+  },
+  {
+   "id": "rule",
+   "date": "as of 2026-12-01",
+   "location": "42 CFR 483.35(b)",
+   "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-42.xml?part=483&section=483.35",
+   "quote": "Except when waived under paragraph (e) or (f)"
+  },
+  {
+   "id": "manual",
+   "date": "F727 text revised 2024-08-08",
+   "location": "Appendix PP, tag F727",
+   "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/guidanceforlawsandregulations/downloads/appendix-pp-state-operations-manual.pdf",
+   "quote": "Surveyors are expected to verify infraction dates"
+  },
+  {
+   "id": "manual",
+   "date": "F727 text revised 2024-08-08",
+   "location": "Appendix PP, tag F727",
+   "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/guidanceforlawsandregulations/downloads/appendix-pp-state-operations-manual.pdf",
+   "quote": "F727"
+  },
+  {
+   "id": "manual",
+   "date": "F727 text revised 2024-08-08",
+   "location": "Appendix PP, tag F727",
+   "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/guidanceforlawsandregulations/downloads/appendix-pp-state-operations-manual.pdf",
+   "quote": "director of nursing on a full time basis"
+  },
+  {
+   "id": "stars",
+   "date": "2026-09",
+   "location": "Staffing rating section",
+   "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/certificationandcomplianc/downloads/usersguide.pdf",
+   "quote": "four or more days in the quarter with no RN staffing hours"
+  },
+  {
+   "id": "stars",
+   "date": "2026-09",
+   "location": "Staffing rating section",
+   "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/certificationandcomplianc/downloads/usersguide.pdf",
+   "quote": "job codes 5-7"
+  },
+  {
+   "id": "stars",
+   "date": "2026-09",
+   "location": "Staffing rating section",
+   "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/certificationandcomplianc/downloads/usersguide.pdf",
+   "quote": "one or more residents in the nursing home will receive a one-star staffing rating"
+  },
+  {
+   "id": "criteria",
+   "date": "2026-09-29",
+   "location": "Memo and Appendix A",
+   "url": "https://www.cms.gov/files/document/qso-26-14-nh-revised-2026-09-29.pdf",
+   "quote": "roughly half the time"
+  },
+  {
+   "id": "criteria",
+   "date": "2026-09-29",
+   "location": "Memo and Appendix A",
+   "url": "https://www.cms.gov/files/document/qso-26-14-nh-revised-2026-09-29.pdf",
+   "quote": "Less than a 5-Star Overall Rating"
+  },
+  {
+   "id": "criteria",
+   "date": "2026-09-29",
+   "location": "Memo and Appendix A",
+   "url": "https://www.cms.gov/files/document/qso-26-14-nh-revised-2026-09-29.pdf",
+   "quote": "Less than 3-star Staffing Rating"
+  },
+  {
+   "id": "criteria",
+   "date": "2026-09-29",
+   "location": "Memo and Appendix A",
+   "url": "https://www.cms.gov/files/document/qso-26-14-nh-revised-2026-09-29.pdf",
+   "quote": "Any staffing waivers in effect"
+  },
+  {
+   "id": "criteria",
+   "date": "2026-09-29",
+   "location": "Memo and Appendix A",
+   "url": "https://www.cms.gov/files/document/qso-26-14-nh-revised-2026-09-29.pdf",
+   "quote": "A change in ownership since the last standard survey"
+  },
+  {
+   "id": "criteria",
+   "date": "2026-09-29",
+   "location": "Memo and Appendix A",
+   "url": "https://www.cms.gov/files/document/qso-26-14-nh-revised-2026-09-29.pdf",
+   "quote": "State Agencies should conduct RBS based on the lists sent to them"
+  },
+  {
+   "id": "quality",
+   "date": "read 2026-12-24",
+   "location": "High performing homes",
+   "url": "https://www.cms.gov/medicare/provider-enrollment-and-certification/guidanceforlawsandregulations/nursing-homes",
+   "quote": "compliance with staffing and data submission requirements"
+  },
+  {
+   "id": "law",
+   "date": "2025-07-04",
+   "location": "Section 71111",
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+   "quote": "September 30, 2034, implement, administer, or enforce"
+  },
+  {
+   "id": "law",
+   "date": "2025-07-04",
+   "location": "Section 71111",
+   "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+   "quote": "Minimum Staffing Standards for Long-Term Care Facilities and Medicaid Institutional Payment Transparency Reporting"
+  },
+  {
+   "id": "repeal",
+   "date": "2025-12-03",
+   "location": "Interim final rule",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-03/html/2025-21792.htm",
+   "quote": "These regulations are effective on February 2, 2026"
+  },
+  {
+   "id": "repeal",
+   "date": "2025-12-03",
+   "location": "Interim final rule",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-03/html/2025-21792.htm",
+   "quote": "Reinstating the minimum statutory RN staffing requirement"
+  },
+  {
+   "id": "repeal",
+   "date": "2025-12-03",
+   "location": "Interim final rule",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2025-12-03/html/2025-21792.htm",
+   "quote": "This interim final rule with comment period repeals provisions"
+  },
+  {
+   "id": "pbj",
+   "date": "2023-07",
+   "location": "Public file guide",
+   "url": "https://data.cms.gov/sites/default/files/2023-06/PBJ_PUF_Documentation_July_2023.pdf",
+   "quote": "Payroll-Based Journal Public Use Files"
+  },
+  {
+   "id": "pbj",
+   "date": "2023-07",
+   "location": "Public file guide",
+   "url": "https://data.cms.gov/sites/default/files/2023-06/PBJ_PUF_Documentation_July_2023.pdf",
+   "quote": "Hrs_RNDON"
+  },
+  {
+   "id": "status",
+   "date": "read 2026-12-24",
+   "location": "The second recommendation from the same report",
+   "url": "https://oig.hhs.gov/reports/all/2025/cms-use-of-staffing-data-to-inform-state-oversight-of-nursing-homes",
+   "quote": "Closed on 06/11/2026"
+  },
+  {
+   "id": "oig",
+   "date": "2025-06",
+   "location": "CMS response",
+   "url": "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf",
+   "quote": "while the resources to conduct additional surveys have not increased"
+  }
+ ]
+}

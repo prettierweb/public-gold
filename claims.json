@@ -428,5 +428,91 @@
    "outreach/nc-deq-high-hazard-dams.md"
   ],
   "would_be_false_if": "The state answers for these records."
+ },
+ {
+  "id": "09-a",
+  "audit": "audits/09-nursing-home-rn-blind-spot",
+  "label": "PROVEN",
+  "claim": "CMS's July 2026 job aid (Figure 5) and August 2026 reports guide (Figure 10) show one registered nurse (RN) alert in the staffing report to state inspectors: four or more days in a quarter with no RN hours. Neither shows a second RN alert for short days. Both were read by GPT-6.3 Astra; the site refused our script. We have not seen a real report in a state's account.",
+  "evidence": [
+   "https://qtso.cms.gov/system/files/qtso/iQIESPBJStaffingDataJobAidv1.007012026-final508Cleared.pdf",
+   "https://qtso.cms.gov/system/files/qtso/iQIES%20Reports%20Guide%20PBJ%20v1.0.pdf",
+   "https://www.cms.gov/files/document/qso-26-12-nh-revised-2026-09-11.pdf",
+   "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf"
+  ],
+  "would_be_false_if": "Either document, or a newer one, shows an alert for days with some RN hours but too few."
+ },
+ {
+  "id": "09-b",
+  "audit": "audits/09-nursing-home-rn-blind-spot",
+  "label": "PROVEN",
+  "claim": "In April to June 2026, 357 of 14,474 homes with residents reported four or more days under 7.5 RN hours, zeros included, but fewer than four zero days. Another 269 reported four or more zero days, 626 together. In October to December 2022 the same counts were 804 and 1,013. The line is 7.5 because CMS has homes take a 30-minute meal break out of an eight-hour shift.",
+  "evidence": [
+   "scripts/nursing_01_verify.py",
+   "data/clean/nursing_home_rn_summary.csv",
+   "https://www.cms.gov/files/document/pbj-policy-manual-faq-update-082026.pdf",
+   "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf"
+  ],
+  "would_be_false_if": "A recount of the CMS files with the same rule gives different numbers."
+ },
+ {
+  "id": "09-c",
+  "audit": "audits/09-nursing-home-rn-blind-spot",
+  "label": "PROVEN",
+  "claim": "Homes in the additional group in January to March 2025 were cited under F727 at their next standard inspection on file 12.5% of the time (44 of 351), against 1.5% (152 of 10,457) for homes with no short day, or 8.62 times as often. The zero group was 32.8% (111 of 338). F727 also covers the director of nursing requirement, and this does not show a cause.",
+  "evidence": [
+   "scripts/nursing_01_verify.py",
+   "data/clean/nursing_home_rn_summary.csv"
+  ],
+  "would_be_false_if": "Matching the November 2026 CMS inspection files on provider number and date gives different counts."
+ },
+ {
+  "id": "09-d",
+  "audit": "audits/09-nursing-home-rn-blind-spot",
+  "label": "PROVEN",
+  "claim": "On December 25, 2025, 216 of 14,355 homes with residents reported zero RN hours, against a median of 42 on the other Thursdays that quarter, without Thanksgiving. 22 of the 216 reported no hours for any nurse or aide, which could be missing data. Without them it is 194, against an average of 28.5 on six nearby Thursdays. The median Sunday had 141.",
+  "evidence": [
+   "scripts/nursing_01_verify.py",
+   "data/clean/nursing_home_rn_summary.csv"
+  ],
+  "would_be_false_if": "A recount of the October to December 2025 and January to March 2026 files gives different numbers."
+ },
+ {
+  "id": "09-e",
+  "audit": "audits/09-nursing-home-rn-blind-spot",
+  "label": "LIKELY",
+  "claim": "CMS already uses some check related to short RN days when it picks high performing homes. Among homes that pass the public criteria we could rebuild, none with four or more short days had the icon: 0 of 38 on October 8, 0 of 37 on October 28 and 0 of 38 on December 2, 2026. Missing: any CMS document that states such a rule. The last two lists share a staffing quarter.",
+  "evidence": [
+   "scripts/nursing_01_verify.py",
+   "data/clean/nursing_home_rn_summary.csv",
+   "https://www.cms.gov/files/document/qso-26-14-nh-revised-2026-09-29.pdf",
+   "https://www.cms.gov/medicare/provider-enrollment-and-certification/guidanceforlawsandregulations/nursing-homes"
+  ],
+  "would_be_false_if": "CMS explains the pattern another way, or a home with four or more short days in the matching quarter has the icon."
+ },
+ {
+  "id": "09-f",
+  "audit": "audits/09-nursing-home-rn-blind-spot",
+  "label": "PROVEN",
+  "claim": "The rule for an RN at least eight hours in a row every day still stands, unless waived. CMS repealed the larger 2024 staffing rule effective February 2, 2026, and Congress barred its enforcement through September 30, 2034. OIG recommendation 25-E-04-030.01 is listed as open and unimplemented, with an update expected June 11, 2027. CMS did not agree with it, because of inspector workload.",
+  "evidence": [
+   "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-42.xml?part=483&section=483.35",
+   "https://www.govinfo.gov/content/pkg/FR-2025-12-03/html/2025-21792.htm",
+   "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+   "https://oig.hhs.gov/reports/all/2025/cms-use-of-staffing-data-to-inform-state-oversight-of-nursing-homes",
+   "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf"
+  ],
+  "would_be_false_if": "A later rule, law or status update changes any of these."
+ },
+ {
+  "id": "09-g",
+  "audit": "audits/09-nursing-home-rn-blind-spot",
+  "label": "UNKNOWN",
+  "claim": "We could not find out whether any of the 357 broke the rule, how many were already on the report for another reason, what a second line would cost, or whether it would help residents.",
+  "evidence": [
+   "audits/09-nursing-home-rn-blind-spot/README.md",
+   "outreach/cms-nursing-home-rn-alert.md"
+  ],
+  "would_be_false_if": "CMS answers, or tests the line and reports what happened."
  }
 ]

@@ -1,0 +1,56 @@
+measure,value,out_of,what_it_is
+zero_2022Q2,1033,14694,"2022Q2: homes with 4 or more days with zero RN hours, out of homes with residents"
+additional_2022Q2,885,14694,"2022Q2: homes with 4 or more days under 7.5 RN hours, zeros included, but fewer than 4 zero days, out of homes with residents"
+zero_2022Q4,1013,14703,"2022Q4: homes with 4 or more days with zero RN hours, out of homes with residents"
+additional_2022Q4,804,14703,"2022Q4: homes with 4 or more days under 7.5 RN hours, zeros included, but fewer than 4 zero days, out of homes with residents"
+zero_2025Q1,396,14551,"2025Q1: homes with 4 or more days with zero RN hours, out of homes with residents"
+additional_2025Q1,418,14551,"2025Q1: homes with 4 or more days under 7.5 RN hours, zeros included, but fewer than 4 zero days, out of homes with residents"
+zero_2025Q3,351,14487,"2025Q3: homes with 4 or more days with zero RN hours, out of homes with residents"
+additional_2025Q3,450,14487,"2025Q3: homes with 4 or more days under 7.5 RN hours, zeros included, but fewer than 4 zero days, out of homes with residents"
+zero_2025Q4,306,14362,"2025Q4: homes with 4 or more days with zero RN hours, out of homes with residents"
+additional_2025Q4,418,14362,"2025Q4: homes with 4 or more days under 7.5 RN hours, zeros included, but fewer than 4 zero days, out of homes with residents"
+zero_2026Q1,283,14487,"2026Q1: homes with 4 or more days with zero RN hours, out of homes with residents"
+additional_2026Q1,362,14487,"2026Q1: homes with 4 or more days under 7.5 RN hours, zeros included, but fewer than 4 zero days, out of homes with residents"
+zero_2026Q2,269,14474,"2026Q2: homes with 4 or more days with zero RN hours, out of homes with residents"
+additional_2026Q2,357,14474,"2026Q2: homes with 4 or more days under 7.5 RN hours, zeros included, but fewer than 4 zero days, out of homes with residents"
+test_positive_days_only,226,14474,2026Q2: additional group if all 4 short days must have some RN hours
+test_under_8_positive_only,554,14474,2026Q2: additional group if the line is 8 hours and zero days do not count
+test_under_8,690,14474,2026Q2: additional group if the line is 8 hours instead of 7.5
+test_no_empty_days_zero,237,14474,2026Q2: zero group after dropping days with no hours in any nurse or aide job
+test_no_empty_days_additional,360,14474,2026Q2: additional group after dropping those days
+test_no_empty_days_kept,356,357,2026Q2: homes in the additional group that still have 4 short days after dropping those days
+overlap_licensed,40,357,2026Q2: homes in the additional group that also had 4 or more days under 22.5 licensed nurse hours
+inspected_zero,338,396,2025Q1 zero group: homes with a standard inspection from 2025-04-01 to 2026-10-22
+cited_zero,111,338,"2025Q1 zero group: of those, cited under F727 at the first one"
+inspected_additional,351,418,2025Q1 additional group: homes with a standard inspection from 2025-04-01 to 2026-10-22
+cited_additional,44,351,"2025Q1 additional group: of those, cited under F727 at the first one"
+inspected_some,1622,1840,2025Q1 homes with 1 to 3 short days: homes with a standard inspection from 2025-04-01 to 2026-10-22
+cited_some,93,1622,"2025Q1 homes with 1 to 3 short days: of those, cited under F727 at the first one"
+inspected_none,10457,11897,2025Q1 homes with no short day: homes with a standard inspection from 2025-04-01 to 2026-10-22
+cited_none,152,10457,"2025Q1 homes with no short day: of those, cited under F727 at the first one"
+later_all_additional,38,320,2025Q3 additional group: cited at the first inspection from 2025-10-01 to 2026-10-22
+later_all_none,107,8241,2025Q3 homes with no short day: the same window
+later_2026_additional,32,276,2025Q3 additional group: cited at the first inspection from 2026-01-01 to 2026-09-30
+later_2026_none,96,7043,2025Q3 homes with no short day: the same window
+christmas_zero,216,14355,"December 25, 2025: homes with residents that reported zero RN hours"
+christmas_empty,22,216,"December 25, 2025: of those, no hours in any nurse or aide job"
+christmas_some_staff,194,216,"December 25, 2025: of those, some other nurse or aide hours"
+thursday_zero_median,42,,"2025Q4: homes with zero RN hours on the middle one of 11 other Thursdays, without Thanksgiving"
+thursday_some_staff_mean,28.5,,"Homes with zero RN hours and some other staff, average of 6 Thursdays: December 4, 11 and 18, 2025 and January 8, 15 and 22, 2026"
+thursday_some_staff_median,28,,"2025Q4: the same, on the middle one of the 11 other Thursdays"
+sunday_zero_median,141,,2025Q4: homes with zero RN hours on the middle one of 13 Sundays
+icon_oct08_0_to_3,1664,2069,"2026-10-08 release, 0 to 3 short days in 2026Q1: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_oct08_exactly_3,0,21,"2026-10-08 release, exactly 3 short days in 2026Q1: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_oct08_4_plus,0,38,"2026-10-08 release, 4 or more short days in 2026Q1: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_oct08_4_plus_no_zero,0,26,"2026-10-08 release, 4 or more short days and no zero day in 2026Q1: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_oct08_4_plus_other_quarter,28,62,"2026-10-08 release, 4 or more short days in 2026Q2, the quarter this release did not use: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_oct28_0_to_3,1683,2168,"2026-10-28 release, 0 to 3 short days in 2026Q2: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_oct28_exactly_3,14,20,"2026-10-28 release, exactly 3 short days in 2026Q2: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_oct28_4_plus,0,37,"2026-10-28 release, 4 or more short days in 2026Q2: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_oct28_4_plus_no_zero,0,23,"2026-10-28 release, 4 or more short days and no zero day in 2026Q2: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_oct28_4_plus_other_quarter,10,51,"2026-10-28 release, 4 or more short days in 2026Q1, the quarter this release did not use: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_dec02_0_to_3,1972,2178,"2026-12-02 release, 0 to 3 short days in 2026Q2: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_dec02_exactly_3,17,20,"2026-12-02 release, exactly 3 short days in 2026Q2: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_dec02_4_plus,0,38,"2026-12-02 release, 4 or more short days in 2026Q2: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_dec02_4_plus_no_zero,0,23,"2026-12-02 release, 4 or more short days and no zero day in 2026Q2: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"
+icon_dec02_4_plus_other_quarter,25,51,"2026-12-02 release, 4 or more short days in 2026Q1, the quarter this release did not use: homes with the high performing icon, out of homes that pass the public criteria we could rebuild"

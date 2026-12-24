@@ -379,7 +379,8 @@ class Sources(unittest.TestCase):
     LISTS = [("data/SOURCES.csv", "data/raw/epa/"), ("audits/02-food/sources.csv", ""), ("audits/03-heat/sources.csv", ""),
              ("audits/04-upstream-water/sources.csv", ""), ("audits/05-worker-credit/sources.csv", "data/raw/05-worker-credit/"),
              ("audits/06-failing-apartments/sources.csv", "data/raw/06-failing-apartments/"), ("audits/07-power-grid/sources.csv", "data/raw/07-power-grid/"),
-             ("audits/08-nc-high-hazard-dams/sources.csv", "data/raw/08-nc-high-hazard-dams/")]
+             ("audits/08-nc-high-hazard-dams/sources.csv", "data/raw/08-nc-high-hazard-dams/"),
+             ("audits/09-nursing-home-rn-blind-spot/sources.csv", "data/raw/09-nursing-home-rn-blind-spot/")]
 
     def test_listed_once_with_real_fingerprints(self):
         for f, _ in self.LISTS:
@@ -403,7 +404,7 @@ class Sources(unittest.TestCase):
 
 
 class CleanTables(unittest.TestCase):
-    KEYS = dict(heat_formula_check=("fy", "state"), water_ok_projects=("id", "system", "points", "amount"))
+    KEYS = dict(heat_formula_check=("fy", "state"), water_ok_projects=("id", "system", "points", "amount"), nursing_home_rn_states=("quarter", "state"))
 
     def test_shape_and_keys(self):
         for p in sorted((REPO / "data/clean").glob("*.csv")):
@@ -578,6 +579,90 @@ class CleanTables(unittest.TestCase):
             os.chdir(START)
         self.assertGreater(n, 800)
         self.assertEqual([], hits)
+
+    def test_nursing_counts(self):
+        """Recount the arithmetic without the script's own list of stated numbers."""
+        N = {r["measure"]: (num(r["value"]), num(r["out_of"])) for r in clean("nursing_home_rn_summary")}
+        want = dict(additional_2026Q2=(357, 14474), zero_2026Q2=(269, 14474), additional_2022Q4=(804, 14703), zero_2022Q4=(1013, 14703), cited_additional=(44, 351), cited_none=(152, 10457),
+                    icon_oct08_4_plus=(0, 38), icon_oct28_4_plus=(0, 37), icon_dec02_4_plus=(0, 38), christmas_zero=(216, 14355), christmas_some_staff=(194, 216), thursday_zero_median=(42, 0), thursday_some_staff_mean=(28.5, 0))
+        self.assertEqual(want, {k: N[k] for k in want})
+        self.assertEqual((626, 1817), tuple(N["zero_" + q][0] + N["additional_" + q][0] for q in ("2026Q2", "2022Q4")))
+        rate = lambda k: N[k][0] / N[k][1]
+        self.assertEqual("8.62", f"{rate('cited_additional') / rate('cited_none'):.2f}")
+        S = clean("nursing_home_rn_states")
+        for q in ("2022Q4", "2026Q2"):
+            tot = lambda k: sum(int(r[k]) for r in S if r["quarter"] == q)
+            self.assertEqual((N["zero_" + q][1], N["zero_" + q][0], N["additional_" + q][0]), (tot("homes_with_residents"), tot("zero_group"), tot("additional_group")), q)
+        by = {c["id"]: c for c in json.loads(text("claims.json")) if c["audit"] == "audits/09-nursing-home-rn-blind-spot"}
+        self.assertEqual(["09-" + x for x in "abcdefg"], list(by))
+        self.assertEqual("LIKELY", by["09-e"]["label"])
+
+    def test_nursing_check_stops_on_a_changed_number_or_a_provider_number(self):
+        """Run the real script on small copies, side by side: the clean one has to pass, and each broken one has to fail."""
+        def spoil(d, p, a, b):
+            t = (d / p).read_text(encoding="utf8")
+            self.assertIn(a, t, p)
+            (d / p).write_text(t.replace(a, b, 1), encoding="utf8")
+        page = "audits/09-nursing-home-rn-blind-spot/README.md"
+        broken = [None, ("data/clean/nursing_home_rn_summary.csv", "additional_2026Q2,357", "additional_2026Q2,358"), ("data/clean/nursing_home_rn_states.csv", "OH,920,18,49", "OH,920,18,48"), (page, "**0 of 37**", "**1 of 37**"),
+                  (page, "## The short version", "## The short version\n\nHome 015" + "009"), ("outreach/cms-nursing-home-rn-alert.md", "DRAFT / NOT SENT", "SENT")]
+        with tempfile.TemporaryDirectory(prefix="pg_") as top:
+            runs = []
+            for i, b in enumerate(broken):
+                d = Path(top) / str(i)
+                for p in ("scripts/nursing_01_verify.py", "data/clean/nursing_home_rn_summary.csv", "data/clean/nursing_home_rn_states.csv", "outreach/cms-nursing-home-rn-alert.md"):
+                    (d / p).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(REPO / p, d / p)
+                shutil.copytree(REPO / "audits/09-nursing-home-rn-blind-spot", d / "audits/09-nursing-home-rn-blind-spot")
+                if b:
+                    spoil(d, *b)
+                runs.append(subprocess.Popen([sys.executable, "-B", str(d / "scripts/nursing_01_verify.py")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
+            for b, r in zip(broken, runs):
+                out = r.communicate()[0]
+                self.assertEqual(bool(b), r.returncode != 0, f"{b}: {out}")
+                self.assertEqual(bool(b), "MISMATCH" in out, f"{b}: {out}")
+
+    def test_nursing_names_no_home(self):
+        """Totals only: fixed files, fixed columns, state codes or the pooled row, no small state count, and nothing shaped like a provider number or a home's name."""
+        import nursing_01_verify as V
+        folder = "audits/09-nursing-home-rn-blind-spot/"
+        self.assertEqual(["README.md", "findings.json", "sources.csv"], sorted(os.listdir(REPO / folder)))
+        N, S = clean("nursing_home_rn_summary"), clean("nursing_home_rn_states")
+        self.assertEqual([["measure", "value", "out_of", "what_it_is"], ["quarter", "state", "homes_with_residents", "zero_group", "additional_group"]], [list(N[0]), list(S[0])])
+        self.assertLess(len(N), 100)
+        for r in N:
+            self.assertRegex(r["value"] + "|" + r["out_of"], r"^\d+(\.5)?\|\d*$")
+        for r in S:
+            self.assertRegex(r["state"], r"^([A-Z]{2}|All others, pooled)$")
+            self.assertGreaterEqual(min(int(r["zero_group"]), int(r["additional_group"])), 11, r["state"])
+        mine = [c for c in json.loads(text("claims.json")) if c["audit"] == folder[:-1]]
+        files = {p: text(p) for p in ("data/clean/nursing_home_rn_summary.csv", "data/clean/nursing_home_rn_states.csv", "outreach/cms-nursing-home-rn-alert.md", "scripts/nursing_01_verify.py", *[folder + f for f in os.listdir(REPO / folder)])}
+        for p, t in {**files, "claims.json": json.dumps(mine, ensure_ascii=False)}.items():
+            self.assertEqual(0, len(re.findall(V.CCN, t)), p)
+            self.assertEqual([], re.findall("[\u2012-\u2015]", t), p)
+            self.assertEqual([], re.findall(r"\b[A-Z][a-z]+ (?:Nursing (?:Home|Center|and)|Care Center|Rehab\w*|Manor|Healthcare|Health Care)\b", t.replace("Skilled Nursing", "")), p)
+        self.assertRegex("home 015" + "009 here", V.CCN)
+        found = [str(p.relative_to(REPO)) for d in ("audits", "data/clean", "outreach", "leads", "scripts") for p in (REPO / d).rglob("*") if re.search(r"nursing_homes_(staffing|flagged)|nurs.*geojson", p.name)]
+        self.assertEqual([], found)
+
+    def test_nursing_names_against_the_federal_file(self):
+        import nursing_01_verify as V
+        os.chdir(REPO)
+        try:
+            f = V.path("pdc/NH_ProviderInfo_Nov2026.csv")
+            if not os.path.exists(f):
+                raise unittest.SkipTest("no data/raw here")
+            with open(f, encoding="utf-8-sig", newline="") as o:
+                R = list(csv.DictReader(o))
+            ids = {r["CMS Certification Number (CCN)"] for r in R}
+            names = {r[k] for r in R for k in ("Provider Name", "Legal Business Name", "Chain Name") if r[k]}
+            self.assertGreater(len(ids), 14000)
+            self.assertEqual([], [i for i in ids if not re.fullmatch(V.CCN, i)])
+            self.assertEqual([], V.leaks(ids, names))
+            self.assertTrue(V.leaks(ids | {"official"}, names), "the search itself has to work")
+            self.assertTrue(V.leaks(ids, names | {"Registered Nurse"}), "the search itself has to work")
+        finally:
+            os.chdir(START)
 
     def test_housing(self):
         H = clean("housing_past_due")
