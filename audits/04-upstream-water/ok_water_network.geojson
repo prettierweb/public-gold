@@ -1,0 +1,2257 @@
+{
+ "type": "FeatureCollection",
+ "name": "ok_water_network",
+ "note": "Points sit inside service areas and are not treatment plants. Lines show who buys from whom and are not pipe routes. Violations: EPA download, 2026 third quarter, TTHM and HAA5 only, each violation counted once. Emergency connections are left out. Loan lists: Oklahoma DEQ working lists printed 11/5/2026, removed projects left out. Verdict: KEEP stays on the first request, DROP came off because a byproduct project or new plant is already funded. Money is what we found approved since 2023, not audited spending. WASHINGTON CO RWD #7 (OK3007415) has no public location, so it and its line have an empty geometry. Count them, but do not draw them.",
+ "features": [
+  {
+   "type": "Feature",
+   "id": "OK1010304",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.04001,
+     34.75287
+    ]
+   },
+   "properties": {
+    "kind": "supplier",
+    "pwsid": "OK1010304",
+    "name": "Talihina PWA",
+    "people_served": 950,
+    "byproduct_violations_since_2016": 23,
+    "byproduct_violations_since_2024": 0,
+    "last_byproduct_violation_began": "2020-04",
+    "health_violation_years_2016_2026": 7,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": 0.3,
+    "verdict": "KEEP",
+    "verdict_is_conditional": false,
+    "verdict_reason": "The money found pays for pumps, a sludge lagoon, a chemical tank and controls. A federal list shows a byproduct removal system as a need. We found no award for it.",
+    "check_before_sending": null,
+    "verdict_checked": "2026-12-24",
+    "buyers": 4,
+    "buyers_repeat_failure": 4,
+    "buyers_with_violation_since_2024": 4,
+    "found_since_2023_usd": 5403169,
+    "funding": [
+     {
+      "year": 2023,
+      "what": "Raw water pumps, sludge lagoon, chemical tank and controls",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "state": 2756719,
+       "tribal": 2646450
+      },
+      "source": "https://oklahoma.gov/owrb/news-and-events/media/2023/talihina-public-works-authority-and-the-town-of-talihina-receives-3756719-in-grants-from-owrb.html"
+     }
+    ],
+    "formal_state_actions_since_2023": []
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1010319",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.31656,
+     34.67472
+    ]
+   },
+   "properties": {
+    "kind": "supplier",
+    "pwsid": "OK1010319",
+    "name": "Sardis Lake Water Authority",
+    "people_served": 307,
+    "byproduct_violations_since_2016": 46,
+    "byproduct_violations_since_2024": 8,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "US EPA Office of Research and Development",
+    "service_area_type": "Modeled",
+    "km_from_census_place_center": null,
+    "verdict": "DROP",
+    "verdict_is_conditional": false,
+    "verdict_reason": "A new treatment plant is already funded. We could not confirm that it targets byproducts or that it is open.",
+    "check_before_sending": null,
+    "verdict_checked": "2026-12-24",
+    "buyers": 4,
+    "buyers_repeat_failure": 3,
+    "buyers_with_violation_since_2024": 2,
+    "found_since_2023_usd": 10169850,
+    "funding": [
+     {
+      "year": 2024,
+      "what": "Treatment plant: intake, building, filters, chemical feed and electrical work",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "state": 2896500,
+       "tribal": 6481350
+      },
+      "source": "https://oklahoma.gov/owrb/news-and-events/media/2024/the-sardis-lake-water-authority-receives-3292500-grant-for-system-improvements.html"
+     },
+     {
+      "year": 2024,
+      "what": "Gilley Hill tower and related work",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "state": 396000,
+       "tribal": 396000
+      },
+      "source": "https://oklahoma.gov/owrb/news-and-events/media/2024/the-sardis-lake-water-authority-receives-3292500-grant-for-system-improvements.html"
+     }
+    ],
+    "formal_state_actions_since_2023": [
+     {
+      "date": "2023-09-21",
+      "code": "SFO",
+      "meaning": "state administrative or compliance order with penalty"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1010412",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -96.1655,
+     34.30906
+    ]
+   },
+   "properties": {
+    "kind": "supplier",
+    "pwsid": "OK1010412",
+    "name": "Atoka Co. RWS & SWMD #4",
+    "people_served": 3000,
+    "byproduct_violations_since_2016": 40,
+    "byproduct_violations_since_2024": 26,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 8,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null,
+    "verdict": "KEEP",
+    "verdict_is_conditional": true,
+    "verdict_reason": "A 2026 bid adds a clarifier and filters at the plant. The public bid page does not say the work is for byproducts.",
+    "check_before_sending": "Read the final scope of bid Quest 10062974. If it ties the paid work to byproduct control, including organic carbon removal the state requires, drop this supplier.",
+    "verdict_checked": "2026-12-24",
+    "buyers": 2,
+    "buyers_repeat_failure": 2,
+    "buyers_with_violation_since_2024": 2,
+    "found_since_2023_usd": 6262065.54,
+    "funding": [
+     {
+      "year": 2023,
+      "what": "Plant repairs, storage and a river crossing",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "state": 750000,
+       "local": 750000
+      },
+      "source": "https://oklahoma.gov/owrb/news-and-events/media/2023/the-atoka-county-no-4-rural-water-sewer-and-solid-waste-management-district-receives-750000-grant-for-system-improvements.html"
+     },
+     {
+      "year": 2024,
+      "what": "Raw water line to the plant",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "state": 2381032.77,
+       "tribal": 2381032.77
+      },
+      "source": "https://oklahoma.gov/owrb/news-and-events/media/2024/rural-water-sewer-and-solid-waste-management-district-no-4-atoka-county-oklahoma-receives-2381033-grant-for-water-system-improvements-from-the-owrb.html"
+     }
+    ],
+    "formal_state_actions_since_2023": [
+     {
+      "date": "2023-11-16",
+      "code": "SFO",
+      "meaning": "state administrative or compliance order with penalty"
+     },
+     {
+      "date": "2024-05-28",
+      "code": "SFL",
+      "meaning": "state administrative or compliance order without penalty"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1020515",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.54245,
+     35.44636
+    ]
+   },
+   "properties": {
+    "kind": "supplier",
+    "pwsid": "OK1020515",
+    "name": "Checotah PWA",
+    "people_served": 3481,
+    "byproduct_violations_since_2016": 14,
+    "byproduct_violations_since_2024": 3,
+    "last_byproduct_violation_began": "2025-07",
+    "health_violation_years_2016_2026": 6,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": 4.4,
+    "verdict": "DROP",
+    "verdict_is_conditional": false,
+    "verdict_reason": "A byproduct project is already funded: new treated water storage, mixing and aeration. We could not confirm it is finished or that it worked.",
+    "check_before_sending": null,
+    "verdict_checked": "2026-12-24",
+    "buyers": 4,
+    "buyers_repeat_failure": 4,
+    "buyers_with_violation_since_2024": 4,
+    "found_since_2023_usd": 6466650,
+    "funding": [
+     {
+      "year": 2024,
+      "what": "Treated water storage, mixing and aeration",
+      "byproduct_purpose": "yes",
+      "usd": {
+       "state": 1000000,
+       "tribal": 1000000,
+       "indian_health_service": 640000,
+       "forgiven_loan": 881650
+      },
+      "source": "https://oklahoma.gov/owrb/news-and-events/media/2024/checotah-public-works-authority-receives-1600000-grant-for-water-system-improvements.html"
+     },
+     {
+      "year": 2023,
+      "what": "Water line replacement loan",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "state_loan": 1442000
+      },
+      "source": "https://oklahoma.gov/owrb/news-and-events/media/2023/checotah-public-works-authority-receives-1442000-water-system-funding-from-owrb.html"
+     },
+     {
+      "year": 2024,
+      "what": "Water line replacement grants",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "state": 600000,
+       "tribal": 600000,
+       "indian_health_service": 303000
+      },
+      "source": "https://oklahoma.gov/owrb/news-and-events/media/2024/checotah-public-works-authority-receives-1600000-grant-for-water-system-improvements.html"
+     }
+    ],
+    "formal_state_actions_since_2023": [
+     {
+      "date": "2025-02-13",
+      "code": "SFL",
+      "meaning": "state administrative or compliance order without penalty"
+     },
+     {
+      "date": "2025-09-04",
+      "code": "SFL",
+      "meaning": "state administrative or compliance order without penalty"
+     },
+     {
+      "date": "2025-10-20",
+      "code": "SFL",
+      "meaning": "state administrative or compliance order without penalty"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1020609",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.80107,
+     34.94535
+    ]
+   },
+   "properties": {
+    "kind": "supplier",
+    "pwsid": "OK1020609",
+    "name": "McAlester PWA",
+    "people_served": 18206,
+    "byproduct_violations_since_2016": 24,
+    "byproduct_violations_since_2024": 3,
+    "last_byproduct_violation_began": "2026-01",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": 3.3,
+    "verdict": "KEEP",
+    "verdict_is_conditional": false,
+    "verdict_reason": "The money found replaces water mains. None is described as byproduct work.",
+    "check_before_sending": null,
+    "verdict_checked": "2026-12-24",
+    "buyers": 5,
+    "buyers_repeat_failure": 5,
+    "buyers_with_violation_since_2024": 3,
+    "found_since_2023_usd": 9000000,
+    "funding": [
+     {
+      "year": 2024,
+      "what": "About 8,500 feet of water main",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "state": 2000000,
+       "existing_loan": 2000000
+      },
+      "source": "https://oklahoma.gov/owrb/news-and-events/media/2024/the-mcalester-public-works-authority-receives-2000000-grant-for-system-improvements.html"
+     },
+     {
+      "year": 2025,
+      "what": "About 12,200 feet of water main",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "federal": 5000000
+      },
+      "source": "https://api.usaspending.gov/api/v2/awards/ASST_NON_02F97201_068/"
+     }
+    ],
+    "formal_state_actions_since_2023": [
+     {
+      "date": "2025-11-12",
+      "code": "SFL",
+      "meaning": "state administrative or compliance order without penalty"
+     },
+     {
+      "date": "2026-02-02",
+      "code": "SFL",
+      "meaning": "state administrative or compliance order without penalty"
+     },
+     {
+      "date": "2026-06-01",
+      "code": "SFL",
+      "meaning": "state administrative or compliance order without penalty"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021410",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -96.09573,
+     36.91103
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK1021410",
+    "name": "OSAGE CO RWD #20 (HULAH)",
+    "people_served": 350,
+    "byproduct_violations_since_2016": 75,
+    "byproduct_violations_since_2024": 15,
+    "last_byproduct_violation_began": "2026-01",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021417",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.92537,
+     36.90076
+    ]
+   },
+   "properties": {
+    "kind": "supplier",
+    "pwsid": "OK1021417",
+    "name": "Copan PWA",
+    "people_served": 733,
+    "byproduct_violations_since_2016": 38,
+    "byproduct_violations_since_2024": 34,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 6,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": 0.0,
+    "verdict": "KEEP",
+    "verdict_is_conditional": true,
+    "verdict_reason": "A 2026 state approval of $1,100,000 is recorded only as water and sewer infrastructure.",
+    "check_before_sending": "Read the grant agreement or itemized scope for the $1,100,000 (Oklahoma Water Resources Board record 2816). If it pays for byproduct control, drop this supplier.",
+    "verdict_checked": "2026-12-24",
+    "buyers": 2,
+    "buyers_repeat_failure": 2,
+    "buyers_with_violation_since_2024": 2,
+    "found_since_2023_usd": 1276500,
+    "funding": [
+     {
+      "year": 2023,
+      "what": "Chemical feed and chlorine contact time",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "state": 91500
+      },
+      "source": "https://oklahoma.gov/owrb/news-and-events/media/2023/copan-public-works-authority-receives-91500-grant-for-water-system-improvements.html"
+     },
+     {
+      "year": 2023,
+      "what": "Emergency intake",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "state": 85000
+      },
+      "source": "https://oklahoma.gov/owrb/news-and-events/media/2023/copan-public-works-authority-receives-85000-grant-for-water-system-improvements.html"
+     },
+     {
+      "year": 2026,
+      "what": "Water and sewer infrastructure. The drinking water share is unknown",
+      "byproduct_purpose": "unknown",
+      "usd": {
+       "state": 1100000
+      },
+      "source": "https://content.govdelivery.com/bulletins/gd/OKWRB-41b32e8?wgt_ref=OKWRB_WIDGET_1"
+     }
+    ],
+    "formal_state_actions_since_2023": [
+     {
+      "date": "2023-11-15",
+      "code": "SFL",
+      "meaning": "state administrative or compliance order without penalty"
+     },
+     {
+      "date": "2024-02-08",
+      "code": "SFL",
+      "meaning": "state administrative or compliance order without penalty"
+     },
+     {
+      "date": "2024-05-03",
+      "code": "SFL",
+      "meaning": "state administrative or compliance order without penalty"
+     },
+     {
+      "date": "2024-05-13",
+      "code": "SFO",
+      "meaning": "state administrative or compliance order with penalty"
+     },
+     {
+      "date": "2025-05-02",
+      "code": "SFL",
+      "meaning": "state administrative or compliance order without penalty"
+     }
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021607",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.38848,
+     35.7072
+    ]
+   },
+   "properties": {
+    "kind": "supplier",
+    "pwsid": "OK1021607",
+    "name": "Muskogee Municipal Authority",
+    "people_served": 38310,
+    "byproduct_violations_since_2016": 25,
+    "byproduct_violations_since_2024": 0,
+    "last_byproduct_violation_began": "2023-01",
+    "health_violation_years_2016_2026": 9,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": 5.0,
+    "verdict": "KEEP",
+    "verdict_is_conditional": false,
+    "verdict_reason": "The money found pays for a raw water line survey, a booster station, a generator and a system study. None is described as byproduct work for the buyers. The city credits past upgrades with lowering byproducts in its own water.",
+    "check_before_sending": null,
+    "verdict_checked": "2026-12-24",
+    "buyers": 9,
+    "buyers_repeat_failure": 9,
+    "buyers_with_violation_since_2024": 8,
+    "found_since_2023_usd": 5200000,
+    "funding": [
+     {
+      "year": 2023,
+      "what": "Raw water line survey, booster station and generator",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "state": 2000000,
+       "local": 2000000
+      },
+      "source": "https://oklahoma.gov/owrb/news-and-events/media/2023/city-of-muskogee-receives-2000000-grant-for-system-improvements.html"
+     },
+     {
+      "year": 2026,
+      "what": "Study of the whole water system",
+      "byproduct_purpose": "not stated",
+      "usd": {
+       "foundation": 1200000
+      },
+      "source": "https://www.cityofmuskogeefoundation.org/2026-grantees/"
+     }
+    ],
+    "formal_state_actions_since_2023": []
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3000303",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.936,
+     34.48813
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3000303",
+    "name": "STRINGTOWN PWA",
+    "people_served": 1105,
+    "byproduct_violations_since_2016": 97,
+    "byproduct_violations_since_2024": 35,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": 11.1
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3001214",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.87294,
+     34.03288
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3001214",
+    "name": "CHOCTAW CO. RWSG & SWMD #6",
+    "people_served": 850,
+    "byproduct_violations_since_2016": 87,
+    "byproduct_violations_since_2024": 31,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "US EPA Office of Research and Development",
+    "service_area_type": "Modeled",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3003903",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.22658,
+     34.72481
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3003903",
+    "name": "LATIMER CO. RWD #2",
+    "people_served": 1500,
+    "byproduct_violations_since_2016": 52,
+    "byproduct_violations_since_2024": 7,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": true,
+    "on_working_lists_2026_11_05": [
+     "general"
+    ],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3003908",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.07097,
+     34.83937
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3003908",
+    "name": "LATIMER CO. RWD #3",
+    "people_served": 175,
+    "byproduct_violations_since_2016": 37,
+    "byproduct_violations_since_2024": 10,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 10,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3004006",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -94.92218,
+     34.71267
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3004006",
+    "name": "LEFLORE CO. RWD #3",
+    "people_served": 1643,
+    "byproduct_violations_since_2016": 45,
+    "byproduct_violations_since_2024": 11,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": true,
+    "on_working_lists_2026_11_05": [
+     "general"
+    ],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3004903",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.56352,
+     35.51054
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3004903",
+    "name": "MCINTOSH CO. RWD #3 (VICTOR)",
+    "people_served": 920,
+    "byproduct_violations_since_2016": 27,
+    "byproduct_violations_since_2024": 5,
+    "last_byproduct_violation_began": "2026-01",
+    "health_violation_years_2016_2026": 9,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3004907",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.69721,
+     35.43776
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3004907",
+    "name": "MCINTOSH CO. RWS & SWMD #9",
+    "people_served": 1761,
+    "byproduct_violations_since_2016": 25,
+    "byproduct_violations_since_2024": 2,
+    "last_byproduct_violation_began": "2025-10",
+    "health_violation_years_2016_2026": 10,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3004920",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.59731,
+     35.44543
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3004920",
+    "name": "MCINTOSH CO. RWD #7",
+    "people_served": 200,
+    "byproduct_violations_since_2016": 6,
+    "byproduct_violations_since_2024": 3,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 5,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "US EPA Office of Research and Development",
+    "service_area_type": "Modeled",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3004939",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.42893,
+     35.46098
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3004939",
+    "name": "MCINTOSH CO. RWD #5",
+    "people_served": 1900,
+    "byproduct_violations_since_2016": 56,
+    "byproduct_violations_since_2024": 7,
+    "last_byproduct_violation_began": "2025-01",
+    "health_violation_years_2016_2026": 10,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3005102",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.25134,
+     35.72231
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3005102",
+    "name": "MUSKOGEE CO. RWD #2 (GOOSENECK)",
+    "people_served": 1000,
+    "byproduct_violations_since_2016": 30,
+    "byproduct_violations_since_2024": 3,
+    "last_byproduct_violation_began": "2026-01",
+    "health_violation_years_2016_2026": 8,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3005105",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.51229,
+     35.67868
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3005105",
+    "name": "MUSKOGEE CO. RWD #6",
+    "people_served": 2550,
+    "byproduct_violations_since_2016": 75,
+    "byproduct_violations_since_2024": 8,
+    "last_byproduct_violation_began": "2026-01",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": true,
+    "on_working_lists_2026_11_05": [
+     "lead"
+    ],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3005106",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.46566,
+     35.61058
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3005106",
+    "name": "MUSKOGEE CO. RWD #1 (OKTAHA)",
+    "people_served": 2280,
+    "byproduct_violations_since_2016": 59,
+    "byproduct_violations_since_2024": 16,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3005107",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.30896,
+     35.62398
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3005107",
+    "name": "MUSKOGEE CO. RWD #5",
+    "people_served": 4135,
+    "byproduct_violations_since_2016": 108,
+    "byproduct_violations_since_2024": 13,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3005118",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.54345,
+     35.7644
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3005118",
+    "name": "TAFT",
+    "people_served": 250,
+    "byproduct_violations_since_2016": 36,
+    "byproduct_violations_since_2024": 6,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": 0.5
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3005119",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.37396,
+     35.78505
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3005119",
+    "name": "MUSKOGEE CO. RWD #9",
+    "people_served": 300,
+    "byproduct_violations_since_2016": 27,
+    "byproduct_violations_since_2024": 9,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 8,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3005122",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.68807,
+     35.81602
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3005122",
+    "name": "HASKELL PWA-SWP",
+    "people_served": 250,
+    "byproduct_violations_since_2016": 83,
+    "byproduct_violations_since_2024": 16,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "US EPA Office of Research and Development",
+    "service_area_type": "Modeled",
+    "km_from_census_place_center": 0.8
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3006106",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.86245,
+     35.01577
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3006106",
+    "name": "PITTSBURG CO. RWD #16",
+    "people_served": 1268,
+    "byproduct_violations_since_2016": 12,
+    "byproduct_violations_since_2024": 0,
+    "last_byproduct_violation_began": "2022-10",
+    "health_violation_years_2016_2026": 6,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3006107",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.74187,
+     35.02842
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3006107",
+    "name": "PITTSBURG CO. RWD #9 (MCALESTER)",
+    "people_served": 872,
+    "byproduct_violations_since_2016": 7,
+    "byproduct_violations_since_2024": 1,
+    "last_byproduct_violation_began": "2025-10",
+    "health_violation_years_2016_2026": 5,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3006108",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.96201,
+     34.97218
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3006108",
+    "name": "PITTSBURG CO. RWD #7 (ARPELAR)",
+    "people_served": 2040,
+    "byproduct_violations_since_2016": 36,
+    "byproduct_violations_since_2024": 0,
+    "last_byproduct_violation_began": "2023-01",
+    "health_violation_years_2016_2026": 9,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3006109",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.70347,
+     34.908
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3006109",
+    "name": "PITTSBURG CO. RWD #6 (ALDERSON)",
+    "people_served": 300,
+    "byproduct_violations_since_2016": 11,
+    "byproduct_violations_since_2024": 1,
+    "last_byproduct_violation_began": "2025-07",
+    "health_violation_years_2016_2026": 7,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3006115",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.77659,
+     34.84815
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3006115",
+    "name": "PITTSBURG CO. RWD #5",
+    "people_served": 1750,
+    "byproduct_violations_since_2016": 47,
+    "byproduct_violations_since_2024": 5,
+    "last_byproduct_violation_began": "2025-10",
+    "health_violation_years_2016_2026": 9,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3006402",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.0776,
+     34.66689
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3006402",
+    "name": "PUSHMATAHA CO. RWD #2 (ALBION)",
+    "people_served": 959,
+    "byproduct_violations_since_2016": 35,
+    "byproduct_violations_since_2024": 8,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 10,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3006403",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.37697,
+     34.57084
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3006403",
+    "name": "PUSHMATAHA CO. RWD #1",
+    "people_served": 1200,
+    "byproduct_violations_since_2016": 23,
+    "byproduct_violations_since_2024": 0,
+    "last_byproduct_violation_began": "2021-07",
+    "health_violation_years_2016_2026": 5,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": true,
+    "on_working_lists_2026_11_05": [
+     "general"
+    ],
+    "deleted_from_working_lists": false,
+    "point_method": "inside point of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3006408",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.35622,
+     34.58562
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3006408",
+    "name": "CLAYTON PWA",
+    "people_served": 719,
+    "byproduct_violations_since_2016": 19,
+    "byproduct_violations_since_2024": 0,
+    "last_byproduct_violation_began": "2019-10",
+    "health_violation_years_2016_2026": 3,
+    "repeat_byproduct_failure": false,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": 0.1
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3006410",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.19225,
+     34.48632
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3006410",
+    "name": "PUSHMATAHA CO. RWD #5 (NASHOBA)",
+    "people_served": 725,
+    "byproduct_violations_since_2016": 71,
+    "byproduct_violations_since_2024": 20,
+    "last_byproduct_violation_began": "2026-04",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3007306",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.45019,
+     35.84461
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3007306",
+    "name": "PORTER PWA",
+    "people_served": 2400,
+    "byproduct_violations_since_2016": 39,
+    "byproduct_violations_since_2024": 4,
+    "last_byproduct_violation_began": "2026-01",
+    "health_violation_years_2016_2026": 11,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "center of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": 6.5
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3007351",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -95.30262,
+     35.8552
+    ]
+   },
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3007351",
+    "name": "OKAY PWA",
+    "people_served": 767,
+    "byproduct_violations_since_2016": 19,
+    "byproduct_violations_since_2024": 0,
+    "last_byproduct_violation_began": "2023-01",
+    "health_violation_years_2016_2026": 8,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "inside point of largest service area piece",
+    "service_area_source": "OWRB",
+    "service_area_type": "System Sourced",
+    "km_from_census_place_center": 1.2
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK3007415",
+   "geometry": null,
+   "properties": {
+    "kind": "buyer",
+    "pwsid": "OK3007415",
+    "name": "WASHINGTON CO RWD #7",
+    "people_served": 258,
+    "byproduct_violations_since_2016": 11,
+    "byproduct_violations_since_2024": 5,
+    "last_byproduct_violation_began": "2025-10",
+    "health_violation_years_2016_2026": 7,
+    "repeat_byproduct_failure": true,
+    "on_draft_plan_list": false,
+    "on_working_lists_2026_11_05": [],
+    "deleted_from_working_lists": false,
+    "point_method": "no public location found: EPA boundaries, EPA facility registry and OWRB have none",
+    "service_area_source": null,
+    "service_area_type": null,
+    "km_from_census_place_center": null
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1010304>OK3003903",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.04001,
+      34.75287
+     ],
+     [
+      -95.22658,
+      34.72481
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1010304",
+    "supplier_name": "Talihina PWA",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3003903",
+    "buyer_name": "LATIMER CO. RWD #2",
+    "buyer_violations_since_2024": 7,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [
+     "general"
+    ],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1010304>OK3003908",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.04001,
+      34.75287
+     ],
+     [
+      -95.07097,
+      34.83937
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1010304",
+    "supplier_name": "Talihina PWA",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3003908",
+    "buyer_name": "LATIMER CO. RWD #3",
+    "buyer_violations_since_2024": 10,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1010304>OK3004006",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.04001,
+      34.75287
+     ],
+     [
+      -94.92218,
+      34.71267
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1010304",
+    "supplier_name": "Talihina PWA",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3004006",
+    "buyer_name": "LEFLORE CO. RWD #3",
+    "buyer_violations_since_2024": 11,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [
+     "general"
+    ],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1010304>OK3006402",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.04001,
+      34.75287
+     ],
+     [
+      -95.0776,
+      34.66689
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1010304",
+    "supplier_name": "Talihina PWA",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3006402",
+    "buyer_name": "PUSHMATAHA CO. RWD #2 (ALBION)",
+    "buyer_violations_since_2024": 8,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1010319>OK3003903",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.31656,
+      34.67472
+     ],
+     [
+      -95.22658,
+      34.72481
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1010319",
+    "supplier_name": "Sardis Lake Water Authority",
+    "supplier_verdict": "DROP",
+    "buyer": "OK3003903",
+    "buyer_name": "LATIMER CO. RWD #2",
+    "buyer_violations_since_2024": 7,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [
+     "general"
+    ],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1010319>OK3006403",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.31656,
+      34.67472
+     ],
+     [
+      -95.37697,
+      34.57084
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1010319",
+    "supplier_name": "Sardis Lake Water Authority",
+    "supplier_verdict": "DROP",
+    "buyer": "OK3006403",
+    "buyer_name": "PUSHMATAHA CO. RWD #1",
+    "buyer_violations_since_2024": 0,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [
+     "general"
+    ],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1010319>OK3006408",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.31656,
+      34.67472
+     ],
+     [
+      -95.35622,
+      34.58562
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1010319",
+    "supplier_name": "Sardis Lake Water Authority",
+    "supplier_verdict": "DROP",
+    "buyer": "OK3006408",
+    "buyer_name": "CLAYTON PWA",
+    "buyer_violations_since_2024": 0,
+    "buyer_repeat_failure": false,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1010319>OK3006410",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.31656,
+      34.67472
+     ],
+     [
+      -95.19225,
+      34.48632
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1010319",
+    "supplier_name": "Sardis Lake Water Authority",
+    "supplier_verdict": "DROP",
+    "buyer": "OK3006410",
+    "buyer_name": "PUSHMATAHA CO. RWD #5 (NASHOBA)",
+    "buyer_violations_since_2024": 20,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1010412>OK3000303",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -96.1655,
+      34.30906
+     ],
+     [
+      -95.936,
+      34.48813
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1010412",
+    "supplier_name": "Atoka Co. RWS & SWMD #4",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3000303",
+    "buyer_name": "STRINGTOWN PWA",
+    "buyer_violations_since_2024": 35,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1010412>OK3001214",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -96.1655,
+      34.30906
+     ],
+     [
+      -95.87294,
+      34.03288
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1010412",
+    "supplier_name": "Atoka Co. RWS & SWMD #4",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3001214",
+    "buyer_name": "CHOCTAW CO. RWSG & SWMD #6",
+    "buyer_violations_since_2024": 31,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1020515>OK3004903",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.54245,
+      35.44636
+     ],
+     [
+      -95.56352,
+      35.51054
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1020515",
+    "supplier_name": "Checotah PWA",
+    "supplier_verdict": "DROP",
+    "buyer": "OK3004903",
+    "buyer_name": "MCINTOSH CO. RWD #3 (VICTOR)",
+    "buyer_violations_since_2024": 5,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1020515>OK3004907",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.54245,
+      35.44636
+     ],
+     [
+      -95.69721,
+      35.43776
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1020515",
+    "supplier_name": "Checotah PWA",
+    "supplier_verdict": "DROP",
+    "buyer": "OK3004907",
+    "buyer_name": "MCINTOSH CO. RWS & SWMD #9",
+    "buyer_violations_since_2024": 2,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1020515>OK3004920",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.54245,
+      35.44636
+     ],
+     [
+      -95.59731,
+      35.44543
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1020515",
+    "supplier_name": "Checotah PWA",
+    "supplier_verdict": "DROP",
+    "buyer": "OK3004920",
+    "buyer_name": "MCINTOSH CO. RWD #7",
+    "buyer_violations_since_2024": 3,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1020515>OK3004939",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.54245,
+      35.44636
+     ],
+     [
+      -95.42893,
+      35.46098
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1020515",
+    "supplier_name": "Checotah PWA",
+    "supplier_verdict": "DROP",
+    "buyer": "OK3004939",
+    "buyer_name": "MCINTOSH CO. RWD #5",
+    "buyer_violations_since_2024": 7,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1020609>OK3006106",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.80107,
+      34.94535
+     ],
+     [
+      -95.86245,
+      35.01577
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1020609",
+    "supplier_name": "McAlester PWA",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3006106",
+    "buyer_name": "PITTSBURG CO. RWD #16",
+    "buyer_violations_since_2024": 0,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1020609>OK3006107",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.80107,
+      34.94535
+     ],
+     [
+      -95.74187,
+      35.02842
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1020609",
+    "supplier_name": "McAlester PWA",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3006107",
+    "buyer_name": "PITTSBURG CO. RWD #9 (MCALESTER)",
+    "buyer_violations_since_2024": 1,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1020609>OK3006108",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.80107,
+      34.94535
+     ],
+     [
+      -95.96201,
+      34.97218
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1020609",
+    "supplier_name": "McAlester PWA",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3006108",
+    "buyer_name": "PITTSBURG CO. RWD #7 (ARPELAR)",
+    "buyer_violations_since_2024": 0,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1020609>OK3006109",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.80107,
+      34.94535
+     ],
+     [
+      -95.70347,
+      34.908
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1020609",
+    "supplier_name": "McAlester PWA",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3006109",
+    "buyer_name": "PITTSBURG CO. RWD #6 (ALDERSON)",
+    "buyer_violations_since_2024": 1,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1020609>OK3006115",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.80107,
+      34.94535
+     ],
+     [
+      -95.77659,
+      34.84815
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1020609",
+    "supplier_name": "McAlester PWA",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3006115",
+    "buyer_name": "PITTSBURG CO. RWD #5",
+    "buyer_violations_since_2024": 5,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021417>OK1021410",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.92537,
+      36.90076
+     ],
+     [
+      -96.09573,
+      36.91103
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1021417",
+    "supplier_name": "Copan PWA",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK1021410",
+    "buyer_name": "OSAGE CO RWD #20 (HULAH)",
+    "buyer_violations_since_2024": 15,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021417>OK3007415",
+   "geometry": null,
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1021417",
+    "supplier_name": "Copan PWA",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3007415",
+    "buyer_name": "WASHINGTON CO RWD #7",
+    "buyer_violations_since_2024": 5,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021607>OK3005102",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.38848,
+      35.7072
+     ],
+     [
+      -95.25134,
+      35.72231
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1021607",
+    "supplier_name": "Muskogee Municipal Authority",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3005102",
+    "buyer_name": "MUSKOGEE CO. RWD #2 (GOOSENECK)",
+    "buyer_violations_since_2024": 3,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021607>OK3005105",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.38848,
+      35.7072
+     ],
+     [
+      -95.51229,
+      35.67868
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1021607",
+    "supplier_name": "Muskogee Municipal Authority",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3005105",
+    "buyer_name": "MUSKOGEE CO. RWD #6",
+    "buyer_violations_since_2024": 8,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [
+     "lead"
+    ],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021607>OK3005106",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.38848,
+      35.7072
+     ],
+     [
+      -95.46566,
+      35.61058
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1021607",
+    "supplier_name": "Muskogee Municipal Authority",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3005106",
+    "buyer_name": "MUSKOGEE CO. RWD #1 (OKTAHA)",
+    "buyer_violations_since_2024": 16,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021607>OK3005107",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.38848,
+      35.7072
+     ],
+     [
+      -95.30896,
+      35.62398
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1021607",
+    "supplier_name": "Muskogee Municipal Authority",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3005107",
+    "buyer_name": "MUSKOGEE CO. RWD #5",
+    "buyer_violations_since_2024": 13,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021607>OK3005118",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.38848,
+      35.7072
+     ],
+     [
+      -95.54345,
+      35.7644
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1021607",
+    "supplier_name": "Muskogee Municipal Authority",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3005118",
+    "buyer_name": "TAFT",
+    "buyer_violations_since_2024": 6,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021607>OK3005119",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.38848,
+      35.7072
+     ],
+     [
+      -95.37396,
+      35.78505
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1021607",
+    "supplier_name": "Muskogee Municipal Authority",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3005119",
+    "buyer_name": "MUSKOGEE CO. RWD #9",
+    "buyer_violations_since_2024": 9,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021607>OK3005122",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.38848,
+      35.7072
+     ],
+     [
+      -95.68807,
+      35.81602
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1021607",
+    "supplier_name": "Muskogee Municipal Authority",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3005122",
+    "buyer_name": "HASKELL PWA-SWP",
+    "buyer_violations_since_2024": 16,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021607>OK3007306",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.38848,
+      35.7072
+     ],
+     [
+      -95.45019,
+      35.84461
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1021607",
+    "supplier_name": "Muskogee Municipal Authority",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3007306",
+    "buyer_name": "PORTER PWA",
+    "buyer_violations_since_2024": 4,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  },
+  {
+   "type": "Feature",
+   "id": "OK1021607>OK3007351",
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      -95.38848,
+      35.7072
+     ],
+     [
+      -95.30262,
+      35.8552
+     ]
+    ]
+   },
+   "properties": {
+    "kind": "edge",
+    "supplier": "OK1021607",
+    "supplier_name": "Muskogee Municipal Authority",
+    "supplier_verdict": "KEEP",
+    "buyer": "OK3007351",
+    "buyer_name": "OKAY PWA",
+    "buyer_violations_since_2024": 0,
+    "buyer_repeat_failure": true,
+    "supplier_on_working_lists": [],
+    "buyer_on_working_lists": [],
+    "line_meaning": "buys water from; not a pipe route"
+   }
+  }
+ ]
+}

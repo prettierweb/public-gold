@@ -57,12 +57,36 @@
   "id": "04-b",
   "audit": "audits/04-upstream-water",
   "label": "PROVEN",
-  "claim": "Of 13 Oklahoma suppliers with two or more towns that have had a new byproduct violation since the start of 2024, 7 have no project on any list in the state's draft 2027 plan.",
+  "claim": "Of 13 Oklahoma suppliers with two or more towns that have had a new byproduct violation since the start of 2024, 7 had no project on any list in the state's draft 2027 plan, whose lists are dated April 1, 2026.",
   "evidence": [
    "scripts/water_05_oklahoma.py",
    "scripts/water_06_recent.py"
   ],
   "would_be_false_if": "Those suppliers appear in the plan under another ID, or in the final version of the plan."
+ },
+ {
+  "id": "04-c",
+  "audit": "audits/04-upstream-water",
+  "label": "PROVEN",
+  "claim": "Two of those 7 already have the big work funded. Checotah has a project the state calls a byproduct project, with $3,521,650 found. Sardis Lake Water Authority has a new treatment plant, announced August 4, 2026 at more than $30 million. Whether either is finished or lowers byproducts is unknown.",
+  "evidence": [
+   "audits/04-upstream-water/funding.json",
+   "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Final%20SFY%202025%20Annual%20Report%20to%20EPA.pdf",
+   "https://www.choctawnation.com/news/news-releases/usda-state-and-tribal-leaders-announce-more-than-30-million-investment-in-rural-water-infrastructure/"
+  ],
+  "would_be_false_if": "The funding was withdrawn, or the state report describes a different Checotah project."
+ },
+ {
+  "id": "04-d",
+  "audit": "audits/04-upstream-water",
+  "label": "LIKELY",
+  "claim": "The other 5 (Muskogee, McAlester, Talihina, Atoka Co. #4 and Copan) are the ones to review first with their buyers. 19 of their 22 buyers have had a byproduct violation since the start of 2024. All 5 have had money for other work since 2023, and none is on the state's working loan lists printed November 5, 2026.",
+  "evidence": [
+   "audits/04-upstream-water/funding.json",
+   "audits/04-upstream-water/ok_water_network.geojson",
+   "scripts/water_06_oklahoma_gis.py"
+  ],
+  "would_be_false_if": "The final scope of Atoka Co. #4's bid (Quest 10062974) or Copan's $1,100,000 grant (state record 2816) covers byproduct control, or another of the 5 has byproduct work we did not find."
  },
  {
   "id": "02-a",

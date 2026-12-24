@@ -7,6 +7,8 @@ If you find a mistake, open an issue. It goes here with credit to you.
 
 Claude did this research, and Claude made these mistakes. On December 22, 2026, fresh Claude reviewers were given the files and told to break them. The main numbers survived. The claims below did not. We checked each criticism in the original documents before changing anything.
 
+More checks followed on December 23 and 24, some by a Claude agent that had not seen our answer and some by OpenAI's GPT-6.3 Astra. The newest entries are in Audit 4: two of the seven Oklahoma water suppliers we wanted the state to help first already had the big work funded.
+
 ### How we check
 
 - ~~Every calculated number comes from a script that fails loudly on mismatch.~~
@@ -86,6 +88,13 @@ Claude did this research, and Claude made these mistakes. On December 22, 2026, 
   **Corrected 2026-12-22, before release.** A search summary mixed two towns together. The original document says Muskogee's loan is for its wastewater plant. This is why search summaries are never a source here.
 - ~~The fix is to add points for downstream towns to Oklahoma's scoring formula.~~
   **Corrected 2026-12-22, before release.** Projects scoring as low as 10 points are on the funding list, so points are not what holds these towns back. Having a project ready is. The fix is now about going to the plants and getting them ready.
+
+**Second round, December 24, 2026.** We asked whether any of the seven suppliers on our list already had work underway. Two did.
+
+- ~~The fix is to go to those seven first, with help.~~
+  **Corrected 2026-12-24, found by two separate Claude checks, one of them blind, and confirmed by GPT-6.3 Astra.** We took Checotah off the first outreach list. We checked one year's loan lists and missed earlier funding. The [Oklahoma Department of Environmental Quality report for fiscal 2025, pages 7 and 38 of the PDF](https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Final%20SFY%202025%20Annual%20Report%20to%20EPA.pdf) identifies a byproduct project and a fully forgiven $881,650 loan for treated water storage, mixing and aeration. The [Oklahoma Water Resources Board also describes state, tribal and Indian Health Service support](https://oklahoma.gov/owrb/news-and-events/media/2024/checotah-public-works-authority-receives-1600000-grant-for-water-system-improvements.html). We could not verify completion or results.
+- ~~Could these go first for the byproduct help already in your set-aside plans?~~
+  **Corrected 2026-12-24, found by two separate Claude checks, one of them blind, and confirmed by GPT-6.3 Astra.** Our question included Sardis Lake Water Authority. On [August 4, 2026, the Choctaw Nation announced funding for a new treatment plant](https://www.choctawnation.com/news/news-releases/usda-state-and-tribal-leaders-announce-more-than-30-million-investment-in-rural-water-infrastructure/). We removed Sardis Lake from the first request, leaving five suppliers to review with their buyers. The announcement does not establish that the plant has opened or that it controls byproducts. The [draft loan plan](https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/DRAFT-IUP-SFY-2027.pdf) alone could not tell us what help was already underway.
 
 ### Audit 5, worker credit
 

@@ -1,0 +1,725 @@
+{
+ "read": "2026-12-24",
+ "what_this_is": "Money and project records found for the seven suppliers on the December 22 list, and whether each stays on the first request. Totals are approvals since 2023 that we could find, matches included. They are not audited spending or full budgets. This covers what each page said on the day it was read.",
+ "rule": "Keep suppliers with two or more buyers over a byproduct limit since January 2024 and no active project on the state loan lists. Drop one if a byproduct project or a new treatment plant is already funded.",
+ "suppliers": [
+  {
+   "pwsid": "OK1021607",
+   "name": "Muskogee Municipal Authority",
+   "verdict": "KEEP",
+   "conditional": false,
+   "reason": "The money found pays for a raw water line survey, a booster station, a generator and a system study. None is described as byproduct work for the buyers. The city credits past upgrades with lowering byproducts in its own water.",
+   "check_before_sending": null,
+   "found_since_2023_usd": 5200000,
+   "funding": [
+    {
+     "year": 2023,
+     "what": "Raw water line survey, booster station and generator",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "state": 2000000,
+      "local": 2000000
+     },
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/city-of-muskogee-receives-2000000-grant-for-system-improvements.html",
+       "quote": "received approval for $2,000,000",
+       "page_date": "2023-11-30"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/city-of-muskogee-receives-2000000-grant-for-system-improvements.html",
+       "quote": "along with $2,000,000 in local funds",
+       "page_date": "2023-11-30"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/city-of-muskogee-receives-2000000-grant-for-system-improvements.html",
+       "quote": "These proceeds will be used to complete an assessment and survey on the raw waterline, construct a booster station, and add a back up generator at the water plant.",
+       "page_date": "2023-11-30"
+      }
+     ]
+    },
+    {
+     "year": 2026,
+     "what": "Study of the whole water system",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "foundation": 1200000
+     },
+     "sources": [
+      {
+       "url": "https://www.cityofmuskogeefoundation.org/2026-grantees/",
+       "quote": "City of Muskogee-Muskogee Water Systems Improvements-$1,200,000",
+       "page_date": "2026 grantees, read 2026-12-24"
+      },
+      {
+       "url": "https://public.destinyhosted.com/muskodocs/2026/CCNCL/20260427_5068/AGENDApacket_04-27-26_0844_5064.pdf",
+       "quote": "The Muskogee Foundation has chosen to invest in the City of Muskogee with $1.2m in grant funding",
+       "page_date": "2026-04-27"
+      },
+      {
+       "url": "https://public.destinyhosted.com/muskodocs/2026/CCNCL/20260427_5068/AGENDApacket_04-27-26_0844_5064.pdf",
+       "quote": "overall system evaluation of the water treatment plant",
+       "page_date": "2026-04-27"
+      }
+     ]
+    }
+   ],
+   "not_counted": [
+    {
+     "what": "Chlorine equipment bid, award not confirmed",
+     "usd": 199900,
+     "sources": [
+      {
+       "url": "https://public.destinyhosted.com/muskodocs/2026/CCNCL/20260427_5068/AGENDApacket_04-27-26_0844_5064.pdf",
+       "quote": "Consider approval of the lowest and best bid in the amount of $199,900.00",
+       "page_date": "2026-04-27"
+      },
+      {
+       "url": "https://public.destinyhosted.com/muskodocs/2026/CCNCL/20260427_5068/AGENDApacket_04-27-26_0844_5064.pdf",
+       "quote": "Installation of two (2) C-100 chlorine gas filters",
+       "page_date": "2026-04-27"
+      }
+     ]
+    },
+    {
+     "what": "Older financing from 2018, which included aeration and mixing",
+     "usd": 17640000,
+     "sources": [
+      {
+       "url": "https://swefcsrfswitchboard.unm.edu/resources/oklahoma/Final-SFY-2019-Annual-Report-to-EPA.pdf",
+       "quote": "Install aeration at Radio Hill storage tank and mixing at the Honor Heights storage tank.",
+       "page_date": "SFY 2019"
+      }
+     ]
+    },
+    {
+     "what": "What the city says its past upgrades did",
+     "usd": null,
+     "sources": [
+      {
+       "url": "https://public.destinyhosted.com/muskodocs/2026/CCNCL/20260427_5068/AGENDApacket_04-27-26_0844_5064.pdf",
+       "quote": "a significant reduction in TTHMs and HAA5s, which are disinfection byproducts caused by aged water",
+       "page_date": "2026-04-27"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pwsid": "OK1020609",
+   "name": "McAlester PWA",
+   "verdict": "KEEP",
+   "conditional": false,
+   "reason": "The money found replaces water mains. None is described as byproduct work.",
+   "check_before_sending": null,
+   "found_since_2023_usd": 9000000,
+   "funding": [
+    {
+     "year": 2024,
+     "what": "About 8,500 feet of water main",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "state": 2000000,
+      "existing_loan": 2000000
+     },
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/the-mcalester-public-works-authority-receives-2000000-grant-for-system-improvements.html",
+       "quote": "received approval for $2,000,000",
+       "page_date": "2024-01-16"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/the-mcalester-public-works-authority-receives-2000000-grant-for-system-improvements.html",
+       "quote": "along with $2,000,000 from an active Drinking Water State Revolving Fund loan",
+       "page_date": "2024, year from the web address"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/the-mcalester-public-works-authority-receives-2000000-grant-for-system-improvements.html",
+       "quote": "These proceeds will be used to replace approximately 8,500 linear feet of water main and gate valves.",
+       "page_date": "2024-01-16"
+      }
+     ]
+    },
+    {
+     "year": 2025,
+     "what": "About 12,200 feet of water main",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "federal": 5000000
+     },
+     "sources": [
+      {
+       "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_02F97201_068/",
+       "quote": "\"total_obligation\": 5000000.0",
+       "page_date": "2025-09-25"
+      },
+      {
+       "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_02F97201_068/",
+       "quote": "CONSTRUCTION OF APPROXIMATELY 12,200 LINEAR FEET OF 16-INCH WATER MAIN",
+       "page_date": "2025-10-01"
+      },
+      {
+       "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_02F97201_068/",
+       "quote": "\"start_date\": \"2025-10-01\"",
+       "page_date": "2025-10-01"
+      }
+     ]
+    }
+   ],
+   "not_counted": [
+    {
+     "what": "Rest of a loan closed in December 2021",
+     "usd": 32500000,
+     "sources": [
+      {
+       "url": "https://swefcsrfswitchboard.unm.edu/resources/oklahoma/2024/Drinking%20Water%20SRF/OK_AR_2022_DWSRF.pdf",
+       "quote": "Loan Closing Date: December 21, 2021 Loan Closing Amount: $32,500,000",
+       "page_date": "2022-12-15"
+      },
+      {
+       "url": "https://swefcsrfswitchboard.unm.edu/resources/oklahoma/2024/Drinking%20Water%20SRF/OK_AR_2022_DWSRF.pdf",
+       "quote": "Project consists of citywide waterline replacement, and the rehabilitation of four existing tanks over the next several years.",
+       "page_date": "SFY 2022"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pwsid": "OK1010304",
+   "name": "Talihina PWA",
+   "verdict": "KEEP",
+   "conditional": false,
+   "reason": "The money found pays for pumps, a sludge lagoon, a chemical tank and controls. A federal list shows a byproduct removal system as a need. We found no award for it.",
+   "check_before_sending": null,
+   "found_since_2023_usd": 5403169,
+   "funding": [
+    {
+     "year": 2023,
+     "what": "Raw water pumps, sludge lagoon, chemical tank and controls",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "state": 2756719,
+      "tribal": 2646450
+     },
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/talihina-public-works-authority-and-the-town-of-talihina-receives-3756719-in-grants-from-owrb.html",
+       "quote": "$2,756,719 along with $2,646,450 from Choctaw Trible matching funds",
+       "page_date": "2023, year from the web address"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/talihina-public-works-authority-and-the-town-of-talihina-receives-3756719-in-grants-from-owrb.html",
+       "quote": "These proceeds will be used to rehabilitate the raw water pump station and for the installation of a new sludge waste lagoon, an additional chemical tank, and a new SCADA system.",
+       "page_date": "2023-12-19"
+      }
+     ]
+    }
+   ],
+   "not_counted": [
+    {
+     "what": "Sewer work for the town, in the same announcement",
+     "usd": 1000000,
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/talihina-public-works-authority-and-the-town-of-talihina-receives-3756719-in-grants-from-owrb.html",
+       "quote": "the second request, to the Town, was for $1,000,000",
+       "page_date": "2023-12-19"
+      }
+     ]
+    },
+    {
+     "what": "Byproduct removal system on the Indian Health Service list of needs, fiscal 2023",
+     "usd": 1005000,
+     "sources": [
+      {
+       "url": "https://www.ihs.gov/sites/newsroom/themes/responsive2017/display_objects/documents/FY_2023_Sanitation_Report.pdf",
+       "quote": "Choctaw/Talihina TTHM Removal System",
+       "page_date": "FY 2023"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pwsid": "OK1010412",
+   "name": "Atoka Co. RWS & SWMD #4",
+   "verdict": "KEEP",
+   "conditional": true,
+   "reason": "A 2026 bid adds a clarifier and filters at the plant. The public bid page does not say the work is for byproducts.",
+   "check_before_sending": "Read the final scope of bid Quest 10062974. If it ties the paid work to byproduct control, including organic carbon removal the state requires, drop this supplier.",
+   "found_since_2023_usd": 6262065.54,
+   "funding": [
+    {
+     "year": 2023,
+     "what": "Plant repairs, storage and a river crossing",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "state": 750000,
+      "local": 750000
+     },
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/the-atoka-county-no-4-rural-water-sewer-and-solid-waste-management-district-receives-750000-grant-for-system-improvements.html",
+       "quote": "received approval for $750,000",
+       "page_date": "2023-12-19"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/the-atoka-county-no-4-rural-water-sewer-and-solid-waste-management-district-receives-750000-grant-for-system-improvements.html",
+       "quote": "along with $750,000 in local funds",
+       "page_date": "2023-12-19"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/the-atoka-county-no-4-rural-water-sewer-and-solid-waste-management-district-receives-750000-grant-for-system-improvements.html",
+       "quote": "and for rehabilitation of the water treatment plant",
+       "page_date": "2023-12-19"
+      }
+     ]
+    },
+    {
+     "year": 2024,
+     "what": "Raw water line to the plant",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "state": 2381032.77,
+      "tribal": 2381032.77
+     },
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/rural-water-sewer-and-solid-waste-management-district-no-4-atoka-county-oklahoma-receives-2381033-grant-for-water-system-improvements-from-the-owrb.html",
+       "quote": "(ARPA) grant of $2,381,032.77 and $2,381,032.77 from Choctaw Tribal Funds",
+       "page_date": "2024, year from the web address"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/rural-water-sewer-and-solid-waste-management-district-no-4-atoka-county-oklahoma-receives-2381033-grant-for-water-system-improvements-from-the-owrb.html",
+       "quote": "install a new 18-inch waterline from McGee Creek to the water treatment plant, boosting both the water supply and treatment capacity",
+       "page_date": "2024-08"
+      }
+     ]
+    }
+   ],
+   "not_counted": [
+    {
+     "what": "Plant expansion bid, Quest 10062974. The price is not confirmed",
+     "usd": null,
+     "sources": [
+      {
+       "url": "https://qcpi.questcdn.com/cdn/posting/10062974/?path=269,317&group=3266902&provider=3266902&projType=all",
+       "quote": "Quest Number: 10062974 Owner Number: 103531",
+       "page_date": "Bid closing 2026-03-05"
+      },
+      {
+       "url": "https://qcpi.questcdn.com/cdn/posting/10062974/?path=269,317&group=3266902&provider=3266902&projType=all",
+       "quote": "the fabrication of a cone style clarifier and 1-4 multimedia filter units",
+       "page_date": "Bid closing 2026-03-05"
+      },
+      {
+       "url": "https://qcpi.questcdn.com/cdn/posting/10062974/?path=269,317&group=3266902&provider=3266902&projType=all",
+       "quote": "Funding for this project is provided through American Rescue Plan Act (ARPA) grant program",
+       "page_date": "Bid closing 2026-03-05"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pwsid": "OK1021417",
+   "name": "Copan PWA",
+   "verdict": "KEEP",
+   "conditional": true,
+   "reason": "A 2026 state approval of $1,100,000 is recorded only as water and sewer infrastructure.",
+   "check_before_sending": "Read the grant agreement or itemized scope for the $1,100,000 (Oklahoma Water Resources Board record 2816). If it pays for byproduct control, drop this supplier.",
+   "found_since_2023_usd": 1276500,
+   "funding": [
+    {
+     "year": 2023,
+     "what": "Chemical feed and chlorine contact time",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "state": 91500
+     },
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/copan-public-works-authority-receives-91500-grant-for-water-system-improvements.html",
+       "quote": "$91,500 Rural Economic Action Plan",
+       "page_date": "2023-07-18"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/copan-public-works-authority-receives-91500-grant-for-water-system-improvements.html",
+       "quote": "replace the chemical feed system and modify the effluent piping to improve chlorine contact time within the plant",
+       "page_date": "2023-07-18"
+      }
+     ]
+    },
+    {
+     "year": 2023,
+     "what": "Emergency intake",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "state": 85000
+     },
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/copan-public-works-authority-receives-85000-grant-for-water-system-improvements.html",
+       "quote": "$85,000 Emergency Grant",
+       "page_date": "2023-10-17"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/copan-public-works-authority-receives-85000-grant-for-water-system-improvements.html",
+       "quote": "install a temporary floating intake and by-pass line",
+       "page_date": "2023-10-17"
+      }
+     ]
+    },
+    {
+     "year": 2026,
+     "what": "Water and sewer infrastructure. The drinking water share is unknown",
+     "byproduct_purpose": "unknown",
+     "usd": {
+      "state": 1100000
+     },
+     "sources": [
+      {
+       "url": "https://content.govdelivery.com/bulletins/gd/OKWRB-41b32e8?wgt_ref=OKWRB_WIDGET_1",
+       "quote": "Copan Public Works Authority | Total Approved Funds: $1,100,000.00",
+       "page_date": "2026-07-06"
+      },
+      {
+       "url": "https://owrb.csa.ou.edu/server/rest/services/Finance/FA_Loans_Grants/MapServer/9/query?where=UPPER%28lganame%29+LIKE+%27%25COPAN%25%27&outFields=%2A&returnGeometry=false&f=json",
+       "quote": "\"shortprojectdesc\":\"Infrastructure Project\",\"approveddate\":1781568000000,\"loanstatus\":null,\"fundeddate\":null",
+       "page_date": "OWRB financing layer 9 read 2026-12-24"
+      },
+      {
+       "url": "https://owrb.csa.ou.edu/server/rest/services/Finance/FA_Loans_Grants/MapServer/9/query?where=UPPER%28lganame%29+LIKE+%27%25COPAN%25%27&outFields=%2A&returnGeometry=false&f=json",
+       "quote": "\"loanpurpose\":\"Water & Sewer\",\"arrafunds\":\"N\",\"pnamount\":null,\"approvedamount\":1100000",
+       "page_date": "OWRB financing layer 9 read 2026-12-24"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2026/oklahoma-water-resources-board-applauds-landmark-legislation-for-state-water-future/owrb-receives-funding-for-water-and-wastewater-infrastructure-grants-across-oklahoma.html",
+       "quote": "The funding is derived from interest earned by the State on American Rescue Plan Act (ARPA) funds",
+       "page_date": "2026-06-25"
+      }
+     ]
+    }
+   ],
+   "not_counted": [
+    {
+     "what": "Older connection to another system, finished in March 2023",
+     "usd": 1977000,
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/deq/divisions/executive-offices/office-of-communication-and-education/news-releases/2023/march/copan-to-osage-co-rwd-20.html",
+       "quote": "provide $1,977,000 for the project",
+       "page_date": "2023-03-08"
+      },
+      {
+       "url": "https://oklahoma.gov/deq/divisions/executive-offices/office-of-communication-and-education/news-releases/2023/march/copan-to-osage-co-rwd-20.html",
+       "quote": "completion of a 6.5-mile water line connection",
+       "page_date": "2023-03-08"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "pwsid": "OK1020515",
+   "name": "Checotah PWA",
+   "verdict": "DROP",
+   "conditional": false,
+   "reason": "A byproduct project is already funded: new treated water storage, mixing and aeration. We could not confirm it is finished or that it worked.",
+   "check_before_sending": null,
+   "found_since_2023_usd": 6466650,
+   "funding": [
+    {
+     "year": 2024,
+     "what": "Treated water storage, mixing and aeration",
+     "byproduct_purpose": "yes",
+     "usd": {
+      "state": 1000000,
+      "tribal": 1000000,
+      "indian_health_service": 640000,
+      "forgiven_loan": 881650
+     },
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/checotah-public-works-authority-receives-1600000-grant-for-water-system-improvements.html",
+       "quote": "The first request was for $1,000,000 financed by the Oklahoma American Rescue Plan Act (ARPA) grant program along with Muscogee Creek Nation Tribal funds of $1,000,000 and Indian Health Services funds of $640,000.",
+       "page_date": "2024-05-02"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/checotah-public-works-authority-receives-1600000-grant-for-water-system-improvements.html",
+       "quote": "install mixing surface aeration and forced air ventilation in the existing clearwell and construct a new 500,000-gallon clearwell",
+       "page_date": "2024-05-02"
+      },
+      {
+       "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Final%20SFY%202025%20Annual%20Report%20to%20EPA.pdf",
+       "quote": "Loan Closing Date: November 8, 2024; Loan Closing Amount: $881,650.00",
+       "page_date": "SFY 2025"
+      },
+      {
+       "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Final%20SFY%202025%20Annual%20Report%20to%20EPA.pdf",
+       "quote": "The projects were Checotah PWA (II) (DBP)",
+       "page_date": "SFY 2025"
+      },
+      {
+       "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Final%20SFY%202025%20Annual%20Report%20to%20EPA.pdf",
+       "quote": "installation of a mixer and aeration system in the existing clearwell",
+       "page_date": "SFY 2025"
+      },
+      {
+       "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Final%20SFY%202025%20Annual%20Report%20to%20EPA.pdf",
+       "quote": "Construction completion is estimated to occur in the summer of 2026",
+       "page_date": "SFY 2025 report"
+      }
+     ]
+    },
+    {
+     "year": 2023,
+     "what": "Water line replacement loan",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "state_loan": 1442000
+     },
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/checotah-public-works-authority-receives-1442000-water-system-funding-from-owrb.html",
+       "quote": "received approval for $1,442,000",
+       "page_date": "2023-01-17"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2023/checotah-public-works-authority-receives-1442000-water-system-funding-from-owrb.html",
+       "quote": "replace approximately 5,300 linear feet of deteriorated water line",
+       "page_date": "2023-01-17"
+      }
+     ]
+    },
+    {
+     "year": 2024,
+     "what": "Water line replacement grants",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "state": 600000,
+      "tribal": 600000,
+      "indian_health_service": 303000
+     },
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/checotah-public-works-authority-receives-1600000-grant-for-water-system-improvements.html",
+       "quote": "A second request was for $600,000",
+       "page_date": "2024-05-02"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/checotah-public-works-authority-receives-1600000-grant-for-water-system-improvements.html",
+       "quote": "Indian Health Services funds of $303,000",
+       "page_date": "2024-05-02"
+      }
+     ]
+    }
+   ],
+   "not_counted": []
+  },
+  {
+   "pwsid": "OK1010319",
+   "name": "Sardis Lake Water Authority",
+   "verdict": "DROP",
+   "conditional": false,
+   "reason": "A new treatment plant is already funded. We could not confirm that it targets byproducts or that it is open.",
+   "check_before_sending": null,
+   "found_since_2023_usd": 10169850,
+   "funding": [
+    {
+     "year": 2024,
+     "what": "Treatment plant: intake, building, filters, chemical feed and electrical work",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "state": 2896500,
+      "tribal": 6481350
+     },
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/the-sardis-lake-water-authority-receives-3292500-grant-for-system-improvements.html",
+       "quote": "The first request was for $2,896,500 along with $6,481,350 in Choctaw Nation matching funds and a second request totaling $396,000 with $396,000 in Choctaw Nation matching funds.",
+       "page_date": "2024-02-20"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/the-sardis-lake-water-authority-receives-3292500-grant-for-system-improvements.html",
+       "quote": "rehabilitate the water treatment plant with a new water intake structure, plant building, filters, chemical feed, and electrical work",
+       "page_date": "2024-02-20"
+      }
+     ]
+    },
+    {
+     "year": 2024,
+     "what": "Gilley Hill tower and related work",
+     "byproduct_purpose": "not stated",
+     "usd": {
+      "state": 396000,
+      "tribal": 396000
+     },
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/the-sardis-lake-water-authority-receives-3292500-grant-for-system-improvements.html",
+       "quote": "The first request was for $2,896,500 along with $6,481,350 in Choctaw Nation matching funds and a second request totaling $396,000 with $396,000 in Choctaw Nation matching funds.",
+       "page_date": "2024-02-20"
+      },
+      {
+       "url": "https://oklahoma.gov/owrb/news-and-events/media/2024/the-sardis-lake-water-authority-receives-3292500-grant-for-system-improvements.html",
+       "quote": "Gilley Hill standpipe",
+       "page_date": "2024-02-20"
+      }
+     ]
+    }
+   ],
+   "not_counted": [
+    {
+     "what": "New plant announced August 4, 2026, as more than $30 million from all partners. It overlaps the plant money above, so it is not added",
+     "usd": null,
+     "sources": [
+      {
+       "url": "https://www.choctawnation.com/news/news-releases/usda-state-and-tribal-leaders-announce-more-than-30-million-investment-in-rural-water-infrastructure/",
+       "quote": "more than $30 million in funding to the Sardis Lake Water Authority (SLWA) for construction of a new water treatment facility",
+       "page_date": "2026-08-04"
+      }
+     ]
+    },
+    {
+     "what": "Six federal awards to the authority, $18,691,000 in grants and $2,507,000 in loans. We could not match each one to the plant",
+     "usd": 21198000,
+     "sources": [
+      {
+       "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_CPAP000001480518_012/",
+       "quote": "\"total_obligation\": 3385000.0",
+       "page_date": "2024-07-16"
+      },
+      {
+       "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_CLSS00000085034_012/",
+       "quote": "\"total_obligation\": 4136000.0",
+       "page_date": "2024-07-16"
+      },
+      {
+       "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_CLSS00000118195_012/",
+       "quote": "\"total_obligation\": 5084000.0",
+       "page_date": "2026-03-31"
+      },
+      {
+       "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_CLSS00000118197_012/",
+       "quote": "\"total_obligation\": 6086000.0",
+       "page_date": "2026-03-31"
+      },
+      {
+       "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_CPAP000001480517_012/",
+       "quote": "\"total_loan_value\": 1129000.0",
+       "page_date": "2024-07-16"
+      },
+      {
+       "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_CLSS00000085035_012/",
+       "quote": "\"total_loan_value\": 1378000.0",
+       "page_date": "2024-07-16"
+      }
+     ]
+    },
+    {
+     "what": "Carbon treatment on the Indian Health Service list of needs, fiscal 2023",
+     "usd": 1253000,
+     "sources": [
+      {
+       "url": "https://www.ihs.gov/sites/newsroom/themes/responsive2017/display_objects/documents/FY_2023_Sanitation_Report.pdf",
+       "quote": "Choctaw/Sardis Lake Water Authority GAC TTHM Control",
+       "page_date": "FY 2023"
+      }
+     ]
+    },
+    {
+     "what": "Byproduct work listed in the 2025 state plan. We found no separate award",
+     "usd": 1300200,
+     "sources": [
+      {
+       "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Final-2025-IUP-August-15-2024.pdf",
+       "quote": "Sardis Lake WA $ 1,300,200.00",
+       "page_date": "2024-08-15"
+      },
+      {
+       "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Final-2025-IUP-August-15-2024.pdf",
+       "quote": "Addressing issues for DBP violations.",
+       "page_date": "2024-08-15"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "lists": {
+  "note": "The state page still labels the working lists July 7, 2026. The files behind the links print November 5, 2026.",
+  "sources": [
+   {
+    "url": "https://oklahoma.gov/deq/divisions/water-quality/public-water-supply/dwsrf.html",
+    "quote": "SFY 2027 DWSRF Draft IUP",
+    "page_date": "read 2026-12-24"
+   },
+   {
+    "url": "https://oklahoma.gov/deq/divisions/water-quality/public-water-supply/dwsrf.html",
+    "quote": "Base and IIJA General Supplemental PPL as of 7.7.2026",
+    "page_date": "read 2026-12-24"
+   },
+   {
+    "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/DRAFT-IUP-SFY-2027.pdf",
+    "quote": "May 21, 2026",
+    "page_date": "2026-05-21"
+   },
+   {
+    "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/DRAFT-IUP-SFY-2027.pdf",
+    "quote": "Project Priority List for Base and General Supplemental Program As of 4/1/2026",
+    "page_date": "2026-05-21"
+   },
+   {
+    "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Working%20PPL%202027%20for%20Base%20and%20IIJA%20General%20Supplemental%20for%202nd%20Quarter%20SFY%202027%20for%20FACT.pdf",
+    "quote": "OK DWSRF PPL SFY 2027 Project Priority List 11/5/2026",
+    "page_date": "2026-11-05"
+   },
+   {
+    "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Working%20PPL%202027%20for%20Lead%20Service%20Line%20Program%20for%202nd%20Quarter%20SFY%202027%20for%20FACT.pdf",
+    "quote": "OK DWSRF PPL SFY 2027 Project Priority List 11/5/2026",
+    "page_date": "2026-11-05"
+   },
+   {
+    "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Working%20PPL%202027%20for%20Emerging%20Contaminants%20Program%20for%202nd%20Quarter%20SFY%202027%20for%20FACT.pdf",
+    "quote": "OK DWSRF PPL SFY 2027 Project Priority List 11/5/2026",
+    "page_date": "2026-11-05"
+   },
+   {
+    "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Working%20PPL%202027%20for%20Base%20and%20IIJA%20General%20Supplemental%20for%202nd%20Quarter%20SFY%202027%20for%20FACT.pdf",
+    "quote": "blend groundwater and treated surface water. Removed",
+    "page_date": "2026-11-05"
+   },
+   {
+    "url": "https://oklahoma.gov/owrb/news-and-events/media/2026/snyder-public-works-authority-receives-5298761-water-system-loan-with-principal-forgiveness-from-the-owrb.html",
+    "quote": "received approval for a $5,298,761 loan with $1,200,000 in principal forgiveness",
+    "page_date": "2026-06-18"
+   }
+  ]
+ },
+ "help_already_offered": {
+  "sources": [
+   {
+    "url": "https://oklahoma.gov/deq/divisions/water-quality/public-water-supply/technical-assistance-enforcement.html",
+    "quote": "participates in the Area-Wide Optimization Program",
+    "page_date": "last read 2026-12-24"
+   },
+   {
+    "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/SFY2026%20Oklahoma%20CapDev%20Annual%20Report.pdf",
+    "quote": "AWOP is now a voluntary approach to improve drinking water quality beyond compliance levels",
+    "page_date": "SFY 2026"
+   },
+   {
+    "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Oklahoma%20DWSRF%20SFY%202026%20Annual%20Report%20to%20EPA.pdf",
+    "quote": "internally conducted a disinfection byproduct (DBP) workshop in Wetumka, OK",
+    "page_date": "SFY 2026 report"
+   },
+   {
+    "url": "https://oklahoma.gov/content/dam/ok/en/deq/documents/water-division/Oklahoma%20DWSRF%20SFY%202026%20Annual%20Report%20to%20EPA.pdf",
+    "quote": "DEQ targeted additional subsidies to public water supplies who have health-based violations (HBV), such as disinfection byproduct (DBP) issues",
+    "page_date": "SFY 2026 report"
+   }
+  ]
+ }
+}

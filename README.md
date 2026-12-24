@@ -14,13 +14,13 @@ Only audits that passed code checks, quote checks, and a blind second look appea
 |---|---|---|---|---|
 | [**Summer food (Indiana)**](audits/02-food/README.md) | **Sent Dec 23** | The law gives states until January 1 to notify USDA for the $120 per child summer grocery program. USDA's 2027 page leaves that date out, and Indiana thought it was late | Ask USDA if January 1 still counts, and put the date back on its page | **Dec 28, 2026** (check public update) / **Jan 1, 2027** |
 | [**Worker credit (IRS)**](audits/05-worker-credit/README.md) | **Ready to send** | The IRS counted 452,000 returns for 2022 that looked eligible for the Earned Income Tax Credit and did not claim it ($848 million; $802 million for families) | Include families (CP09) in the second-letter reminder the Taxpayer Advocate recommended for childless workers, with a held-back control group | **Apr 15, 2027** (2023 claim deadline) / **Jun 30, 2027** |
-| [**Small-town water (Oklahoma)**](audits/04-upstream-water/README.md) | **Next up (draft)** | Towns fail on disinfection byproducts 46% of the time when their water supplier is a repeat failure, vs 1.6% when it is not. Seven Oklahoma suppliers with multiple failing towns have no project on the 2027 draft loan plan | Target outreach and technical help to those seven upstream suppliers first | **May or June 2027** (public comment window) |
+| [**Small-town water (Oklahoma)**](audits/04-upstream-water/README.md) | **Draft, not sent.** Two answers needed first | Towns fail on disinfection byproducts 46% of the time when their water supplier is a repeat failure, vs 1.6% when it is not. Seven Oklahoma suppliers with multiple failing towns had no project on the 2027 draft loan plan. Two already had the big work funded, which leaves five | The state reviews those five suppliers together with the towns that buy from them | **May or June 2027** (public comment window) |
 
 Did any of this actually work? Tracked honestly in [RESULTS.md](RESULTS.md).
 
 ## What we learned about AI agents
 
-Pointing frontier models at real government PDFs, statutes, and agency datasets exposed **57 concrete mistakes** across six audits, from misaligned PDF tables to recommending actions an agency already took.
+Pointing frontier models at real government PDFs, statutes, and agency datasets exposed **62 concrete mistakes** across six audits, from misaligned PDF tables to recommending actions an agency already took.
 
 Read the failure breakdown and the multi-model verification harness we built from it in **[HOW-AGENTS-FAIL.md](HOW-AGENTS-FAIL.md)**.
 

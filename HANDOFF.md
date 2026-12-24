@@ -2,14 +2,16 @@
 
 ## Now (December 24, 2026)
 
-**Scope tightened December 24.** Public Gold is now framed explicitly as a multi-model project (Claude, Gemini, and GPT cross-examining each other), with `HOW-AGENTS-FAIL.md` documenting the 60 mistakes caught across six audits and the verification harness that caught them. `NOTE-TO-ANTHROPIC.md` was removed so the repo stays lab-agnostic. The front page leads only with active work (Summer food, Worker credit, and Oklahoma water next); Failing apartments, Lead pipes, and Heating help are clearly separated under "Workshop and parked drafts."
+**Scope tightened December 24.** Public Gold is now framed explicitly as a multi-model project (Claude, Gemini, and GPT cross-examining each other), with `HOW-AGENTS-FAIL.md` documenting the 62 mistakes caught across six audits and the verification harness that caught them. `NOTE-TO-ANTHROPIC.md` was removed so the repo stays lab-agnostic. The front page leads only with active work (Summer food, Worker credit, and Oklahoma water next); Failing apartments, Lead pipes, and Heating help are clearly separated under "Workshop and parked drafts."
 
 **Audit 6 counts corrected December 24:** 112 properties, 79 still listed as active, 7,649 homes. The old figures were 113, 80 and 7,703. HUD's score columns are not in date order, and one property had a newer, passing score. The download, quote and total checks were tightened the same day, with tests in `tests/`.
+
+**Oklahoma water went from seven suppliers to five on December 24.** Two separate Claude checks, one of them blind, and GPT-6.3 Astra all agreed. Dropped: Checotah (byproduct project funded) and Sardis Lake (new plant funded). Kept: Muskogee, McAlester, Talihina, Atoka Co. #4 and Copan. The amounts and quotes are in `audits/04-upstream-water/funding.json`, and the map script reads its verdicts from there. Change them there, not in the map.
 
 **Active order of work:**
 1. **Summer food (Indiana):** On Monday, December 28, check for a public announcement from Indiana or USDA. Do not post private email replies.
 2. **Worker credit:** Passed its blind second look on December 23 (two fresh agents agreed on the main point; family count marked rough). **The letter ([outreach/irs-worker-credit.md](outreach/irs-worker-credit.md)) is ready for Kani to read, check the two linked lines, and submit through the public form.**
-3. **Oklahoma water:** Next audit to verify and finish ahead of the May or June 2027 public comment window. First find the final 2027 plan and check whether any of the seven upstream suppliers already has work underway.
+3. **Oklahoma water:** Draft, not sent. Before the [letter](outreach/oklahoma-water.md) can go, a person needs the final scope of Atoka #4's bid (Quest 10062974) and of Copan's $1,100,000 grant (state record 2816). Either one could come off the list. We still have not found a final 2027 plan, only working lists printed November 5, 2026. The next public comment window is likely May or June 2027.
 
 **Completed on December 23 (archived for context):**
 1. ~~The building checks in [still-to-check.md](audits/06-failing-apartments/still-to-check.md).~~ Done December 23.
@@ -65,7 +67,7 @@ Work in this order, and stop after each step so Kani can question it:
 - Finish one before digging into the next. New ideas are welcome and go on the list. The 44 leads stay parked on the `first-look` branch, which is pushed but not merged.
 - One live problem at a time, tied to a real date. Each week, one small step that leaves the repo.
 - Apartments: offer it to a group that already asked for this, such as a national tenant group, instead of pushing it alone.
-- Next one to finish: [Oklahoma water](audits/04-upstream-water/README.md). The state takes public comments on its yearly loan plan, likely in May or June 2027. First find the final 2027 plan, and check whether any of the seven suppliers already has work underway.
+- Next one to finish: [Oklahoma water](audits/04-upstream-water/README.md). The state takes public comments on its yearly loan plan, likely in May or June 2027. The check for work already underway was done December 24 and left five suppliers. See "Now" above.
 - A model we liked: in 2014 one person used [New York's open parking ticket data](https://iquantny.tumblr.com/post/87573867759/success-how-nyc-open-data-and-reddit-saved-new) to show two confusing parking spots. News outlets picked it up and the city repainted them within weeks. Small, visible, easy to say yes to.
 
 **After that:** water, lead pipes and heating help, the same way. Only then new audits. The best lead is [the power grid](leads/power-grid.md).

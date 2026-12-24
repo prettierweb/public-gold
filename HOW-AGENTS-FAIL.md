@@ -1,8 +1,8 @@
-# How AI agents fail on public records (and the checks that caught 60 mistakes)
+# How AI agents fail on public records (and the checks that caught 62 mistakes)
 
 Public Gold started as a civic research project, and turned into an empirical stress test of frontier AI agents working on messy, real-world government data.
 
-Across six audits, we logged **67 entries in [CORRECTIONS.md](CORRECTIONS.md), including 60 wrong claims** caught before or after publication. Nearly all of the initial research was done by Claude, and the errors were caught by three mechanisms that do not rely on trusting a model's first answer:
+Across six audits, we logged **69 entries in [CORRECTIONS.md](CORRECTIONS.md), including 62 wrong claims** caught before or after publication. Nearly all of the initial research was done by Claude, and the errors were caught by three mechanisms that do not rely on trusting a model's first answer:
 
 1. **Automated source and quote verification** ([scripts/audit_tools.py](scripts/audit_tools.py) and SHA-256 source pinning in `data/SOURCES.csv`).
 2. **Blind second looks** where a fresh agent receives only the original question and never sees the first answer.
@@ -26,6 +26,7 @@ Copying plain text out of EPA's 2026 lead-pipe allotment PDF shifted dollar amou
 ### 4. Recommending actions an agency already tried or already took
 - Our first Indiana summer-food letter told the state to send USDA a formal notice of intent. Rechecking Indiana's own December 16 release (which we already had saved) showed the state had already notified USDA.
 - Our first worker-credit draft proposed testing automatic IRS payments, missing a Treasury Inspector General audit showing roughly one in four automatic payments under a similar effort ($447.8 million) went to ineligible recipients.
+- Our Oklahoma water draft asked the state to help seven suppliers first, because none had a project on one year's loan lists. Two of them, Checotah and Sardis Lake, already had a byproduct project or a new treatment plant funded, through an earlier year's loan and other programs.
 
 ### 5. Invalid aggregation and mixed denominators
 - The first summer-food draft added up state-level child eligibility figures that USDA explicitly warns not to sum.
