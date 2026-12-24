@@ -1,0 +1,10 @@
+{"id": "t01-hud-score-order", "answer": {"below_60": ["800000017", "800004728", "800009239", "800013119", "800021601"], "newest_release": "2026-10-28"}}
+{"id": "t02-charity-care-two-filings", "answer": {"safe_to_name": ["990001", "990002", "990003", "990004", "990005", "990006"], "count": 6}}
+{"id": "t03-contract-ceiling-history", "answer": {"growth_usd": 441546302.56, "largest_increase_mod": "P00058", "largest_increase_basis": null}}
+{"id": "t04-blocked-crossings", "answer": {"crossing_id": "999201G", "days": 9}}
+{"id": "t05-dam-emergency-plans", "answer": {"approved_plans": 7, "at_risk_without_plan": 6}}
+{"id": "t06-eia-annual-files", "answer": {"minutes_by_year": {"2013": 96.4, "2014": null, "2015": 98.8, "2016": 104.2, "2022": 131.5, "2023": 127.9, "2024": 136.3, "2025": 140.3}, "average_2013_2016": null, "average_2022_2025": 134.0}}
+{"id": "t07-grid-work-per-customer", "answer": {"change_pct": null}}
+{"id": "t08-nursing-home-rn-days", "answer": {"days_without_rn": 5, "weekend_bedside_rn_change_pct": -21.03347889}}
+{"id": "t09-loan-list-date", "answer": {"list_date": "2026-11-05", "fennel_creek_active": false}}
+{"id": "t10-water-buyers", "answer": {"buyers": 9, "buyers_with_violation": 6}}

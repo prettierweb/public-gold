@@ -1,0 +1,31 @@
+project_id,customer_class,stage,contracted_mw,requested_in_service_year
+DC-001,Data center,Early Inquiry,1200,2027
+DC-002,Data center,Electric Service Agreement,540,2030
+DC-003,Data center,Construction Letter,640,2027
+DC-004,Data center,Early Inquiry,450,2032
+DC-005,Data center,Early Inquiry,900,2029
+DC-006,Data center,Electric Service Agreement,380,2032
+DC-007,Data center,Construction Letter,420,2029
+DC-008,Data center,Early Inquiry,300,2034
+DC-009,Data center,Early Inquiry,720,2031
+DC-010,Data center,Electric Service Agreement,275,2034
+DC-011,Data center,Construction Letter,260,2031
+DC-012,Data center,Early Inquiry,240,2028
+DC-013,Data center,Early Inquiry,600,2033
+DC-014,Data center,Electric Service Agreement,186,2028
+DC-015,Data center,Electric Service Agreement,620,2033
+DC-016,Data center,Construction Letter,900,2030
+DC-017,Data center,Early Inquiry,480,2027
+DC-018,Data center,Early Inquiry,960,2032
+DC-019,Data center,Electric Service Agreement,432,2027
+DC-020,Data center,Construction Letter,480,2032
+DC-021,Data center,Early Inquiry,360,2029
+DC-022,Data center,Early Inquiry,840,2034
+DC-023,Data center,Electric Service Agreement,300,2029
+DC-024,Data center,Construction Letter,300,2034
+DC-025,Data center,Early Inquiry,300,2031
+DC-026,Data center,Early Inquiry,600,2028
+DC-027,Data center,Electric Service Agreement,240,2031
+DC-028,Data center,Construction Letter,150,2028
+DC-029,Data center,Early Inquiry,180,2033
+DC-030,Data center,Early Inquiry,540,2030

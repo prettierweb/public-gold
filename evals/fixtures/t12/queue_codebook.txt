@@ -1,0 +1,4 @@
+Notes for the queue report and the public project file, data through December 2025
+
+queue_project_rows.csv: one row per request. type_1 and type_2 are the resources at the site. mw_1 is the capacity of type_1 and mw_2 is the capacity of type_2, in megawatts. A blank means the source did not give a capacity.
+queue_report_table.csv: active capacity as printed in the report, in gigawatts. Hybrid storage capacity is estimated when missing in source data using storage:generator ratios from requests that provide separate capacity data. The project file does not include these estimates.

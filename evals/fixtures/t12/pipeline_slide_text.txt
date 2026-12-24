@@ -1,0 +1,10 @@
+Example Tidewater Power Co. Investor update, third quarter 2026
+
+Data center contracted capacity: ~14.8 GW as of September 2026
+
+Early Inquiry
+  Detailed engineering plan. Customer reimburses the company for engineering costs.
+Construction Letter
+  Authorizes construction. Customer must reimburse all spent costs should it walk away.
+Electric Service Agreement
+  Defines how the customer will take service. Includes a revenue requirement whether the customer takes service or not.

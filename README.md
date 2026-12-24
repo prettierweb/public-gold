@@ -26,7 +26,7 @@ Did any of this actually work? Tracked honestly in [RESULTS.md](RESULTS.md).
 
 Pointing frontier models at real government PDFs, statutes, and agency datasets exposed **62 concrete mistakes** across six audits, from misaligned PDF tables to recommending actions an agency already took.
 
-Read the failure breakdown and the multi-model verification harness we built from it in **[HOW-AGENTS-FAIL.md](HOW-AGENTS-FAIL.md)**.
+Read the failure breakdown and the multi-model verification harness we built from it in **[HOW-AGENTS-FAIL.md](HOW-AGENTS-FAIL.md)**, or run our 12-task deterministic benchmark derived from these traps in **[evals/PUBLIC-DATA-TRAPS.md](evals/PUBLIC-DATA-TRAPS.md)** (`python evals/grade_traps.py`).
 
 ## How to read the labels
 
@@ -61,6 +61,7 @@ Swap `credit` for `food`, `water`, `housing`, `lead`, `heat`, `grid`, `dams`, `n
 
 - [RESULTS.md](RESULTS.md): did any of this work? Updated either way.
 - [HOW-AGENTS-FAIL.md](HOW-AGENTS-FAIL.md): six ways frontier agents failed on public records, and the harness that caught them.
+- [evals/PUBLIC-DATA-TRAPS.md](evals/PUBLIC-DATA-TRAPS.md): 12-task deterministic agent benchmark built from real public-data traps (naive `0/12`, hardened `12/12`, plus saved v1 blind runs across 4 models).
 - [CORRECTIONS.md](CORRECTIONS.md): every mistake we caught, crossed out, with what is right.
 - [STANDARDS.md](STANDARDS.md): the checks an audit must pass before it leaves the repo.
 - [outreach/](outreach/README.md): letters drafted and sent, with a public log.

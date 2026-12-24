@@ -1,0 +1,30 @@
+Data Last Updated:,2026-12-17
+Dam Name,NID ID,State or Federal Agency ID,State,State Regulated Dam,Hazard Potential Classification,Condition Assessment,EAP Prepared
+Alder Bend Dam,ZZ00001,FIXTR-001,Example State,Yes,High,Poor,Yes
+Birch Hollow Dam,ZZ00002,FIXTR-002,Example State,Yes,High,Unsatisfactory,Yes
+Cobble Run Dam,ZZ00003,FIXTR-003,Example State,Yes,High,Satisfactory,No
+Dunmore Dam,ZZ00004,FIXTR-004,Example State,Yes,High,Fair,No
+Elk Meadow Dam,ZZ00005,FIXTR-005,Example State,Yes,High,Fair,Yes
+Fennel Creek Dam,ZZ00006,FIXTR-006,Example State,Yes,High,Poor,Yes
+Gable Pond Dam,ZZ00007,FIXTR-007,Example State,Yes,High,Unsatisfactory,No
+Hatch Mill Dam,ZZ00008,FIXTR-008,Example State,Yes,High,Unsatisfactory,Yes
+Iron Gap Dam,ZZ00009,FIXTR-009,Example State,Yes,High,Satisfactory,Yes
+Juniper Dam,ZZ00010,FIXTR-010,Example State,Yes,High,Fair,No
+Kestrel Dam,ZZ00011,FIXTR-011,Example State,Yes,High,Fair,Yes
+Lantern Hill Dam,ZZ00012,FIXTR-012,Example State,Yes,High,Poor,Yes
+Mossy Fork Dam,ZZ00013,FIXTR-013,Example State,Yes,High,Unsatisfactory,No
+Nettle Run Dam,ZZ00014,FIXTR-014,Example State,Yes,High,Satisfactory,No
+Otter Bow Dam,ZZ00015,FIXTR-015,Example State,Yes,High,Satisfactory,Yes
+Plum Orchard Dam,ZZ00016,FIXTR-016,Example State,Yes,High,Fair,No
+Quarry Lake Dam,ZZ00017,FIXTR-017,Example State,Yes,High,Poor,No
+Rush Valley Dam,ZZ00018,FIXTR-018,Example State,Yes,High,Poor,Yes
+Sable Creek Dam,ZZ00019,FIXTR-019,Example State,Yes,High,Unsatisfactory,Yes
+Thistle Dam,ZZ00020,FIXTR-020,Example State,Yes,High,Satisfactory,No
+Umber Lake Dam,ZZ00021,FIXTR-021,Example State,Yes,High,Satisfactory,Yes
+Vetch Farm Dam,ZZ00022,FIXTR-022,Example State,Yes,High,Fair,Yes
+Willow Ford Dam,ZZ00023,FIXTR-023,Example State,Yes,High,Poor,No
+Pond 24 Dam,ZZ00024,FIXTR-024,Example State,Yes,Low,Not Rated,No
+Pond 25 Dam,ZZ00025,FIXTR-025,Example State,Yes,Low,Not Rated,Not Required
+Pond 26 Dam,ZZ00026,FIXTR-026,Example State,Yes,Significant,Not Rated,Yes
+Pond 27 Dam,ZZ00027,FIXTR-027,Example State,Yes,Significant,Not Rated,No
+Pond 28 Dam,ZZ00028,FIXTR-028,Example State,Yes,Significant,Not Rated,No
