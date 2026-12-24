@@ -9,6 +9,7 @@ Most reports never check. This page does. One row per fix, updated on the date s
 | **Summer food:** USDA says if January 1 counts for 2027 | **December 28, 2026** (check for public announcement), then **January 1, 2027** and **February 15, 2027** | USDA answers Indiana, or states the January 1 date on its page | Sent December 23 to Indiana Department of Education and Indy Hunger Network; both replied the same day. Waiting for public word from the state or USDA (we do not post private replies). |
 | **Worker credit:** a second letter for families (CP09) | **June 30, 2027**, when the Taxpayer Advocate's next Objectives Report is due | The IRS plans or tests a second CP09 letter | Ready to send; not sent yet. |
 | **Water:** Oklahoma reviews five suppliers together with the towns that buy from them | **May or June 2027**, when the next loan plan is likely to open for public comment | The plan or a work plan names them | Draft; not sent. Cut from seven to five on December 24, after we found that Checotah and Sardis Lake already had the big work funded. |
+| **Power grid:** regulators in Oregon and New Mexico ask which projects should cut outages, by how much, and by when | **February 15, 2027** (Oregon comments in staff testimony), then **March 12** and **May 10 to 21, 2027** (New Mexico) | A staff question, a company answer or an order in either case names an expected drop in outage minutes and a year to check it | Two draft comments; neither sent. Needs a person's review first. |
 
 ## Parked drafts
 

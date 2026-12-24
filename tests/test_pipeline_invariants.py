@@ -378,7 +378,7 @@ class Claims(unittest.TestCase):
 class Sources(unittest.TestCase):
     LISTS = [("data/SOURCES.csv", "data/raw/epa/"), ("audits/02-food/sources.csv", ""), ("audits/03-heat/sources.csv", ""),
              ("audits/04-upstream-water/sources.csv", ""), ("audits/05-worker-credit/sources.csv", "data/raw/05-worker-credit/"),
-             ("audits/06-failing-apartments/sources.csv", "data/raw/06-failing-apartments/")]
+             ("audits/06-failing-apartments/sources.csv", "data/raw/06-failing-apartments/"), ("audits/07-power-grid/sources.csv", "data/raw/07-power-grid/")]
 
     def test_listed_once_with_real_fingerprints(self):
         for f, _ in self.LISTS:
@@ -502,8 +502,9 @@ class CleanTables(unittest.TestCase):
         self.assertTrue(W == sorted(W, key=lambda r: (-int(r["years"]), -int(r["people"]), r["pwsid"])))  # assertEqual would diff 14,804 rows and hang
 
     def test_grid(self):
-        for r in clean("grid_utilities"):
-            self.assertAlmostEqual(num(r["change"]), num(r["minutes_2022_25"]) / num(r["minutes_2013_16"]) - 1, delta=.01, msg=r["utility"])
+        for t in ("grid_utilities", "grid_first_test"):
+            for r in clean(t):
+                self.assertAlmostEqual(num(r["change"]), num(r["minutes_2022_25"]) / num(r["minutes_2013_16"]) - 1, delta=.01, msg=r["utility"])
 
     def test_housing(self):
         H = clean("housing_past_due")

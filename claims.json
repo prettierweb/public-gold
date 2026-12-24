@@ -245,5 +245,107 @@
    "audits/06-failing-apartments/known_outcomes.csv"
   ],
   "would_be_false_if": "The news reports are wrong, or HUD signed new contracts there."
+ },
+ {
+  "id": "07-a",
+  "audit": "audits/07-power-grid",
+  "label": "PROVEN",
+  "claim": "At seven utilities (AES Indiana, Entergy Texas, PG&E, Public Service Company of New Mexico, Portland General Electric, Entergy Mississippi and Nevada Power), the value of local wires and equipment added per customer rose 86% to 241% after inflation from 2013-16 to 2022-25, and outage minutes per customer, leaving out major event days, rose 41% to 125%. This describes two periods. It does not show a cause, waste or a change in bills.",
+  "evidence": [
+   "scripts/grid_01_analyze.py",
+   "data/clean/grid_utilities.csv",
+   "data/clean/grid_yearly.csv",
+   "audits/07-power-grid/findings.json"
+  ],
+  "would_be_false_if": "The utilities' federal filings give different customers, minutes or additions, or a utility changed how it counts outages in a way its filings do not show."
+ },
+ {
+  "id": "07-b",
+  "audit": "audits/07-power-grid",
+  "label": "PROVEN",
+  "claim": "At each of the seven, every year from 2022 through 2025 had more outage minutes than any year from 2013 through 2016. At ComEd, every later year had fewer.",
+  "evidence": [
+   "scripts/grid_01_analyze.py",
+   "data/clean/grid_yearly.csv"
+  ],
+  "would_be_false_if": "One of the 64 yearly figures is wrong and the two periods overlap."
+ },
+ {
+  "id": "07-c",
+  "audit": "audits/07-power-grid",
+  "label": "PROVEN",
+  "claim": "At ComEd, the value added per customer changed by -4.0% and outage minutes fell 46.0% over the same periods. This does not show that its approach works or that spending less helps.",
+  "evidence": [
+   "scripts/grid_01_analyze.py",
+   "data/clean/grid_utilities.csv"
+  ],
+  "would_be_false_if": "ComEd's federal filings give different customers, minutes or additions."
+ },
+ {
+  "id": "07-d",
+  "audit": "audits/07-power-grid",
+  "label": "PROVEN",
+  "claim": "The seven are not typical. Of 74 comparable utilities, outage minutes rose at 43 and fell at 31, and the middle change was +2.8%. Of the 27 that added over 80% more per customer, minutes fell at seven.",
+  "evidence": [
+   "scripts/grid_01_analyze.py",
+   "data/clean/grid_utilities.csv"
+  ],
+  "would_be_false_if": "The checks for comparable utilities wrongly keep or drop enough of them to change the counts."
+ },
+ {
+  "id": "07-e",
+  "audit": "audits/07-power-grid",
+  "label": "PROVEN",
+  "claim": "The seven increases hold with other price indexes: 89.7% to 247.7% with economy-wide prices, and 34.5% to 146.6% even if everything bought is priced like a power transformer.",
+  "evidence": [
+   "scripts/grid_01_analyze.py",
+   "data/clean/grid_prices.csv"
+  ],
+  "would_be_false_if": "A price index that fits what these utilities bought rose enough to erase the increases."
+ },
+ {
+  "id": "07-f",
+  "audit": "audits/07-power-grid",
+  "label": "UNKNOWN",
+  "claim": "We could not find out why outage minutes rose at the seven, whether any of the money was wasted, or how bills changed. At PG&E, wildfire safety settings increased unplanned outages, and we cannot say by how much.",
+  "evidence": [
+   "https://www.cpuc.ca.gov/-/media/cpuc-website/divisions/news-and-outreach/documents/fact-sheets/epss-fact-sheet.pdf",
+   "audits/07-power-grid/README.md"
+  ],
+  "would_be_false_if": "A study or filing separates the causes for one of these utilities."
+ },
+ {
+  "id": "07-g",
+  "audit": "audits/07-power-grid",
+  "label": "PROVEN",
+  "claim": "ComEd entered a deferred prosecution agreement announced July 17, 2020, admitted conduct in a bribery investigation and agreed to pay $200 million. The charge was dismissed in 2023. It was not convicted in that case.",
+  "evidence": [
+   "https://web.archive.org/web/2026/https://www.justice.gov/usao-ndil/pr/commonwealth-edison-agrees-pay-200-million-resolve-federal-criminal-investigation",
+   "https://web.archive.org/web/2024/https://www.sec.gov/files/litigation/admin/2023/33-11248.pdf"
+  ],
+  "would_be_false_if": "The court record in 1:20-cr-00368 shows a different outcome."
+ },
+ {
+  "id": "07-h",
+  "audit": "audits/07-power-grid",
+  "label": "PROVEN",
+  "claim": "As scheduled on December 24, 2026: Oregon staff will summarize comments in UE 473 received by February 15, 2027. In New Mexico case 26-0000205, motions to become a party are due March 12, 2027 and the hearing runs May 10 to 21. Colorado holds an online comment hearing in 26R-0295E on February 4, 2027.",
+  "evidence": [
+   "https://web.archive.org/web/20261222053540/https://edocs.puc.state.or.us/efdocs/HCG/ue473hcg349410029.pdf",
+   "https://www.prc.nm.gov/wp-content/uploads/2026/12/Procedural-Order-2.pdf",
+   "https://www.dora.state.co.us/pls/efi/EFI_Search_UI.Show_Decision?p_dec=33244&p_session_id="
+  ],
+  "would_be_false_if": "A later order in any of the three changes the date."
+ },
+ {
+  "id": "07-i",
+  "audit": "audits/07-power-grid",
+  "label": "UNKNOWN",
+  "claim": "We could not find an exact date for the proposed decision or its comment period in PG&E's California case, A.25-05-009. We also found no 2027 public comment window we could prove for Entergy in Mississippi or Texas.",
+  "evidence": [
+   "audits/07-power-grid/findings.json",
+   "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-rates/general-rate-case/pacific-gas-and-electric-grc-proceedings"
+  ],
+  "would_be_false_if": "One of the three state commissions posts a dated comment window."
  }
 ]

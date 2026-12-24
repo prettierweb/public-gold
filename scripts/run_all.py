@@ -1,6 +1,6 @@
 """Rebuild the audits from the original files. Needs Python 3.10+, pdftotext (Poppler), and requirements.txt.
   python scripts/run_all.py            every audit
-  python scripts/run_all.py lead heat  only these (lead, food, heat, water, credit, housing)
+  python scripts/run_all.py lead heat  only these (lead, food, heat, water, credit, housing, grid)
 The water audit reads EPA's full drinking water file, about 560 MB."""
 import glob,os,subprocess,sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.environ["PYTHONUTF8"]="1"  # every path below starts at the repo folder, wherever this was started
@@ -8,6 +8,7 @@ A={"lead":["00_fetch","01_extract_epa","02_build_tables","03_which_counts","04_e
 for k in("food","heat","water"): A[k]=sorted(os.path.basename(p)[:-3] for p in glob.glob(f"scripts/{k}_0*.py"))
 A["housing"]=["audit_tools.py fetch audits/06-failing-apartments","audit_tools.py quotes audits/06-failing-apartments","housing_01_overdue","housing_02_lookups","housing_03_repeat"]
 A["credit"]=["audit_tools.py fetch audits/05-worker-credit","audit_tools.py quotes audits/05-worker-credit","credit_01_numbers"]
+A["grid"]=["grid_01_analyze"]  # offline, from two small tables in data/clean. grid_01_test is the older lead and is not part of the audit
 want=sys.argv[1:] or list(A)
 if set(want)-set(A): sys.exit(f"pick from: {', '.join(A)}")
 if empty:=[k for k in want if not A[k]]: sys.exit(f"no scripts found for: {', '.join(empty)}")

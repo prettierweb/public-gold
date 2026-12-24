@@ -8,10 +8,13 @@
 
 **Oklahoma water went from seven suppliers to five on December 24.** Two separate Claude checks, one of them blind, and GPT-6.3 Astra all agreed. Dropped: Checotah (byproduct project funded) and Sardis Lake (new plant funded). Kept: Muskogee, McAlester, Talihina, Atoka Co. #4 and Copan. The amounts and quotes are in `audits/04-upstream-water/funding.json`, and the map script reads its verdicts from there. Change them there, not in the map.
 
+**Audit 7, power grid, added as a draft on December 24.** [The audit](audits/07-power-grid/README.md) compares eight utilities: seven added far more to the local grid per customer while ordinary outage minutes rose, and ComEd went the other way. Two Claude passes and GPT-6.3 Astra agreed on all eight. The second pass was given the names, so do not call it an independent discovery. It does not show waste, a cause or bill changes. `python scripts/run_all.py grid` checks every number offline. The older lead's table moved to `data/clean/grid_first_test.csv`, because `grid_utilities.csv` now holds the audit's table.
+
 **Active order of work:**
 1. **Summer food (Indiana):** On Monday, December 28, check for a public announcement from Indiana or USDA. Do not post private email replies.
 2. **Worker credit:** Passed its blind second look on December 23 (two fresh agents agreed on the main point; family count marked rough). **The letter ([outreach/irs-worker-credit.md](outreach/irs-worker-credit.md)) is ready for Kani to read, check the two linked lines, and submit through the public form.**
 3. **Oklahoma water:** Draft, not sent. Before the [letter](outreach/oklahoma-water.md) can go, a person needs the final scope of Atoka #4's bid (Quest 10062974) and of Copan's $1,100,000 grant (state record 2816). Either one could come off the list. We still have not found a final 2027 plan, only working lists printed November 5, 2026. The next public comment window is likely May or June 2027.
+4. **Power grid:** Draft, nothing sent. Before either comment can go, a person needs to read the [Oregon](outreach/oregon-ue473-pge.md) and [New Mexico](outreach/new-mexico-26-0000205-pnm.md) drafts against the linked orders, and open by hand the two California documents that timed out (marked in `findings.json`). Dates: **February 4, 2027**, Colorado hearing in 26R-0295E (no draft). **February 15**, Oregon UE 473. **March 12**, New Mexico deadline to become a party, then the hearing **May 10 to 21**. California A.25-05-009 has no exact dates yet. Mississippi and Texas were dropped.
 
 **Completed on December 23 (archived for context):**
 1. ~~The building checks in [still-to-check.md](audits/06-failing-apartments/still-to-check.md).~~ Done December 23.
@@ -70,7 +73,7 @@ Work in this order, and stop after each step so Kani can question it:
 - Next one to finish: [Oklahoma water](audits/04-upstream-water/README.md). The state takes public comments on its yearly loan plan, likely in May or June 2027. The check for work already underway was done December 24 and left five suppliers. See "Now" above.
 - A model we liked: in 2014 one person used [New York's open parking ticket data](https://iquantny.tumblr.com/post/87573867759/success-how-nyc-open-data-and-reddit-saved-new) to show two confusing parking spots. News outlets picked it up and the city repainted them within weeks. Small, visible, easy to say yes to.
 
-**After that:** water, lead pipes and heating help, the same way. Only then new audits. The best lead is [the power grid](leads/power-grid.md).
+**After that:** water, lead pipes and heating help, the same way. Only then new audits. The power grid, then the best lead, is now [Audit 7](audits/07-power-grid/README.md), a draft.
 
 **Waiting on Kani**
 - Any more replies about Indiana. Indy Hunger Network and the state Department of Education have answered. The others have not yet. We found no public word of USDA's answer. The summer food page only uses what is public. On December 22 the governor said the state would pay for it if USDA says no. Next check: Monday, December 28, when offices reopen. Look for news from USDA or the state first. Do not write to the same people again before then.

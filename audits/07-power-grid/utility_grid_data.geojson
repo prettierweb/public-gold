@@ -1,0 +1,2494 @@
+{
+"type": "FeatureCollection",
+"metadata": {
+"title": "Audit 7: 103 private utilities, spending on local wires and outage minutes",
+"status": "DRAFT",
+"location": "Every point is the US Census interior point of the first state listed for that utility. These are not service areas, offices or outage locations. Utilities in the same state share one point, so points overlap.",
+"use": "Before showing this on a map, keep only reviewed = true, or at least passes_checks = true, and keep the location note visible.",
+"fields": {
+"customers": "average customers, 2022 to 2025",
+"minutes_2013_16": "average yearly minutes without power per customer, leaving out major event days",
+"minutes_2022_25": "same, later period",
+"real_capital_per_customer_change": "change in the value of local wires and equipment added per customer, 2025 dollars, as a fraction. 1.152 means up 115.2%",
+"reviewed": "one of the eight utilities named in the audit",
+"passes_checks": "comparable over time and over 100,000 customers",
+"why_not": "why a utility is not in the group of 74"
+},
+"limits": "Shows two periods side by side. It does not show that spending caused outages or was wasted.",
+"source": "data/clean/grid_utilities.csv, from scripts/grid_01_analyze.py"
+},
+"features": [
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-86.843447,
+32.739579
+]
+},
+"properties": {
+"utility": "Alabama Power Co",
+"states": "AL",
+"utility_id_pudl": 18,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1512073,
+"minutes_2013_16": 114.4,
+"minutes_2022_25": 115.8,
+"real_capital_per_customer_change": 0.568,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-94.199604,
+46.315957
+]
+},
+"properties": {
+"utility": "ALLETE, Inc.",
+"states": "MN",
+"utility_id_pudl": 23,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 141509,
+"minutes_2013_16": 108.2,
+"minutes_2022_25": 109.6,
+"real_capital_per_customer_change": 0.719,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-89.152611,
+40.102875
+]
+},
+"properties": {
+"utility": "Ameren Illinois Company",
+"states": "IL",
+"utility_id_pudl": 25,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1250520,
+"minutes_2013_16": 132.2,
+"minutes_2022_25": 119.8,
+"real_capital_per_customer_change": -0.016,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-78.668194,
+37.522251
+]
+},
+"properties": {
+"utility": "Appalachian Power Co",
+"states": "VA/WV",
+"utility_id_pudl": 29,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 967158,
+"minutes_2013_16": 455.9,
+"minutes_2022_25": 464.5,
+"real_capital_per_customer_change": 0.614,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-111.606345,
+34.203936
+]
+},
+"properties": {
+"utility": "Arizona Public Service Co",
+"states": "AZ",
+"utility_id_pudl": 31,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1384547,
+"minutes_2013_16": 81.0,
+"minutes_2022_25": 80.0,
+"real_capital_per_customer_change": 0.617,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.665201,
+40.107274
+]
+},
+"properties": {
+"utility": "Atlantic City Electric Co",
+"states": "NJ",
+"utility_id_pudl": 33,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 569416,
+"minutes_2013_16": 112.9,
+"minutes_2022_25": 52.2,
+"real_capital_per_customer_change": 0.305,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-109.634817,
+47.051177
+]
+},
+"properties": {
+"utility": "Black Hills Power, Inc.",
+"states": "MT/SD/WY",
+"utility_id_pudl": 42,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "states changed",
+"customers": 78153,
+"minutes_2013_16": 78.1,
+"minutes_2022_25": 50.7,
+"real_capital_per_customer_change": 0.216,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-105.508712,
+38.993767
+]
+},
+"properties": {
+"utility": "Black Hills Colorado Electric, LLC",
+"states": "CO",
+"utility_id_pudl": 43,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 103082,
+"minutes_2013_16": 83.5,
+"minutes_2022_25": 92.7,
+"real_capital_per_customer_change": 0.194,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-75.596272,
+42.913397
+]
+},
+"properties": {
+"utility": "Central Hudson Gas & Elec Corp",
+"states": "NY",
+"utility_id_pudl": 55,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "counting standard changed",
+"customers": 318032,
+"minutes_2013_16": 166.9,
+"minutes_2022_25": 168.1,
+"real_capital_per_customer_change": 0.262,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-107.544392,
+42.989659
+]
+},
+"properties": {
+"utility": "Cheyenne Light Fuel & Power",
+"states": "WY",
+"utility_id_pudl": 62,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "100,000 customers or fewer",
+"customers": 45598,
+"minutes_2013_16": 39.2,
+"minutes_2022_25": 37.1,
+"real_capital_per_customer_change": 1.144,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-91.604621,
+30.708319
+]
+},
+"properties": {
+"utility": "Cleco Power LLC",
+"states": "LA",
+"utility_id_pudl": 69,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 293717,
+"minutes_2013_16": 144.0,
+"minutes_2022_25": 144.8,
+"real_capital_per_customer_change": 0.329,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-82.711997,
+40.41493
+]
+},
+"properties": {
+"utility": "Cleveland Electric Illum Co",
+"states": "OH",
+"utility_id_pudl": 70,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 741644,
+"minutes_2013_16": 111.6,
+"minutes_2022_25": 141.4,
+"real_capital_per_customer_change": 0.185,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-72.746657,
+41.579864
+]
+},
+"properties": {
+"utility": "Connecticut Light & Power Co",
+"states": "CT",
+"utility_id_pudl": 75,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1318152,
+"minutes_2013_16": 93.5,
+"minutes_2022_25": 77.8,
+"real_capital_per_customer_change": 0.275,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-75.596272,
+42.913397
+]
+},
+"properties": {
+"utility": "Consolidated Edison Co-NY Inc",
+"states": "NY",
+"utility_id_pudl": 79,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 3674106,
+"minutes_2013_16": 19.4,
+"minutes_2022_25": 16.6,
+"real_capital_per_customer_change": 0.028,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-85.660491,
+44.844177
+]
+},
+"properties": {
+"utility": "Consumers Energy Co - (MI)",
+"states": "MI",
+"utility_id_pudl": 81,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1880522,
+"minutes_2013_16": 192.6,
+"minutes_2022_25": 169.2,
+"real_capital_per_customer_change": 0.662,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-85.660491,
+44.844177
+]
+},
+"properties": {
+"utility": "DTE Electric Company",
+"states": "MI",
+"utility_id_pudl": 89,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 2257292,
+"minutes_2013_16": 184.0,
+"minutes_2022_25": 153.2,
+"real_capital_per_customer_change": 1.181,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-79.130864,
+35.53971
+]
+},
+"properties": {
+"utility": "Duke Energy Carolinas, LLC",
+"states": "NC/SC",
+"utility_id_pudl": 90,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 2850543,
+"minutes_2013_16": 146.2,
+"minutes_2022_25": 179.0,
+"real_capital_per_customer_change": 1.551,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-82.5143,
+28.398978
+]
+},
+"properties": {
+"utility": "Duke Energy Florida, LLC",
+"states": "FL",
+"utility_id_pudl": 91,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "counting standard changed",
+"customers": 1993250,
+"minutes_2013_16": 97.3,
+"minutes_2022_25": 85.9,
+"real_capital_per_customer_change": 1.454,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-86.291913,
+39.901314
+]
+},
+"properties": {
+"utility": "Duke Energy Indiana, LLC",
+"states": "IN",
+"utility_id_pudl": 92,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 897566,
+"minutes_2013_16": 135.4,
+"minutes_2022_25": 119.7,
+"real_capital_per_customer_change": 0.945,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-82.711997,
+40.41493
+]
+},
+"properties": {
+"utility": "Duke Energy Ohio Inc",
+"states": "OH",
+"utility_id_pudl": 96,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 756408,
+"minutes_2013_16": 126.3,
+"minutes_2022_25": 106.9,
+"real_capital_per_customer_change": 0.33,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-79.130864,
+35.53971
+]
+},
+"properties": {
+"utility": "Duke Energy Progress - (NC)",
+"states": "NC/SC",
+"utility_id_pudl": 97,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1768337,
+"minutes_2013_16": 135.6,
+"minutes_2022_25": 141.6,
+"real_capital_per_customer_change": 1.237,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-68.666616,
+45.409284
+]
+},
+"properties": {
+"utility": "Versant Power",
+"states": "ME",
+"utility_id_pudl": 105,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "customer count moved over 30%",
+"customers": 169173,
+"minutes_2013_16": 382.0,
+"minutes_2022_25": 332.5,
+"real_capital_per_customer_change": -0.168,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-92.444626,
+34.895526
+]
+},
+"properties": {
+"utility": "Entergy Arkansas LLC",
+"states": "AR",
+"utility_id_pudl": 106,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 741309,
+"minutes_2013_16": 271.5,
+"minutes_2022_25": 290.0,
+"real_capital_per_customer_change": 0.642,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-91.604621,
+30.708319
+]
+},
+"properties": {
+"utility": "Entergy Louisiana LLC",
+"states": "LA",
+"utility_id_pudl": 107,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "customer count moved over 30%",
+"customers": 1123150,
+"minutes_2013_16": 148.9,
+"minutes_2022_25": 211.1,
+"real_capital_per_customer_change": 1.411,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-89.656138,
+32.686471
+]
+},
+"properties": {
+"utility": "Entergy Mississippi LLC",
+"states": "MS",
+"utility_id_pudl": 109,
+"reviewed": true,
+"passes_checks": true,
+"why_not": "",
+"customers": 465394,
+"minutes_2013_16": 196.9,
+"minutes_2022_25": 341.1,
+"real_capital_per_customer_change": 1.152,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-91.604621,
+30.708319
+]
+},
+"properties": {
+"utility": "Entergy New Orleans, LLC",
+"states": "LA",
+"utility_id_pudl": 110,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 212008,
+"minutes_2013_16": 133.4,
+"minutes_2022_25": 167.2,
+"real_capital_per_customer_change": 1.038,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-99.281824,
+31.434703
+]
+},
+"properties": {
+"utility": "Entergy Texas Inc.",
+"states": "TX",
+"utility_id_pudl": 113,
+"reviewed": true,
+"passes_checks": true,
+"why_not": "",
+"customers": 519644,
+"minutes_2013_16": 175.3,
+"minutes_2022_25": 319.9,
+"real_capital_per_customer_change": 1.761,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-82.5143,
+28.398978
+]
+},
+"properties": {
+"utility": "Florida Power & Light Co",
+"states": "FL",
+"utility_id_pudl": 121,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "customer count moved over 30%",
+"customers": 5919934,
+"minutes_2013_16": 64.8,
+"minutes_2022_25": 47.0,
+"real_capital_per_customer_change": 0.94,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-83.423511,
+32.629579
+]
+},
+"properties": {
+"utility": "Georgia Power Co",
+"states": "GA",
+"utility_id_pudl": 123,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "counting standard changed",
+"customers": 2702492,
+"minutes_2013_16": 113.3,
+"minutes_2022_25": 141.2,
+"real_capital_per_customer_change": 1.816,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-72.671017,
+44.058954
+]
+},
+"properties": {
+"utility": "Green Mountain Power Corp",
+"states": "VT",
+"utility_id_pudl": 128,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 274300,
+"minutes_2013_16": 242.4,
+"minutes_2022_25": 243.9,
+"real_capital_per_customer_change": 0.411,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-114.558854,
+44.348422
+]
+},
+"properties": {
+"utility": "Idaho Power Co",
+"states": "ID/OR",
+"utility_id_pudl": 140,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "customer count moved over 30%",
+"customers": 633774,
+"minutes_2013_16": 153.0,
+"minutes_2022_25": 147.4,
+"real_capital_per_customer_change": 1.39,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-86.291913,
+39.901314
+]
+},
+"properties": {
+"utility": "Indiana Michigan Power Co",
+"states": "IN/MI",
+"utility_id_pudl": 144,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 612248,
+"minutes_2013_16": 175.9,
+"minutes_2022_25": 120.8,
+"real_capital_per_customer_change": 1.288,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-86.291913,
+39.901314
+]
+},
+"properties": {
+"utility": "AES Indiana",
+"states": "IN",
+"utility_id_pudl": 146,
+"reviewed": true,
+"passes_checks": true,
+"why_not": "",
+"customers": 524950,
+"minutes_2013_16": 53.9,
+"minutes_2022_25": 90.6,
+"real_capital_per_customer_change": 2.414,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-93.493349,
+42.070023
+]
+},
+"properties": {
+"utility": "Interstate Power and Light Co",
+"states": "IA",
+"utility_id_pudl": 150,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "states changed",
+"customers": 494672,
+"minutes_2013_16": 78.4,
+"minutes_2022_25": 82.5,
+"real_capital_per_customer_change": 0.377,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.665201,
+40.107274
+]
+},
+"properties": {
+"utility": "Jersey Central Power & Lt Co",
+"states": "NJ",
+"utility_id_pudl": 156,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1144688,
+"minutes_2013_16": 125.2,
+"minutes_2022_25": 225.0,
+"real_capital_per_customer_change": 0.179,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-98.38343,
+38.498546
+]
+},
+"properties": {
+"utility": "Evergy Metro",
+"states": "KS/MO",
+"utility_id_pudl": 159,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 592940,
+"minutes_2013_16": 74.0,
+"minutes_2022_25": 87.3,
+"real_capital_per_customer_change": 0.513,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-98.38343,
+38.498546
+]
+},
+"properties": {
+"utility": "Evergy Kansas South, Inc",
+"states": "KS",
+"utility_id_pudl": 160,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 342348,
+"minutes_2013_16": 122.5,
+"minutes_2022_25": 88.0,
+"real_capital_per_customer_change": 0.68,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-85.29298,
+37.533684
+]
+},
+"properties": {
+"utility": "Kentucky Power Co",
+"states": "KY",
+"utility_id_pudl": 162,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 161508,
+"minutes_2013_16": 450.5,
+"minutes_2022_25": 401.1,
+"real_capital_per_customer_change": 0.481,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-85.29298,
+37.533684
+]
+},
+"properties": {
+"utility": "Kentucky Utilities Co",
+"states": "KY/VA",
+"utility_id_pudl": 163,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 583747,
+"minutes_2013_16": 106.4,
+"minutes_2022_25": 84.3,
+"real_capital_per_customer_change": 0.766,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-85.29298,
+37.533684
+]
+},
+"properties": {
+"utility": "Louisville Gas & Electric Co",
+"states": "KY",
+"utility_id_pudl": 169,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 443410,
+"minutes_2013_16": 76.0,
+"minutes_2022_25": 81.1,
+"real_capital_per_customer_change": 0.355,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-89.709392,
+44.630907
+]
+},
+"properties": {
+"utility": "Madison Gas & Electric Co",
+"states": "WI",
+"utility_id_pudl": 171,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 165414,
+"minutes_2013_16": 28.6,
+"minutes_2022_25": 28.7,
+"real_capital_per_customer_change": 0.048,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-71.489592,
+42.15652
+]
+},
+"properties": {
+"utility": "Massachusetts Electric Co",
+"states": "MA",
+"utility_id_pudl": 175,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "counting standard changed",
+"customers": 1340953,
+"minutes_2013_16": 104.1,
+"minutes_2022_25": 95.8,
+"real_capital_per_customer_change": 0.487,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-93.493349,
+42.070023
+]
+},
+"properties": {
+"utility": "MidAmerican Energy Co",
+"states": "IA/IL/SD",
+"utility_id_pudl": 185,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 827670,
+"minutes_2013_16": 97.9,
+"minutes_2022_25": 83.7,
+"real_capital_per_customer_change": 0.532,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-89.656138,
+32.686471
+]
+},
+"properties": {
+"utility": "Mississippi Power Co",
+"states": "MS",
+"utility_id_pudl": 190,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "counting standard changed",
+"customers": 191570,
+"minutes_2013_16": 61.8,
+"minutes_2022_25": 79.5,
+"real_capital_per_customer_change": 1.263,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-80.618327,
+38.647285
+]
+},
+"properties": {
+"utility": "Monongahela Power Co",
+"states": "WV",
+"utility_id_pudl": 191,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 391813,
+"minutes_2013_16": 343.4,
+"minutes_2022_25": 444.9,
+"real_capital_per_customer_change": -0.04,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-116.615147,
+39.331093
+]
+},
+"properties": {
+"utility": "Nevada Power Co",
+"states": "NV",
+"utility_id_pudl": 204,
+"reviewed": true,
+"passes_checks": true,
+"why_not": "",
+"customers": 1085186,
+"minutes_2013_16": 37.3,
+"minutes_2022_25": 52.8,
+"real_capital_per_customer_change": 0.863,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-75.596272,
+42.913397
+]
+},
+"properties": {
+"utility": "New York State Elec & Gas Corp",
+"states": "NY",
+"utility_id_pudl": 213,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "counting standard changed",
+"customers": 910670,
+"minutes_2013_16": 152.2,
+"minutes_2022_25": 151.9,
+"real_capital_per_customer_change": 3.354,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-94.199604,
+46.315957
+]
+},
+"properties": {
+"utility": "Northern States Power Co - Minnesota",
+"states": "MN/ND/SD",
+"utility_id_pudl": 224,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1550908,
+"minutes_2013_16": 90.2,
+"minutes_2022_25": 94.9,
+"real_capital_per_customer_change": 0.994,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-100.238176,
+44.446796
+]
+},
+"properties": {
+"utility": "NorthWestern Energy - (SD)",
+"states": "SD",
+"utility_id_pudl": 226,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "100,000 customers or fewer",
+"customers": 63835,
+"minutes_2013_16": 82.4,
+"minutes_2022_25": 75.4,
+"real_capital_per_customer_change": 0.269,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-71.489592,
+42.15652
+]
+},
+"properties": {
+"utility": "NSTAR Electric Company",
+"states": "MA",
+"utility_id_pudl": 230,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1425928,
+"minutes_2013_16": 80.6,
+"minutes_2022_25": 69.0,
+"real_capital_per_customer_change": 0.645,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-82.711997,
+40.41493
+]
+},
+"properties": {
+"utility": "Ohio Edison Co",
+"states": "OH",
+"utility_id_pudl": 234,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1061799,
+"minutes_2013_16": 90.3,
+"minutes_2022_25": 116.9,
+"real_capital_per_customer_change": 0.111,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-92.444626,
+34.895526
+]
+},
+"properties": {
+"utility": "Oklahoma Gas & Electric Co",
+"states": "AR/OK",
+"utility_id_pudl": 237,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 896392,
+"minutes_2013_16": 129.3,
+"minutes_2022_25": 134.1,
+"real_capital_per_customer_change": 0.818,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-94.199604,
+46.315957
+]
+},
+"properties": {
+"utility": "Otter Tail Power Co",
+"states": "MN/ND/SD",
+"utility_id_pudl": 243,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 135962,
+"minutes_2013_16": 97.5,
+"minutes_2022_25": 126.8,
+"real_capital_per_customer_change": 1.513,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-119.543418,
+37.155177
+]
+},
+"properties": {
+"utility": "Pacific Gas & Electric Co.",
+"states": "CA",
+"utility_id_pudl": 244,
+"reviewed": true,
+"passes_checks": true,
+"why_not": "",
+"customers": 5723238,
+"minutes_2013_16": 110.6,
+"minutes_2022_25": 248.8,
+"real_capital_per_customer_change": 1.424,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-119.543418,
+37.155177
+]
+},
+"properties": {
+"utility": "PacifiCorp",
+"states": "CA/ID/OR/UT/WA/WY",
+"utility_id_pudl": 246,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 2079958,
+"minutes_2013_16": 151.0,
+"minutes_2022_25": 107.5,
+"real_capital_per_customer_change": 1.6,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-120.622958,
+43.971712
+]
+},
+"properties": {
+"utility": "Portland General Electric Co",
+"states": "OR",
+"utility_id_pudl": 263,
+"reviewed": true,
+"passes_checks": true,
+"why_not": "",
+"customers": 938506,
+"minutes_2013_16": 81.8,
+"minutes_2022_25": 115.5,
+"real_capital_per_customer_change": 1.298,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-105.508712,
+38.993767
+]
+},
+"properties": {
+"utility": "Public Service Co of Colorado",
+"states": "CO",
+"utility_id_pudl": 272,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1512867,
+"minutes_2013_16": 88.4,
+"minutes_2022_25": 130.8,
+"real_capital_per_customer_change": 1.14,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-71.584189,
+43.672794
+]
+},
+"properties": {
+"utility": "Public Service Co of NH",
+"states": "NH",
+"utility_id_pudl": 273,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 549286,
+"minutes_2013_16": 126.5,
+"minutes_2022_25": 81.8,
+"real_capital_per_customer_change": 0.186,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-106.131618,
+34.434684
+]
+},
+"properties": {
+"utility": "Public Service Co of NM",
+"states": "NM",
+"utility_id_pudl": 274,
+"reviewed": true,
+"passes_checks": true,
+"why_not": "",
+"customers": 550930,
+"minutes_2013_16": 77.0,
+"minutes_2022_25": 108.6,
+"real_capital_per_customer_change": 1.399,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-97.486779,
+35.590081
+]
+},
+"properties": {
+"utility": "Public Service Co of Oklahoma",
+"states": "OK",
+"utility_id_pudl": 275,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 576351,
+"minutes_2013_16": 98.9,
+"minutes_2022_25": 107.8,
+"real_capital_per_customer_change": 0.382,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.665201,
+40.107274
+]
+},
+"properties": {
+"utility": "Public Service Elec & Gas Co",
+"states": "NJ",
+"utility_id_pudl": 276,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 2526971,
+"minutes_2013_16": 44.2,
+"minutes_2022_25": 37.9,
+"real_capital_per_customer_change": 0.779,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-120.5758,
+47.407324
+]
+},
+"properties": {
+"utility": "Puget Sound Energy Inc",
+"states": "WA",
+"utility_id_pudl": 277,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1232273,
+"minutes_2013_16": 148.0,
+"minutes_2022_25": 186.0,
+"real_capital_per_customer_change": 0.839,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-75.596272,
+42.913397
+]
+},
+"properties": {
+"utility": "Rochester Gas & Electric Corp",
+"states": "NY",
+"utility_id_pudl": 280,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 386241,
+"minutes_2013_16": 76.0,
+"minutes_2022_25": 81.0,
+"real_capital_per_customer_change": 2.71,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-119.543418,
+37.155177
+]
+},
+"properties": {
+"utility": "San Diego Gas & Electric Co",
+"states": "CA",
+"utility_id_pudl": 284,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1520129,
+"minutes_2013_16": 63.7,
+"minutes_2022_25": 70.0,
+"real_capital_per_customer_change": 1.524,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-116.615147,
+39.331093
+]
+},
+"properties": {
+"utility": "Sierra Pacific Power Co",
+"states": "NV",
+"utility_id_pudl": 287,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 392907,
+"minutes_2013_16": 123.5,
+"minutes_2022_25": 163.8,
+"real_capital_per_customer_change": 0.526,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-80.854264,
+33.874178
+]
+},
+"properties": {
+"utility": "Dominion Energy South Carolina, Inc",
+"states": "SC",
+"utility_id_pudl": 292,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 809214,
+"minutes_2013_16": 94.1,
+"minutes_2022_25": 82.5,
+"real_capital_per_customer_change": 0.313,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-119.543418,
+37.155177
+]
+},
+"properties": {
+"utility": "Southern California Edison Co",
+"states": "CA",
+"utility_id_pudl": 295,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 5293809,
+"minutes_2013_16": 99.3,
+"minutes_2022_25": 103.4,
+"real_capital_per_customer_change": 0.21,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-86.291913,
+39.901314
+]
+},
+"properties": {
+"utility": "Southern Indiana Gas & Elec Co",
+"states": "IN",
+"utility_id_pudl": 298,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "counting standard changed",
+"customers": 154026,
+"minutes_2013_16": 61.7,
+"minutes_2022_25": 86.8,
+"real_capital_per_customer_change": 2.49,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-92.444626,
+34.895526
+]
+},
+"properties": {
+"utility": "Southwestern Electric Power Co",
+"states": "AR/LA/TX",
+"utility_id_pudl": 301,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "states changed; customer count moved over 30%",
+"customers": 520681,
+"minutes_2013_16": 226.7,
+"minutes_2022_25": 313.4,
+"real_capital_per_customer_change": 0.935,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-106.131618,
+34.434684
+]
+},
+"properties": {
+"utility": "Southwestern Public Service Co",
+"states": "NM/TX",
+"utility_id_pudl": 302,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 385549,
+"minutes_2013_16": 101.9,
+"minutes_2022_25": 120.6,
+"real_capital_per_customer_change": 1.013,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-82.5143,
+28.398978
+]
+},
+"properties": {
+"utility": "Tampa Electric Co",
+"states": "FL",
+"utility_id_pudl": 313,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "counting standard changed",
+"customers": 861121,
+"minutes_2013_16": 95.2,
+"minutes_2022_25": 69.1,
+"real_capital_per_customer_change": 0.908,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-82.711997,
+40.41493
+]
+},
+"properties": {
+"utility": "Dayton Power & Light Co",
+"states": "OH",
+"utility_id_pudl": 317,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 611859,
+"minutes_2013_16": 95.7,
+"minutes_2022_25": 102.0,
+"real_capital_per_customer_change": 0.96,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-92.444626,
+34.895526
+]
+},
+"properties": {
+"utility": "Empire District Electric Co",
+"states": "AR/KS/MO/OK",
+"utility_id_pudl": 318,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 193138,
+"minutes_2013_16": 124.2,
+"minutes_2022_25": 113.5,
+"real_capital_per_customer_change": 1.185,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-72.746657,
+41.579864
+]
+},
+"properties": {
+"utility": "United Illuminating Co",
+"states": "CT",
+"utility_id_pudl": 322,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "counting standard changed",
+"customers": 344626,
+"minutes_2013_16": 53.5,
+"minutes_2022_25": 42.6,
+"real_capital_per_customer_change": -0.459,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-82.711997,
+40.41493
+]
+},
+"properties": {
+"utility": "The Toledo Edison Co",
+"states": "OH",
+"utility_id_pudl": 324,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 310894,
+"minutes_2013_16": 62.8,
+"minutes_2022_25": 90.6,
+"real_capital_per_customer_change": 0.07,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-111.606345,
+34.203936
+]
+},
+"properties": {
+"utility": "Tucson Electric Power Co",
+"states": "AZ",
+"utility_id_pudl": 330,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 455506,
+"minutes_2013_16": 61.3,
+"minutes_2022_25": 57.3,
+"real_capital_per_customer_change": 0.631,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-77.827523,
+40.904604
+]
+},
+"properties": {
+"utility": "UGI Utilities, Inc",
+"states": "PA",
+"utility_id_pudl": 333,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "100,000 customers or fewer",
+"customers": 62572,
+"minutes_2013_16": 66.8,
+"minutes_2022_25": 87.8,
+"real_capital_per_customer_change": 1.763,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-92.456782,
+38.350751
+]
+},
+"properties": {
+"utility": "Union Electric Co - (MO)",
+"states": "MO",
+"utility_id_pudl": 334,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1277082,
+"minutes_2013_16": 91.0,
+"minutes_2022_25": 99.5,
+"real_capital_per_customer_change": 1.434,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-111.606345,
+34.203936
+]
+},
+"properties": {
+"utility": "UNS Electric, Inc",
+"states": "AZ",
+"utility_id_pudl": 339,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 106149,
+"minutes_2013_16": 75.8,
+"minutes_2022_25": 61.4,
+"real_capital_per_customer_change": 0.308,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-85.660491,
+44.844177
+]
+},
+"properties": {
+"utility": "Upper Peninsula Power Company",
+"states": "MI",
+"utility_id_pudl": 340,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "100,000 customers or fewer",
+"customers": 58740,
+"minutes_2013_16": 195.7,
+"minutes_2022_25": 180.5,
+"real_capital_per_customer_change": 1.048,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-79.130864,
+35.53971
+]
+},
+"properties": {
+"utility": "Virginia Electric & Power Co",
+"states": "NC/VA",
+"utility_id_pudl": 349,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 2760317,
+"minutes_2013_16": 118.9,
+"minutes_2022_25": 133.1,
+"real_capital_per_customer_change": 0.626,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-98.38343,
+38.498546
+]
+},
+"properties": {
+"utility": "Evergy Kansas Central, Inc",
+"states": "KS",
+"utility_id_pudl": 359,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 390862,
+"minutes_2013_16": 117.2,
+"minutes_2022_25": 96.2,
+"real_capital_per_customer_change": 0.218,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-80.618327,
+38.647285
+]
+},
+"properties": {
+"utility": "Wheeling Power Co",
+"states": "WV",
+"utility_id_pudl": 361,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "100,000 customers or fewer",
+"customers": 41267,
+"minutes_2013_16": 436.4,
+"minutes_2022_25": 652.2,
+"real_capital_per_customer_change": 0.498,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-89.709392,
+44.630907
+]
+},
+"properties": {
+"utility": "Wisconsin Electric Power Co",
+"states": "WI",
+"utility_id_pudl": 363,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "states changed",
+"customers": 1208644,
+"minutes_2013_16": 57.0,
+"minutes_2022_25": 102.0,
+"real_capital_per_customer_change": 0.263,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-89.709392,
+44.630907
+]
+},
+"properties": {
+"utility": "Wisconsin Power & Light Co",
+"states": "WI",
+"utility_id_pudl": 364,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 496665,
+"minutes_2013_16": 67.8,
+"minutes_2022_25": 70.6,
+"real_capital_per_customer_change": 0.548,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-89.709392,
+44.630907
+]
+},
+"properties": {
+"utility": "Wisconsin Public Service Corp",
+"states": "WI",
+"utility_id_pudl": 365,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "states changed",
+"customers": 467250,
+"minutes_2013_16": 131.4,
+"minutes_2022_25": 93.0,
+"real_capital_per_customer_change": 0.705,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-76.674494,
+38.946658
+]
+},
+"properties": {
+"utility": "Baltimore Gas & Electric Co",
+"states": "MD",
+"utility_id_pudl": 17486,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1335775,
+"minutes_2013_16": 87.0,
+"minutes_2022_25": 69.0,
+"real_capital_per_customer_change": 0.243,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-99.281824,
+31.434703
+]
+},
+"properties": {
+"utility": "CenterPoint Energy",
+"states": "TX",
+"utility_id_pudl": 17492,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "customer counts disagree or are missing",
+"customers": 2807516,
+"minutes_2013_16": 119.6,
+"minutes_2022_25": 153.9,
+"real_capital_per_customer_change": 0.976,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-68.666616,
+45.409284
+]
+},
+"properties": {
+"utility": "Central Maine Power Co",
+"states": "ME",
+"utility_id_pudl": 17494,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 675518,
+"minutes_2013_16": 196.5,
+"minutes_2022_25": 188.8,
+"real_capital_per_customer_change": 1.417,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-89.152611,
+40.102875
+]
+},
+"properties": {
+"utility": "Commonwealth Edison Co",
+"states": "IL",
+"utility_id_pudl": 17499,
+"reviewed": true,
+"passes_checks": true,
+"why_not": "",
+"customers": 4207316,
+"minutes_2013_16": 67.8,
+"minutes_2022_25": 36.6,
+"real_capital_per_customer_change": -0.04,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-75.441644,
+38.998566
+]
+},
+"properties": {
+"utility": "Delmarva Power",
+"states": "DE/MD",
+"utility_id_pudl": 17502,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 548968,
+"minutes_2013_16": 122.9,
+"minutes_2022_25": 65.2,
+"real_capital_per_customer_change": 0.039,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-77.827523,
+40.904604
+]
+},
+"properties": {
+"utility": "Duquesne Light Co",
+"states": "PA",
+"utility_id_pudl": 17504,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 613292,
+"minutes_2013_16": 69.8,
+"minutes_2022_25": 106.8,
+"real_capital_per_customer_change": 0.757,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-86.349634,
+35.85846
+]
+},
+"properties": {
+"utility": "Kingsport Power Co",
+"states": "TN",
+"utility_id_pudl": 17528,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "100,000 customers or fewer",
+"customers": 49343,
+"minutes_2013_16": 225.9,
+"minutes_2022_25": 201.2,
+"real_capital_per_customer_change": 0.425,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-89.152611,
+40.102875
+]
+},
+"properties": {
+"utility": "Mt Carmel Public Utility Co",
+"states": "IL",
+"utility_id_pudl": 17542,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "100,000 customers or fewer",
+"customers": 5292,
+"minutes_2013_16": 129.3,
+"minutes_2022_25": 87.6,
+"real_capital_per_customer_change": 0.38,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-71.52649,
+41.596485
+]
+},
+"properties": {
+"utility": "The Narragansett Electric Co",
+"states": "RI",
+"utility_id_pudl": 17544,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 507086,
+"minutes_2013_16": 61.2,
+"minutes_2022_25": 59.1,
+"real_capital_per_customer_change": 0.376,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-75.596272,
+42.913397
+]
+},
+"properties": {
+"utility": "Niagara Mohawk Power Corp.",
+"states": "NY",
+"utility_id_pudl": 17547,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1685440,
+"minutes_2013_16": 122.0,
+"minutes_2022_25": 141.5,
+"real_capital_per_customer_change": 0.42,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-82.711997,
+40.41493
+]
+},
+"properties": {
+"utility": "Ohio Power Co",
+"states": "OH",
+"utility_id_pudl": 17551,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1530461,
+"minutes_2013_16": 182.9,
+"minutes_2022_25": 157.6,
+"real_capital_per_customer_change": 0.454,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-77.827523,
+40.904604
+]
+},
+"properties": {
+"utility": "PECO Energy Co",
+"states": "PA",
+"utility_id_pudl": 17552,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 1688468,
+"minutes_2013_16": 70.1,
+"minutes_2022_25": 70.1,
+"real_capital_per_customer_change": 1.143,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-76.674494,
+38.946658
+]
+},
+"properties": {
+"utility": "The Potomac Edison Company",
+"states": "MD/WV",
+"utility_id_pudl": 17559,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 437133,
+"minutes_2013_16": 143.1,
+"minutes_2022_25": 176.3,
+"real_capital_per_customer_change": 0.122,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-77.016524,
+38.904243
+]
+},
+"properties": {
+"utility": "Potomac Electric Power Co",
+"states": "DC/MD",
+"utility_id_pudl": 17560,
+"reviewed": false,
+"passes_checks": true,
+"why_not": "",
+"customers": 936452,
+"minutes_2013_16": 111.7,
+"minutes_2022_25": 42.7,
+"real_capital_per_customer_change": 0.067,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-74.665201,
+40.107274
+]
+},
+"properties": {
+"utility": "Rockland Electric Co",
+"states": "NJ",
+"utility_id_pudl": 17563,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "100,000 customers or fewer",
+"customers": 73924,
+"minutes_2013_16": 98.3,
+"minutes_2022_25": 116.2,
+"real_capital_per_customer_change": -0.007,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-89.709392,
+44.630907
+]
+},
+"properties": {
+"utility": "Superior Water and Light Co",
+"states": "WI",
+"utility_id_pudl": 17570,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "100,000 customers or fewer",
+"customers": 14860,
+"minutes_2013_16": 26.3,
+"minutes_2022_25": 17.4,
+"real_capital_per_customer_change": -0.303,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+},
+{
+"type": "Feature",
+"geometry": {
+"type": "Point",
+"coordinates": [
+-71.489592,
+42.15652
+]
+},
+"properties": {
+"utility": "Fitchburg Gas & Elec Light Co",
+"states": "MA",
+"utility_id_pudl": 17666,
+"reviewed": false,
+"passes_checks": false,
+"why_not": "100,000 customers or fewer",
+"customers": 30786,
+"minutes_2013_16": 86.8,
+"minutes_2022_25": 75.2,
+"real_capital_per_customer_change": 0.424,
+"location_type": "state interior point",
+"location_note": "Census interior point of the first listed state, not the service area"
+}
+}
+]
+}

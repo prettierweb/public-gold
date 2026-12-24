@@ -15,6 +15,7 @@ Only audits that passed code checks, quote checks, and a blind second look appea
 | [**Summer food (Indiana)**](audits/02-food/README.md) | **Sent Dec 23** | The law gives states until January 1 to notify USDA for the $120 per child summer grocery program. USDA's 2027 page leaves that date out, and Indiana thought it was late | Ask USDA if January 1 still counts, and put the date back on its page | **Dec 28, 2026** (check public update) / **Jan 1, 2027** |
 | [**Worker credit (IRS)**](audits/05-worker-credit/README.md) | **Ready to send** | The IRS counted 452,000 returns for 2022 that looked eligible for the Earned Income Tax Credit and did not claim it ($848 million; $802 million for families) | Include families (CP09) in the second-letter reminder the Taxpayer Advocate recommended for childless workers, with a held-back control group | **Apr 15, 2027** (2023 claim deadline) / **Jun 30, 2027** |
 | [**Small-town water (Oklahoma)**](audits/04-upstream-water/README.md) | **Draft, not sent.** Two answers needed first | Towns fail on disinfection byproducts 46% of the time when their water supplier is a repeat failure, vs 1.6% when it is not. Seven Oklahoma suppliers with multiple failing towns had no project on the 2027 draft loan plan. Two already had the big work funded, which leaves five | The state reviews those five suppliers together with the towns that buy from them | **May or June 2027** (public comment window) |
+| [**Power grid**](audits/07-power-grid/README.md) | **Draft, not sent.** A person has to review it first | At seven utilities, the value of local wires and equipment added per customer rose 86% to 241% after inflation, while ordinary outage minutes rose 41% to 125%. It does not show waste or a cause | Regulators ask which projects should cut outages, by how much, and by when | **Feb 15, 2027** (Oregon comments) / **Mar 12, 2027** (New Mexico, deadline to become a party) |
 
 Did any of this actually work? Tracked honestly in [RESULTS.md](RESULTS.md).
 
@@ -51,7 +52,7 @@ pip install -r requirements.txt
 python scripts/run_all.py credit
 ```
 
-Swap `credit` for `food`, `water`, `housing`, `lead`, or `heat`, or leave it off to run everything. You need Python 3.10 or newer and `pdftotext`. The water audit downloads a 560 MB file from EPA.
+Swap `credit` for `food`, `water`, `housing`, `lead`, `heat`, or `grid`, or leave it off to run everything. You need Python 3.10 or newer and `pdftotext`. The water audit downloads a 560 MB file from EPA.
 
 ## More in this repo
 
