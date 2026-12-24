@@ -514,5 +514,95 @@
    "outreach/cms-nursing-home-rn-alert.md"
   ],
   "would_be_false_if": "CMS answers, or tests the line and reports what happened."
+ },
+ {
+  "id": "10-a",
+  "audit": "audits/10-nebraska-disaster-match",
+  "label": "PROVEN",
+  "claim": "Nebraska's whole 2019 disaster recovery grant, B-19-DF-31-0001, had $52,604,783.19 of $108,938,000 undrawn on September 30, 2026 (state report) and $48,660,033 on November 1 (HUD report). Its recorded end date is July 7, 2027. The balance includes housing. The November report was read by GPT-6.3 Astra; hud.gov refused our script.",
+  "evidence": [
+   "scripts/disaster_01_verify.py",
+   "data/clean/cdbg_dr_2027_grants.csv",
+   "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+   "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-10-1-2026.pdf",
+   "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-11-1-2026.pdf",
+   "https://api.usaspending.gov/api/v2/awards/ASST_NON_B-19-DF-31-0001_086/"
+  ],
+  "would_be_false_if": "The state or HUD report shows a different balance for that date, or the grant's record shows a different end date."
+ },
+ {
+  "id": "10-b",
+  "audit": "audits/10-nebraska-disaster-match",
+  "label": "PROVEN",
+  "claim": "Eight of the 245 grants in HUD's September 1, 2026 disaster recovery report have a 2027 end date on USAspending. They had $133,444,000 undrawn that day and $120,609,921 on November 1, with Nebraska the largest both times. 73 grants had no end date and six were not found, so this is not a national total.",
+  "evidence": [
+   "scripts/disaster_01_verify.py",
+   "data/clean/cdbg_dr_2027_grants.csv",
+   "https://web.archive.org/web/20261116003451id_/https://www.hud.gov/sites/dfiles/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-9-1-2026.pdf",
+   "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-11-1-2026.pdf"
+  ],
+  "would_be_false_if": "A recount gives different sums, or one of the eight had a different end date on USAspending when we checked on December 24, 2026."
+ },
+ {
+  "id": "10-c",
+  "audit": "audits/10-nebraska-disaster-match",
+  "label": "PROVEN",
+  "claim": "The state's report for July to September 2026 (page 111) estimates $10,032,689.32 for Plattsmouth's two projects. By September 30, $116,317.54 had been drawn and spent on that activity, all of it by the Nebraska Department of Economic Development (DED). The Military Department, the route for paying the city, shows $0.00. This covers one activity and is not the city's own ledger.",
+  "evidence": [
+   "scripts/disaster_01_verify.py",
+   "data/clean/cdbg_dr_2027_grants.csv",
+   "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+   "https://opportunity.nebraska.gov/wp-content/uploads/2026/07/qprDownload-awaitHUDapproval20260728.pdf",
+   "https://opportunity.nebraska.gov/wp-content/uploads/2026/03/actionPlanDownload.do_20260324-HUDapproved.pdf"
+  ],
+  "would_be_false_if": "Page 111 shows the $116,317.54 beside the Military Department, or a corrected report changes it."
+ },
+ {
+  "id": "10-d",
+  "audit": "audits/10-nebraska-disaster-match",
+  "label": "PROVEN",
+  "claim": "DED's report says these projects cannot be paid until they are officially closed with FEMA, 'per our current policy.' Its October 2024 guide says the same and binds DED until amended. The guide allows up to 10% and describes a split of 5% state and 5% local.",
+  "evidence": [
+   "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+   "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf"
+  ],
+  "would_be_false_if": "DED has amended the guide, or a newer document allows payment before closeout."
+ },
+ {
+  "id": "10-e",
+  "audit": "audits/10-nebraska-disaster-match",
+  "label": "PROVEN",
+  "claim": "Joint HUD and FEMA guidance from October 2020 gives an example where $200,000 of disaster recovery money goes toward a $250,000 match before final costs are known. It warns against paying more than the final match, and lists holding part back and waiting as ways to avoid that. It does not set a percentage or approve a payment in Nebraska.",
+  "evidence": [
+   "https://web.archive.org/web/20260515110534id_/https://www.hud.gov/sites/dfiles/OCHCO/documents/2020-10cpdn.pdf"
+  ],
+  "would_be_false_if": "The guidance has been withdrawn or replaced, or the example says something else."
+ },
+ {
+  "id": "10-f",
+  "audit": "audits/10-nebraska-disaster-match",
+  "label": "LIKELY",
+  "claim": "The general federal rules we read allow a documented match payment before formal FEMA closeout, if it does not cover costs FEMA will reimburse. Missing: the signed grant terms and the agreement between DED and the Nebraska Emergency Management Agency.",
+  "evidence": [
+   "https://web.archive.org/web/20260515110534id_/https://www.hud.gov/sites/dfiles/OCHCO/documents/2020-10cpdn.pdf",
+   "https://www.govinfo.gov/content/pkg/FR-2018-02-09/html/2018-02693.htm",
+   "https://www.govinfo.gov/content/pkg/FR-2019-06-20/html/2019-13147.htm",
+   "https://www.govinfo.gov/content/pkg/FR-2020-01-27/html/2020-01204.htm"
+  ],
+  "would_be_false_if": "The grant terms, the agreement or another federal rule requires closeout first."
+ },
+ {
+  "id": "10-g",
+  "audit": "audits/10-nebraska-disaster-match",
+  "label": "UNKNOWN",
+  "claim": "We could not find out whether HUD answered the December 12, 2025 extension request or whether it covers this money, whether tearing down the old sewage plant holds up closeout, what share the city would get, whether agreements expire January 7, 2027, or whether anything has been paid since September 30, 2026.",
+  "evidence": [
+   "audits/10-nebraska-disaster-match/README.md",
+   "outreach/nebraska-ded-plattsmouth.md",
+   "https://opportunity.nebraska.gov/wp-content/uploads/2026/01/qprDownload_awaitHUDapproval20260129.pdf",
+   "https://opportunity.nebraska.gov/wp-content/uploads/2023/11/Nebraska-CDBG-DR-Manual-November-2023-v1.1-202311116.pdf",
+   "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260921.pdf"
+  ],
+  "would_be_false_if": "DED, HUD or the city answers, or a newer public record settles it."
  }
 ]

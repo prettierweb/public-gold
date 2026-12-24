@@ -1,6 +1,6 @@
 """Rebuild the audits from the original files. Needs Python 3.10+, pdftotext (Poppler), and requirements.txt.
   python scripts/run_all.py            every audit
-  python scripts/run_all.py lead heat  only these (lead, food, heat, water, credit, housing, grid, dams, nursing)
+  python scripts/run_all.py lead heat  only these (lead, food, heat, water, credit, housing, grid, dams, nursing, disaster)
 The water audit reads EPA's full drinking water file, about 560 MB."""
 import glob,os,subprocess,sys
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); os.environ["PYTHONUTF8"]="1"  # every path below starts at the repo folder, wherever this was started
@@ -11,6 +11,7 @@ A["credit"]=["audit_tools.py fetch audits/05-worker-credit","audit_tools.py quot
 A["grid"]=["grid_01_analyze"]  # offline, from two small tables in data/clean. grid_01_test is the older lead and is not part of the audit
 A["dams"]=["dams_01_verify"]  # offline, from three small files in this repo. Add --raw to the script itself to rebuild those from the originals
 A["nursing"]=["nursing_01_verify"]  # offline, from two small tables of totals. Add --raw to the script itself to recount them from the originals, about 1.9 GB
+A["disaster"]=["disaster_01_verify"]  # offline, from one small table. Add --raw to the script itself to check that table against the original reports
 want=sys.argv[1:] or list(A)
 if set(want)-set(A): sys.exit(f"pick from: {', '.join(A)}")
 if empty:=[k for k in want if not A[k]]: sys.exit(f"no scripts found for: {', '.join(empty)}")

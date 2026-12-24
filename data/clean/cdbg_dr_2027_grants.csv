@@ -1,0 +1,25 @@
+id,kind,state,grantee,award,end_date,end_date_record_updated,undrawn_2026_09_01,undrawn_2026_11_01,value,as_of,source,what_it_is
+B-19-DF-31-0001,grant,NE,Nebraska Department of Economic Development,108938000,2027-07-07,2026-01-12,52698113,48660033,,,hud_report_2026-09-01.pdf; hud_report_2026-11-01.web-extract.txt; usaspending_B-19-DF-31-0001.json,"Whole disaster recovery grant, every program in it"
+B-18-DP-06-0001,grant,CA,California Department of Housing and Community Development,124155000,2027-08-20,2026-01-12,35411163,30566133,,,hud_report_2026-09-01.pdf; hud_report_2026-11-01.web-extract.txt; usaspending_B-18-DP-06-0001.json,"Whole disaster recovery grant, every program in it"
+B-19-UV-15-0002,grant,HI,County of Hawaii,40671000,2027-05-04,2024-07-16,12603931,12528301,,,hud_report_2026-09-01.pdf; hud_report_2026-11-01.web-extract.txt; usaspending_B-19-UV-15-0002.json,"Whole disaster recovery grant, every program in it"
+B-19-DF-40-0001,grant,OK,Oklahoma Department of Commerce,36353000,2027-07-07,2026-03-06,12656450,11295678,,,hud_report_2026-09-01.pdf; hud_report_2026-11-01.web-extract.txt; usaspending_B-19-DF-40-0001.json,"Whole disaster recovery grant, every program in it"
+B-18-DP-29-0001,grant,MO,Missouri Department of Economic Development,58535000,2027-08-30,2026-02-06,13319104,10899537,,,hud_report_2026-09-01.pdf; hud_report_2026-11-01.web-extract.txt; usaspending_B-18-DP-29-0001.json,"Whole disaster recovery grant, every program in it"
+B-19-DF-39-0001,grant,OH,Ohio Department of Development,12305000,2027-11-30,2025-06-06,5115797,5025797,,,hud_report_2026-09-01.pdf; hud_report_2026-11-01.web-extract.txt; usaspending_B-19-DF-39-0001.json,"Whole disaster recovery grant, every program in it"
+B-19-UV-15-0001,grant,HI,County of Hawaii,66890000,2027-05-04,2024-07-16,1343677,1343677,,,hud_report_2026-09-01.pdf; hud_report_2026-11-01.web-extract.txt; usaspending_B-19-UV-15-0001.json,"Whole disaster recovery grant, every program in it"
+B-19-DP-29-0001,grant,MO,Missouri Department of Economic Development,9847018,2027-03-23,2026-02-06,295765,290765,,,hud_report_2026-09-01.pdf; hud_report_2026-11-01.web-extract.txt; usaspending_B-19-DP-29-0001.json,"Whole disaster recovery grant, every program in it"
+nebraska_award,nebraska,NE,,,,,,,108938000.00,2026-09-30,ded_report_2026q3.pdf p. 1,"Nebraska's whole grant, B-19-DF-31-0001"
+nebraska_drawn,nebraska,NE,,,,,,,56333216.81,2026-09-30,ded_report_2026q3.pdf p. 2,Drawn from the whole grant so far
+nebraska_undrawn_sep30,nebraska,NE,,,,,,,52604783.19,2026-09-30,ded_report_2026q3.pdf pp. 1 and 2,Award less drawn
+nebraska_undrawn_oct1,nebraska,NE,,,,,,,52604783,2026-10-01,hud_report_2026-10-01.web-extract.txt p. 7,"HUD's figure for the whole grant, in whole dollars"
+plattsmouth_budget,plattsmouth,NE,,,,,,,12039167.18,2026-09-30,ded_report_2026q3.pdf p. 111,Budget of the activity that holds both Plattsmouth projects
+plattsmouth_plan_military,plattsmouth,NE,,,,,,,10032639.32,2026-03-24,ded_action_plan_2026-03.pdf p. 136,"Proposed for the Nebraska Military Department, the route for paying the city"
+plattsmouth_plan_ded,plattsmouth,NE,,,,,,,2006527.86,2026-03-24,ded_action_plan_2026-03.pdf p. 136,Proposed for DED
+plattsmouth_estimate,plattsmouth,NE,,,,,,,10032689.32,2026-09-30,ded_report_2026q3.pdf p. 111,DED's current estimate of the funding request. The final figure is set at closeout
+plattsmouth_drawn_q2,plattsmouth,NE,,,,,,,127853.38,2026-06-30,ded_report_2026q2.pdf p. 117,"Drawn for the activity so far, one quarter earlier"
+plattsmouth_correction_q3,plattsmouth,NE,,,,,,,-11535.84,2026-09-30,ded_report_2026q3.pdf p. 111,"Change in the third quarter, which takes back a duplicate draw"
+plattsmouth_drawn,plattsmouth,NE,,,,,,,116317.54,2026-09-30,ded_report_2026q3.pdf p. 111,Drawn for the activity so far
+plattsmouth_spent_ded,plattsmouth,NE,,,,,,,116317.54,2026-09-30,ded_report_2026q3.pdf p. 111,Spent so far by DED
+plattsmouth_spent_military,plattsmouth,NE,,,,,,,0.00,2026-09-30,ded_report_2026q3.pdf p. 111,"Spent so far by the Nebraska Military Department, the route for paying the city"
+hud_grants,comparison,,,,,,,,245,2026-09-01,hud_report_2026-09-01.pdf,Disaster recovery grants in HUD's report
+hud_grants_no_end_date,comparison,,,,,,,,73,2026-09-01,"USAspending, joined December 24, 2026","Of those, no end date on USAspending"
+hud_grants_not_found,comparison,,,,,,,,6,2026-09-01,"USAspending, joined December 24, 2026","Of those, not found on USAspending"

@@ -18,6 +18,7 @@ Only audits that passed code checks, quote checks, and a blind second look appea
 | [**Power grid**](audits/07-power-grid/README.md) | **Draft, not sent.** A person has to review it first | At seven utilities, the value of local wires and equipment added per customer rose 86% to 241% after inflation, while ordinary outage minutes rose 41% to 125%. It does not show waste or a cause | Regulators ask which projects should cut outages, by how much, and by when | **Feb 15, 2027** (Oregon comments) / **Mar 12, 2027** (New Mexico, deadline to become a party) |
 | [**High hazard dams (North Carolina)**](audits/08-nc-high-hazard-dams/README.md) | **Draft, not sent.** A person has to review it first | The state's inventory lists 87 high hazard dams that hold water, are in Poor or Unsatisfactory condition and have no emergency plan recorded. 81 of them were already listed that way, as high hazard with no plan, in December 2023. It does not show that no plan exists or that a rule was broken | The state says what "No" means for the 87 and which still need a plan | No fixed deadline found |
 | [**Nursing home nurse hours (CMS)**](audits/09-nursing-home-rn-blind-spot/README.md) | **Draft, not sent.** A person has to review it first | A federal report alerts state inspectors when a home has four or more days with zero registered nurse hours. In April to June 2026, 357 more homes reported four or more days that were too short, and that alert does not count them. It does not show that a home broke a rule. We name no homes | CMS tests a second, lower-priority line in the report. Both groups together are 626 homes, fewer than the 1,013 with zero-hour days alone in late 2022 | **June 11, 2027** (the inspector general expects an update from CMS) |
+| [**Flood recovery money (Plattsmouth, Nebraska)**](audits/10-nebraska-disaster-match/README.md) | **Draft, not sent.** A person has to review it first | The state estimates $10,032,689.32 in disaster money for two water projects, and will not pay until the federal government closes them out. The grant is recorded as ending July 7, 2027, with $48,660,033 of the whole state grant undrawn on November 1, 2026. It does not show that money will be lost | The state says if part of the documented cost could be paid sooner, and if HUD has given it more time | **Jan 7, 2027** (agreements may expire, if the 2023 manual still applies) / **Jul 7, 2027** (recorded end of the grant) |
 
 Did any of this actually work? Tracked honestly in [RESULTS.md](RESULTS.md).
 
@@ -54,7 +55,7 @@ pip install -r requirements.txt
 python scripts/run_all.py credit
 ```
 
-Swap `credit` for `food`, `water`, `housing`, `lead`, `heat`, `grid`, `dams`, or `nursing`, or leave it off to run everything. You need Python 3.10 or newer and `pdftotext`. The water audit downloads a 560 MB file from EPA.
+Swap `credit` for `food`, `water`, `housing`, `lead`, `heat`, `grid`, `dams`, `nursing`, or `disaster`, or leave it off to run everything. You need Python 3.10 or newer and `pdftotext`. The water audit downloads a 560 MB file from EPA.
 
 ## More in this repo
 

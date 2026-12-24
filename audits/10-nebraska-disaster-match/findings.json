@@ -1,0 +1,1026 @@
+{
+ "audit": "audits/10-nebraska-disaster-match",
+ "as_of": "2026-12-24",
+ "status": "DRAFT. Needs human review",
+ "sent": false,
+ "claims": "claims.json, ids starting with 10-",
+ "verdict": "PROVEN: the balances, the recorded end dates, the activity ledger, DED's closeout rule and what the HUD and FEMA guidance says. LIKELY: that the general federal rules allow a documented payment before closeout, and that DED's spending was delivery cost. UNKNOWN: whether HUD answered the extension request, whether demolition holds up closeout, what share the city would get, and whether anything has been paid since September 30, 2026.",
+ "measure": "Undrawn is the award less what has been drawn from the federal account. It covers the whole Nebraska grant, housing included. The eight grants are the ones in HUD's September 1, 2026 report with a 2027 end date on USAspending. The same eight are used for November.",
+ "numbers": {
+  "nebraska_award": 108938000.0,
+  "nebraska_drawn": 56333216.81,
+  "nebraska_undrawn_sep30": 52604783.19,
+  "nebraska_undrawn_oct1": 52604783.0,
+  "plattsmouth_budget": 12039167.18,
+  "plattsmouth_plan_military": 10032639.32,
+  "plattsmouth_plan_ded": 2006527.86,
+  "plattsmouth_estimate": 10032689.32,
+  "plattsmouth_drawn_q2": 127853.38,
+  "plattsmouth_correction_q3": -11535.84,
+  "plattsmouth_drawn": 116317.54,
+  "plattsmouth_spent_ded": 116317.54,
+  "plattsmouth_spent_military": 0.0,
+  "hud_grants": 245.0,
+  "hud_grants_no_end_date": 73.0,
+  "hud_grants_not_found": 6.0
+ },
+ "grants": [
+  {
+   "grant": "B-19-DF-31-0001",
+   "state": "NE",
+   "end_date": "2027-07-07",
+   "end_date_record_updated": "2026-01-12",
+   "undrawn_2026_09_01": 52698113,
+   "undrawn_2026_11_01": 48660033
+  },
+  {
+   "grant": "B-18-DP-06-0001",
+   "state": "CA",
+   "end_date": "2027-08-20",
+   "end_date_record_updated": "2026-01-12",
+   "undrawn_2026_09_01": 35411163,
+   "undrawn_2026_11_01": 30566133
+  },
+  {
+   "grant": "B-19-UV-15-0002",
+   "state": "HI",
+   "end_date": "2027-05-04",
+   "end_date_record_updated": "2024-07-16",
+   "undrawn_2026_09_01": 12603931,
+   "undrawn_2026_11_01": 12528301
+  },
+  {
+   "grant": "B-19-DF-40-0001",
+   "state": "OK",
+   "end_date": "2027-07-07",
+   "end_date_record_updated": "2026-03-06",
+   "undrawn_2026_09_01": 12656450,
+   "undrawn_2026_11_01": 11295678
+  },
+  {
+   "grant": "B-18-DP-29-0001",
+   "state": "MO",
+   "end_date": "2027-08-30",
+   "end_date_record_updated": "2026-02-06",
+   "undrawn_2026_09_01": 13319104,
+   "undrawn_2026_11_01": 10899537
+  },
+  {
+   "grant": "B-19-DF-39-0001",
+   "state": "OH",
+   "end_date": "2027-11-30",
+   "end_date_record_updated": "2025-06-06",
+   "undrawn_2026_09_01": 5115797,
+   "undrawn_2026_11_01": 5025797
+  },
+  {
+   "grant": "B-19-UV-15-0001",
+   "state": "HI",
+   "end_date": "2027-05-04",
+   "end_date_record_updated": "2024-07-16",
+   "undrawn_2026_09_01": 1343677,
+   "undrawn_2026_11_01": 1343677
+  },
+  {
+   "grant": "B-19-DP-29-0001",
+   "state": "MO",
+   "end_date": "2027-03-23",
+   "end_date_record_updated": "2026-02-06",
+   "undrawn_2026_09_01": 295765,
+   "undrawn_2026_11_01": 290765
+  }
+ ],
+ "totals": {
+  "undrawn_2026_09_01": 133444000,
+  "undrawn_2026_11_01": 120609921
+ },
+ "quote_check": {
+  "date": "2026-12-24",
+  "pages": 39,
+  "quotes": 126,
+  "found_by_script": 116,
+  "blocked_for_script": 10,
+  "missing": 0,
+  "note": "The ten blocked quotes are on three hud.gov pages. GPT-6.3 Astra read them through its own web tool. The script exits with an error because of them, and a person still has to open them."
+ },
+ "findings": [
+  {
+   "id": "grant",
+   "label": "PROVEN",
+   "claim": "B-19-DF-31-0001. September 30 undrawn balance = $108,938,000.00 less $56,333,216.81 = $52,604,783.19. The submitted report lists July 7, 2027.",
+   "sources": [
+    {
+     "id": "q3",
+     "location": "2026 Q3 PDF pp. 1 and 2",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "B-19-DF-31-0001"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 PDF pp. 1 and 2",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "Submitted - Await for Review"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 PDF pp. 1 and 2",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "07/07/2027"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 PDF pp. 1 and 2",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "$108,938,000.00"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 PDF pp. 1 and 2",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "$56,333,216.81"
+    }
+   ]
+  },
+  {
+   "id": "newer",
+   "label": "PROVEN",
+   "claim": "HUD lists $52,604,783 on October 1 and $48,660,033 on November 1, 2026 for the entire Nebraska grant. No activity breakdown. Read directly in both HUD PDFs, page 7. The eight September IDs sum to $120,609,921 on November 1.",
+   "sources": [
+    {
+     "id": "oct",
+     "location": "2026-10-01 p. 7",
+     "url": "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-10-1-2026.pdf",
+     "quote": "Nebraska B-19-DF-31-0001 $108,938,000 $52,604,783",
+     "note": "hud.gov refused our script (403). GPT-6.3 Astra read this through its own web tool. A person should open it."
+    },
+    {
+     "id": "nov",
+     "location": "2026-11-01 p. 7",
+     "url": "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-11-1-2026.pdf",
+     "quote": "Nebraska B-19-DF-31-0001 $108,938,000 $48,660,033",
+     "note": "hud.gov refused our script (403). GPT-6.3 Astra read this through its own web tool. A person should open it."
+    },
+    {
+     "id": "nov",
+     "location": "2026-11-01 p. 2 B-18-DP-06-0001",
+     "url": "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-11-1-2026.pdf",
+     "quote": "$30,566,133",
+     "note": "hud.gov refused our script (403). GPT-6.3 Astra read this through its own web tool. A person should open it."
+    },
+    {
+     "id": "nov",
+     "location": "2026-11-01 p. 7 B-18-DP-29-0001",
+     "url": "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-11-1-2026.pdf",
+     "quote": "$10,899,537",
+     "note": "hud.gov refused our script (403). GPT-6.3 Astra read this through its own web tool. A person should open it."
+    },
+    {
+     "id": "nov",
+     "location": "2026-11-01 p. 7 B-19-DP-29-0001",
+     "url": "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-11-1-2026.pdf",
+     "quote": "$290,765",
+     "note": "hud.gov refused our script (403). GPT-6.3 Astra read this through its own web tool. A person should open it."
+    },
+    {
+     "id": "nov",
+     "location": "2026-11-01 p. 8 B-19-DF-39-0001",
+     "url": "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-11-1-2026.pdf",
+     "quote": "$5,025,797",
+     "note": "hud.gov refused our script (403). GPT-6.3 Astra read this through its own web tool. A person should open it."
+    },
+    {
+     "id": "nov",
+     "location": "2026-11-01 p. 8 B-19-DF-40-0001",
+     "url": "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-11-1-2026.pdf",
+     "quote": "$11,295,678",
+     "note": "hud.gov refused our script (403). GPT-6.3 Astra read this through its own web tool. A person should open it."
+    },
+    {
+     "id": "nov",
+     "location": "2026-11-01 p. 4 B-19-UV-15-0001",
+     "url": "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-11-1-2026.pdf",
+     "quote": "$1,343,677",
+     "note": "hud.gov refused our script (403). GPT-6.3 Astra read this through its own web tool. A person should open it."
+    },
+    {
+     "id": "nov",
+     "location": "2026-11-01 p. 4 B-19-UV-15-0002",
+     "url": "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-11-1-2026.pdf",
+     "quote": "$12,528,301",
+     "note": "hud.gov refused our script (403). GPT-6.3 Astra read this through its own web tool. A person should open it."
+    }
+   ]
+  },
+  {
+   "id": "later",
+   "label": "UNKNOWN",
+   "claim": "December balance and any later Plattsmouth payment. November was the latest month visible on the HUD index when checked December 24. No later decision located in the state materials reviewed.",
+   "sources": [
+    {
+     "id": "index",
+     "location": "Monthly Reports, checked 2026-12-24",
+     "url": "https://www.hud.gov/hud-partners/community-cdbg-dr-reports",
+     "quote": "As of November 1, 2026",
+     "note": "hud.gov refused our script (403). GPT-6.3 Astra read this through its own web tool. A person should open it."
+    },
+    {
+     "id": "ded",
+     "location": "DED, checked 2026-12-24",
+     "url": "https://opportunity.nebraska.gov/hud-requirements/",
+     "quote": "Program Guidelines"
+    },
+    {
+     "id": "dednews",
+     "location": "DED, checked 2026-12-24",
+     "url": "https://opportunity.nebraska.gov/programs/community/cdbg-dr/",
+     "quote": "Community Development Block Grant Disaster Recovery"
+    }
+   ]
+  },
+  {
+   "id": "policy",
+   "label": "PROVEN",
+   "claim": "DED calls closeout its current policy. Its guide binds DED until amended and requires FEMA closeout before payment processing.",
+   "sources": [
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 111",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "These projects can not be paid until they are officially closed with FEMA per our current policy."
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 111",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "A request for information (RFI) was sent on 8/21/2026 to NEMA and the City of Plattsmouth"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 111",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "two very large projects still under construction"
+    },
+    {
+     "id": "guide",
+     "location": "October 2024 v2.2 PDF pp. 1, 24 and 50",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf",
+     "quote": "is binding on the Department of Economic Development (DED) until amended"
+    },
+    {
+     "id": "guide",
+     "location": "October 2024 v2.2 PDF pp. 1, 24 and 50",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf",
+     "quote": "All funds will be disbursed at or after FEMA closeout is completed"
+    },
+    {
+     "id": "guide",
+     "location": "October 2024 v2.2 PDF pp. 1, 24 and 50",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf",
+     "quote": "All projects considered for CDBG-DR reimbursement will be closed out by FEMA prior to payment processing"
+    }
+   ]
+  },
+  {
+   "id": "path",
+   "label": "PROVEN",
+   "claim": "NEMA is the sole Public Assistance subrecipient. The guide requires independently validated reimbursement through that agency and describes closing evidence.",
+   "sources": [
+    {
+     "id": "guide",
+     "location": "October 2024 PDF pp. 23, 24, 49 and 50",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf",
+     "quote": "Interagency Agreement (IAA) between DED and NEMA"
+    },
+    {
+     "id": "guide",
+     "location": "October 2024 PDF pp. 23, 24, 49 and 50",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf",
+     "quote": "NEMA is the sole Subrecipient"
+    },
+    {
+     "id": "guide",
+     "location": "October 2024 PDF pp. 23, 24, 49 and 50",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf",
+     "quote": "DED will only reimburse amounts that can be independently validated"
+    },
+    {
+     "id": "guide",
+     "location": "October 2024 PDF pp. 23, 24, 49 and 50",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf",
+     "quote": "Funding will flow from NEMA to the Applicant"
+    },
+    {
+     "id": "guide",
+     "location": "October 2024 PDF pp. 23, 24, 49 and 50",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf",
+     "quote": "a Final Inspection Report (FIR)"
+    }
+   ]
+  },
+  {
+   "id": "budget",
+   "label": "PROVEN",
+   "claim": "March plan proposed $10,032,639.32 for Military plus $2,006,527.86 for DED = $12,039,167.18. Q3 estimated request $10,032,689.32, $50 higher than the March Military line. Reason unknown.",
+   "sources": [
+    {
+     "id": "ap",
+     "location": "March 2026 approved plan, pp. 1 and 136",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/03/actionPlanDownload.do_20260324-HUDapproved.pdf",
+     "quote": "Reviewed and Approved"
+    },
+    {
+     "id": "ap",
+     "location": "March 2026 approved plan, pp. 1 and 136",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/03/actionPlanDownload.do_20260324-HUDapproved.pdf",
+     "quote": "Proposed budgets for organizations carrying out Activity"
+    },
+    {
+     "id": "ap",
+     "location": "March 2026 approved plan, pp. 1 and 136",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/03/actionPlanDownload.do_20260324-HUDapproved.pdf",
+     "quote": "$ 10,032,639.32"
+    },
+    {
+     "id": "ap",
+     "location": "March 2026 approved plan, pp. 1 and 136",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/03/actionPlanDownload.do_20260324-HUDapproved.pdf",
+     "quote": "$ 2,006,527.86"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 111",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "DR-19-IMP-PA-NEMA-LMI-Utilities"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 111",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "$12,039,167.18"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 111",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "The current estimated funding request is $10,032,689.32, actual funding will be determined at closeout"
+    }
+   ]
+  },
+  {
+   "id": "draw",
+   "label": "PROVEN",
+   "claim": "Visual inspection of the To Date column on p. 111 shows $116,317.54 drawn. Expenditures are DED $116,317.54 and Military $0.00. Q2 $127,853.38 less Q3 $11,535.84 = $116,317.54. No match through this route is shown.",
+   "sources": [
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 111, Total Funds Expended rows",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "MILITARY, NEBRASKA DEPARTMENT OF"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 111, Total Funds Expended rows",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "Nebraska Department of Economic Development1"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 111, Total Funds Expended rows",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "$0.00"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 111, Total Funds Expended rows",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "$116,317.54"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 111, Total Funds Expended rows",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "($11,535.84)"
+    },
+    {
+     "id": "q2",
+     "location": "2026 Q2 p. 117",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/07/qprDownload-awaitHUDapproval20260728.pdf",
+     "quote": "$127,853.38"
+    },
+    {
+     "id": "q2",
+     "location": "2026 Q2 p. 117",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/07/qprDownload-awaitHUDapproval20260728.pdf",
+     "quote": "An additional $11,535.84 was drawn from this activity for Activity Delivery Costs"
+    }
+   ]
+  },
+  {
+   "id": "classification",
+   "label": "LIKELY",
+   "claim": "The DED total appears to be activity delivery costs. The reports identify these costs but do not classify each net dollar or substitute for the city ledger.",
+   "sources": [
+    {
+     "id": "q1",
+     "location": "2026 Q1 p. 118",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/04/qprDownload_awaitHUDapproval20260415.pdf",
+     "quote": "ADCs have been incurred for this activity"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 pp. 3 and 111",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "Activity Delivery Costs (ADCs)"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 pp. 3 and 111",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "$116,317.54"
+    }
+   ]
+  },
+  {
+   "id": "share",
+   "label": "UNKNOWN",
+   "claim": "The 2022 answer uses a different denominator from the October 2024 program ceiling and state/local split. Plattsmouth reimbursement by payee requires the agreement and final worksheets.",
+   "sources": [
+    {
+     "id": "qa",
+     "location": "April 28 webinar, 2022 file, p. 3",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2022/05/Nebraska-DED_INFRA-NOI-Webinar-Q-A-Notes_04282022.pdf",
+     "quote": "The Infrastructure Match Program can reimburse up to 5%"
+    },
+    {
+     "id": "qa",
+     "location": "April 28 webinar, 2022 file, p. 3",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2022/05/Nebraska-DED_INFRA-NOI-Webinar-Q-A-Notes_04282022.pdf",
+     "quote": "of the Applicant’s cost share"
+    },
+    {
+     "id": "guide",
+     "location": "October 2024 PDF pp. 16 and 24",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf",
+     "quote": "DED will reimburse up to 10% under the FEMA PA Match Program"
+    },
+    {
+     "id": "guide",
+     "location": "October 2024 PDF pp. 16 and 24",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf",
+     "quote": "5% State/5% Locals"
+    }
+   ]
+  },
+  {
+   "id": "authority",
+   "label": "PROVEN",
+   "claim": "Disaster 4420 is covered by 85 FR 4681, Table 1 and section V, incorporating earlier rules as amended. Eligible match is permitted. Costs covered by FEMA cannot also be charged. Section 428 applicability here is unknown.",
+   "sources": [
+    {
+     "id": "alloc",
+     "location": "2020-01-27, Table 1 and section V",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2020-01-27/html/2020-01204.htm",
+     "quote": "State of Nebraska"
+    },
+    {
+     "id": "alloc",
+     "location": "2020-01-27, Table 1 and section V",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2020-01-27/html/2020-01204.htm",
+     "quote": "108,938,000"
+    },
+    {
+     "id": "alloc",
+     "location": "2020-01-27, Table 1 and section V",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2020-01-27/html/2020-01204.htm",
+     "quote": "This notice imposes the requirements of the Prior Notices"
+    },
+    {
+     "id": "alloc",
+     "location": "2020-01-27, Table 1 and section V",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2020-01-27/html/2020-01204.htm",
+     "quote": "expend 100 percent of its CDBG-DR grant on eligible activities within 6 years"
+    },
+    {
+     "id": "match",
+     "location": "2018-02-09, 83 FR 5844, paragraph 42",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2018-02-09/html/2018-02693.htm",
+     "quote": "funds may be used as a matching requirement, share, or contribution for any other Federal program when used to carry out an eligible CDBG-DR activity"
+    },
+    {
+     "id": "alt",
+     "location": "2018-08-14, 83 FR 40314, paragraph 15",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2018-08-14/html/2018-17365.htm",
+     "quote": "actual costs incurred for the assisted project"
+    },
+    {
+     "id": "dob",
+     "location": "2019-06-20, 84 FR 28836",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2019-06-20/html/2019-13147.htm",
+     "quote": "If the applicant's costs for the activity will be reimbursed by FEMA or the Army Corps, the grantee cannot provide the CDBG-DR assistance for those costs"
+    }
+   ]
+  },
+  {
+   "id": "holdback",
+   "label": "PROVEN",
+   "claim": "The joint guidance illustrates partial use before costs are final, with nonfederal funding for the balance. Waiting is also an option. No standard percentage or Nebraska waiver follows.",
+   "sources": [
+    {
+     "id": "cpd",
+     "location": "2020-10-14 CPD-20-10 PDF pp. 24, 25, 27 and 42",
+     "url": "https://web.archive.org/web/20260515110534id_/https://www.hud.gov/sites/dfiles/OCHCO/documents/2020-10cpdn.pdf",
+     "quote": "in excess of the final, actual amount of required Local Match"
+    },
+    {
+     "id": "cpd",
+     "location": "2020-10-14 CPD-20-10 PDF pp. 24, 25, 27 and 42",
+     "url": "https://web.archive.org/web/20260515110534id_/https://www.hud.gov/sites/dfiles/OCHCO/documents/2020-10cpdn.pdf",
+     "quote": "25% Local Match for the PW, or $250,000"
+    },
+    {
+     "id": "cpd",
+     "location": "2020-10-14 CPD-20-10 PDF pp. 24, 25, 27 and 42",
+     "url": "https://web.archive.org/web/20260515110534id_/https://www.hud.gov/sites/dfiles/OCHCO/documents/2020-10cpdn.pdf",
+     "quote": "a standard PW under section 406"
+    },
+    {
+     "id": "cpd",
+     "location": "2020-10-14 CPD-20-10 PDF pp. 24, 25, 27 and 42",
+     "url": "https://web.archive.org/web/20260515110534id_/https://www.hud.gov/sites/dfiles/OCHCO/documents/2020-10cpdn.pdf",
+     "quote": "could initially use $200,000 in CDBG-DR funds towards the match and pay the remaining $50,000 with non-Federal funds"
+    },
+    {
+     "id": "cpd",
+     "location": "2020-10-14 CPD-20-10 PDF pp. 24, 25, 27 and 42",
+     "url": "https://web.archive.org/web/20260515110534id_/https://www.hud.gov/sites/dfiles/OCHCO/documents/2020-10cpdn.pdf",
+     "quote": "Once the project is completed and actual costs are determined"
+    },
+    {
+     "id": "cpd",
+     "location": "2020-10-14 CPD-20-10 PDF pp. 24, 25, 27 and 42",
+     "url": "https://web.archive.org/web/20260515110534id_/https://www.hud.gov/sites/dfiles/OCHCO/documents/2020-10cpdn.pdf",
+     "quote": "Hold back a portion of CDBG-DR funds planned for activities to satisfy Local Match for a FEMA PW until the actual costs and scope of work are finalized"
+    },
+    {
+     "id": "cpd",
+     "location": "2020-10-14 CPD-20-10 PDF pp. 24, 25, 27 and 42",
+     "url": "https://web.archive.org/web/20260515110534id_/https://www.hud.gov/sites/dfiles/OCHCO/documents/2020-10cpdn.pdf",
+     "quote": "Wait until the scope of work is unlikely to change before charging costs"
+    },
+    {
+     "id": "faq",
+     "location": "December 2021 p. 23",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2021/12/Nebraska_Infrastructure-FAQs_122021.pdf",
+     "quote": "could initially use $200,000 in CDBG-DR funds towards the match"
+    }
+   ]
+  },
+  {
+   "id": "request",
+   "label": "PROVEN",
+   "claim": "DED described a December 12, 2025 request in terms of housing construction. Q1 repeats this. NEMA separately received a March 21, 2027 date.",
+   "sources": [
+    {
+     "id": "q4",
+     "location": "2025 Q4 pp. 3 and 4",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/01/qprDownload_awaitHUDapproval20260129.pdf",
+     "quote": "December 12, DED submitted an extension request to allow for certain housing activities to complete construction"
+    },
+    {
+     "id": "q4",
+     "location": "2025 Q4 pp. 3 and 4",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/01/qprDownload_awaitHUDapproval20260129.pdf",
+     "quote": "DED requested an extension from HUD on December 12"
+    },
+    {
+     "id": "q1",
+     "location": "2026 Q1 p. 3",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/04/qprDownload_awaitHUDapproval20260415.pdf",
+     "quote": "extension request to allow for certain housing activities to complete construction"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 4",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "NEMA has received an updated Period of Performance extension through March 21, 2027"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 4",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "thirty (30) FEMA Public Assistance (PA) Match projects"
+    }
+   ]
+  },
+  {
+   "id": "response",
+   "label": "UNKNOWN",
+   "claim": "HUD can extend administratively. No written determination or scope established. The closeout window does not itself extend the spending period.",
+   "sources": [
+    {
+     "id": "ext",
+     "location": "2023-07-13, 88 FR 44816, amendment to 85 FR 4688",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2023-07-13/html/2023-14826.htm",
+     "quote": "HUD may extend the period of performance administratively"
+    },
+    {
+     "id": "ext",
+     "location": "2023-07-13, 88 FR 44816, amendment to 85 FR 4688",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2023-07-13/html/2023-14826.htm",
+     "quote": "any remaining funds not expended by the grantee on appropriate programmatic purposes will be recaptured by HUD"
+    },
+    {
+     "id": "bulletin",
+     "location": "September 2023, pp. 2, 4 and 5",
+     "url": "https://web.archive.org/web/20260515155528id_/https://www.hud.gov/sites/dfiles/CPD/documents/Policy-Bulletin-Periods-of-Performance-2023-09-14-Final.pdf",
+     "quote": "120 days after the period of performance and budget period has ended"
+    },
+    {
+     "id": "bulletin",
+     "location": "September 2023, pp. 2, 4 and 5",
+     "url": "https://web.archive.org/web/20260515155528id_/https://www.hud.gov/sites/dfiles/CPD/documents/Policy-Bulletin-Periods-of-Performance-2023-09-14-Final.pdf",
+     "quote": "proposed date for the full expenditure of the specified portion of funds"
+    },
+    {
+     "id": "bulletin",
+     "location": "September 2023, pp. 2, 4 and 5",
+     "url": "https://web.archive.org/web/20260515155528id_/https://www.hud.gov/sites/dfiles/CPD/documents/Policy-Bulletin-Periods-of-Performance-2023-09-14-Final.pdf",
+     "quote": "HUD will provide written notice of its determination for each extension request submitted by a grantee"
+    },
+    {
+     "id": "q2",
+     "location": "2026 Q2 p. 1",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/07/qprDownload-awaitHUDapproval20260728.pdf",
+     "quote": "07/07/2027"
+    },
+    {
+     "id": "q3",
+     "location": "2026 Q3 p. 1",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf",
+     "quote": "07/07/2027"
+    }
+   ]
+  },
+  {
+   "id": "projects",
+   "label": "PROVEN",
+   "claim": "DED explicitly pairs PA88688 and PA88690. OpenFEMA ties those IDs to worksheets 782 and 1683. Both rows say Obligated at their July 23 refresh. The requested water increase was pending at the end of 2025.",
+   "sources": [
+    {
+     "id": "q1",
+     "location": "2026 Q1 p. 118",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/04/qprDownload_awaitHUDapproval20260415.pdf",
+     "quote": "PA88688 and PA88690 will be submitted to FEMA for closeout once construction is complete"
+    },
+    {
+     "id": "sewer",
+     "location": "2026-07-23 OpenFEMA",
+     "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=disasterNumber%20eq%204420%20and%20gmProjectId%20eq%2088688",
+     "quote": "\"pwNumber\":782"
+    },
+    {
+     "id": "sewer",
+     "location": "2026-07-23 OpenFEMA",
+     "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=disasterNumber%20eq%204420%20and%20gmProjectId%20eq%2088688",
+     "quote": "\"gmProjectId\":88688"
+    },
+    {
+     "id": "sewer",
+     "location": "2026-07-23 OpenFEMA",
+     "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=disasterNumber%20eq%204420%20and%20gmProjectId%20eq%2088688",
+     "quote": "\"projectProcessStep\":\"Obligated\""
+    },
+    {
+     "id": "sewer",
+     "location": "2026-07-23 OpenFEMA",
+     "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=disasterNumber%20eq%204420%20and%20gmProjectId%20eq%2088688",
+     "quote": "2026-07-23T18:44:06.680Z"
+    },
+    {
+     "id": "main",
+     "location": "2026-07-23 OpenFEMA",
+     "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=disasterNumber%20eq%204420%20and%20gmProjectId%20eq%2088690",
+     "quote": "\"pwNumber\":1683"
+    },
+    {
+     "id": "main",
+     "location": "2026-07-23 OpenFEMA",
+     "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=disasterNumber%20eq%204420%20and%20gmProjectId%20eq%2088690",
+     "quote": "\"gmProjectId\":88690"
+    },
+    {
+     "id": "main",
+     "location": "2026-07-23 OpenFEMA",
+     "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=disasterNumber%20eq%204420%20and%20gmProjectId%20eq%2088690",
+     "quote": "\"projectProcessStep\":\"Obligated\""
+    },
+    {
+     "id": "main",
+     "location": "2026-07-23 OpenFEMA",
+     "url": "https://www.fema.gov/api/open/v2/PublicAssistanceFundedProjectsDetails?$filter=disasterNumber%20eq%204420%20and%20gmProjectId%20eq%2088690",
+     "quote": "2026-07-23T18:44:06.680Z"
+    },
+    {
+     "id": "q4",
+     "location": "2025 Q4 p. 118",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/01/qprDownload_awaitHUDapproval20260129.pdf",
+     "quote": "PA88690 has requested a budget increase amendment from FEMA for an additional 34.5 million in project costs"
+    },
+    {
+     "id": "q4",
+     "location": "2025 Q4 p. 118",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2026/01/qprDownload_awaitHUDapproval20260129.pdf",
+     "quote": "It has not been approved as of this reporting period"
+    }
+   ]
+  },
+  {
+   "id": "service",
+   "label": "PROVEN",
+   "claim": "Wastewater plant operational by April 6. Water switchover reported December 18. Road work expected into spring 2027. Agenda evidence establishes a billing item only.",
+   "sources": [
+    {
+     "id": "apr",
+     "location": "2026-04-06 p. 4",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260406.pdf",
+     "quote": "The 88688 New Wastewater Plant and lift stations are operational"
+    },
+    {
+     "id": "water",
+     "location": "2026-12-18 p. 1",
+     "url": "https://www.plattsmouth.org/PDF/2026.12.18_press_release_-_water_switchover_complete.pdf",
+     "quote": "water distribution system is now fully operating on M.U.D. water"
+    },
+    {
+     "id": "water",
+     "location": "2026-12-18 p. 1",
+     "url": "https://www.plattsmouth.org/PDF/2026.12.18_press_release_-_water_switchover_complete.pdf",
+     "quote": "with completion anticipated in spring 2027"
+    },
+    {
+     "id": "agenda",
+     "location": "2026-12-21 p. 2",
+     "url": "https://www.plattsmouth.org/PDF/CouncilAgendas/council-agenda20261221.pdf",
+     "quote": "completed from November 1 to November 30, 2026 for the Plattsmouth Water"
+    }
+   ]
+  },
+  {
+   "id": "demolition",
+   "label": "UNKNOWN",
+   "claim": "The city associated demolition with 88688 in June and September after describing it separately in April. Binding FEMA scope and effect on July 7 are unknown.",
+   "sources": [
+    {
+     "id": "apr",
+     "location": "2026-04-06 p. 4",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260406.pdf",
+     "quote": "Decommissioning and Demolition of the old wastewater plant will be a separate FEMA project"
+    },
+    {
+     "id": "jun",
+     "location": "2026-06-15 p. 7",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260615.pdf",
+     "quote": "Decommission and demolition of the old WWTP will be the final piece in the WWTP recovery project"
+    },
+    {
+     "id": "jun",
+     "location": "2026-06-15 p. 7",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260615.pdf",
+     "quote": "2019 Flood Recovery Project PW#88688"
+    },
+    {
+     "id": "rates",
+     "location": "2026-09-21 p. 9",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260921.pdf",
+     "quote": "authorize solicitation of proposals for Hazardous Material Removal"
+    },
+    {
+     "id": "rates",
+     "location": "2026-09-21 p. 9",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260921.pdf",
+     "quote": "Wastewater Treatment Plant Decommission & Demolition"
+    }
+   ]
+  },
+  {
+   "id": "bills",
+   "label": "PROVEN",
+   "claim": "The council adopted ordinance 2049. Staff cited water project repayment, water treatment, bulk purchase costs and reserves. A causal effect of the timing of the grant on rates is unknown.",
+   "sources": [
+    {
+     "id": "rates",
+     "location": "2026-09-21 pp. 8 and 9",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260921.pdf",
+     "quote": "financial responsibility to pay back its portion of the FEMA watermain projects"
+    },
+    {
+     "id": "rates",
+     "location": "2026-09-21 pp. 8 and 9",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260921.pdf",
+     "quote": "rising costs associated with water treatment and bulk"
+    },
+    {
+     "id": "rates",
+     "location": "2026-09-21 pp. 8 and 9",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260921.pdf",
+     "quote": "The large increase this year will ensure"
+    },
+    {
+     "id": "rates",
+     "location": "2026-09-21 pp. 8 and 9",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260921.pdf",
+     "quote": "to adopt ORDINANCE NO. 2049 on final reading by title only"
+    },
+    {
+     "id": "rates",
+     "location": "2026-09-21 pp. 8 and 9",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260921.pdf",
+     "quote": "MOTION CARRIED"
+    }
+   ]
+  },
+  {
+   "id": "loan",
+   "label": "PROVEN",
+   "claim": "Council approval for roughly $16 million in sewer loan claims. Lines total $16,000,044 but refer to $16,000,022. Settlement and principal unknown. State financing helped bridge costs.",
+   "sources": [
+    {
+     "id": "aug",
+     "location": "2026-08-17 pp. 1, 6 and 7",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260817.pdf",
+     "quote": "First State Bank-Payback WWTP SRF Loan"
+    },
+    {
+     "id": "aug",
+     "location": "2026-08-17 pp. 1, 6 and 7",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260817.pdf",
+     "quote": "FIRST STATE BANK 14500022"
+    },
+    {
+     "id": "aug",
+     "location": "2026-08-17 pp. 1, 6 and 7",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260817.pdf",
+     "quote": "FIRST STATE BANK 1500022"
+    },
+    {
+     "id": "aug",
+     "location": "2026-08-17 pp. 1, 6 and 7",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260817.pdf",
+     "quote": "change to claims 16000022 split into two separate amounts"
+    },
+    {
+     "id": "aug",
+     "location": "2026-08-17 pp. 1, 6 and 7",
+     "url": "https://plattsmouth.org/PDF/CouncilMinutes/council-minutes20260817.pdf",
+     "quote": "MOTION CARRIED"
+    },
+    {
+     "id": "gov",
+     "location": "2026-10-22 Nebraska governor",
+     "url": "https://governor.nebraska.gov/gov-pillen-recognizes-plattsmouth-improvements-drinking-water-wastewater-infrastructure-residents",
+     "quote": "provide bridge funding for Plattsmouth"
+    }
+   ]
+  },
+  {
+   "id": "agreements",
+   "label": "UNKNOWN",
+   "claim": "The 2023 manual implies January 7, 2027 for agreements if unchanged. Current NEMA agreement, amendments and any exceptions are unknown. Contractor retainage and an interim grant holdback serve different purposes.",
+   "sources": [
+    {
+     "id": "manual",
+     "location": "November 2023 PDF pp. 30 and 31, sections 4.4.16 and 4.4.17",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2023/11/Nebraska-CDBG-DR-Manual-November-2023-v1.1-202311116.pdf",
+     "quote": "Funding Agreements must expire no later than six (6) months before that date"
+    },
+    {
+     "id": "manual",
+     "location": "November 2023 PDF pp. 30 and 31, sections 4.4.16 and 4.4.17",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2023/11/Nebraska-CDBG-DR-Manual-November-2023-v1.1-202311116.pdf",
+     "quote": "Before making the final payment (less retainage) to Vendor/Contractor"
+    },
+    {
+     "id": "manual",
+     "location": "November 2023 PDF pp. 30 and 31, sections 4.4.16 and 4.4.17",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2023/11/Nebraska-CDBG-DR-Manual-November-2023-v1.1-202311116.pdf",
+     "quote": "all deliverables are completed and required reporting documents are received"
+    },
+    {
+     "id": "guide",
+     "location": "October 2024 PDF p. 21, section 3.7",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf",
+     "quote": "PA projects are eligible to receive CDBG-DR Match funds once a PW is obligated"
+    },
+    {
+     "id": "guide",
+     "location": "October 2024 PDF p. 21, section 3.7",
+     "url": "https://opportunity.nebraska.gov/wp-content/uploads/2024/10/Infrastructure-Match-Program-Guide-2.2-FINAL-10-28-2024.pdf",
+     "quote": "all projects must be completed well before that date"
+    }
+   ]
+  },
+  {
+   "id": "comparison",
+   "label": "PROVEN",
+   "claim": "Fixed September 1 HUD comparison. Of 245 recovery grants, eight with recorded 2027 dates total $133,444,000. Nebraska largest. 73 blank dates and six unmatched. Not a complete national count or a current balance.",
+   "sources": [
+    {
+     "id": "sep",
+     "location": "2026-09-01 HUD B-19-DF-31-0001",
+     "url": "https://web.archive.org/web/20261116003451id_/https://www.hud.gov/sites/dfiles/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-9-1-2026.pdf",
+     "quote": "$52,698,113"
+    },
+    {
+     "id": "sep",
+     "location": "2026-09-01 HUD B-18-DP-06-0001",
+     "url": "https://web.archive.org/web/20261116003451id_/https://www.hud.gov/sites/dfiles/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-9-1-2026.pdf",
+     "quote": "$35,411,163"
+    },
+    {
+     "id": "sep",
+     "location": "2026-09-01 HUD B-18-DP-29-0001",
+     "url": "https://web.archive.org/web/20261116003451id_/https://www.hud.gov/sites/dfiles/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-9-1-2026.pdf",
+     "quote": "$13,319,104"
+    },
+    {
+     "id": "sep",
+     "location": "2026-09-01 HUD B-19-DP-29-0001",
+     "url": "https://web.archive.org/web/20261116003451id_/https://www.hud.gov/sites/dfiles/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-9-1-2026.pdf",
+     "quote": "$295,765"
+    },
+    {
+     "id": "sep",
+     "location": "2026-09-01 HUD B-19-DF-39-0001",
+     "url": "https://web.archive.org/web/20261116003451id_/https://www.hud.gov/sites/dfiles/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-9-1-2026.pdf",
+     "quote": "$5,115,797"
+    },
+    {
+     "id": "sep",
+     "location": "2026-09-01 HUD B-19-DF-40-0001",
+     "url": "https://web.archive.org/web/20261116003451id_/https://www.hud.gov/sites/dfiles/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-9-1-2026.pdf",
+     "quote": "$12,656,450"
+    },
+    {
+     "id": "sep",
+     "location": "2026-09-01 HUD B-19-UV-15-0001",
+     "url": "https://web.archive.org/web/20261116003451id_/https://www.hud.gov/sites/dfiles/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-9-1-2026.pdf",
+     "quote": "$1,343,677"
+    },
+    {
+     "id": "sep",
+     "location": "2026-09-01 HUD B-19-UV-15-0002",
+     "url": "https://web.archive.org/web/20261116003451id_/https://www.hud.gov/sites/dfiles/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-9-1-2026.pdf",
+     "quote": "$12,603,931"
+    },
+    {
+     "id": "B-19-DF-31-0001",
+     "location": "USAspending period of performance, modified 2026-01-12",
+     "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_B-19-DF-31-0001_086/",
+     "quote": "\"end_date\":\"2027-07-07\""
+    },
+    {
+     "id": "B-18-DP-06-0001",
+     "location": "USAspending period of performance, modified 2026-01-12",
+     "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_B-18-DP-06-0001_086/",
+     "quote": "\"end_date\":\"2027-08-20\""
+    },
+    {
+     "id": "B-18-DP-29-0001",
+     "location": "USAspending period of performance, modified 2026-02-06",
+     "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_B-18-DP-29-0001_086/",
+     "quote": "\"end_date\":\"2027-08-30\""
+    },
+    {
+     "id": "B-19-DP-29-0001",
+     "location": "USAspending period of performance, modified 2026-02-06",
+     "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_B-19-DP-29-0001_086/",
+     "quote": "\"end_date\":\"2027-03-23\""
+    },
+    {
+     "id": "B-19-DF-39-0001",
+     "location": "USAspending period of performance, modified 2025-06-06",
+     "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_B-19-DF-39-0001_086/",
+     "quote": "\"end_date\":\"2027-11-30\""
+    },
+    {
+     "id": "B-19-DF-40-0001",
+     "location": "USAspending period of performance, modified 2026-03-06",
+     "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_B-19-DF-40-0001_086/",
+     "quote": "\"end_date\":\"2027-07-07\""
+    },
+    {
+     "id": "B-19-UV-15-0001",
+     "location": "USAspending period of performance, modified 2024-07-16",
+     "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_B-19-UV-15-0001_086/",
+     "quote": "\"end_date\":\"2027-05-04\""
+    },
+    {
+     "id": "B-19-UV-15-0002",
+     "location": "USAspending period of performance, modified 2024-07-16",
+     "url": "https://api.usaspending.gov/api/v2/awards/ASST_NON_B-19-UV-15-0002_086/",
+     "quote": "\"end_date\":\"2027-05-04\""
+    }
+   ]
+  }
+ ]
+}

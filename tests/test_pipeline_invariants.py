@@ -8,6 +8,7 @@
 A known bug that stops reproducing FAILS on purpose: remove its @known_bug marker so the test guards the fix.
 Tests that need data/raw skip on a fresh clone. A few also need the packages in requirements.txt, and skip without them."""
 import collections, contextlib, csv, functools, hashlib, html, io, json, os, re, runpy, shutil, subprocess, sys, tempfile, unittest, urllib.request
+from decimal import Decimal
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -380,7 +381,8 @@ class Sources(unittest.TestCase):
              ("audits/04-upstream-water/sources.csv", ""), ("audits/05-worker-credit/sources.csv", "data/raw/05-worker-credit/"),
              ("audits/06-failing-apartments/sources.csv", "data/raw/06-failing-apartments/"), ("audits/07-power-grid/sources.csv", "data/raw/07-power-grid/"),
              ("audits/08-nc-high-hazard-dams/sources.csv", "data/raw/08-nc-high-hazard-dams/"),
-             ("audits/09-nursing-home-rn-blind-spot/sources.csv", "data/raw/09-nursing-home-rn-blind-spot/")]
+             ("audits/09-nursing-home-rn-blind-spot/sources.csv", "data/raw/09-nursing-home-rn-blind-spot/"),
+             ("audits/10-nebraska-disaster-match/sources.csv", "data/raw/10-nebraska-disaster-match/")]
 
     def test_listed_once_with_real_fingerprints(self):
         for f, _ in self.LISTS:
@@ -663,6 +665,60 @@ class CleanTables(unittest.TestCase):
             self.assertTrue(V.leaks(ids, names | {"Registered Nurse"}), "the search itself has to work")
         finally:
             os.chdir(START)
+
+    def test_disaster_counts(self):
+        """Add up the table without the script's own list of stated numbers."""
+        R = clean("cdbg_dr_2027_grants")
+        G = [r for r in R if r["kind"] == "grant"]
+        V = {r["id"]: Decimal(r["value"]) for r in R if r["kind"] != "grant"}
+        self.assertEqual((8, 133444000, 120609921), (len(G), *(sum(int(r[k]) for r in G) for k in ("undrawn_2026_09_01", "undrawn_2026_11_01"))))
+        ne = next(r for r in G if r["id"] == "B-19-DF-31-0001")
+        self.assertEqual(("2027-07-07", "48660033"), (ne["end_date"], ne["undrawn_2026_11_01"]))
+        self.assertTrue(all(r["end_date"].startswith("2027-") and int(r["undrawn_2026_11_01"]) <= int(r["undrawn_2026_09_01"]) <= int(r["award"]) for r in G))
+        self.assertEqual(Decimal("52604783.19"), V["nebraska_award"] - V["nebraska_drawn"])
+        self.assertEqual((Decimal("116317.54"), Decimal("0.00"), Decimal("10032689.32")), (V["plattsmouth_spent_ded"], V["plattsmouth_spent_military"], V["plattsmouth_estimate"]))
+        self.assertEqual(V["plattsmouth_drawn"], V["plattsmouth_spent_ded"] + V["plattsmouth_spent_military"])
+        by = {c["id"]: c for c in json.loads(text("claims.json")) if c["audit"] == "audits/10-nebraska-disaster-match"}
+        self.assertEqual(["10-" + x for x in "abcdefg"], list(by))
+        self.assertEqual(("LIKELY", "UNKNOWN"), (by["10-f"]["label"], by["10-g"]["label"]))
+
+    def test_disaster_check_stops_on_a_changed_number(self):
+        """Run the real script on small copies, side by side: the clean one has to pass, and each broken one has to fail."""
+        a, t, letter = "audits/10-nebraska-disaster-match", "data/clean/cdbg_dr_2027_grants.csv", "outreach/nebraska-ded-plattsmouth.md"
+        broken = [None, (t, "48660033", "48660034"), (t, "2027-07-07", "2028-07-07"), (t, "plattsmouth_spent_military,plattsmouth,NE,,,,,,,0.00", "plattsmouth_spent_military,plattsmouth,NE,,,,,,,116317.54"), (t, "10032689.32", "10032639.32"), (a + "/README.md", "$120,609,921", "$120,609,912"),
+                  (a + "/findings.json", '"undrawn_2026_11_01": 48660033', '"undrawn_2026_11_01": 1'), (a + "/grants_2027.geojson", '"state":"NE"', '"state":"IA"'), (letter, "DRAFT / NOT SENT", "SENT")]
+        with tempfile.TemporaryDirectory(prefix="pg_") as top:
+            runs = []
+            for i, b in enumerate(broken):
+                d = Path(top) / str(i)
+                for p in ("scripts/disaster_01_verify.py", t, letter):
+                    (d / p).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(REPO / p, d / p)
+                shutil.copytree(REPO / a, d / a)
+                if b:
+                    s = (d / b[0]).read_text(encoding="utf8")
+                    self.assertIn(b[1], s, b[0])
+                    (d / b[0]).write_text(s.replace(b[1], b[2], 1), encoding="utf8")
+                runs.append(subprocess.Popen([sys.executable, "-B", str(d / "scripts/disaster_01_verify.py")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True))
+            for b, r in zip(broken, runs):
+                out = r.communicate()[0]
+                self.assertEqual(bool(b), r.returncode != 0, f"{b}: {out}")
+                self.assertEqual(bool(b), "MISMATCH" in out, f"{b}: {out}")
+
+    def test_disaster_stays_small_and_a_draft(self):
+        """Four small files, no long dashes, no dollars on the map, and the limits stay on the page."""
+        a = "audits/10-nebraska-disaster-match/"
+        self.assertEqual(["README.md", "findings.json", "grants_2027.geojson", "sources.csv"], sorted(os.listdir(REPO / a)))
+        self.assertLess(sum((REPO / a / f).stat().st_size for f in os.listdir(REPO / a)), 500_000)
+        mine = json.dumps([c for c in json.loads(text("claims.json")) if c["audit"] == a[:-1]], ensure_ascii=False)
+        for p, t in {"claims.json": mine, **{p: text(p) for p in ("data/clean/cdbg_dr_2027_grants.csv", "outreach/nebraska-ded-plattsmouth.md", "scripts/disaster_01_verify.py", *[a + f for f in os.listdir(REPO / a)])}}.items():
+            self.assertEqual([], re.findall("[\u2012-\u2015]", t), p)
+        for f in json.loads(text(a + "grants_2027.geojson"))["features"]:
+            self.assertLessEqual(set(f["properties"]), {"fips", "county", "state", "fema_disasters", "grants", "grant_end_dates", "place"})
+        page = text(a + "README.md")
+        for w in ("**Status: draft.", "This is not a national total.", "housing included", "It is not the city's own ledger", "nothing has been sent"):
+            self.assertIn(w, page)
+        self.assertTrue(text("outreach/nebraska-ded-plattsmouth.md").startswith("# DRAFT / NOT SENT"))
 
     def test_housing(self):
         H = clean("housing_past_due")
