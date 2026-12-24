@@ -2,13 +2,20 @@
 
 Most reports never check. This page does. One row per fix, updated on the date shown, even if the answer is no.
 
+## Active
+
 | Fix | Next date to check | What would count as yes | Result so far |
 |---|---|---|---|
-| Summer food: USDA says if January 1 counts for 2027 | **January 1, 2027** (the date in the law), then February 15 (final plan) | USDA answers Indiana, or states the date on its page | Not known yet. Indiana says talks have begun |
-| Heating help: Congress changes the sentence or the number in it | March 19, 2027, when the stopgap law is reported to end | The final 2027 law has a different number or no such sentence | Not known yet. The House bill raises the number by $5 million |
-| Worker credit: a second letter for families | June 30, 2027, when the Taxpayer Advocate's next Objectives Report is due | The IRS plans a second CP09 letter | Not known yet |
-| Water: Oklahoma goes to the seven suppliers | May or June 2027, when the next plan is likely to open | The plan or a work plan names them | Not known yet |
-| Failing apartments: an answer for each of the 80 | February 2027, using HUD's newest file | Most show a new score, or a contract no longer listed as active | Not known yet |
-| Lead pipes: states say early if they will use 2026 money | September 30, 2027 | Declined money is offered to other states before then | Not known yet |
+| **Summer food:** USDA says if January 1 counts for 2027 | **December 28, 2026** (check for public announcement), then **January 1, 2027** and **February 15, 2027** | USDA answers Indiana, or states the January 1 date on its page | Sent December 23 to Indiana Department of Education and Indy Hunger Network; both replied the same day. Waiting for public word from the state or USDA (we do not post private replies). |
+| **Worker credit:** a second letter for families (CP09) | **June 30, 2027**, when the Taxpayer Advocate's next Objectives Report is due | The IRS plans or tests a second CP09 letter | Ready to send; not sent yet. |
+| **Water:** Oklahoma goes to the seven upstream suppliers | **May or June 2027**, when the next loan plan is likely to open for public comment | The plan or a work plan names them | Draft; next audit to finish. |
 
-Last updated December 23, 2026.
+## Parked drafts
+
+| Fix | Next date to check | What would count as yes | Result so far |
+|---|---|---|---|
+| **Failing apartments:** HUD posts its latest report to Congress on failing properties | **April 2027** | A public copy of the report goes online | Parked after outside review; not sent. |
+| **Lead pipes:** states say early if they will use 2026 money | **September 30, 2027** | Declined money is offered to other states before then | Parked draft; not sent. |
+| **Heating help:** Congress changes the 1981 override sentence or dollar dial | **March 19, 2027**, when the stopgap law is reported to end | The final 2027 law changes the dial or removes the override | Parked (zero-sum fight between states); not sent. The House bill raises the dial by $5 million. |
+
+Last updated December 24, 2026.

@@ -1,27 +1,26 @@
 # Handoff
 
-## Now (December 23, 2026)
+## Now (December 24, 2026)
 
-**The laptop is back on (December 24).** The phone work was reviewed: counts rerun and matched, no quote came back wrong. Some HUD pages refuse this computer right now, so those quotes rest on the phone session's check. `main` is the only branch to work on.
+**Scope tightened December 24.** Public Gold is now framed explicitly as a multi-model project (Claude, Gemini, and GPT cross-examining each other), with `HOW-AGENTS-FAIL.md` documenting the 57 mistakes caught across six audits and the verification harness that caught them. `NOTE-TO-ANTHROPIC.md` was removed so the repo stays lab-agnostic. The front page leads only with active work (Summer food, Worker credit, and Oklahoma water next); Failing apartments, Lead pipes, and Heating help are clearly separated under "Workshop and parked drafts."
 
-**Do this next, in order. Stop after each one, show Kani what you found in a few plain lines, and wait.**
-1. ~~The building checks in [still-to-check.md](audits/06-failing-apartments/still-to-check.md).~~ The five named ones are done December 23, and waiting for Kani to question them. Cloverleaf is being renovated, and we found no sign anyone lives there yet. Official records to replace the news stories: found for one of six tried. Kani decides if we keep looking.
+**Active order of work:**
+1. **Summer food (Indiana):** On Monday, December 28, check for a public announcement from Indiana or USDA. Do not post private email replies.
+2. **Worker credit:** Passed its blind second look on December 23 (two fresh agents agreed on the main point; family count marked rough). **The letter ([outreach/irs-worker-credit.md](outreach/irs-worker-credit.md)) is ready for Kani to read, check the two linked lines, and submit through the public form.**
+3. **Oklahoma water:** Next audit to verify and finish ahead of the May or June 2027 public comment window. First find the final 2027 plan and check whether any of the seven upstream suppliers already has work underway.
+
+**Completed on December 23 (archived for context):**
+1. ~~The building checks in [still-to-check.md](audits/06-failing-apartments/still-to-check.md).~~ Done December 23.
 2. ~~The wording checks on the same page.~~ Done December 23, all six.
 3. ~~The Senate draft.~~ Done December 23, from a screenshot. It keeps the report, adds scores of 60 to 69, and that part does not say to make it public.
-4. ~~The blind second look for worker credit.~~ Done December 23. Two agents agreed with the main point. The family count is now marked as rough. **The letter is ready for Kani to read and send.**
-5. ~~A deeper look at the top five ideas.~~ Done December 23: dams, school meals, evictions, oil wells, lead tests. **None is ready to be an audit. All five stay leads.** The write-up is on the branch `claude/eloquent-keller-tr8bt7`, in `leads/top-five.md`, and stays off `main` until Kani has read it. The 139 apartments and the timelines stay parked.
+4. ~~The blind second look for worker credit.~~ Done December 23.
+5. ~~A deeper look at the top five ideas.~~ Done December 23: dams, school meals, evictions, oil wells, lead tests. **None is ready to be an audit. All five stay leads** on branch `claude/eloquent-keller-tr8bt7`.
 
 **From the phone there is only Claude.** Checks by GPT or Gemini need the laptop. A fresh Claude agent that has not seen the answer can still do a blind look, but do not call it an outside check.
 
 **Commit and push to `main` after every step,** so nothing is lost if the session ends. If the session can only push its own branch, tell Kani the branch name in plain words.
 
-**When Kani has time at the laptop:** go over the [records request to HUD](audits/06-failing-apartments/still-to-check.md#could-we-just-ask-hud-for-a-copy) together. Do not file anything.
-
-**Front page text, waiting on Kani to say "add it."** Until then, leave the front page alone. The older audits keep saying Claude did them.
-
-```
-Public Gold looks at public data and asks a simple question: could the money and effort already there help more people? Sometimes that means a better way to tackle an old problem, sometimes it means spotting a new one. It's one person working with AI models from several companies, which check each other's work. A person decides what gets sent. When we get something wrong, we say so in the open.
-```
+**Parked (when Kani wants to revisit):** the [records request to HUD](audits/06-failing-apartments/still-to-check.md#could-we-just-ask-hud-for-a-copy). Do not file anything.
 
 ### Where things stand
 
@@ -71,9 +70,8 @@ Work in this order, and stop after each step so Kani can question it:
 
 **Waiting on Kani**
 - Any more replies about Indiana. Indy Hunger Network and the state Department of Education have answered. The others have not yet. We found no public word of USDA's answer. The summer food page only uses what is public. On December 22 the governor said the state would pay for it if USDA says no. Next check: Monday, December 28, when offices reopen. Look for news from USDA or the state first. Do not write to the same people again before then.
-- The [worker credit letter](outreach/irs-worker-credit.md). It needs a blind second look first. There is no deadline.
-- Edits to NOTE-TO-ANTHROPIC.md, which is in his voice.
-- Who could be the outside expert for each audit. Nobody is contacted without his yes.
+- The [worker credit letter](outreach/irs-worker-credit.md). Blind second look passed December 23; ready for Kani to verify the two linked lines and send through the public form. There is no deadline.
+- Who could be the outside expert for each active audit. Nobody is contacted without his yes.
 
 ## Rules for whoever picks this up
 
