@@ -1,0 +1,240 @@
+{
+ "audit": "audits/08-nc-high-hazard-dams",
+ "as_of": "2026-12-24",
+ "status": "DRAFT. Needs human review",
+ "sent": false,
+ "claims": "claims.json, ids starting with 08-",
+ "verdict": "PROVEN: the comparison of the two files. UNKNOWN: whether a plan exists for any of the 87, what the state has done about each one, and whether anyone broke a rule.",
+ "measure": "Federal screen: High hazard, Poor or Unsatisfactory, EAP Prepared = No, in the National Inventory of Dams dated 2026-12-17. State check: the North Carolina DEQ inventory last edited 2026-12-22, matched on both the federal and the state ID.",
+ "counts": {
+  "national": 626,
+  "north_carolina": 120,
+  "groups": {
+   "Holding water, state regulated, High hazard, Poor or Unsatisfactory, no plan listed": 87,
+   "Drained, no plan listed": 9,
+   "Breached, no plan listed": 6,
+   "Failed, no plan listed": 3,
+   "Holding water, not state regulated, no plan listed": 9,
+   "Holding water, not state regulated, plan approved": 1,
+   "Holding water, state regulated, plan listed": 3,
+   "Holding water, state regulated, now Intermediate hazard, no plan listed": 2
+  },
+  "meets_screen": 87,
+  "also_high_with_no_plan_in_2023": 81,
+  "owner_types": {
+   "Private": 84,
+   "Local Government": 3
+  },
+  "regulated_high_hazard": 1435,
+  "federal_yes": 966,
+  "federal_yes_state_approved": 524,
+  "federal_yes_state_not_approved": 437,
+  "starting_from_state_file_alone": 102
+ },
+ "privacy": "No owner names and no dam names. Some dams are named after their owner.",
+ "sources": [
+  {
+   "id": "state_layer",
+   "date": "2026-12-22",
+   "location": "State inventory, last edit date",
+   "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/dam_inv_20201012/FeatureServer/0?f=json",
+   "quote": "\"dataLastEditDate\":1797952492448"
+  },
+  {
+   "id": "state_count",
+   "date": "2026-12-22",
+   "location": "State inventory, number of rows",
+   "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/dam_inv_20201012/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json",
+   "quote": "{\"count\":7560}"
+  },
+  {
+   "id": "nc07999",
+   "date": "2026-12-22",
+   "location": "State record for NC07999",
+   "url": "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/dam_inv_20201012/FeatureServer/0/query?where=NID_ID%3D%27NC07999%27&outFields=STATE_ID,NID_ID,DAM_STATUS,EAP,EAP_DATE&returnGeometry=false&f=json",
+   "quote": "\"EAP\":\"Yes, Approved\",\"EAP_DATE\":1793505600000"
+  },
+  {
+   "id": "rules",
+   "date": "rule histories through 2017-12-23",
+   "location": "15A NCAC 02K .0105, hazard classes",
+   "url": "https://www.deq.nc.gov/energy-mineral-and-land-resources/land-quality/dam-safety/subchapter-2k-dam-safety/download",
+   "quote": "Class C includes dams located where failure will likely cause loss of life"
+  },
+  {
+   "id": "planning",
+   "date": "undated, read 2026-12-24",
+   "location": "Who needs a plan",
+   "url": "https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/dam-safety-program-overview/planning-dam-emergency",
+   "quote": "An EAP is required for all Jurisdictional High and Intermediate hazard dams"
+  },
+  {
+   "id": "planning",
+   "date": "undated, read 2026-12-24",
+   "location": "Breached dams",
+   "url": "https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/dam-safety-program-overview/planning-dam-emergency",
+   "quote": "Dams that are breached do not require an EAP."
+  },
+  {
+   "id": "planning",
+   "date": "undated, read 2026-12-24",
+   "location": "Drained dams",
+   "url": "https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/dam-safety-program-overview/planning-dam-emergency",
+   "quote": "Dams that are drained, which implies the potential to re-impound water still exist, will still require an EAP."
+  },
+  {
+   "id": "planning",
+   "date": "undated, read 2026-12-24",
+   "location": "Plans sent back for changes",
+   "url": "https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/dam-safety-program-overview/planning-dam-emergency",
+   "quote": "If additional revision or information is required, an EAP Revision Request letter will be issued to the dam owner."
+  },
+  {
+   "id": "planning",
+   "date": "undated, read 2026-12-24",
+   "location": "Shorter form",
+   "url": "https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/dam-safety-program-overview/planning-dam-emergency",
+   "quote": "The EZ-EAP is designed only for use in small High Hazard dams and small and medium Intermediate Hazard dams."
+  },
+  {
+   "id": "updates",
+   "date": "2025-10-10",
+   "location": "Number of regulated dams",
+   "url": "https://www.deq.nc.gov/demlr-updates/open",
+   "quote": "~3,000 regulated dams"
+  },
+  {
+   "id": "updates",
+   "date": "2025-10-10",
+   "location": "After Hurricane Helene",
+   "url": "https://www.deq.nc.gov/demlr-updates/open",
+   "quote": "has inspected over 400 dams in the impacted areas since September 2024"
+  },
+  {
+   "id": "updates",
+   "date": "2025-10-10",
+   "location": "Flood maps as a need",
+   "url": "https://www.deq.nc.gov/demlr-updates/open",
+   "quote": "Development of new inundation maps for High and Intermediate Hazard dams that can be used by dam owners to complete Emergency Action Plans"
+  },
+  {
+   "id": "guide",
+   "date": "2026-11-17 in the file name",
+   "location": "Program 4, who can receive the money",
+   "url": "https://www.deq.nc.gov/energy-mineral-and-land-resources/land-quality/dam-safety/20261117-dam-owner-grants-participation-guidepdf/download?attachment",
+   "quote": "States pass funds through to local governments or"
+  },
+  {
+   "id": "guide",
+   "date": "2026-11-17 in the file name",
+   "location": "Program 4, cost share",
+   "url": "https://www.deq.nc.gov/energy-mineral-and-land-resources/land-quality/dam-safety/20261117-dam-owner-grants-participation-guidepdf/download?attachment",
+   "quote": "nonprofits. Requires a 35% cost match"
+  },
+  {
+   "id": "fema",
+   "date": "2026-07-31 in the file name",
+   "location": "Printed page 5",
+   "url": "https://files.simpler.grants.gov/opportunities/430a463e-011c-4199-8157-447cc0bbe052/attachments/65584b82-ddef-4312-a2af-e304abe9ce6a/FY2026_HHPD_NOFO_Final_508_07-31-2026.pdf",
+   "quote": "Eligible subrecipients are non-federal governmental organizations (other than the designated applicant) and nonprofit organizations."
+  },
+  {
+   "id": "fema",
+   "date": "2026-07-31 in the file name",
+   "location": "Printed page 5",
+   "url": "https://files.simpler.grants.gov/opportunities/430a463e-011c-4199-8157-447cc0bbe052/attachments/65584b82-ddef-4312-a2af-e304abe9ce6a/FY2026_HHPD_NOFO_Final_508_07-31-2026.pdf",
+   "quote": "They must receive funds directly from the SAA."
+  },
+  {
+   "id": "fema",
+   "date": "2026-07-31 in the file name",
+   "location": "Printed page 7",
+   "url": "https://files.simpler.grants.gov/opportunities/430a463e-011c-4199-8157-447cc0bbe052/attachments/65584b82-ddef-4312-a2af-e304abe9ce6a/FY2026_HHPD_NOFO_Final_508_07-31-2026.pdf",
+   "quote": "Generally, the cost share for this program is up to 65% federal and 35% non-federal."
+  },
+  {
+   "id": "fema",
+   "date": "2026-07-31 in the file name",
+   "location": "Printed page 20",
+   "url": "https://files.simpler.grants.gov/opportunities/430a463e-011c-4199-8157-447cc0bbe052/attachments/65584b82-ddef-4312-a2af-e304abe9ce6a/FY2026_HHPD_NOFO_Final_508_07-31-2026.pdf",
+   "quote": "Has an emergency action plan (EAP)"
+  },
+  {
+   "id": "fema",
+   "date": "2026-07-31 in the file name",
+   "location": "Printed page 20",
+   "url": "https://files.simpler.grants.gov/opportunities/430a463e-011c-4199-8157-447cc0bbe052/attachments/65584b82-ddef-4312-a2af-e304abe9ce6a/FY2026_HHPD_NOFO_Final_508_07-31-2026.pdf",
+   "quote": "is approved by the relevant state dam safety agency"
+  },
+  {
+   "id": "fema",
+   "date": "2026-07-31 in the file name",
+   "location": "Printed page 20",
+   "url": "https://files.simpler.grants.gov/opportunities/430a463e-011c-4199-8157-447cc0bbe052/attachments/65584b82-ddef-4312-a2af-e304abe9ce6a/FY2026_HHPD_NOFO_Final_508_07-31-2026.pdf",
+   "quote": "is in conformance with state law and pending approval by the relevant state dam safety agency"
+  },
+  {
+   "id": "grants_gov",
+   "date": "2026-08-31",
+   "location": "Listing, closing date",
+   "url": "https://simpler.grants.gov/opportunity/430a463e-011c-4199-8157-447cc0bbe052",
+   "quote": "Closed : August 31, 2026"
+  },
+  {
+   "id": "gs_31",
+   "date": "history through 2025-94, section 19",
+   "location": "G.S. 143-215.31(a1)(1)",
+   "url": "https://ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_143/GS_143-215.31.pdf#page=1",
+   "quote": "within 90 days after the dam is classified",
+   "note": "Read in the official PDF by GPT-6.3 Astra through its own web tool. The site refused our script (403). A person should open it."
+  },
+  {
+   "id": "gs_31",
+   "date": "history through 2025-94, section 19",
+   "location": "G.S. 143-215.31(a1)(3)",
+   "url": "https://ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_143/GS_143-215.31.pdf#page=1",
+   "quote": "within one year of the prior approval",
+   "note": "Read in the official PDF by GPT-6.3 Astra through its own web tool. The site refused our script (403). A person should open it."
+  },
+  {
+   "id": "gs_36",
+   "date": "history through 2012-143, section 1(f)",
+   "location": "G.S. 143-215.36(b)(1)",
+   "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_143/GS_143-215.36.pdf#page=1",
+   "quote": "($100.00) nor more than five hundred dollars ($500.00)",
+   "note": "Read in the official PDF by GPT-6.3 Astra through its own web tool. The site refused our script (403). A person should open it."
+  },
+  {
+   "id": "gs_36",
+   "date": "history through 2012-143, section 1(f)",
+   "location": "G.S. 143-215.36(b)(2)",
+   "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_143/GS_143-215.36.pdf#page=1",
+   "quote": "($500.00) per day",
+   "note": "Read in the official PDF by GPT-6.3 Astra through its own web tool. The site refused our script (403). A person should open it."
+  },
+  {
+   "id": "gs_36",
+   "date": "history through 2012-143, section 1(f)",
+   "location": "G.S. 143-215.36(c)",
+   "url": "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_143/GS_143-215.36.pdf#page=1",
+   "quote": "request the Attorney General",
+   "note": "Read in the official PDF by GPT-6.3 Astra through its own web tool. The site refused our script (403). A person should open it."
+  },
+  {
+   "id": "sl_2015_7",
+   "date": "2015-04-13",
+   "location": "Section 9(b), dams with coal ash ponds",
+   "url": "https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2015-2016/SL2015-7.pdf#page=3",
+   "quote": "no later than March 1, 2015",
+   "note": "Read in the official PDF by GPT-6.3 Astra through its own web tool. The site refused our script (403). A person should open it."
+  },
+  {
+   "id": "sl_2015_7",
+   "date": "2015-04-13",
+   "location": "Section 9(b), other dams already running",
+   "url": "https://www.ncleg.gov/EnactedLegislation/SessionLaws/PDF/2015-2016/SL2015-7.pdf#page=3",
+   "quote": "no later than December 31, 2015",
+   "note": "Read in the official PDF by GPT-6.3 Astra through its own web tool. The site refused our script (403). A person should open it."
+  }
+ ]
+}

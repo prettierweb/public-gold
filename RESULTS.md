@@ -10,6 +10,7 @@ Most reports never check. This page does. One row per fix, updated on the date s
 | **Worker credit:** a second letter for families (CP09) | **June 30, 2027**, when the Taxpayer Advocate's next Objectives Report is due | The IRS plans or tests a second CP09 letter | Ready to send; not sent yet. |
 | **Water:** Oklahoma reviews five suppliers together with the towns that buy from them | **May or June 2027**, when the next loan plan is likely to open for public comment | The plan or a work plan names them | Draft; not sent. Cut from seven to five on December 24, after we found that Checotah and Sardis Lake already had the big work funded. |
 | **Power grid:** regulators in Oregon and New Mexico ask which projects should cut outages, by how much, and by when | **February 15, 2027** (Oregon comments in staff testimony), then **March 12** and **May 10 to 21, 2027** (New Mexico) | A staff question, a company answer or an order in either case names an expected drop in outage minutes and a year to check it | Two draft comments; neither sent. Needs a person's review first. |
+| **Dams:** North Carolina says what "No" in its emergency plan field means for 87 high hazard dams, and corrects any that are wrong | No fixed deadline found. Set a date when the letter goes out | The state confirms, corrects or explains the 87, or its public inventory shows plans for them | One draft letter; not sent. Needs a person's review first. |
 
 ## Parked drafts
 

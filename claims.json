@@ -347,5 +347,86 @@
    "https://www.cpuc.ca.gov/industries-and-topics/electrical-energy/electric-rates/general-rate-case/pacific-gas-and-electric-grc-proceedings"
   ],
   "would_be_false_if": "One of the three state commissions posts a dated comment window."
+ },
+ {
+  "id": "08-a",
+  "audit": "audits/08-nc-high-hazard-dams",
+  "label": "PROVEN",
+  "claim": "The federal dam inventory dated December 17, 2026 lists 626 high hazard dams rated Poor or Unsatisfactory with EAP Prepared = No. 120 are in North Carolina, and each matches one state record on both its federal and state ID.",
+  "evidence": [
+   "scripts/dams_01_verify.py",
+   "audits/08-nc-high-hazard-dams/high_hazard_dams.geojson",
+   "data/clean/nc_dams_reconciled.csv"
+  ],
+  "would_be_false_if": "The December 17 file gives a different count, or one of the 120 matches no state record or more than one."
+ },
+ {
+  "id": "08-b",
+  "audit": "audits/08-nc-high-hazard-dams",
+  "label": "PROVEN",
+  "claim": "Of the 120, 87 are listed by the state as holding water, High hazard, Poor or Unsatisfactory and with no emergency plan, and by the federal file as state regulated. The other 33 are drained (9), breached (6), failed (3), not state regulated (10), regulated with a plan listed (3) or now Intermediate hazard (2). NC07999 is not state regulated and has an approved plan, so it can be counted either way.",
+  "evidence": [
+   "scripts/dams_01_verify.py",
+   "data/clean/nc_dams_reconciled.csv"
+  ],
+  "would_be_false_if": "The state file of December 22, 2026 shows a different status, hazard, condition or plan entry for any of them."
+ },
+ {
+  "id": "08-c",
+  "audit": "audits/08-nc-high-hazard-dams",
+  "label": "PROVEN",
+  "claim": "In the state's December 18, 2023 inventory, 81 of the 87 were already High hazard with no plan listed. Two more had no plan listed at a lower hazard level, and four were not in the file.",
+  "evidence": [
+   "scripts/dams_01_verify.py",
+   "data/clean/nc_dams_reconciled.csv",
+   "https://www.deq.nc.gov/media/42987/download"
+  ],
+  "would_be_false_if": "The 2023 workbook shows a different entry for any of the 87."
+ },
+ {
+  "id": "08-d",
+  "audit": "audits/08-nc-high-hazard-dams",
+  "label": "PROVEN",
+  "claim": "A federal Yes does not mean the state approved the plan. Of 1,435 North Carolina dams the federal file lists as High hazard and state regulated, 966 say Yes, and the state lists 437 of those as Yes, Not Approved. None of the 437 is in the 87.",
+  "evidence": [
+   "scripts/dams_01_verify.py",
+   "data/clean/nc_dams_plan_answers.csv"
+  ],
+  "would_be_false_if": "Matching the two files on both IDs gives a different count."
+ },
+ {
+  "id": "08-e",
+  "audit": "audits/08-nc-high-hazard-dams",
+  "label": "PROVEN",
+  "claim": "North Carolina law gives owners of covered High and Intermediate hazard dams 90 days after classification to submit a proposed plan, and requires yearly updates. The state may assess $100 to $500, or up to $500 a day for a willful violation. The current text was read by GPT-6.3 Astra; the site refused our script.",
+  "evidence": [
+   "https://ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_143/GS_143-215.31.pdf#page=1",
+   "https://www.ncleg.gov/EnactedLegislation/Statutes/PDF/BySection/Chapter_143/GS_143-215.36.pdf#page=1",
+   "audits/08-nc-high-hazard-dams/findings.json"
+  ],
+  "would_be_false_if": "The current statutes say something different."
+ },
+ {
+  "id": "08-f",
+  "audit": "audits/08-nc-high-hazard-dams",
+  "label": "PROVEN",
+  "claim": "FEMA's fiscal year 2026 grant for high hazard dams requires a plan that is approved, or that conforms to state law and awaits approval. Money goes through the state to government bodies or nonprofits, so a private person or for-profit owner cannot receive it directly. The federal file lists 84 of the 87 as private and three as local government.",
+  "evidence": [
+   "https://files.simpler.grants.gov/opportunities/430a463e-011c-4199-8157-447cc0bbe052/attachments/65584b82-ddef-4312-a2af-e304abe9ce6a/FY2026_HHPD_NOFO_Final_508_07-31-2026.pdf",
+   "https://www.deq.nc.gov/energy-mineral-and-land-resources/land-quality/dam-safety/20261117-dam-owner-grants-participation-guidepdf/download?attachment",
+   "data/clean/nc_dams_reconciled.csv"
+  ],
+  "would_be_false_if": "The notice has an exception for private owners or for dams with no plan."
+ },
+ {
+  "id": "08-g",
+  "audit": "audits/08-nc-high-hazard-dams",
+  "label": "UNKNOWN",
+  "claim": "We could not find out whether a plan exists for any of the 87 outside the public file, what \"No\" covers, what happened between 2023 and 2026, what the state has done about each dam, or whether any owner broke a rule.",
+  "evidence": [
+   "audits/08-nc-high-hazard-dams/README.md",
+   "outreach/nc-deq-high-hazard-dams.md"
+  ],
+  "would_be_false_if": "The state answers for these records."
  }
 ]

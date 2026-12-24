@@ -1,6 +1,6 @@
 # Verify Public Gold
 
-Start: `python scripts/run_all.py <lead|food|heat|water|credit|housing|grid>`, ready when it prints `Rebuilt:`
+Start: `python scripts/run_all.py <lead|food|heat|water|credit|housing|grid|dams>`, ready when it prints `Rebuilt:`
 Look: the front page and the changed audit on GitHub, desktop and phone width. Read it as a stranger would.
 Quick: `git status data/clean` after a rebuild. Any changed table is either explained or a bug.
 
@@ -11,3 +11,4 @@ Quick: `git status data/clean` after a rebuild. Any changed table is either expl
 - changes any number in a README -> search the repo for the old number (RESULTS, claims.json, outreach, front page)
 - touches a script that writes `data/clean` -> only one script may write each table, and sorts need a tie-breaker (Dec 22: two water scripts wrote the same file)
 - touches the quote checker in `scripts/audit_tools.py` -> run `links` on one real quote and one with a changed number. The changed one has to fail (Dec 23: it first missed real quotes because of spacing around links)
+- touches any dam file or page -> run `python scripts/dams_01_verify.py --raw`. It stops if a private owner's name or a dam name got in (Dec 24: about a quarter of the North Carolina dams on the list share a word with the owner's name)

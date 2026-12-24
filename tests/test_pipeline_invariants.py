@@ -378,7 +378,8 @@ class Claims(unittest.TestCase):
 class Sources(unittest.TestCase):
     LISTS = [("data/SOURCES.csv", "data/raw/epa/"), ("audits/02-food/sources.csv", ""), ("audits/03-heat/sources.csv", ""),
              ("audits/04-upstream-water/sources.csv", ""), ("audits/05-worker-credit/sources.csv", "data/raw/05-worker-credit/"),
-             ("audits/06-failing-apartments/sources.csv", "data/raw/06-failing-apartments/"), ("audits/07-power-grid/sources.csv", "data/raw/07-power-grid/")]
+             ("audits/06-failing-apartments/sources.csv", "data/raw/06-failing-apartments/"), ("audits/07-power-grid/sources.csv", "data/raw/07-power-grid/"),
+             ("audits/08-nc-high-hazard-dams/sources.csv", "data/raw/08-nc-high-hazard-dams/")]
 
     def test_listed_once_with_real_fingerprints(self):
         for f, _ in self.LISTS:
@@ -505,6 +506,78 @@ class CleanTables(unittest.TestCase):
         for t in ("grid_utilities", "grid_first_test"):
             for r in clean(t):
                 self.assertAlmostEqual(num(r["change"]), num(r["minutes_2022_25"]) / num(r["minutes_2013_16"]) - 1, delta=.01, msg=r["utility"])
+
+    def test_dams(self):
+        import dams_01_verify as V
+        D, P = clean("nc_dams_reconciled"), clean("nc_dams_plan_answers")
+        self.assertEqual((120, 1435), (len(D), len(P)))
+        self.assertEqual(V.GROUPS, dict(collections.Counter(r["group"] for r in D)))
+        self.assertEqual([], [r["nid_id"] for r in D if r["group"] != V.group(r)])
+        ok = [r for r in D if r["group"] == V.SCREEN]
+        self.assertEqual({"Private": 84, "Local Government": 3}, dict(collections.Counter(r["owner_type"] for r in ok)))
+        self.assertEqual(81, sum(r["state_hazard_2023"] == "High" and r["state_eap_2023"] == "N" for r in ok))
+        trap = {r["nid_id"] for r in P if r["nid_eap"] == "Yes" and r["state_eap"] == "Yes, Not Approved" and r["state_id_in_nid"] == r["state_id_in_state_file"]}
+        self.assertEqual((437, set()), (len(trap), trap & {r["nid_id"] for r in D}))
+        F = json.loads(text("audits/08-nc-high-hazard-dams/high_hazard_dams.geojson"))["features"]
+        self.assertEqual((626, ["WV04117"]), (len(F), [f["properties"]["nid_id"] for f in F if f["geometry"] is None]))
+        self.assertEqual({r["nid_id"]: r["group"] for r in D}, {f["properties"]["nid_id"]: f["properties"]["state_check"] for f in F if f["properties"]["state"] == "North Carolina"})
+
+    def test_dams_check_stops_on_a_changed_number(self):
+        """Run the real script on a small copy: it has to pass, then fail after one plan entry is changed."""
+        with tempfile.TemporaryDirectory(prefix="pg_") as d:
+            d = Path(d)
+            for p in ("scripts/dams_01_verify.py", "data/clean/nc_dams_reconciled.csv", "data/clean/nc_dams_plan_answers.csv", "outreach/nc-deq-high-hazard-dams.md"):
+                (d / p).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy(REPO / p, d / p)
+            shutil.copytree(REPO / "audits/08-nc-high-hazard-dams", d / "audits/08-nc-high-hazard-dams")
+            run = lambda: subprocess.run([sys.executable, "-B", str(d / "scripts/dams_01_verify.py")], capture_output=True, text=True)
+            r = run()
+            self.assertEqual(0, r.returncode, r.stdout + r.stderr)
+            p = d / "data/clean/nc_dams_plan_answers.csv"
+            t = p.read_text(encoding="utf8")
+            p.write_text(t.replace("Yes, Not Approved", "Yes, Approved", 1), encoding="utf8")
+            r = run()
+            self.assertNotEqual(0, r.returncode)
+            self.assertIn("MISMATCH", r.stdout)
+
+    def test_dams_have_no_room_for_a_name(self):
+        """Every column is an ID, a date, a county or a word from a short fixed list, so an owner's name or a dam's name cannot slip in."""
+        import dams_01_verify as V
+        nid, sid, day = r"[A-Z]{2,3}[A-Z0-9]?\d{4,6}", r"[A-Z]{3,5}-\d{3}", r"(\d{4}-\d\d-\d\d)?"
+        words = lambda *w: "(" + "|".join(map(re.escape, w)) + ")?"
+        owner, cond = words("Private", "Local Government", "State", "Federal", "Public Utility", "Not Listed"), words("Poor", "Unsatisfactory", "Fair", "Satisfactory", "Not Rated", "Not Available")
+        haz, eap, yn = words("High", "Intermediate", "Low"), words("No", "Yes, Approved", "Yes, Not Approved"), words("Yes", "No")
+        status = words("IMPOUNDING", "DRAINED", "BREACHED", "FAILED", "RECLAIMED", "DRY DETENTION", "PROPOSED")
+        want = dict(zip(V.NC_FIELDS, (nid, sid, r"[A-Z][A-Za-z ]+", owner, cond, yn, yn, status, haz, cond, eap, day, day, day, haz, words("N", "Y"), words(*V.GROUPS))))
+        plans = dict(zip(V.PLAN_FIELDS, (nid, r"([A-Za-z]{3,5}-\d{3}|[\d -]+)", f"({sid})?", cond, yn, eap, haz, status)))
+        for t, w in (("nc_dams_reconciled", want), ("nc_dams_plan_answers", plans)):
+            R = clean(t)
+            self.assertEqual(list(w), list(R[0]), t)
+            self.assertEqual([], [(r["nid_id"], k) for r in R for k, pat in w.items() if not re.fullmatch(pat, r[k])], t)
+        for r in clean("nc_dams_reconciled"):
+            self.assertEqual(r["state_id"].split("-")[0], r["county"].replace(" ", "")[:5].upper(), r["nid_id"])
+        G = json.loads(text("audits/08-nc-high-hazard-dams/high_hazard_dams.geojson"))
+        self.assertEqual({"type", "name", "description", "metadata", "features"}, set(G))
+        for f in G["features"]:
+            q = f["properties"]
+            self.assertEqual({"type", "geometry", "properties"}, set(f))
+            self.assertEqual(V.MAP_FIELDS, list(q))
+            for k, pat in dict(nid_id=nid, owner_type=owner, condition=cond, condition_date=day, last_inspection_date=day, record_updated=day, state_check=words(V.UNCHECKED, *V.GROUPS), eap_state=eap, status_state=status).items():
+                self.assertRegex(q[k] or "", f"^{pat}$", q["nid_id"])
+        for p in ("audits/08-nc-high-hazard-dams/README.md", "audits/08-nc-high-hazard-dams/findings.json", "outreach/nc-deq-high-hazard-dams.md"):
+            self.assertEqual([], re.findall(r"\b[A-Z][a-z]+ (?:#?\d+ )?Dam\b(?! Safety)", text(p)), p)
+
+    def test_dams_names_against_the_federal_file(self):
+        import dams_01_verify as V
+        if not (REPO / V.R / "nid_nation.csv").exists():
+            raise unittest.SkipTest("no data/raw here")
+        os.chdir(REPO)
+        try:
+            hits, n = V.named({r["NID ID"]: r for r in V.national()[1] if V.on_screen(r)})
+        finally:
+            os.chdir(START)
+        self.assertGreater(n, 800)
+        self.assertEqual([], hits)
 
     def test_housing(self):
         H = clean("housing_past_due")
