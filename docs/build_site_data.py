@@ -28,6 +28,7 @@ ROOT = HERE.parent
 OUT = HERE / "data"
 REPO = "https://github.com/prettierweb/public-gold"
 CHECKED = "2026-12-24"  # the day the audits were last checked against their sources
+EVALS_RUN = "2026-12-25"  # the day the newest agent runs were made
 USED = {}
 META = []
 
@@ -83,7 +84,7 @@ def clean(v):
 def write(name, obj):
     OUT.mkdir(exist_ok=True)
     if "legend" in obj:
-        META.append({k: obj[k] for k in ("id", "title", "status", "checks")})
+        META.append({k: obj[k] for k in ("id", "title", "status", "checks", "blurb")})
     body = json.dumps(clean(obj), ensure_ascii=False, separators=(",", ":"))
     if re.search("[\u2013\u2014]", body):
         raise SystemExit(f"dash left in {name}")
@@ -377,7 +378,7 @@ def build_water():
     counts = {"features": 66, "suppliers": 7, "unfunded_gap": 3, "conditional": 2, "already_funded": 2, "buyers": 29, "buyers_of_the_five": 22, "of_those_with_a_violation": 19,
               "connections": 30, "points_drawn": drawn, "lines_drawn": len(lines), "no_location": 1}
     write("water.json", {
-        "id": "water", "title": "Oklahoma water", "status": "Draft, not sent",
+        "id": "water", "title": "Oklahoma water", "status": "Draft, not sent", "blurb": "Five suppliers with no funded fix found, and the 22 systems that buy from them",
         "checks": ["Claude Opus 5.6", "Blind second look by a fresh Claude Opus 5.6. Same answer for all seven suppliers", "GPT-6.3 Astra, told to break it. Same answer, with two funding questions still open"],
         "headline": "5 Oklahoma suppliers, no funded byproduct fix found", "focus": "OK",
         "brief": [
@@ -412,7 +413,7 @@ AUDIT7 = A7 + "README.md"
 SAME_UTILITY = {"Pacific Gas & Electric Co.": "PG&E", "Public Service Co of NM": "PNM", "Commonwealth Edison Co": "ComEd", "Nevada Power Co": "Nevada Power",
                 "Portland General Electric Co": "Portland General Electric", "Entergy Texas Inc.": "Entergy Texas", "Entergy Mississippi LLC": "Entergy Mississippi"}
 LONG_NAME = {"PG&E": "Pacific Gas and Electric", "PNM": "Public Service Company of New Mexico", "ComEd": "ComEd (Commonwealth Edison)"}
-STATES = {code: v["name"] for code, v in json.loads((OUT / "base.json").read_text(encoding="utf-8"))["states"].items()}
+STATES = {code: v["name"] for code, v in load("docs/data/base.json")["states"].items()}
 GRID_NOTES = {
     "PG&E": ["More minutes is not always worse. PG&E uses fast safety settings that cut power within a tenth of a second when something hits a line. The state regulator says PG&E reports that they reduced wildfire ignitions, and that they also increased the frequency and duration of outages. We cannot say how much of the increase they explain.",
              "The rate case is A.25-05-009. The regulator's case page expects a proposed decision in the second quarter of 2027. The public gets 30 days to comment once it is out. Exact dates are unknown."],
@@ -520,7 +521,7 @@ def build_grid():
     records.sort(key=lambda r: (order[r["cls"]], -(r["t"][3] or 0)))
     counts = {"utilities": 103, "all_passes_agree": 7, "outlier": 1, "other": cnt["other"], "set_aside": cnt["aside"]}
     write("grid.json", {
-        "id": "grid", "title": "Power grid", "status": "Draft, not sent",
+        "id": "grid", "title": "Power grid", "status": "Draft, not sent", "blurb": "103 utilities by state. At seven, equipment added and outage minutes both rose",
         "checks": ["Claude Opus 5.6, all 103 utilities", "Targeted repeat check by Claude Opus 5.6, not a blind look. It was given the eight names, so it is not a separate discovery. Agreed on all eight", "GPT-6.3 Astra, told to break it. Agreed on all eight"],
         "headline": "At 7 utilities, grid plant additions and annual outage minutes both rose",
         "brief": [
@@ -587,7 +588,7 @@ def build_dams():
     geo = load(A8 + "high_hazard_dams.geojson")
     found = load(A8 + "findings.json")
     table = {r["nid_id"]: r for r in rows("data/clean/nc_dams_reconciled.csv")}
-    base = json.loads((OUT / "base.json").read_text(encoding="utf-8"))
+    base = load("docs/data/base.json")
     code = {v["name"]: k for k, v in base["states"].items()}
     same("dam counts", (found["counts"]["national"], found["counts"]["north_carolina"], found["counts"]["meets_screen"]), (626, 120, 87))
     same("dam groups", dict(collections.Counter(r["group"] for r in table.values())), found["counts"]["groups"])
@@ -647,7 +648,7 @@ def build_dams():
     shared = [{**link("State inventory record", "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/dam_inv_20201012/FeatureServer/0/query?" + q), "not": "fed_only"},
               link("National Inventory of Dams, search by federal ID", "https://nid.sec.usace.army.mil/"), link("Audit 8 on GitHub", on_github(AUDIT8))]
     write("dams.json", {
-        "id": "dams", "title": "NC high-hazard dams", "status": "Draft, not sent",
+        "id": "dams", "title": "NC high-hazard dams", "status": "Draft, not sent", "blurb": "87 dams with no emergency plan listed, counted by county. No locations shown",
         "checks": ["Claude Opus 5.6, all 120 in North Carolina", "Blind second look by a fresh Claude Opus 5.6. Same 87", "GPT-6.3 Astra, told to break it. Same 87"],
         "headline": "87 NC dams where the state inventory lists No emergency plan", "focus": "NC",
         "funnel": ["626 federal records", "120 in North Carolina", "87 meet all checks"],
@@ -662,6 +663,7 @@ def build_dams():
         "startHidden": ["gone", "aside", "fed_only"],
         "scale": [[1, "1 dam"], [2, "2 or 3"], [4, "4 or more"]],
         "key": "Counts by county. No dam locations are shown.",
+        "flag": "This issue will be public. Please do not name a dam or a private owner. The federal ID is enough.",
         "count": "dams",
         "actions": [link("Audit 8, draft", on_github(AUDIT8)), link("Letter, not sent", on_github(NC_ASK))],
         "notes": [
@@ -681,6 +683,234 @@ def build_dams():
     body = (OUT / "dams.json").read_text(encoding="utf-8")
     if re.search(r'"(lat|lon|coordinates|geometry)"|-\d{2,3}\.\d{3,}', body):
         raise SystemExit("dams.json carries a location")
+    return counts
+
+
+# ---------- layer 4: nursing home nurse hours. State and national totals only
+
+A9 = "audits/09-nursing-home-rn-blind-spot/"
+AUDIT9, CMS_ASK = A9 + "README.md", "outreach/cms-nursing-home-rn-alert.md"
+POOL = "All others, pooled"
+THEN, NOW = "2022Q4", "2026Q2"
+THEN_IS, NOW_IS = "Oct-Dec 2022", "Apr-Jun 2026"
+NO_RULE = "It does not show that a home broke a rule. We name no homes."
+SMALL_CELL = "At least one of its two groups had fewer than 11 homes, so there is no separate count. That does not mean zero."
+
+
+def no_provider_numbers(obj):
+    """Stop before writing if anything looks like a provider number: two digits, a digit or letter, then three digits."""
+    if re.search(r"\b\d\d[0-9A-Z]\d{3}\b", re.sub(r"https?://[^\"]+", "", json.dumps(obj))):
+        raise SystemExit("nursing.json carries something shaped like a provider number")
+    return obj
+
+
+def build_nursing():
+    need("README.md", "In April to June 2026, 357 more homes reported four or more days that were too short, and that alert does not count them. " + NO_RULE.rstrip("."), "CMS tests a second, lower-priority line in the report")
+    need(AUDIT9, "generally require a registered nurse (RN) in every nursing home for at least eight hours in a row, every day", "That report has an RN alert for homes with four or more days of **zero** RN hours in a quarter", "| April to June 2026 | 14,474 | 269 | **357** | **626** |", "| October to December 2022 | 14,703 | **1,013** | 804 | 1,817 |",
+         "We list a state only if both groups have at least 11 homes. The rest, with DC and Puerto Rico, are added together so a small count cannot point to a home. This is not a ranking. States differ in size, reporting and waivers.",
+         "same 357, 804 and 1,013", "The state counts were added after that, and only our script has checked them", "recounted from the same files", "Waivers are not marked in the file", "Some may be on the same report for another reason", "is a day with residents and fewer than 7.5 reported RN hours. Zero counts too",
+         "So an RN who was there for a full eight hours can show up as 7.5", "with an update expected June 11, 2027. That is when OIG expects news. It is not a deadline for CMS to act", "four or more short days, but fewer than four zero days", "The file holds hours that homes reported", "CMS did not agree")
+    need(CMS_ASK, "# DRAFT / NOT SENT", "Could CMS test one lower-priority line in the report", "We name no nursing home")
+    # A new column could carry a home, chain or provider number, so an unknown one stops the build.
+    data = rows("data/clean/nursing_home_rn_states.csv")
+    same("nursing columns", set().union(*data), {"quarter", "state", "homes_with_residents", "zero_group", "additional_group"})
+    same("nursing places", {r["state"] for r in data} - set(STATES) - {POOL}, set())
+    table = {q: {r["state"]: tuple(int(r[k]) for k in ("homes_with_residents", "additional_group", "zero_group")) for r in data if r["quarter"] == q} for q in (THEN, NOW)}
+    same("no state count under 11", min(min(v[1:]) for q in table for v in table[q].values()) >= 11, True)
+    nation = {r["measure"]: (int(r["value"]), int(r["out_of"])) for r in rows("data/clean/nursing_home_rn_summary.csv") if re.fullmatch(r"(zero|additional)_\d{4}Q\d", r["measure"])}
+    total = {}
+    for q in table:
+        total[q] = tuple(sum(v[i] for v in table[q].values()) for i in range(3))
+        same(f"states add up to the country, {q}", total[q], (nation[f"zero_{q}"][1], nation[f"additional_{q}"][0], nation[f"zero_{q}"][0]))
+    same("nursing totals", total, {THEN: (14703, 804, 1013), NOW: (14474, 357, 269)})
+    own = {q: sorted(set(table[q]) - {POOL}) for q in table}
+    same("states with their own count", (own[NOW], len(own[THEN])), (["CA", "GA", "IL", "MO", "OH", "OK", "TX"], 20))
+    same("pooled now", table[NOW][POOL], (9478, 169, 107))
+    pooled = [c for c in STATES if c not in own[NOW]]
+    same("pooled places", (len(pooled), "DC" in pooled), (44, True))  # 43 states and DC. Puerto Rico is in the pool too
+    sources = [link("Audit 9 on GitHub", on_github(AUDIT9)), link("State counts, CSV", on_github("data/clean/nursing_home_rn_states.csv")), link("CMS daily staffing hours, file guide", "https://data.cms.gov/sites/default/files/2023-06/PBJ_PUF_Documentation_July_2023.pdf")]
+    mean = [["Additional homes", "Four or more short days, fewer than four of them with zero hours. The alert does not count these"], ["Zero-hour homes", "Four or more days with zero RN hours. The alert counts these"]]
+
+    def compare(code):
+        cols = [table[q].get(code) for q in (THEN, NOW)]
+        return {"head": ["Homes", THEN_IS, NOW_IS], "rows": [[label] + [f"{c[i]:,}" if c else "Pooled" for c in cols] for i, label in enumerate(("With residents", "Additional homes", "Zero-hour homes"))]}
+
+    records = []
+    for code, name in STATES.items():
+        now, then = table[NOW].get(code), table[THEN].get(code)
+        r = {"id": code, "name": name, "alias": code, "cls": "separate" if now else "pooled", "regions": [code], "compare": compare(code), "caveat": NO_RULE, "notes": [],
+             "place": f"Its own count for {NOW_IS}" if now else f"In the pooled count for {NOW_IS}", "facts": mean if now else [["No count of its own", "Pooled with 42 other states, DC and Puerto Rico" if code != "DC" else "Pooled with 43 states and Puerto Rico", None, SMALL_CELL]]}
+        if now:
+            r.update(n=now[1], shade=4 if now[1] >= 30 else 2 if now[1] >= 20 else 1)
+            r["notes"] = ["This is a count of homes, not a rate, and not a ranking. States differ in size, reporting and waivers."]
+        else:
+            r["related"] = {"title": "Where its homes are counted", "ids": ["pooled"], "say": [f"{table[NOW][POOL][1]} additional"]}
+            r["notes"] = ["It had enough homes for its own count in October to December 2022, and does not now."] if then else []
+        r["t"] = [name, "Own count" if now else "Pooled", *(now or ["Pooled"] * 3), *(then or ["Pooled"] * 3)]
+        records.append(r)
+    records.sort(key=lambda r: (r["cls"] == "pooled", -r.get("n", 0), r["name"]))
+    records.insert(len(own[NOW]), {"id": "pooled", "name": POOL, "cls": "pool", "regions": pooled, "place": f"43 states, DC and Puerto Rico for {NOW_IS}", "compare": compare(POOL), "facts": mean,
+                                   "caveat": f"Do not compare the two columns. Twenty states had their own count in late 2022 and seven do now, so the pools cover different places. {NO_RULE}", "notes": [],
+                                   "t": [POOL, "Pooled total, places differ by quarter", *table[NOW][POOL], *table[THEN][POOL]]})
+    for i in range(3):  # what a reader gets by adding up a column of the download
+        same("nursing table adds up", [sum(r["t"][k + i] for r in records if r["t"][k + i] != "Pooled") for k in (2, 5)], [total[NOW][i], total[THEN][i]])
+    counts = {"additional_homes": 357, "zero_hour_homes": 269, "states_with_their_own_count": 7, "pooled_places_on_the_map": 44}
+    write("nursing.json", no_provider_numbers({
+        "id": "nursing", "title": "Nursing home nurse hours", "status": "Draft, not sent", "blurb": "Seven states with their own count, and the rest pooled. No homes named",
+        "checks": ["Claude Opus 5.6, national counts", "Blind second look by a fresh Claude Opus 5.6. Same national counts", "GPT-6.3 Astra, told to break it. Same national counts. Only our own script has checked the state counts"],
+        "headline": "357 more nursing homes reported short nurse days that a federal alert does not count",
+        "brief": [
+            ["The gap", "A federal report alerts state inspectors when a home has four or more days in a quarter with zero registered nurse (RN) hours. In April to June 2026, 357 more homes reported four or more days that were too short, and that alert does not count them.", NO_RULE],
+            ["Proposed next step", "Ask the Centers for Medicare & Medicaid Services (CMS) to test a second, lower-priority line in the report."]],
+        "compare": {"head": ["Nationwide", THEN_IS, NOW_IS], "rows": [["Homes with residents", f"{total[THEN][0]:,}", f"{total[NOW][0]:,}"], ["Additional homes", str(total[THEN][1]), str(total[NOW][1])], ["Zero-hour homes", f"{total[THEN][2]:,}", str(total[NOW][2])], ["States with a count", str(len(own[THEN])), str(len(own[NOW]))]]},
+        "regions": {"kind": "state", "jump": "Look up", "one": "state", "many": "states"},
+        "legend": [{"cls": ["separate"], "label": "State with its own count", "n": 7}, {"cls": ["pooled", "pool"], "label": "Pooled: too few homes to show. Not zero", "n": 44}],
+        "scale": [[1, "11 to 19 homes"], [2, "20 to 29"], [4, "30 or more"]],
+        "key": "Shaded by the number of additional homes, not a rate. The other 43 states, DC and Puerto Rico share one count: 169 additional homes among 9,478.",
+        "count": "rows", "startHidden": [], "recordLinks": sources,
+        "flag": "This issue will be public. Please do not name a nursing home, its staff or its residents.",
+        "actions": [link("Audit 9, draft", on_github(AUDIT9)), link("Letter, not sent", on_github(CMS_ASK))],
+        "notes": [
+            ["Status", "Three AI checks agree on the national counts. Only our own script has checked the state counts, and no outside expert has checked either."],
+            ["Short day", "A day with residents and fewer than 7.5 reported RN hours, zero included. The line is 7.5 because a full eight-hour shift can be reported that way after a meal break."],
+            ["Pooled", "A state has its own count only if both groups have at least 11 homes. The rest are added together so a small count cannot point to a home. Puerto Rico is in the pool and is not shaded."],
+            ["Not a ranking", "States differ in size, reporting and waivers."],
+            ["Limits", "These are hours that homes reported, not proof of who was there. Waivers are not marked in the file, and some of these homes may be on the same report for another reason."],
+            ["Next date", "The inspector general expects an update on June 11, 2027. It is not a deadline for CMS, which turned down the idea in 2025."],
+        ],
+        "links": [link("Inspector general's 2025 report", "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf"), link("Status of its recommendation", "https://oig.hhs.gov/reports/all/2025/cms-use-of-staffing-data-to-inform-state-oversight-of-nursing-homes"),
+                  link("The eight-hour rule, 42 CFR 483.35", "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-42.xml?part=483&section=483.35")],
+        "columns": [["State", "text"], ["Shown as", "text"], [f"Homes with residents, {NOW_IS}", "num"], [f"Additional homes, {NOW_IS}", "num"], [f"Zero-hour homes, {NOW_IS}", "num"], [f"Homes with residents, {THEN_IS}", "num"], [f"Additional homes, {THEN_IS}", "num"], [f"Zero-hour homes, {THEN_IS}", "num"]],
+        "records": records, "counts": counts}))
+    return counts
+
+
+# ---------- layer 5: disaster grants recorded as ending in 2027
+
+A10 = "audits/10-nebraska-disaster-match/"
+AUDIT10, NE_ASK = A10 + "README.md", "outreach/nebraska-ded-plattsmouth.md"
+NE_GRANT = "B-19-DF-31-0001"
+GRANT_FOR = {"NE": "Nebraska", "CA": "California", "HI": "Hawaii County", "OK": "Oklahoma", "MO": "Missouri", "OH": "Ohio"}
+STATE_REPORT = "https://opportunity.nebraska.gov/wp-content/uploads/2026/11/2026-Q3-Awaiting-HUD-Approval.pdf"
+HUD_NOV = "https://www.hud.gov/sites/default/files/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-11-1-2026.pdf"
+HUD_SEP = "https://web.archive.org/web/20261116003451id_/https://www.hud.gov/sites/dfiles/CPD/documents/CDBG-DR/CDBG-DR-Grant-Expenditure-Report-9-1-2026.pdf"
+NOT_A_PAYMENT = "Being on this map does not mean a county gets money from the grant."
+HELD = "Held for human review. GPT-6.3 Astra asked that a person check the page 111 rows and the deadline before this goes further. That has not happened yet."
+
+
+def build_disaster():
+    need("HANDOFF.md", "said to hold this until a person has reviewed the page 111 rows and the deadline. That has not happened yet.")
+    need(AUDIT10, "The state estimates **$10,032,689.32** in disaster money for the two projects. Its own rule says it cannot pay until the federal government has closed them out", "no payment through the agency that passes this money to the city",
+         "The whole Nebraska grant is recorded as ending **July 7, 2027**. The state asked for more time on December 12, 2025. We could not find an answer", "It does not show that the deadline will be missed, that money has been lost, that the city is owed a set amount today",
+         "These balances cover the **whole grant, housing included**, not only Plattsmouth", "less $56,333,216.81 drawn | $52,604,783.19 |", "| November 1, 2026 | [HUD report, page 7][nov] | **$48,660,033** |", "| **Total** | | **$133,444,000** | **$120,609,921** |",
+         "**This is not a national total.** Of the 245 grants, 73 had no end date on USAspending and six were not found, so more could end in 2027. Some dates may also be old: the two Hawaii County records were last changed in 2024. A grant that got more time would drop off this list.",
+         "being in a disaster area does not mean a county gets money from the grant", "It does not mean unassigned", "| Spent by the Military Department, the route for paying the city | $0.00 |", "| Spent by DED | $116,317.54 |", "**The $0.00 covers this one activity, up to September 30.** It is not the city's own ledger, and it does not count FEMA money, state loans or anything paid since.",
+         "that is **January 7, 2027**", "The state says the real figure will be set at closeout", "Because it was given the claims, it is a check and not a separate discovery", "reread page 111 and narrowed the wording. It asked for a person's review before this goes further", "same balance, deadline and closeout rule",
+         "**How much would go to the city is not settled.**", "so the October and November reports were read by GPT-6.3 Astra through its own web tool", "the money seems to have gone to the Military Department. Look at the page itself")
+    need(NE_ASK, "# DRAFT / NOT SENT", "get part of its reimbursement before formal FEMA closeout", "Has HUD answered the December 12, 2025 extension request?")
+    table = rows("data/clean/cdbg_dr_2027_grants.csv")
+    grants = {r["id"]: r for r in table if r["kind"] == "grant"}
+    fact = {r["id"]: decimal.Decimal(r["value"]) for r in table if r["kind"] != "grant"}
+    found = load(A10 + "findings.json")
+    same("eight grants, table and findings", [(r["id"], r["end_date"], int(r["undrawn_2026_09_01"]), int(r["undrawn_2026_11_01"])) for r in grants.values()], [(g["grant"], g["end_date"], g["undrawn_2026_09_01"], g["undrawn_2026_11_01"]) for g in found["grants"]])
+    same("recorded as ending in 2027", {r["end_date"][:4] for r in grants.values()}, {"2027"})
+    same("undrawn", tuple(sum(int(r[f"undrawn_2026_{m}_01"]) for r in grants.values()) for m in ("09", "11")), (133444000, 120609921))
+    same("Nebraska has the most left", max(grants, key=lambda g: int(grants[g]["undrawn_2026_11_01"])), NE_GRANT)
+    same("Nebraska and Plattsmouth", [str(fact[k]) for k in ("nebraska_undrawn_sep30", "plattsmouth_estimate", "plattsmouth_drawn", "plattsmouth_spent_ded", "plattsmouth_spent_military")], ["52604783.19", "10032689.32", "116317.54", "116317.54", "0.00"])
+    same("award less drawn", fact["nebraska_award"] - fact["nebraska_drawn"], fact["nebraska_undrawn_sep30"])
+    same("grants in HUD's report", [int(fact[k]) for k in ("hud_grants", "hud_grants_no_end_date", "hud_grants_not_found")], [245, 73, 6])
+    same("grant sent flag", (found["sent"], found["status"]), (False, "DRAFT. Needs human review"))
+
+    areas, named, city = {}, collections.defaultdict(list), None
+    for f in load(A10 + "grants_2027.geojson")["features"]:
+        p, g = f["properties"], f["geometry"]
+        if g["type"] == "Point":
+            same("Plattsmouth point", (p["place"], p["grants"], city), ("Plattsmouth, Nebraska (center of the city, not the plants)", NE_GRANT, None))
+            city = g["coordinates"]
+            continue
+        same(f"{p['fips']} fields", set(p), {"fips", "county", "state", "fema_disasters", "grants", "grant_end_dates"})
+        rings = []
+        for ring in (r for poly in g["coordinates"] for r in poly):
+            pts = [(round(y, 3), round(x, 3)) for x, y in ring]
+            pts = [q for i, q in enumerate(pts) if not i or q != pts[i - 1]]  # neighbors round the same way, so shared borders still meet
+            rings.append(pts)
+        same(f"{p['fips']} shape", all(len(r) > 3 for r in rings), True)
+        big = max(rings, key=lambda r: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(r, r[1:]))))
+        at = [round((min(v) + max(v)) / 2, 3) for v in zip(*big)]
+        ids = p["grants"].split(", ")
+        same(f"{p['fips']} end dates", p["grant_end_dates"].split(", "), [grants[i]["end_date"] for i in ids])
+        areas[p["fips"]] = {"name": f"{p['county']}, {STATES[p['state']]}", "dr": p["fema_disasters"], "at": at, "rings": [[v for q in r for v in q] for r in rings]}
+        for i in ids:
+            named[i].append(p["fips"])
+    same("counties on the map", (len(areas), {g: len(v) for g, v in named.items()}), (215, {"B-18-DP-06-0001": 13, "B-19-UV-15-0001": 1, "B-19-UV-15-0002": 1, "B-18-DP-29-0001": 55, "B-19-DP-29-0001": 55, NE_GRANT: 84, "B-19-DF-39-0001": 12, "B-19-DF-40-0001": 50}))
+
+    urls = {r["file"]: r["url"] for r in rows(A10 + "sources.csv")}
+    same("report links", (urls["ded_report_2026q3.pdf"], urls["hud_report_2026-11-01.web-extract.txt"], urls["hud_report_2026-09-01.pdf"]), (STATE_REPORT, HUD_NOV, HUD_SEP))
+    hud = [link("HUD balances, November 1, 2026", HUD_NOV), link("HUD balances, September 1, 2026 (archived copy)", HUD_SEP)]
+    audit = link("Audit 10 on GitHub", on_github(AUDIT10))
+    records = []
+    for i, r in grants.items():
+        who, award, sep, nov = GRANT_FOR[r["state"]], int(r["award"]), int(r["undrawn_2026_09_01"]), int(r["undrawn_2026_11_01"])
+        twin = [g for g in grants if g != i and named[g] == named[i]]
+        disasters = sorted({d for c in named[i] for d in areas[c]["dr"].split(", ")})
+        n = len(named[i])
+        rec = {"id": i, "name": f"{who} grant {i}", "alias": " ".join([r["state"], *disasters]), "place": r["grantee"], "cls": "nebraska" if i == NE_GRANT else "other", "regions": named[i], "end": day(r["end_date"]),
+               "facts": [["Recorded end", day(r["end_date"]), urls[f"usaspending_{i}.json"], f"On USAspending. That record was last changed {day(r['end_date_record_updated'])}"],
+                         ["Undrawn, Nov 1, 2026", usd(nov), None, "Not yet taken out of the federal account. It does not mean unassigned"], ["Undrawn, Sep 1, 2026", usd(sep)], ["Award", usd(award), None, "The whole grant, every program in it"],
+                         ["Shaded on the map", f"{n} {'county' if n == 1 else 'counties'}", None, f"Named in federal disaster {' and '.join(disasters)}"]],
+               "notes": [], "sources": [*hud, link("USAspending record for this grant", urls[f"usaspending_{i}.json"]), audit], "t": [who, "Whole grant", r["end_date"], nov, sep, award, n, i]}
+        if r["end_date_record_updated"] < "2025":
+            rec["notes"].append("The end date may be old, because the record has not changed since 2024. A grant can get more time.")
+        if twin:
+            rec["notes"].append(f"Grant {twin[0]} covers the same disaster, so both share the shaded {'county' if n == 1 else 'counties'}.")
+        if i == NE_GRANT:
+            rec["callout"] = HELD
+            rec["facts"].insert(2, ["Undrawn, Sep 30, 2026", usd(fact["nebraska_undrawn_sep30"]), STATE_REPORT, "The state's own report, pages 1 and 2"])
+            rec["related"] = {"title": "Inside this grant", "ids": ["plattsmouth"], "say": [usd(fact["plattsmouth_estimate"]) + " estimate"]}
+            rec["notes"] = ["The balance covers housing and every other program, not only Plattsmouth.", "The state asked for more time on December 12, 2025. We could not find an answer."]
+        records.append(rec)
+    records.append({
+        "id": "plattsmouth", "name": "Plattsmouth, Nebraska", "label": "Plattsmouth", "side": "right", "gap": 14, "place": "Two water projects inside the Nebraska grant", "cls": "city", "regions": [], "lat": round(city[1], 4), "lon": round(city[0], 4), "callout": HELD,
+        "facts": [["State's estimate", usd(fact["plattsmouth_estimate"]), STATE_REPORT, "For both projects. The real figure is set at closeout, and how much would go to the city is not settled"],
+                  ["Why it waits", "The state pays only after a federal closeout", None, "That means checking the final costs"],
+                  ["Recorded end", "Jul 7, 2027", None, "For the whole Nebraska grant. The state asked for more time on December 12, 2025. We could not find an answer"],
+                  ["An earlier date", "Jan 7, 2027", None, "When agreements may expire, if the state's 2023 manual still applies"]],
+        "compare": {"head": ["Through Sep 30, 2026", "Spent"], "rows": [["State Department of Economic Development (DED)", usd(fact["plattsmouth_spent_ded"])], ["State Military Department, the route for paying the city", f"${fact['plattsmouth_spent_military']}"]]},
+        "caveat": "The $0.00 covers this one activity, up to September 30. It is not the city's own ledger, and it does not count FEMA money, state loans or anything paid since. None of this shows that the deadline will be missed or that the city is owed a set amount today.",
+        "related": {"title": "The whole Nebraska grant, housing included", "ids": [NE_GRANT], "say": [usd(int(grants[NE_GRANT]["undrawn_2026_11_01"])) + " undrawn"]},
+        "notes": ["The dot marks the center of the city, not the plants.", "Copying text from page 111 can put the amounts beside the wrong names. Look at the page itself."],
+        "sources": [link("State report, July to September 2026, page 111", STATE_REPORT), *hud[:1], audit],
+        "t": ["Plattsmouth, Nebraska", f"Two projects inside the Nebraska grant. State estimate {usd(fact['plattsmouth_estimate'])}", "2027-07-07", None, None, None, None, NE_GRANT]})
+    cnt = collections.Counter(r["cls"] for r in records)
+    same("disaster rows", dict(cnt), {"nebraska": 1, "other": 7, "city": 1})
+    base = load("docs/data/base.json")["states"]
+    labels = [{"at": areas[named["B-19-UV-15-0001"][0]]["at"] if s == "HI" else base[s]["at"], "text": name, "code": s, "cls": "nebraska" if s == "NE" else "other"} for s, name in GRANT_FOR.items()]
+    counts = {"grants": 8, "undrawn_nov_1_2026": 120609921, "counties": 215, "nebraska_undrawn_nov_1_2026": 48660033}
+    write("disaster.json", {
+        "id": "disaster", "title": "2027 disaster grants", "status": "Draft, not sent, human review pending", "blurb": "Eight recovery grants, and the 215 counties in the disasters behind them",
+        "checks": ["Claude Opus 5.6", "A fresh Claude Opus 5.6 that was given the main claims to test. A check, not a separate discovery. Same balance, deadline and closeout rule", "GPT-6.3 Astra, told to break it. Narrowed the wording and asked for a person's review before this goes further"],
+        "headline": "Eight federal disaster grants are recorded as ending in 2027",
+        "brief": [
+            ["What the records show", "On November 1, 2026, $120,609,921 across the eight had not been taken out of the federal account. Undrawn does not mean unassigned. Eight is not a national total: of 245 HUD disaster grants, 73 had no end date on USAspending and six were not found.", "It does not show that money will be lost."],
+            ["Plattsmouth, Nebraska", "The state estimates $10,032,689.32 for two water projects, and pays only after a federal closeout. Nebraska's whole grant, housing included, had $48,660,033 undrawn."],
+            ["Proposed next step", "Ask the Nebraska Department of Economic Development (DED) if part of the documented cost could be paid sooner, and if the US Department of Housing and Urban Development (HUD) has given it more time."]],
+        "caveat": NOT_A_PAYMENT,
+        "regions": {"kind": "county", "jump": "Look up", "one": "grant", "many": "grants"},
+        "list": {"title": "Undrawn on November 1, 2026", "ids": list(grants), "names": [f"{GRANT_FOR[r['state']]}, {i}" for i, r in grants.items()], "say": [usd(int(r["undrawn_2026_11_01"])) for r in grants.values()]},
+        "legend": [{"cls": ["nebraska"], "label": "Nebraska's grant, 84 counties", "n": 1}, {"cls": ["other"], "label": "Seven other grants, 131 counties", "n": 7}, {"cls": ["city"], "label": "Plattsmouth, center of the city", "n": 1}],
+        "key": "Shading marks counties named in the federal disasters behind each grant. Hawaii County is off the edge of the map.",
+        "count": "rows", "startHidden": [], "labels": labels, "shapes": areas,
+        "actions": [link("Audit 10, draft", on_github(AUDIT10)), link("Letter, not sent", on_github(NE_ASK))],
+        "notes": [
+            ["Status", HELD],
+            ["Not a national total", "Of 245 disaster recovery grants in HUD's September 1 report, 73 had no end date on USAspending and six were not found, so more could end in 2027. A grant that got more time would drop off this list."],
+            ["Dates", "These are recorded end dates, and some may be old. The two Hawaii County records were last changed in 2024."],
+            ["Who has read what", "hud.gov refused our script, so only GPT-6.3 Astra has read the November report. A person should open it."],
+            ["Map", "County shapes are simplified. The dot is the center of Plattsmouth, not the plants."],
+        ],
+        "links": [*hud, link("State report, July to September 2026", STATE_REPORT)],
+        "columns": [["Grant for", "text"], ["Covers", "text"], ["Recorded end", "date"], ["Undrawn, Nov 1, 2026", "usd"], ["Undrawn, Sep 1, 2026", "usd"], ["Award", "usd"], ["Counties shaded", "num"], ["Grant ID", "id"]],
+        "records": records, "counts": counts})
     return counts
 
 
@@ -837,9 +1067,9 @@ AUDITS = [
     (8, "North Carolina high-hazard dams", "08-nc-high-hazard-dams", "Draft, not sent", "active", "The state inventory lists No emergency plan for 87 high-hazard dams. A plan may exist that was not logged.",
      "No fixed deadline found.", NC_ASK, "dams"),
     (9, "Nursing home nurse hours", "09-nursing-home-rn-blind-spot", "Draft, not sent", "active", "357 more homes reported four or more short nurse days that a federal alert does not count. We name no homes.",
-     "Jun 11, 2027: the inspector general expects an update.", "outreach/cms-nursing-home-rn-alert.md", None),
+     "Jun 11, 2027: the inspector general expects an update.", CMS_ASK, "nursing"),
     (10, "Plattsmouth, Nebraska flood money", "10-nebraska-disaster-match", "Draft, not sent", "active", "About $10 million in disaster money waits for a federal closeout. The grant is recorded as ending July 7, 2027.",
-     "Jan 7, 2027: agreements may expire, if the 2023 manual still applies. Jul 7, 2027: recorded end.", "outreach/nebraska-ded-plattsmouth.md", None),
+     "Jan 7, 2027: agreements may expire, if the 2023 manual still applies. Jul 7, 2027: recorded end.", NE_ASK, "disaster"),
     (6, "Failing apartments", "06-failing-apartments", "Parked draft", "parked", "112 federally assisted properties had a failing score more than 15 months old and no newer one.",
      "No date set.", "outreach/hud-failed-inspections.md", None),
     (1, "Lead pipe money", "01-lead-pipes", "Parked draft", "parked", "$1.13 billion handed out a second time in December 2025 followed old pipe counts. Newer counts would have moved about $164 million.",
@@ -849,14 +1079,34 @@ AUDITS = [
 ]
 
 
+# The front page tracker: audit number, where it stands in one line, next date, what happens then.
+# Sent first, then ready, then the drafts in order of their next date.
+TRACKER = [
+    (2, "The Indiana Department of Education and Indy Hunger Network both replied the same day. Waiting for public word from the state or USDA.", "Dec 28, 2026", "Look for a public update"),
+    (5, "The IRS counted 452,000 returns for 2022 that looked eligible and did not claim the credit. The letter asks for a second reminder to families.", "Apr 15, 2027", "Last day to claim 2023"),
+    (10, "The state estimates $10,032,689.32 for two water projects and pays only after a federal closeout. Held for human review.", "Jan 7, 2027", "Agreements may expire, if the 2023 manual still applies"),
+    (7, "At seven utilities, equipment added and outage minutes both rose. It does not show waste or a cause.", "Feb 15, 2027", "Oregon comments. New Mexico follows on Mar 12"),
+    (4, "Five suppliers have no funded fix we could find. Two funding questions have to be settled first.", "May or June 2027", "Likely comment window"),
+    (9, "357 more homes reported short nurse days that a federal alert does not count. We name no homes.", "Jun 11, 2027", "The inspector general expects an update"),
+    (8, "The state inventory lists No emergency plan for 87 dams. A plan may exist that was not logged.", "No fixed date", "We found no deadline"),
+]
+
+
 def build_audits():
     need("README.md", "| **Sent Dec 23** |", "| **Ready to send** |", "**Dec 28, 2026** (check public update) / **Jan 1, 2027**", "**Apr 15, 2027** (2023 claim deadline)", "**May or June 2027** (public comment window)", "**June 11, 2027** (the inspector general expects an update from CMS)",
          "**Jan 7, 2027** (agreements may expire, if the 2023 manual still applies) / **Jul 7, 2027** (recorded end of the grant)", "357 more homes reported four or more days that were too short", "We name no homes",
-         "112 properties have a failing score older than 15 months with no newer one", "whether seven states decline 2026 funds before September 30, 2027", "77.5% of states' FY2026 energy aid still follows 1981 percentages", "$1.13 billion in December 2025 reallotments followed older pipe counts (about $164 million shifted)")
+         "112 properties have a failing score older than 15 months with no newer one", "whether seven states decline 2026 funds before September 30, 2027", "77.5% of states' FY2026 energy aid still follows 1981 percentages", "$1.13 billion in December 2025 reallotments followed older pipe counts (about $164 million shifted)",
+         "could the money and effort already there help more people?", "It is one person", "working with AI models from several companies (**Claude, Gemini, and GPT**), which cross-examine each other's work", "Include families (CP09) in the second-letter reminder", "**Draft, not sent.** Two answers needed first",
+         "**Feb 15, 2027** (Oregon comments) / **Mar 12, 2027** (New Mexico, deadline to become a party)", "It does not show waste or a cause", "No fixed deadline found", "It does not show that money will be lost")
+    need("RESULTS.md", "Sent December 23 to Indiana Department of Education and Indy Hunger Network; both replied the same day. Waiting for public word from the state or USDA", "**December 28, 2026** (check for public announcement)", "| Ready to send; not sent yet. |",
+         "**January 7, 2027**, when agreements under the grant may expire", "**June 11, 2027**, when the inspector general expects an update", "No fixed deadline found", "**May or June 2027**, when the next loan plan is likely to open for public comment", "**February 15, 2027** (Oregon comments in staff testimony)",
+         "CMS turned down the same idea from its inspector general in 2025")
     need("outreach/README.md", "One has been sent: summer food, on December 23, 2026")
+    need("outreach/irs-worker-credit.md", "# Draft, not sent", "Send a second, simple notice to families who have not answered CP09")
     need("audits/02-food/README.md", "**Status: ready to send, not confirmed.**")
     need("audits/05-worker-credit/README.md", "**Status: ready to send.**", "found 452,000 that looked eligible and did not claim the credit when they filed")
-    need("audits/10-nebraska-disaster-match/README.md", "$10,032,689.32", "recorded as ending **July 7, 2027**")
+    need(AUDIT10, "$10,032,689.32", "recorded as ending **July 7, 2027**")
+    need("HANDOFF.md", "Two Claude passes, the second one blind, and GPT-6.3 Astra agreed on both", "Two Claude passes and GPT-6.3 Astra agreed on the balance, the deadline and that rule. The second pass was given the claims, so do not call it an independent discovery")
     out = []
     for n, name, folder, status, group, found, then, letter, layer in AUDITS:
         page = f"audits/{folder}/README.md"
@@ -864,10 +1114,46 @@ def build_audits():
             need(page, "**Status: draft. Do not rely on it yet.**")
         out.append({"n": n, "name": name, "status": status, "group": group, "found": found, "next": then, "url": on_github(page), "letter": on_github(letter), "layer": layer})
     same("audits", sorted(a["n"] for a in out), sorted(int(f.split("/")[1][:2]) for f in PUBLIC if re.fullmatch(r"audits/\d\d-[^/]+/README\.md", f)))
+    same("tracker covers the active audits", sorted(t[0] for t in TRACKER), sorted(a["n"] for a in out if a["group"] == "active"))
+    same("tracker order", [next(a["status"] for a in out if a["n"] == t[0]) for t in TRACKER], ["Sent Dec 23, 2026", "Ready to send"] + ["Draft, not sent"] * 5)
+    return out, [dict(zip(("n", "now", "when", "why"), t)) for t in TRACKER]
+
+
+# ---------- what we learned about agents
+
+HAYSTACK = "evals/haystack/HAYSTACK-BENCHMARK.md"
+FAILS = "HOW-AGENTS-FAIL.md"
+MODELS = ["Claude Haiku 5.5", "Claude Sonnet 5.6", "GPT-6.3 Astra", "Claude Opus 5.6", "Gemini Helium", "Naive script"]
+
+
+def build_evals(wrong_claims):
     need(TRAPS, "They scored 7, 8, 9 and 10 out of 10", "The naive solver scores 0 of 12. The hardened solver scores 12 of 12")
-    evals = {"title": "12-task Public-Data Traps Eval Suite", "status": "Draft", "url": on_github(TRAPS),
-             "text": "Twelve small tests built from traps in real agency files. A script that trusts the files gets 0 of 12, and one with every check gets 12 of 12. Four AI models took the first ten once each and scored 7, 8, 9 and 10."}
-    return out, evals
+    need(HAYSTACK, "December 25, 2026. Status: draft.", "Three conditions, nine new runs", "Four of the five models we tried got 12 of 12 on files about 260 times larger than our first set", "| Questions | 10 | 12 | 6 of the 12 from Condition 2 |", "| Data | About 64 KB | 16.73 MB | 21.09 MB in 83 files |",
+         "12 files matter and 71 are decoys", "All models ran at `medium` effort", "Each model ran once per condition, so these are observations and not measured rates", "On the six shared questions, Sonnet went from 6 of 6 to 5 of 6. That is one question in one run.", "Haiku was not run in Condition 3. Helium was not run in Condition 1.",
+         "This part is a hypothesis. None of the three conditions tests it.", "an agent has to suspect that it exists and then go and find it", "All the data is synthetic except one public price index", "Claude Opus 5.6 wrote the generator, the traps and the grader")
+    need(FAILS, "**69 entries in [CORRECTIONS.md](CORRECTIONS.md), including 62 wrong claims**", "Across six audits", "Nearly all of the initial research was done by Claude", "shifted dollar amounts onto the wrong states", "Stopping at search summaries instead of reading primary records", "Recommending actions an agency already tried or already took",
+         "**Automated source and quote verification**", "**Blind second looks**", "**Cross-provider adversarial review**")
+    need("CORRECTIONS.md", "fresh Claude reviewers were given the files and told to break them")
+    same("wrong claims in the front page text", wrong_claims, 62)
+    # The scores are read out of the page, so the table here can only say what the page says.
+    md, scores = text(HAYSTACK), {}
+    for c, body in re.findall(r"\*\*Condition (\d), December \d+\*\*\n\n(\|.+?)\n\n", md, re.S):
+        for who, got in re.findall(r"^\| ([^|]+?) \| \*\*(\d+/\d+)\*\* \|", body, re.M):
+            scores["Naive script" if who.startswith("Naive baseline") else who, c] = got.replace("/", " of ")
+    same("scorecard", (len(scores), {m for m, _ in scores}), (16, set(MODELS)))
+    same("models that skipped a set", [(m, c) for m in MODELS for c in "123" if (m, c) not in scores], [("Claude Haiku 5.5", "3"), ("Gemini Helium", "1")])
+    same("Sonnet", [scores["Claude Sonnet 5.6", c] for c in "123"], ["8 of 10", "12 of 12", "5 of 6"])
+    return {
+        "run": day(EVALS_RUN),
+        "learned": f"Across six audits we logged {wrong_claims} wrong claims. Nearly all of the first research was Claude's. Typical mistakes: dollar amounts copied beside the wrong state, a search summary trusted over the record itself, and asking an agency to do something it had already done. Fresh reviewers, blind second looks, quote checks and models from other companies caught them.",
+        "fails": on_github(FAILS),
+        "traps": {"title": "12-task Public-Data Traps", "url": on_github(TRAPS), "text": "Twelve small tests built from traps in real agency files. A script that trusts the files gets 0 of 12, and one with every check gets 12 of 12. Four AI models took the first ten once each and scored 7, 8, 9 and 10."},
+        "haystack": {
+            "title": "Bigger files and a messy folder", "url": on_github(HAYSTACK),
+            "text": "We expected full-size files to break the models. Four of five got 12 of 12 on files about 260 times larger. Then we hid the same data among 71 decoy files, with no file list and no word that it was a test.",
+            "head": ["Model", "Small files", "Full size", "Messy archive"], "rows": [[m, *(scores.get((m, c), "Not run") for c in "123")] for m in MODELS],
+            "limits": "One run per model per condition, at medium effort, so these are observations and not rates. The archive reused six of the twelve questions. On those six, Sonnet went from 6 of 6 to 5 of 6. That is one question in one run. Nearly all the test data is synthetic, and Claude Opus 5.6 wrote the tests.",
+            "guess": "A hypothesis none of these runs tests: the harder part is suspecting that a record outside the folder exists, and going to find it."}}
 
 
 # Leaflet 1.9.4 from unpkg.com, with Windows line ends removed. The originals matched the hashes Leaflet publishes.
@@ -876,14 +1162,15 @@ VENDOR = {"leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d5759
 
 def main():
     print("Building from", SHA[:12], "into", OUT)
-    counts = {"water": build_water(), "grid": build_grid(), "dams": build_dams(), "ledger": build_ledger()}
-    audits, evals = build_audits()
+    counts = {"water": build_water(), "grid": build_grid(), "dams": build_dams(), "nursing": build_nursing(), "disaster": build_disaster(), "ledger": build_ledger()}
+    audits, tracker = build_audits()
+    evals = build_evals(counts["ledger"]["wrong_claims"])
     need("STANDARDS.md", "**Ready to send:** passes every check on this page, every claim has its exact line and link, a fresh reviewer has tried to break it, a blind second look agreed or the difference was settled, and being wrong would harm no one.",
          "**Confirmed:** someone who works on the subject has read it and agreed.")
-    same("date of the last check", load(A8 + "findings.json")["as_of"], CHECKED)
+    same("date of the last check", {load(a + "findings.json")["as_of"] for a in (A7, A8, A9, A10)}, {CHECKED})
     same("files outside the public commit", sorted(f for f in USED if f not in PUBLIC or f.startswith("swarm")), [])
     inputs = [{"file": k, "sha256": v} for k, v in sorted(USED.items())]
-    write("site.json", {"checked": day(CHECKED), "repo": REPO, "commit": SHA, "layers": META, "audits": audits, "evals": evals, "counts": counts, "inputs": inputs})
+    write("site.json", {"checked": day(CHECKED), "repo": REPO, "commit": SHA, "layers": META, "audits": audits, "tracker": tracker, "evals": evals, "counts": counts, "inputs": inputs})
     for f in sorted(HERE.rglob("*")):
         if not f.is_file() or f.suffix in (".pyc", ".png"):
             continue

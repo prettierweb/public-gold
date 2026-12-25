@@ -30,17 +30,29 @@
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="mast">
-  <a class="name" href="#atlas/water">Public Gold</a>
+  <a class="name" href="#overview">Public Gold</a>
   <p class="tag">Public records, read closely.</p>
   <nav class="nav" aria-label="Sections">
-    <a href="#atlas/water" data-nav="atlas"><span class="wide">Civic </span>Atlas</a>
-    <a href="#audits" data-nav="audits">All 10 Audits</a>
-    <a href="#ledger" data-nav="ledger">Corrections &amp; Traps</a>
+    <a href="#overview" data-nav="overview">Overview</a>
+    <a href="#atlas/water" data-nav="atlas">Atlas</a>
+    <a href="#audits" data-nav="audits">Audits</a>
+    <a href="#ledger" data-nav="ledger">Corrections</a>
     <a href="#method" data-nav="method">Methodology</a>
   </nav>
 </header>
 
 <main id="main" tabindex="-1">
+  <section id="view-overview" class="page front" hidden>
+    <h1>Could the money and effort already there help more people?</h1>
+    <p class="stand">Public Gold is one person working with Claude, Gemini and GPT, which cross-examine each other on public data. Every check is shown, and every mistake we catch is logged.</p>
+    <h2>Active tracker</h2>
+    <div id="tracker"></div>
+    <div class="halves">
+      <section aria-labelledby="maps-title"><h2 id="maps-title">Five maps</h2><ul id="maps"></ul></section>
+      <section aria-labelledby="learned-title"><h2 id="learned-title">What we learned about AI agents</h2><div id="learned"></div></section>
+    </div>
+  </section>
+
   <section id="view-atlas" class="atlas" hidden>
     <nav class="layers" id="layers" aria-label="Map layers"></nav>
     <div class="stage">
@@ -53,6 +65,7 @@
         <p class="hint" id="hint">Two fingers move the map</p>
         <div class="zooms" id="zooms"><button type="button">Reset view</button></div>
         <label class="find" id="find" hidden><input type="search" id="q" aria-label="Find a name, place or ID" autocomplete="off" placeholder="Find"></label>
+        <button type="button" class="csv" id="csv" hidden>Download CSV</button>
         <p class="funnel" id="funnel" hidden></p>
       </div>
       <div id="map" role="region" aria-label="Map. The table view lists the same records."></div>
@@ -107,8 +120,8 @@
     <dl class="terms">
       <dt>Not found</dt><dd>Our search came up empty. It does not mean there is nothing.</dd>
       <dt>Money</dt><dd>Approved is not built. We did not confirm finished work.</dd>
-      <dt>Places</dt><dd>Water points sit inside a service area. The grid map shades whole states, not service areas. The dam map counts by county and shows no dam locations.</dd>
-      <dt>Dates</dt><dd>EPA's water file ends in June 2026. The federal dam list is dated December 17, 2026, and the state's was last edited December 22.</dd>
+      <dt>Places</dt><dd>Water points sit inside a service area. The grid map shades whole states, not service areas. The dam map counts by county and shows no dam locations. The nursing home map has state totals only, with small counts pooled, and names no home. The disaster map shades counties named in a disaster, not places that get money.</dd>
+      <dt>Dates</dt><dd>EPA's water file ends in June 2026. The federal dam list is dated December 17, 2026, and the state's was last edited December 22. Nurse hours run through June 2026. The disaster grant balances are from November 1, 2026.</dd>
     </dl>
 
     <h2>Mistakes stay visible</h2>
@@ -128,7 +141,10 @@
 
   <p id="fail" class="page" hidden></p>
 </main>
-<noscript><p class="page">This page needs JavaScript to draw the maps. The same records are in <a href="data/water.json">water.json</a>, <a href="data/grid.json">grid.json</a>, <a href="data/dams.json">dams.json</a> and <a href="data/ledger.json">ledger.json</a>. All ten audits are in the <a href="https://github.com/prettierweb/public-gold/tree/main/audits">repository</a>.</p></noscript>
+<noscript><p class="page">This page needs JavaScript to draw the maps. The same records are in <a href="data/water.json">water.json</a>, <a href="data/grid.json">grid.json</a>, <a href="data/dams.json">dams.json</a>, <a href="data/nursing.json">nursing.json</a>, <a href="data/disaster.json">disaster.json</a> and <a href="data/ledger.json">ledger.json</a>. All ten audits are in the <a href="https://github.com/prettierweb/public-gold/tree/main/audits">repository</a>.</p></noscript>
+
+<!-- The hatch that marks pooled states on the nursing home map. -->
+<svg class="vh" aria-hidden="true"><defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#F6F3EB"/><path d="M1 0V6" stroke="#CDC7B8" stroke-width="1.3"/></pattern></defs></svg>
 
 <script src="vendor/leaflet.js" defer></script>
 <script src="app.js" defer></script>

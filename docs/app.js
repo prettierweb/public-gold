@@ -1,5 +1,5 @@
 /* Public Gold explorer. Plain JavaScript, no build step.
-   Addresses: #atlas/<layer>[/table][/<record, state or county id>], #audits, #ledger[/<entry id>], #method */
+   Addresses: #overview (also with no address), #atlas/<layer>[/table][/<record, state or county id>], #audits, #ledger[/<entry id>], #method */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -7,7 +7,7 @@
   const fmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
   const one = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-  const VIEWS = ["atlas", "audits", "ledger", "method"];
+  const VIEWS = ["overview", "atlas", "audits", "ledger", "method"];
   const phone = matchMedia("(max-width: 768px)");
   const touch = matchMedia("(pointer: coarse)");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -36,11 +36,22 @@
       aside: { box: true, fill: "#DDE1E7", stroke: "#8491A3" },
       fed_only: { box: true, fill: "#E9E4D6", stroke: "#B9B4A7" },
     },
+    nursing: {
+      separate: { box: true, fill: "#E2AC7E", stroke: OCHRE },
+      pooled: { box: true, fill: "url(#hatch)", stroke: "#B9B4A7" },  // the hatch is drawn in index.html
+      pool: { box: true, fill: "url(#hatch)", stroke: "#8A8576" },
+    },
+    disaster: {
+      nebraska: { box: true, fill: "#F0D2B6", stroke: "#CF9A6C" },
+      other: { box: true, fill: "#D3D9E1", stroke: "#9DA9B9" },
+      city: { r: 7, fill: OCHRE, stroke: WHITE, w: 1.6 },
+    },
   };
-  const SHADES = { 1: "#F2D8C0", 2: "#E2AC7E", 4: "#CB7B3B" };  // dams in one county: 1, 2 or 3, 4 or more
+  const SHADES = { 1: "#F2D8C0", 2: "#E2AC7E", 4: "#CB7B3B" };  // three steps, light to dark. Each layer says what they mean
   const GROUPS = {
     grid: { held: "Additions and outage minutes both rose", outlier: "Additions about flat, outage minutes fell", other: "Other utilities, first pass only", aside: "Not comparable" },
     dams: { listed_no: "State inventory lists No", gone: "Set aside: drained, breached or failed", aside: "Set aside: other reasons", fed_only: "Federal list only, not checked" },
+    disaster: { nebraska: "Grant recorded as ending in 2027", other: "Recorded as ending in 2027" },
   };
 
   const cache = {};
@@ -69,7 +80,13 @@
   const anchor = (l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`;
   const links = (list) => `<ul class="links">${list.map((l) => `<li>${anchor(l)}</li>`).join("")}</ul>`;
   const isNum = (v) => /^[$\d][\d,.$]*( of \d+)?$/.test(v);
+  const mini = ({ head, rows }) => `<table class="mini"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map((row) => `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  // Grant numbers and dates stay on one line.
+  const whole = (html) => html.replace(/B-\d\d-[A-Z]{2}-\d\d-\d{4}|[A-Z][a-z]{2}-[A-Z][a-z]{2} \d{4}|[A-Z][a-z]{2} \d\d?, \d{4}/g, '<span class="nb">$&</span>');
+  const pickList = (d, { ids, say, names }, n) => `<ul class="related">${ids.map((id, i) => `<li><button type="button" data-id="${esc(id)}"><span>${esc(names ? names[i] : d.byId.get(id).name)}</span><span class="n">${esc(say ? say[i] : n(d.byId.get(id)))}</span></button></li>`).join("")}</ul>`;
   const plural = (n, d) => `${fmt.format(n)} ${n === 1 ? d.regions.one : d.regions.many}`;
+
+  const right = (t) => ["num", "num1", "pct", "usd"].includes(t);
 
   // Search ignores case, accents, curly quotes and the difference between & and "and".
   const norm = (s) => String(s ?? "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[\u2018\u2019]/g, "'").replace(/[\u201c\u201d]/g, '"').replace(/\s*&\s*/g, " and ").replace(/\s+/g, " ").trim().toLowerCase();
@@ -77,6 +94,8 @@
 
   function cell(v, type) {
     if (v === null || v === undefined || v === "") return "";
+    if (right(type) && typeof v !== "number") return `<span class="word">${esc(v)}</span>`;  // "Pooled" stands where a number is withheld
+    if (type === "usd") return "$" + fmt.format(v);
     if (type === "num") return fmt.format(v);
     if (type === "num1") return one.format(v);
     if (type === "pct") return (v > 0 ? "+" : "") + one.format(v);
@@ -175,7 +194,8 @@
     const out = new Map();
     const add = (id, g, name, kind) => out.set(id, { id, name, kind, at: g.at, geo: g, records: [] });
     if (layer.id === "dams") for (const [id, g] of Object.entries(base.nc)) add(id, g, `${g.name} County`, "county");
-    for (const [id, g] of Object.entries(base.states)) if (layer.id !== "dams" || id !== "NC") add(id, g, g.name, "state");
+    if (layer.shapes) for (const [id, g] of Object.entries(layer.shapes)) add(id, { ...g, pts: g.rings.map(pairs) }, g.name, "county");
+    else for (const [id, g] of Object.entries(base.states)) if (layer.id !== "dams" || id !== "NC") add(id, g, g.name, "state");
     for (const r of layer.records) for (const id of r.regions) out.get(id).records.push(r);
     return (layer.areas = out);
   }
@@ -187,7 +207,8 @@
     const n = Object.fromEntries(order.map((c) => [c, off.has(c) ? 0 : g.records.filter((r) => r.cls === c).length]));
     const cls = order.find((c) => n[c]);
     const m = MARKS[layer.id][cls];
-    const fill = cls === "listed_no" ? SHADES[n[cls] >= 4 ? 4 : n[cls] >= 2 ? 2 : 1] : m?.fill ?? LAND;
+    const step = cls === "listed_no" ? (n[cls] >= 4 ? 4 : n[cls] >= 2 ? 2 : 1) : cls && g.records.find((r) => r.cls === cls).shade;
+    const fill = step ? SHADES[step] : m?.fill ?? LAND;
     return { n, cls, fill, stroke: m?.stroke ?? "#CFCABE", total: order.reduce((sum, c) => sum + n[c], 0) };
   }
 
@@ -203,7 +224,7 @@
       list.sort(([, a], [, b]) => (a.cls ? rank.indexOf(a.cls) : 9) < (b.cls ? rank.indexOf(b.cls) : 9) ? 1 : -1);
       for (const [g, v] of list) {
         const on = layer.id === "grid" || g.records.length > 0;
-        const p = L.polygon(points(g.geo), { color: v.stroke, weight: v.cls ? 1.1 : 0.8, fillColor: v.fill, fillOpacity: 1, interactive: on, bubblingMouseEvents: !on, className: on ? "area" : "" }).addTo(group);
+        const p = L.polygon(points(g.geo), { color: v.stroke, weight: layer.shapes ? 0.7 : v.cls ? 1.1 : 0.8, fillColor: v.fill, fillOpacity: 1, interactive: on, bubblingMouseEvents: !on, className: on ? "area" : "" }).addTo(group);
         if (!on) continue;
         const strong = layer.id === "grid" ? g.records.filter((r) => r.label).map((r) => r.name) : [];
         p.bindTooltip(`<strong>${esc(g.name)}</strong><br>${strong.length ? esc(strong[0]) + "<br>" : ""}${esc(tally(layer, g))}`, { sticky: true, direction: "top", offset: [0, -8], opacity: 1 });
@@ -216,36 +237,55 @@
         const ours = from.cls !== "funded";
         L.polyline(l.pts, { color: ours ? OCHRE : SLATE, weight: 1.4, opacity: 0.8, dashArray: ours ? null : "4 4", interactive: false }).addTo(group);
       }
-      for (const r of [...layer.records].reverse()) {
-        if (r.lat === null || off.has(r.cls)) continue;
-        const s = MARKS[layer.id][r.cls];
-        const m = L.circleMarker([r.lat, r.lon], { radius: s.r, fillColor: s.fill, fillOpacity: 1, color: s.stroke, weight: s.w, bubblingMouseEvents: false }).addTo(group);
-        m.bindTooltip(`<strong>${esc(r.name)}</strong><br>${esc(r.role)}`, { direction: "top", offset: [0, -7], opacity: 1 });
-        m.on("click", (e) => { L.DomEvent.stop(e); go({ id: r.id }); });
-        marks.set(r.id, m);
-      }
+    }
+    for (const r of [...layer.records].reverse()) {
+      if (!placed(r) || off.has(r.cls)) continue;
+      const s = MARKS[layer.id][r.cls];
+      const m = L.circleMarker([r.lat, r.lon], { radius: s.r, fillColor: s.fill, fillOpacity: 1, color: s.stroke, weight: s.w, bubblingMouseEvents: false }).addTo(group);
+      m.bindTooltip(`<strong>${esc(r.name)}</strong><br>${esc(r.role ?? r.place)}`, { direction: "top", offset: [0, -7], opacity: 1 });
+      m.on("click", (e) => { L.DomEvent.stop(e); go({ id: r.id }); });
+      marks.set(r.id, m);
     }
     placeRing();
     drawLabels();
   }
 
+  // Only a few records have a point: the water systems and Plattsmouth. The rest are shaded areas.
+  const placed = (r) => typeof r?.lat === "number";
+
   // What one county or state holds, in words.
   function tally(d, g) {
     const n = g.records.length;
+    if (d.id === "nursing") { const own = d.byId.get(g.id); return own.n ? `${own.n} additional homes, ${own.compare.head[2]}` : "Pooled with others. No count of its own"; }
+    if (d.id === "disaster") return `Named in federal disaster ${g.geo.dr}, behind ${plural(n, d)}`;
     if (d.id === "grid") return n ? plural(n, d) : "None in this comparison";
     if (g.kind === "state") return `${plural(n, d)} on the federal list, not checked`;
     const ok = g.records.filter((r) => r.cls === "listed_no").length;
     return [ok ? `${ok} meet${ok === 1 ? "s" : ""} all checks` : "", n - ok ? `${n - ok} set aside` : ""].filter(Boolean).join(", ");
   }
 
+  // The edge around a group of areas: every line that only one of them has.
+  function edgeOf(list) {
+    const seen = new Map();
+    for (const g of list) for (const ring of points(g.geo)) ring.forEach((a, i) => {
+      const b = ring[(i + 1) % ring.length];
+      if (a[0] === b[0] && a[1] === b[1]) return;
+      const key = [a, b].map(String).sort().join(" ");
+      seen.set(key, seen.has(key) ? null : [a, b]);
+    });
+    return [...seen.values()].filter(Boolean);
+  }
+
   function placeRing() {
     ring?.remove(); ring = null;
     if (!picked || !shown) return;
     const r = shown.byId.get(picked), areas = regionsOf(shown);
-    if (shown.regions) {
+    if (shown.regions && !placed(r)) {
       const list = (r ? r.regions : [picked]).map((id) => areas.get(id)).filter(Boolean);
-      ring = L.layerGroup(list.map((g) => L.polygon(points(g.geo), { fill: false, color: INK, weight: 2, interactive: false }))).addTo(map);
-    } else if (r && r.lat !== null) {
+      const line = { fill: false, color: INK, weight: 2, interactive: false };
+      ring = (list.length > 3 ? L.polyline(edgeOf(list), { ...line, weight: 1.5 }) : L.layerGroup(list.map((g) => L.polygon(points(g.geo), line)))).addTo(map);
+      for (const m of marks.values()) m.bringToFront();
+    } else if (placed(r)) {
       ring = L.circleMarker([r.lat, r.lon], { radius: MARKS[shown.id][r.cls].r + 5, fill: false, color: INK, weight: 1.6, interactive: false }).addTo(map);
     }
   }
@@ -258,7 +298,14 @@
     if (!shown || mode !== "map" || mapped !== shown) return;
     const z = map.getZoom(), size = map.getSize(), frame = $("map").getBoundingClientRect(), taken = [], scale = map.getZoomScale(z, 0);
     const want = [];
-    if (shown.regions) {
+    if (shown.id === "nursing") {
+      for (const g of drawnRegions(shown)) {
+        const own = shown.byId.get(g.id), count = own.n && !hidden.nursing.has(own.cls);
+        want.push({ at: g.at, html: count ? `${g.id} <b>${own.n}</b>` : g.id, cls: `lab mid code${count ? " own" : ""}`, g, must: count, rank: count ? 0 : 1 });
+      }
+    } else if (shown.shapes) {
+      for (const l of shown.labels) if (!hidden[shown.id].has(l.cls)) want.push({ at: l.at, html: esc(phone.matches ? l.code : l.text), cls: phone.matches ? "lab mid code own" : "lab mid", must: true, rank: 0 });
+    } else if (shown.regions) {
       const far = shown.id === "dams" && farStates(shown) && z < 5.4;
       const all = drawnRegions(shown).map((g) => {
         const v = look(shown, g);
@@ -280,10 +327,9 @@
         const n = shown.records.filter((r) => r.cls !== "fed_only" && !hidden.dams.has(r.cls)).length;
         want.push({ at: base.states.NC.at, html: `NC <b>${n}</b>`, cls: "lab mid code", must: true, rank: 0 });
       }
-    } else {
-      for (const r of shown.records) if (r.label && marks.has(r.id)) {
-        want.push({ at: [r.lat, r.lon], html: esc(r.label), cls: r.cls === "funded" ? "lab calm" : "lab", side: r.side, gap: Math.max(14, r.gap - (phone.matches ? 9 : 0)), must: true, rank: 0 });
-      }
+    }
+    for (const r of shown.records) if (r.label && marks.has(r.id)) {
+      want.push({ at: [r.lat, r.lon], html: esc(r.label), cls: r.cls === "funded" ? "lab calm" : "lab", side: r.side, gap: Math.max(14, r.gap - (phone.matches ? 9 : 0)), must: true, rank: 0 });
     }
     want.sort((a, b) => a.rank - b.rank);
     labelPane.innerHTML = want.map((w) => `<span class="${w.cls}">${w.html}</span>`).join("");
@@ -311,7 +357,7 @@
       taken.push([x - 3, y - 1, r + 3, b + 1]);
     });
     // City names for orientation, biggest first. Not on the grid map, where a city could be read as a utility's location.
-    if (shown.id !== "grid" && !(shown.id === "dams" && z < 5.4)) {
+    if (!["grid", "nursing"].includes(shown.id) && !(shown.regions && z < 5.4)) {
       for (const m of marks.values()) {
         const p = map.latLngToContainerPoint(m.getLatLng()), k = m.getRadius() + 1;
         taken.push([p.x - k, p.y - k, p.x + k, p.y + k]);
@@ -334,10 +380,10 @@
 
   // Leaflet fits a latitude and longitude box. On a conic map that box is curved, so fit the projected points instead.
   function home(layer) {
-    const wide = layer.id === "grid" || farStates(layer);
+    const wide = layer.regions && layer.id !== "dams" || farStates(layer);
     const pts = wide ? Object.entries(base.states).filter(([id]) => id !== "AK" && id !== "HI").flatMap(([, g]) => points(g).flat())
       : layer.id === "dams" ? points(base.states.NC).flat()
-        : layer.records.filter((r) => r.lat !== null && !hidden[layer.id].has(r.cls)).map((r) => [r.lat, r.lon]);
+        : layer.records.filter((r) => placed(r) && !hidden[layer.id].has(r.cls)).map((r) => [r.lat, r.lon]);
     map.options.crs = albers(layer.id === "dams" && !wide ? -79.8 : -96);
     if (!pts.length) pts.push(...points(base.states[layer.focus]).flat());
     const box = L.bounds(pts.map((p) => map.project(L.latLng(p), 0))), pad = phone.matches ? 16 : layer.id === "water" ? 60 : 26;
@@ -353,14 +399,44 @@
   const factList = (rows) => `<dl class="facts">${rows.map(([k, v, url, sub]) => `<div><dt>${esc(k)}</dt><dd${isNum(v) ? ' class="num"' : ""}>${url ? anchor({ label: v, url }) : esc(v)}${sub ? `<small>${esc(sub)}</small>` : ""}</dd></div>`).join("")}</dl>`;
   const back = (id, label) => `<button type="button" class="back" data-back="${esc(id)}">${esc(label)}</button>`;
 
+  // The full address of one record, state or county, without the table view or anything else a reader's own link picked up.
+  const address = (d, id) => `${location.href.split(/[?#]/)[0]}#atlas/${d.id}/${encodeURIComponent(id)}`;
+  // Every detail panel can be shared, and challenged.
+  function tools(d, id, name) {
+    const issue = { title: `Possible error: ${d.title}, ${name}`, body: `Page: ${address(d, id)}\n${d.flag ? `\n${d.flag}\n` : ""}\nWhat looks wrong:\n\nA record that shows it:\n` };
+    return `<p class="tools"><button type="button" data-act="copy" data-link="${esc(address(d, id))}" aria-live="polite">Copy link</button><a href="${esc(`${site.repo}/issues/new?${Object.entries(issue).map(([k, v]) => `${k}=${encodeURIComponent(v)}`).join("&")}`)}" target="_blank" rel="noopener">Flag an error</a></p>`;
+  }
+  async function copyLink(b) {
+    const url = b.dataset.link;
+    let ok = false;
+    try { await navigator.clipboard.writeText(url); ok = true; } catch {  // no clipboard here, or the browser said no
+      const t = Object.assign(document.createElement("textarea"), { value: url, className: "vh" });
+      b.after(t); t.select();
+      try { ok = document.execCommand("copy"); } catch { /* the address is shown below */ }
+      t.remove(); b.focus({ preventScroll: true });
+    }
+    if (ok) {
+      b.textContent = "Copied";
+      clearTimeout(b.timer);
+      b.timer = setTimeout(() => { b.textContent = "Copy link"; }, 2000);
+    } else if (!b.parentNode.nextElementSibling?.matches(".address")) {
+      b.parentNode.insertAdjacentHTML("afterend", `<input class="address" readonly aria-label="Link to this page" value="${esc(url)}">`);
+      b.parentNode.nextElementSibling.select();
+    }
+  }
+
+  let missingId = null;  // non-null when a deep link named a record not in this layer
   function overview(d) {
     const off = hidden[d.id];
-    const jump = d.regions && `<label class="jump">${esc(d.regions.jump)} <select id="jump"><option value="">choose a ${d.regions.kind}</option>${[...regionsOf(d).values()].filter((g) => d.id === "grid" || g.records.length && g.kind === "county")
-      .sort((a, b) => a.name.localeCompare(b.name)).map((g) => `<option value="${esc(g.id)}">${esc(g.name)} (${g.records.length})</option>`).join("")}</select></label>`;
-    return `<h1>${esc(d.headline)}</h1>
+    const many = (g) => d.id === "nursing" ? ` (${d.byId.get(g.id).n ?? "pooled"})` : d.id === "disaster" ? "" : ` (${g.records.length})`;
+    const jump = d.regions && `<label class="jump">${esc(d.regions.jump)} <select id="jump"><option value="">choose a ${d.regions.kind}</option>${[...regionsOf(d).values()].filter((g) => d.id !== "dams" || g.records.length && g.kind === "county")
+      .sort((a, b) => a.name.localeCompare(b.name)).map((g) => `<option value="${esc(g.id)}">${esc(g.name)}${many(g)}</option>`).join("")}</select></label>`;
+    return `${missingId ? `<p class="care">Record ${esc(missingId)} is not in this layer. Showing the layer summary instead.</p>` : ""}<h1>${esc(d.headline)}</h1>
       <p class="status">${esc(d.status)}. No outside expert has checked this.</p>
       ${d.brief.map(([h, p, warn]) => `<h2>${esc(h)}</h2><p class="say">${esc(p)}</p>${warn ? `<p class="warn">${esc(warn)}</p>` : ""}`).join("")}
       ${d.dates ? factList(d.dates) : ""}
+      ${d.compare ? mini(d.compare) : ""}
+      ${d.list ? `<h2>${esc(d.list.title)}</h2>${pickList(d, d.list)}` : ""}
       <div class="legend" role="group" aria-label="Map marks. Each one can be hidden or shown.">${d.legend.map((l) =>
         `<button type="button" data-cls="${l.cls.join(" ")}" aria-pressed="${!off.has(l.cls[0])}">${svgMark(MARKS[d.id][l.cls[0]])}<span class="l">${esc(l.label)}</span><span class="n">${fmt.format(l.n)}</span></button>`).join("")}</div>
       ${d.scale ? `<p class="scale">${d.scale.map(([n, label]) => `<span>${svgMark({ box: true, fill: SHADES[n], stroke: OCHRE }, 18)}${esc(label)}</span>`).join("")}</p>` : ""}
@@ -373,12 +449,12 @@
 
   // One state or county: everything in it, including groups that are switched off on the map.
   function area(d, g) {
-    const say = (r) => d.id === "grid" ? (r.compare.rows[1][3] || "not listed") : r.cls === "listed_no" ? `State: ${r.t[4]}` : r.cls === "fed_only" ? `Federal: ${r.t[5]}` : r.t[3];
+    const say = (r) => d.id === "disaster" ? r.end : d.id === "grid" ? (r.compare.rows[1][3] || "not listed") : r.cls === "listed_no" ? `State: ${r.t[4]}` : r.cls === "fed_only" ? `Federal: ${r.t[5]}` : r.t[3];
     const groups = Object.entries(GROUPS[d.id]).map(([cls, title]) => [cls, title, g.records.filter((r) => r.cls === cls)]).filter(([, , list]) => list.length);
-    return `<p class="backs">${back("", "Back to overview")}</p>
+    return `<p class="backs">${back("", "Back to summary")}</p>
       <h1>${esc(g.name)}</h1><p class="where">${esc(tally(d, g))}</p>
-      <p class="status">${esc(d.status)}</p>
-      ${groups.length ? `<p class="key">${d.id === "grid" ? "Change in yearly outage minutes per customer, 2013-16 to 2022-25." : "Condition rating, or the reason a dam was set aside."}</p>` : `<p class="say">No utility from ${esc(g.name)} had enough years of data for this comparison.</p>`}
+      <p class="status">${esc(d.status)}</p>${tools(d, g.id, g.name)}
+      ${groups.length ? `<p class="key">${d.id === "disaster" ? "Recorded end date of each grant." : d.id === "grid" ? "Change in yearly outage minutes per customer, 2013-16 to 2022-25." : "Condition rating, or the reason a dam was set aside."}</p>` : `<p class="say">No utility from ${esc(g.name)} had enough years of data for this comparison.</p>`}
       ${groups.map(([cls, title, list]) => `<h2>${esc(title)}</h2>${cls === "listed_no" ? `<p class="warn">${esc(d.brief[0][2])}</p>` : ""}<ul class="related">${list.map((r) =>
         `<li><button type="button" data-id="${esc(r.id)}"><span>${esc(d.id === "dams" ? r.id : r.name)}</span><span class="n">${esc(say(r))}</span></button></li>`).join("")}</ul>`).join("")}
       ${d.id === "grid" && groups.length ? `<p class="care">${esc(d.brief[0][2])}</p>` : ""}
@@ -387,25 +463,21 @@
   }
 
   function card(d, r) {
-    const compare = r.compare ? `<table class="mini"><thead><tr>${r.compare.head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${r.compare.rows.map((row) =>
-      `<tr>${row.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : "";
+    const compare = r.compare ? mini(r.compare) : "";
     const money = r.money ? `<table class="mini"><tbody>${r.money.map(([k, v, t]) => `<tr class="${t}"><td>${esc(k)}</td><td class="v">${esc(v)}</td></tr>`).join("")}</tbody></table>` : "";
-    const rel = r.related, list = rel ? `<ul class="related">${rel.ids.map((id) => {
-      const x = d.byId.get(id);
-      return `<li><button type="button" data-id="${esc(id)}"><span>${esc(x.name)}</span><span class="n">${x.t[5]} since 2024</span></button></li>`;
-    }).join("")}</ul>` : "";
+    const rel = r.related, list = rel ? pickList(d, rel, (x) => `${x.t[5]} since 2024`) : "";
     const related = !rel ? "" : rel.title === "Buyers" ? `<details><summary>${rel.ids.length} buyers</summary>${list}</details>` : `<h2>${esc(rel.title)}</h2>${list}`;
     const from = r.sources ?? d.recordLinks.filter((l) => l.not !== r.cls).map((l) => ({ label: l.label, url: l.url.replace("{id}", r.id) }));
     const top = from.slice(0, 3), rest = from.slice(3);
     const sources = `<h2>Sources</h2>${links(top)}${rest.length ? `<details><summary>${rest.length} more</summary>${links(rest)}</details>` : ""}`;
-    const near = r.regions?.includes(cameFrom) ? cameFrom : r.regions?.[0];
+    const near = d.id === "nursing" ? null : r.regions?.includes(cameFrom) ? cameFrom : d.shapes ? null : r.regions?.[0];
     const id = d.id === "water" ? `, <span class="id">${esc(r.id)}</span>` : "";
     const care = r.caveat ?? d.caveat;
-    return `<p class="backs">${back("", "Back to overview")}${near ? back(near, regionsOf(d).get(near).name) : ""}${r.lat !== null ? '<button type="button" class="back" data-act="map">Show on the map</button>' : ""}</p>
-      <h1>${esc(r.name)}</h1><p class="where">${esc(r.role ? r.role + ", " + r.place : r.place)}${id}</p>
-      <p class="status">${esc(d.status)}</p>
+    return `<p class="backs">${back("", "Back to summary")}${near ? back(near, regionsOf(d).get(near).name) : ""}${r.lat !== null ? '<button type="button" class="back" data-act="map">Show on the map</button>' : ""}</p>
+      <h1>${whole(esc(r.name))}</h1><p class="where">${esc(r.role ? r.role + ", " + r.place : r.place)}${id}</p>
+      <p class="status">${esc(d.status)}</p>${tools(d, r.id, r.name)}
       ${r.callout ? `<p class="care">${esc(r.callout)}</p>` : ""}
-      ${factList(r.facts)}${compare}${care ? `<p class="care">${esc(care)}</p>` : ""}${sources}${related}${r.notes.length || money ? caveats(r.notes.map((n) => ["", n]), money) : ""}`;
+      ${d.id === "nursing" && r.n ? compare + factList(r.facts) : factList(r.facts) + compare}${care ? `<p class="care">${esc(care)}</p>` : ""}${sources}${related}${r.notes.length || money ? caveats(r.notes.map((n) => ["", n]), money) : ""}`;
   }
 
   let cameFrom = null;  // the state or county someone last opened, so a record can lead back to it
@@ -423,25 +495,54 @@
   // ---------- table
 
   // Everything a reader can see about a record, plus the names it also goes by.
-  const hay = (r) => (r.hay ??= norm([r.name, r.alias, r.label, r.place, r.id, r.role, r.t, r.callout, r.facts.map(([k, v, , sub]) => [k, v, sub]), r.notes, r.money?.map((m) => m.slice(0, 2)), r.sources?.map((s) => s.label)].flat(3).filter((v) => v !== null && v !== undefined).join(" ")));
+  const hay = (d, r) => (r.hay ??= norm([
+    r.name, r.alias, r.label, r.place, r.id, r.role, r.t, r.callout,
+    r.facts.map(([k, v, , sub]) => [k, v, sub]),
+    r.compare?.head, r.compare?.rows,
+    r.regions?.map((id) => [id, regionsOf(d).get(id)?.name]),
+    r.notes, r.money?.map((m) => m.slice(0, 2)), r.sources?.map((s) => s.label), r.end
+  ].flat(4).filter((v) => v !== null && v !== undefined).join(" ")));
 
-  function drawTable() {
+  // The rows a reader sees now, in the order they see them. The table and the download both use this.
+  function tableRows() {
     const d = shown, off = hidden[d.id], q = query("q");
-    const hits = d.records.filter((r) => !q || hay(r).includes(q)), out = hits.filter((r) => off.has(r.cls)).length;
-    let list = hits.filter((r) => !off.has(r.cls));
-    const s = sorts[d.id];
+    const hits = d.records.filter((r) => !q || hay(d, r).includes(q)), list = hits.filter((r) => !off.has(r.cls)), s = sorts[d.id];
     if (s) {
-      const [c, dir] = s;
-      list = [...list].sort((a, b) => {
-        const x = a.t[c], y = b.t[c], nx = x === null || x === "", ny = y === null || y === "";
+      const [c, dir] = s, number = right(d.columns[c][1]);
+      const none = (v) => v === null || v === "" || number && typeof v !== "number";  // blanks, and words in a number column, always go last
+      list.sort((a, b) => {
+        const x = a.t[c], y = b.t[c], nx = none(x), ny = none(y);
         if (nx || ny) return nx - ny;
         return dir * (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "en", { numeric: true }));
       });
     }
-    const right = (t) => t === "num" || t === "num1" || t === "pct";
+    return { list, out: hits.length - list.length };
+  }
+
+  // RFC 4180: commas between fields, quotes around any field that needs them, CRLF after every line.
+  // Prefix formula-like strings with an apostrophe while leaving numeric values untouched.
+  function downloadCsv() {
+    const d = shown;
+    const safe = (v) => {
+      if (v === null || v === undefined) return "";
+      if (typeof v === "number") return String(v);
+      const s = String(v);
+      return /^[\t\r\n ]*[=+\-@]/.test(s) ? "'" + s : s;
+    };
+    const field = (v) => { const s = safe(v); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; };
+    const lines = [[...d.columns.map(([h]) => h), "Record link"], ...tableRows().list.map((r) => [...r.t, address(d, r.id)])];
+    const url = URL.createObjectURL(new Blob([lines.map((l) => l.map(field).join(",") + "\r\n").join("")], { type: "text/csv;charset=utf-8" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: `public-gold-${d.id}.csv` });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
+  }
+
+  function drawTable() {
+    const d = shown, q = query("q"), s = sorts[d.id], { list, out } = tableRows();
+    $("csv").disabled = !list.length;
     const more = q && out ? `<p class="found">${list.length ? `${out} more match${out === 1 ? " is" : "es are"}` : out === 1 ? "The only match is" : `All ${out} matches are`} in a hidden group. <button type="button" data-act="reveal">Show ${out === 1 ? "it" : "them"}</button></p>` : "";
     $("table").innerHTML = more + (list.length ? `<table class="data"><caption class="vh">${esc(d.title)}. Select a column heading to sort.</caption><thead><tr>${d.columns.map(([h, t], i) =>
-      `<th scope="col"${right(t) ? ' class="r"' : ""}${s && s[0] === i ? ` aria-sort="${s[1] > 0 ? "ascending" : "descending"}"` : ""}><button type="button" data-col="${i}">${esc(h)}</button></th>`).join("")}</tr></thead>
+      `<th scope="col"${right(t) ? ' class="r"' : ""}${s && s[0] === i ? ` aria-sort="${s[1] > 0 ? "ascending" : "descending"}"` : ""}><button type="button" data-col="${i}">${whole(esc(h))}</button></th>`).join("")}</tr></thead>
       <tbody>${list.map((r) => `<tr data-id="${esc(r.id)}" aria-selected="${r.id === picked}">${r.t.map((v, i) => {
         const t = d.columns[i][1], c = right(t) ? "r" : t === "id" ? "id" : t === "date" || t === "ym" ? "date" : "";
         return `<td class="${c}">${i === 0 ? `<span class="nm">${svgMark(MARKS[d.id][r.cls], 20)}<button type="button">${cell(v, t)}</button></span>` : cell(v, t)}</td>`;
@@ -466,7 +567,7 @@
     const table = mode === "table";
     for (const b of document.querySelectorAll("[data-mode]")) b.setAttribute("aria-pressed", String(b.dataset.mode === mode));
     $("map").hidden = table;
-    $("table").hidden = $("find").hidden = !table;
+    $("table").hidden = $("find").hidden = $("csv").hidden = !table;
     $("zooms").hidden = $("hint").hidden = table;
     if (table && !fresh) {
       for (const t of $("table").querySelectorAll("tr[data-id]")) t.setAttribute("aria-selected", String(t.dataset.id === picked));
@@ -484,19 +585,23 @@
     const layerId = MARKS[parts[0]] ? parts[0] : "water";
     const rest = parts.slice(1);
     const nextMode = rest[0] === "table" ? (rest.shift(), "table") : "map";
-    const d = await get(layerId);
+    const [d, b] = await Promise.all([get(layerId), get("base")]);
     if (stale()) return;
+    base = b;
     if (!d.byId) d.byId = new Map(d.records.map((r) => [r.id, r]));
     hidden[layerId] ??= new Set(d.startHidden);
-    const changed = shown !== d, before = picked, wasMode = mode;
+    const changed = shown !== d, before = picked, wasMode = mode, wasMissing = missingId;
     shown = d;
     mode = nextMode;
-    const record = d.byId.get(rest[0]), place = regionsOf(d).get(rest[0]);
-    picked = record || place?.records.length || place && d.id === "grid" ? rest[0] : null;
-    // A link straight to a record switches its group on when its row or mark would be missing. A shaded state or county is always there to outline.
-    let opened = false;
+    const rawId = rest[0] ? decodeURIComponent(rest[0]) : null;
+    const record = rawId && d.byId.get(rawId), place = rawId && regionsOf(d).get(rawId);
+    picked = record || place?.records.length || place && d.id === "grid" ? rawId : null;
+    missingId = rawId && !picked ? rawId : null;
+    // A link or click straight to a record restores its group if hidden, and clears a table search that would hide it.
+    let opened = false, cleared = false;
     const cls = record ? record.cls : place?.kind === "state" && d.id === "dams" ? "fed_only" : null;
-    if (picked && cls && hidden[layerId].has(cls) && (mode === "table" || !d.regions || cls === "fed_only")) { reveal(new Set([cls])); opened = true; }
+    if (picked && cls && hidden[layerId].has(cls)) { reveal(new Set([cls])); opened = true; }
+    if (record && mode === "table" && query("q") && !hay(d, record).includes(query("q"))) { $("q").value = ""; cleared = true; }
     if (!map) setupMap();
     if (changed) {
       $("q").value = "";
@@ -507,7 +612,7 @@
       $("funnel").hidden = !d.funnel;
       $("funnel").innerHTML = (d.funnel ?? []).map((t) => `<span>${esc(t)}</span>`).join(" \u2192 ");
     }
-    drawStage(changed || wasMode !== mode || opened);
+    drawStage(changed || wasMode !== mode || opened || cleared);
     if (mode === "map") {
       if (mapped !== d) { mapped = d; home(d); drawMarks(d); showDetail(); }
       else if (wasMode !== mode) drawMarks(d);
@@ -517,14 +622,15 @@
     if (!picked && held && mode === "map") { map.panTo(held, { animate: !calm.matches }); held = null; }
     if (picked && mode === "map") {
       held ??= map.getCenter();
-      const spot = record && !d.regions ? record.lat !== null && [record.lat, record.lon] : regionsOf(d).get(record ? record.regions[0] : picked)?.at;
+      // The pooled total covers most of the country, so there is nowhere to move to.
+      const spot = placed(record) ? [record.lat, record.lon] : record?.cls === "pool" ? null : regionsOf(d).get(record ? record.regions?.[0] : picked)?.at;
       if (spot) {
         // On phones, the panel scrolls up over the top part of the map.
         const top = phone.matches ? Math.max(70, map.getSize().y - innerHeight * 0.42 + 40) : 70;
-        if (!phone.matches || !d.regions) map.panInside(spot, { paddingTopLeft: [70, top], paddingBottomRight: [70, 70], animate: !calm.matches });
+        if (!phone.matches || !d.regions || !map.getSize().contains(map.latLngToContainerPoint(spot))) map.panInside(spot, { paddingTopLeft: [70, top], paddingBottomRight: [70, 70], animate: !calm.matches });
       }
     }
-    if (changed || before !== picked || opened) drawRail(!changed);
+    if (changed || before !== picked || opened || wasMissing !== missingId) drawRail(!changed);
     const onMap = $("rail").querySelector('[data-act="map"]');
     if (onMap) onMap.hidden = mode !== "table";
     if (phone.matches && picked && wasMode === "table" && mode === "map") {
@@ -534,6 +640,26 @@
   }
 
   // ---------- all audits
+
+  // ---------- overview
+
+  const scorecard = ({ head, rows }) => `<table class="mini scores"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(([who, ...got]) =>
+    `<tr><th scope="row">${esc(who)}</th>${got.map((g) => `<td${g === "Not run" ? ' class="none"' : ""}>${esc(g)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+  function showOverview() {
+    if (!$("tracker").innerHTML) {
+      const audits = new Map(site.audits.map((a) => [a.n, a]));
+      $("tracker").innerHTML = `<table class="plain tracker"><thead><tr><th scope="col">Audit</th><th scope="col">Status</th><th scope="col">Where it stands</th><th scope="col">Next date</th><th scope="col">Open</th></tr></thead><tbody>${site.tracker.map((t) => {
+        const a = audits.get(t.n);
+        return `<tr><th scope="row">${anchor({ label: a.name, url: a.url })}</th><td class="${a.status.includes("raft") ? "stand-now" : "stand-now live"}">${esc(a.status)}</td><td class="now">${esc(t.now)}</td><td class="when"><b>${esc(t.when)}</b> <small>${esc(t.why)}</small></td><td class="open">${a.layer ? `<a href="#atlas/${a.layer}">Map</a>` : anchor({ label: "Letter", url: a.letter })}</td></tr>`;
+      }).join("")}</tbody></table>`;
+      $("maps").innerHTML = site.layers.map((l) => `<li><a href="#atlas/${l.id}">${esc(l.title)}</a><p>${esc(l.blurb)}</p></li>`).join("");
+      const { learned, fails, traps, haystack } = site.evals;
+      $("learned").innerHTML = `<p>${esc(learned)}</p><p class="acts"><a href="#ledger">Read the mistakes</a>${anchor({ label: "How the agents failed", url: fails })}</p>
+        <h3>${anchor({ label: "Test scores, three conditions", url: haystack.url })}</h3>${scorecard(haystack)}<p class="fine">${esc(haystack.limits)}</p><p class="fine">${esc(haystack.guess)}</p><p class="acts">${anchor({ label: traps.title, url: traps.url })}<a href="#audits">More on both tests</a></p>`;
+    }
+    document.title = "Public Gold: civic atlas, audits and corrections";
+  }
 
   function showAudits() {
     if (!$("audit-list").innerHTML) {
@@ -546,7 +672,9 @@
         ${part("Active", "active")}${part("Parked while the active work is finished", "parked")}</table>`;
       const n = (test) => site.audits.filter((a) => test(a.status)).length;
       $("audit-stand").textContent = `${n((s) => s.startsWith("Sent"))} sent, ${n((s) => s === "Ready to send")} ready to send, ${n((s) => s === "Draft, not sent")} drafts and ${n((s) => s === "Parked draft")} parked. No outside expert has confirmed any of them yet.`;
-      $("evals").innerHTML = `<h2>${anchor({ label: site.evals.title, url: site.evals.url })}</h2><p>${esc(site.evals.text)}</p>`;
+      const { run, traps, haystack } = site.evals;
+      $("evals").innerHTML = `<h2>Two tests for AI agents</h2><p class="fine">Drafts. Last run ${esc(run)}.</p><h3>${anchor({ label: traps.title, url: traps.url })}</h3><p>${esc(traps.text)}</p>
+        <h3>${anchor({ label: haystack.title, url: haystack.url })}</h3><p>${esc(haystack.text)}</p>${scorecard(haystack)}<p>${esc(haystack.limits)}</p><p>${esc(haystack.guess)}</p>`;
     }
     document.title = "All 10 audits | Public Gold";
   }
@@ -627,7 +755,7 @@
       $("checked").textContent = site.checked;
       $("checks").innerHTML = `<table class="plain stack"><thead><tr><th scope="col">Atlas layer</th>${PASSES.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${site.layers.map((l) =>
         `<tr><th scope="row">${esc(l.title)}</th>${[...l.checks, l.status].map((c, i) => `<td data-h="${PASSES[i]}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-      $("downloads").innerHTML = ["water", "grid", "dams", "ledger"].map((n) => `<a href="data/${n}.json">${n}.json</a>`).join(", ");
+      $("downloads").innerHTML = [...site.layers.map((l) => l.id), "ledger"].map((n) => `<a href="data/${n}.json">${n}.json</a>`).join(", ");
       $("commit").innerHTML = `<a href="${site.repo}/tree/${site.commit}">commit ${site.commit.slice(0, 7)}</a>`;
       $("inputs").innerHTML = `<table class="plain"><thead><tr><th scope="col">File, as it was in that commit</th><th scope="col">SHA-256, first 12</th></tr></thead><tbody>${site.inputs.map((f) =>
         `<tr><td class="id"><a href="${site.repo}/blob/${site.commit}/${esc(f.file)}">${esc(f.file)}</a></td><td class="id">${f.sha256.slice(0, 12)}</td></tr>`).join("")}</tbody></table>`;
@@ -645,14 +773,15 @@
     let hash = location.hash.slice(1);
     try { hash = decodeURIComponent(hash); } catch { /* a broken address opens the front page */ }
     const parts = hash.split("/").filter(Boolean);
-    const view = VIEWS.includes(parts[0]) ? parts[0] : "atlas";
+    const view = VIEWS.includes(parts[0]) ? parts[0] : "overview";
     $("fail").hidden = true;
     try {
       for (const v of VIEWS) $("view-" + v).hidden = v !== view;
       for (const a of document.querySelectorAll("[data-nav]")) a.toggleAttribute("aria-current", a.dataset.nav === view);
       if (view !== lastView) scrollTo(0, 0);
       lastView = view;
-      if (view === "ledger") await showLedger(parts.slice(1), stale);
+      if (view === "overview") showOverview();
+      else if (view === "ledger") await showLedger(parts.slice(1), stale);
       else if (view === "audits") showAudits();
       else if (view === "method") showMethod();
       else await showAtlas(parts.slice(1), stale);
@@ -670,6 +799,7 @@
     $("layers").innerHTML = site.layers.map((l) => `<a href="#atlas/${l.id}" data-layer="${l.id}">${esc(l.title)}</a>`).join("");
     document.querySelector(".skip").addEventListener("click", (e) => { e.preventDefault(); $("main").focus({ preventScroll: true }); $("main").scrollIntoView(); });
     document.querySelector(".bar .mode").addEventListener("click", (e) => { const b = e.target.closest("[data-mode]"); if (b) go({ view: b.dataset.mode }); });
+    $("csv").addEventListener("click", downloadCsv);
     $("zooms").addEventListener("click", (e) => { if (e.target.closest("button")) home(shown); });
     $("rail").addEventListener("change", (e) => { if (e.target.id === "jump" && e.target.value) go({ id: e.target.value }); });
     $("rail").addEventListener("click", (e) => {
@@ -682,7 +812,8 @@
         if (mode === "table") { drawTable(); mapped = null; return; }
         if (list.includes("fed_only")) home(shown);  // all states, or back to North Carolina
         drawMarks(shown);
-      } else if (b.dataset.act === "map") go({ view: "map" });
+      } else if (b.dataset.act === "copy") copyLink(b);
+      else if (b.dataset.act === "map") go({ view: "map" });
       else if (b.dataset.back !== undefined) go({ id: b.dataset.back || null });
       else if (b.dataset.id) go({ id: b.dataset.id });
     });
@@ -696,7 +827,7 @@
       }
       const h = e.target.closest("[data-col]");
       if (h) {
-        const c = +h.dataset.col, s = sorts[shown.id], first = ["num", "num1", "pct", "date", "ym"].includes(shown.columns[c][1]) ? -1 : 1;
+        const c = +h.dataset.col, s = sorts[shown.id], first = ["num", "num1", "pct", "usd", "date", "ym"].includes(shown.columns[c][1]) ? -1 : 1;
         sorts[shown.id] = s && s[0] === c ? [c, -s[1]] : [c, first];
         drawTable();
         $("table").querySelector(`[data-col="${c}"]`)?.focus();
@@ -722,7 +853,7 @@
   }
 
   async function start() {
-    try { [site, base] = await Promise.all([get("site"), get("base")]); wire(); await route(); } catch (err) { fail(err); }
+    try { site = await get("site"); wire(); await route(); } catch (err) { fail(err); }
   }
   start();
 })();
