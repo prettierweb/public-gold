@@ -406,7 +406,8 @@ class Sources(unittest.TestCase):
 
 
 class CleanTables(unittest.TestCase):
-    KEYS = dict(heat_formula_check=("fy", "state"), water_ok_projects=("id", "system", "points", "amount"), nursing_home_rn_states=("quarter", "state"))
+    KEYS = dict(heat_formula_check=("fy", "state"), water_ok_projects=("id", "system", "points", "amount"), nursing_home_rn_states=("quarter", "state"),
+                housing_past_due=("id", "state", "failed_on", "score"))  # the ID is blank on the rows we do not name
 
     def test_shape_and_keys(self):
         for p in sorted((REPO / "data/clean").glob("*.csv")):
@@ -522,7 +523,7 @@ class CleanTables(unittest.TestCase):
         trap = {r["nid_id"] for r in P if r["nid_eap"] == "Yes" and r["state_eap"] == "Yes, Not Approved" and r["state_id_in_nid"] == r["state_id_in_state_file"]}
         self.assertEqual((437, set()), (len(trap), trap & {r["nid_id"] for r in D}))
         F = json.loads(text("audits/08-nc-high-hazard-dams/high_hazard_dams.geojson"))["features"]
-        self.assertEqual((626, ["WV04117"]), (len(F), [f["properties"]["nid_id"] for f in F if f["geometry"] is None]))
+        self.assertEqual((626, 626), (len(F), sum(f["geometry"] is None for f in F)))
         self.assertEqual({r["nid_id"]: r["group"] for r in D}, {f["properties"]["nid_id"]: f["properties"]["state_check"] for f in F if f["properties"]["state"] == "North Carolina"})
 
     def test_dams_check_stops_on_a_changed_number(self):
@@ -722,14 +723,20 @@ class CleanTables(unittest.TestCase):
 
     def test_housing(self):
         H = clean("housing_past_due")
-        ids = {r["id"]: r for r in H}
+        ids = {r["id"]: r for r in H if r["id"]}
         self.assertTrue(all(num(r["score"]) < 60 and int(r["months_since"]) >= 15 for r in H))
         A = [r for r in H if int(r["homes_active_contract"])]
         page = text("audits/06-failing-apartments/README.md")
         for n in (f"**{len(H)} properties had a failing score", f"| **{len(A)}** | **{sum(int(r['homes_active_contract']) for r in A):,}** |"):
             self.assertIn(n, page)
-        L = json.loads(text("audits/06-failing-apartments/lookups.json"))
-        self.assertEqual({r["id"] for r in A if num(r["score"]) <= 30}, {str(r["id"]) for r in L})
+        *L, held = json.loads(text("audits/06-failing-apartments/lookups.json"))
+        low = [r for r in A if num(r["score"]) <= 30]
+        self.assertEqual((27, 3168), (len(low), sum(int(r["homes_active_contract"]) for r in low)))
+        self.assertEqual({r["id"] for r in low if r["id"]}, {r["id"] for r in L})
+        unnamed = [int(r["homes_active_contract"]) for r in low if not r["id"]]  # counted, not named
+        self.assertEqual((held["properties"], held["homes"]), (len(unnamed), sum(unnamed)))
+        for k in ("properties", "homes"):
+            self.assertEqual(held[k], sum(o[k] for o in held["outcomes"].values()))
         for r in L:
             self.assertEqual((r["homes"], float(r["score"]), r["failed_on"]), (int(ids[str(r["id"])]["homes_active_contract"]), num(ids[str(r["id"])]["score"]), ids[str(r["id"])]["failed_on"]))
         self.assertLessEqual({r["id"] for r in rows("audits/06-failing-apartments/known_outcomes.csv")}, set(ids))
@@ -746,11 +753,98 @@ class CleanTables(unittest.TestCase):
         with warnings.catch_warnings():
             warnings.simplefilter("ignore")
             x = pd.read_excel(f)
-        x = x[x["REMS Property Id"].astype(str).isin({r["id"] for r in clean("housing_past_due")})]
+        H = {r["id"]: r["failed_on"] for r in clean("housing_past_due") if r["id"]}  # rows we do not name have no ID to look up
+        x = x[x["REMS Property Id"].astype(str).isin(H)]
         newer = x[(x["Release Date 2"] > x["Release Date 1"]) | (x["Release Date 3"] > x["Release Date 1"])]
         self.assertEqual([], newer["Property Name"].str.strip().tolist())
         newest = x.set_index(x["REMS Property Id"].astype(str))[["Release Date 1", "Release Date 2", "Release Date 3"]].max(axis=1).dt.date.astype(str)
-        self.assertEqual({r["id"]: r["failed_on"] for r in clean("housing_past_due")}, newest.to_dict())
+        self.assertEqual(H, newest.to_dict())
+
+
+def keys(v):
+    """Every key in a JSON file, at any depth."""
+    if isinstance(v, dict):
+        return set(v).union(*map(keys, v.values()))
+    return set().union(*map(keys, v)) if isinstance(v, list) else set()
+
+
+class Guardrails(unittest.TestCase):
+    """What we took out on December 25, 2026 has to stay out. If one of these fails, do not loosen it. Take the data out."""
+    LICENSE_SHA = "41003d4a74749c0220e33dd415042164b5a1093ed401f36277234f772d22d3d0"  # creativecommons.org/licenses/by-nc/4.0/legalcode.txt, unchanged
+
+    def test_dams_publish_no_location(self):
+        G = json.loads(text("audits/08-nc-high-hazard-dams/high_hazard_dams.geojson"))
+        self.assertEqual((626, {None}), (len(G["features"]), {f["geometry"] for f in G["features"]}))
+        place = {"coordinates", "lat", "lon", "lng", "latitude", "longitude"}
+        for v in (G, json.loads(text("docs/data/dams.json"))):
+            self.assertEqual(set(), place & {k.lower() for k in keys(v)})
+        for t in ("nc_dams_reconciled", "nc_dams_plan_answers"):
+            self.assertEqual(set(), place & {k.lower() for k in clean(t)[0]}, t)
+
+    def test_water_repeat_drops_private_names(self):
+        self.assertEqual("pwsid agency owner people years last since2022 rule open".split(), list(clean("water_repeat")[0]))
+
+    def test_ok_water_coordinates_rounded(self):
+        F = json.loads(text("audits/04-upstream-water/ok_water_network.geojson"))["features"]
+        flat = lambda v: [x for y in v for x in flat(y)] if isinstance(v, list) else [v]
+        C = [flat(f["geometry"]["coordinates"]) for f in F if f["geometry"]]
+        self.assertEqual((66, 64), (len(F), len(C)))
+        self.assertEqual([], [v for c in C for v in c if round(v, 2) != v])
+
+    def test_housing_protects_vulnerable_sites(self):
+        import housing_02_lookups as V
+        hide = "Withheld (small/supportive site)"
+        H, a = clean("housing_past_due"), "audits/06-failing-apartments/"
+        self.assertEqual(20, sum(r["name"] == hide for r in H))
+        for r in H:
+            self.assertEqual({(hide, "Withheld", "")} if r["name"] == hide else set(), {(r["name"], r["city"], r["id"])} if hide == r["name"] or not r["id"] or r["city"] == "Withheld" else set())
+            if 0 < int(r["homes_active_contract"]) <= 12:
+                self.assertEqual(hide, r["name"], "a site with 12 homes or fewer is named")
+        kind = r"(?i)group home|supportive|disab|special needs|elderly|senior|\b811\b"
+        *L, held = json.loads(text(a + "lookups.json"))
+        self.assertEqual([], [n for n in [r["name"] for r in H if r["name"] != hide] + [r["name"] for r in L] if re.search(kind, n)])
+        self.assertGreater(min(r["homes"] for r in L), 12)
+        self.assertEqual({"withheld", "properties", "homes", "looked_up_twice", "outcomes"}, set(held), "totals only")
+        for p in (REPO / a).iterdir():
+            t = p.read_text(encoding="utf8")
+            self.assertNotIn("reported_issue=", t, p.name)
+            self.assertEqual([], V.pointers(t), p.name)
+        for bad in ("https://x.gov/a.json?reported_issue=1", "located at 4006 Example Oak Drive", "?id=1&q=8630+example&limit=60", "An arson report", "four fires", "outFields=ADDRESS_LINE1_TEXT"):
+            self.assertTrue(V.pointers(bad), "the search itself has to work: " + bad)
+
+    @needs("pandas")
+    def test_housing_withholds_by_the_rule(self):
+        """12 homes or fewer by either count, or any sign of Section 202 or 811, in small made-up files."""
+        import pandas as pd
+        import housing_01_overdue as H
+        c = pd.DataFrame([(1, 100, "LMSA   "), (2, 12, "LMSA"), (3, 90, "202/8 NC  "), (4, 50, "PRAC/811 "), (5, 50, "811 PRA DEMO"), (6, 50, "RAD PRAC Conv"), (7, 80, "LMSA"), (8, 80, "LMSA"), (9, 13, "515/8 NC"), (10, 60, "LMSA")], columns=["property_id", "assisted_units_count", "program_type_name"])
+        p = pd.DataFrame([(i, 100, "HUD Held", "N") for i in range(1, 7)] + [(7, 6, "HUD Held", "N"), (8, 80, "Subsidized - Previously 202/811 ", "N"), (9, 13, "HUD Held", "N"), (10, 60, "HUD Held", "Y ")],
+                         columns=["property_id", "property_total_unit_count", "property_category_name", "is_202_811_ind"])
+        self.assertEqual({2, 3, 4, 5, 6, 7, 8, 10}, H.withheld(c, p))
+
+    def test_unsent_outreach_no_premature_human_review(self):
+        n = 0
+        for p in sorted((REPO / "outreach").glob("*.md")):
+            t = p.read_text(encoding="utf8")
+            if re.search(r"(?i)\bdraft\b|not sent", t):
+                n += 1
+                left = re.sub(r"\[Add only once true:[^\]]*\]", "", t)
+                self.assertEqual([], re.findall(r"(?i)\ba (?:person|human)(?: has)? (?:reviewed|checked|approved)\b|\b(?:human|person)[- ]reviewed\b|\breviewed by a (?:person|human)\b", left), p.name)
+        self.assertGreater(n, 8)
+
+    def test_license_and_permissions(self):
+        t = text("LICENSE")
+        self.assertTrue(t.startswith("Attribution-NonCommercial 4.0 International\n"))
+        self.assertEqual(self.LICENSE_SHA, hashlib.sha256(t.encode("utf8")).hexdigest(), "the legal text has to stay word for word")
+        self.assertTrue(text("LICENSE-CODE").startswith("MIT License"))
+        page = text("README.md")
+        for w in ("CC BY 4.0", "sell it"):
+            self.assertNotIn(w, page)
+        for w in ("[CC BY-NC 4.0](LICENSE)", "[PERMISSIONS.md](PERMISSIONS.md)", "**Responsible use:**"):
+            self.assertIn(w, page)
+        more = text("PERMISSIONS.md")
+        for w in ("## Additional permission for journalism, research and public service", "## Responsible use", "This is a request, not a license term."):
+            self.assertIn(w, more)
 
 
 if __name__ == "__main__":

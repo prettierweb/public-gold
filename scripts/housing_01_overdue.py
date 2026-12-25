@@ -1,6 +1,7 @@
 """Audit 6. Which rent-assisted buildings failed their last published inspection and have no newer score after 15 months?
 Reads HUD's own files. "As of" is the newest score in the file, not the date on the page, because new scores are published late.
-Stops if the audit page, claims.json or the draft letter no longer say what this script counts."""
+Stops if the audit page, claims.json or the draft letter no longer say what this script counts.
+The table does not name a property with 12 homes or fewer, or one in a HUD program for older people or people with disabilities. Those rows still count."""
 import sys,numpy as np,pandas as pd,warnings; from concurrent.futures import ProcessPoolExecutor
 R="data/raw/06-failing-apartments/"
 def load(a): f,k=a; warnings.filterwarnings("ignore"); return pd.read_excel(R+f,**k)
@@ -14,11 +15,16 @@ def newest_first(x):
     for k in "123": x["n"+k]=pd.to_numeric(x["n"+k]); x["d"+k]=pd.to_datetime(x["d"+k])
     assert not ((x.d2>x.d1)|(x.d3>x.d2)|(x.d1.isna()&x.d2.notna())).any(),"scores are not newest first"
     return x
+SMALL,HELD=12,"Withheld (small/supportive site)"
+def withheld(c,p):
+    """IDs of properties we do not name: 12 homes or fewer, by either of HUD's files, or any sign of Section 202 (older people) or Section 811 (people with disabilities)."""
+    homes=c.groupby("property_id").assisted_units_count.sum(); plan=c.program_type_name.astype(str).str.contains(r"\b(?:202|811)\b|PRAC"); kind=p.property_category_name.astype(str).str.contains("202/811")
+    return set(homes[homes<=SMALL].index)|set(c[plan].property_id)|set(p[(p.property_total_unit_count<=SMALL)|kind|(p.is_202_811_ind.astype(str).str.strip()=="Y")].property_id)
 def stale(says):
     """Which of our own pages do not contain a sentence they should, given today's counts?"""
     return [f"{f}: {q}" for f,Q in says.items() for t in [open(f,encoding="utf8").read()] for q in Q if q not in t]
 def main():
-    with ProcessPoolExecutor(3) as e: x,c,p=e.map(load,[("mf_scores.xls",{}),("contracts.xlsx",{"usecols":["property_id","tracs_status_name","assisted_units_count"]}),("properties.xlsx",{"usecols":["property_id","is_insured_ind","ownership_effective_date"]})])
+    with ProcessPoolExecutor(3) as e: x,c,p=e.map(load,[("mf_scores.xls",{}),("contracts.xlsx",{"usecols":["property_id","tracs_status_name","assisted_units_count","program_type_name"]}),("properties.xlsx",{"usecols":["property_id","is_insured_ind","ownership_effective_date","property_total_unit_count","property_category_name","is_202_811_ind"]})])
     x=newest_first(x)
     for k in("name","city","st"): x[k]=x[k].map(strip)
     c["st"]=c.tracs_status_name.map(strip); act=c[c.st=="Active"].groupby("property_id").assisted_units_count.sum()
@@ -37,11 +43,12 @@ def main():
     print("  when a new score came: passed",(got.nn>=60).sum(),f"({(got.nn>=60).mean():.0%})","failed again",(got.nn<60).sum())
     Y=A[A.d1>asof-pd.DateOffset(months=12)]; print("scores published in the last 12 months of the file",len(Y),"| of those, last score was 90 or better",(Y.n2>=90).sum())
     L=L.assign(new_owner_since=(L.id.map(own)>L.d1).map({True:"Y",False:"N"}),failed_on=L.d1.dt.date,months_since=((asof-L.d1).dt.days/30.44).round().astype(int)).sort_values(["d1","id"])
+    hide=L.id.isin(withheld(c,p)); print("  not named in the table, because they are small or supportive:",hide.sum(),"| of the active",(hide&(L.homes>0)).sum()); L["id"]=L.id.astype(object); L.loc[hide,["id","name","city"]]=["",HELD,"Withheld"]
     L[["id","name","city","st","homes","n1","n2","n3","failed_on","months_since","insured","new_owner_since"]].rename(columns=dict(st="state",homes="homes_active_contract",n1="score",n2="score_before",n3="score_before_that",insured="insured_loan")).to_csv("data/clean/housing_past_due.csv",index=False)
     # Our pages have to say what we just counted
     a,v,h,g,ps=len(L),len(V),f"{V.homes.sum():,}",len(got),(got.nn>=60).sum(); pct=lambda m:f"{m.mean():.0%}"; W="audits/06-failing-apartments/README.md"
     bad=stale({W:[f"{len(F)} had failed their latest inspection",f"Of the {g} follow-up scores in our sample, {ps} passed. That is **{pct(got.nn>=60)}.**",f"**{a} properties had a failing score",f"still lists {v} of the {a} as active, covering {h} homes",f"newest score in them is from {asof:%B} {asof.day}, {asof.year}",
-        f"| **{v}** | **{h}** |",f"more than 3 years old | {len(old)} | {old.homes.sum():,} |",f"expired or suspended | {a-v} |",f"Of {len(T)} failing scores since October 2023, at {T.id.nunique()} properties, that are old enough to judge, {pct(ok)} had",f"{ps} passed and {g-ps} failed again",f"{(V.d1+pd.DateOffset(years=1)<='2025-12-31').sum()} of the {v} were due by the end of 2025"],
+        f"| **{v}** | **{h}** |",f"more than 3 years old | {len(old)} | {old.homes.sum():,} |",f"expired or suspended | {a-v} |",f"Of {len(T)} failing scores since October 2023, at {T.id.nunique()} properties, that are old enough to judge, {pct(ok)} had",f"{ps} passed and {g-ps} failed again",f"{(V.d1+pd.DateOffset(years=1)<='2025-12-31').sum()} of the {v} were due by the end of 2025",f"{hide.sum()} of the {a} are not named"],
         "claims.json":[f"{a} failed properties had no newer score after 15 months, and {v} of them ({h} homes)",f"Of the {g} follow-up scores in our sample, {ps} passed, or {pct(got.nn>=60)}"],
         "outreach/hud-failed-inspections.md":[f"shows {a} properties with a failing score"],"README.md":[f"{a} properties have a failing score older than 15 months"]})
     if bad: sys.exit("The table was rebuilt, but these pages do not say what it says:\n  "+"\n  ".join(bad))

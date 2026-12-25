@@ -2,9 +2,10 @@
   python scripts/dams_01_verify.py         offline. Recounts everything from three files in this repo and checks every stated number
   python scripts/dams_01_verify.py --raw   first rebuilds those three files from the original downloads, and stops if anything differs
 The three files are data/clean/nc_dams_reconciled.csv (the 120 dams), data/clean/nc_dams_plan_answers.csv (all 1,435 regulated high hazard dams)
-and audits/08-nc-high-hazard-dams/high_hazard_dams.geojson (the 626 on the national screen). --raw also needs xlrd.
+and audits/08-nc-high-hazard-dams/high_hazard_dams.geojson (the 626 on the national screen, with no coordinates). --raw also needs xlrd.
 Originals: the National Inventory of Dams (NID) and the state's own dam inventory. Addresses and fingerprints are in audits/08-nc-high-hazard-dams/sources.csv.
 No owner name is published. Some dams are named after their owner, so dam names are left out too. The NID ID finds the public record.
+No location is published. Many of these dams are on private land, so every geometry in the map file is empty on purpose. The county is the closest it gets.
 This compares two government files. It cannot show that a plan does not exist, or that anyone broke a rule."""
 import csv,io,json,os,re,sys
 from collections import Counter
@@ -19,6 +20,7 @@ SCREEN,DRAINED,BREACHED,FAILED,OUTSIDE,OUTSIDE_PLAN,PLAN,INTERMEDIATE=GROUPS
 NC_FIELDS="nid_id state_id county owner_type nid_condition nid_state_regulated nid_state_jurisdictional state_status state_hazard state_condition state_eap state_eap_date state_deficiency_notice_date state_order_date state_hazard_2023 state_eap_2023 group".split()
 PLAN_FIELDS="nid_id state_id_in_nid state_id_in_state_file nid_condition nid_eap state_eap state_hazard state_status".split()
 MAP_FIELDS="nid_id state county owner_type hazard condition condition_date eap_federal last_inspection_date height_ft storage_acre_ft state_regulated state_jurisdictional record_updated state_check eap_state status_state".split()
+LOCATION={"coordinates","lat","lon","lng","latitude","longitude","x","y","address","bbox"}
 NO_NAME={("private",),("unknown",)}  # what the federal file writes when it has no owner name
 bad=[]
 def check(got,want,what):
@@ -72,13 +74,13 @@ def originals():
         plans.append(dict(nid_id=i,state_id_in_nid=x["State or Federal Agency ID"],state_id_in_state_file=a.get("STATE_ID",""),nid_condition=x["Condition Assessment"],nid_eap=x["EAP Prepared"],state_eap=a.get("EAP",""),state_hazard=a.get("DAM_HAZARD_POTENTIAL_DESCRIPTI",""),state_status=a.get("DAM_STATUS","")))
     num=lambda v:float(v.replace(",","") or 0) or None; feats=[]  # the federal file writes 0 for a height or storage it does not know
     for i,x in sorted(screen.items()):
-        g=by.get(i); point=dict(type="Point",coordinates=[float(x["Longitude"]),float(x["Latitude"])]) if x["Longitude"] else None
+        g=by.get(i)
         v=[i,x["State"],x["County"] or None,x["Primary Owner Type"] or None,"High",x["Condition Assessment"],iso(x["Condition Assessment Date"]) or None,"No",iso(x["Last Inspection Date"]) or None,num(x["NID Height (Ft)"]),num(x["NID Storage (Acre-Ft)"]),
          x["State Regulated Dam"] or None,x["State Jurisdictional Dam"] or None,iso(x["Data Last Updated"]) or None,g["group"] if g else UNCHECKED,g and g["state_eap"],g and g["state_status"]]
-        feats.append(json.dumps(dict(type="Feature",geometry=point,properties=dict(zip(MAP_FIELDS,v))),ensure_ascii=False))
+        feats.append(json.dumps(dict(type="Feature",geometry=None,properties=dict(zip(MAP_FIELDS,v))),ensure_ascii=False))
     top=dict(type="FeatureCollection",name="high_hazard_dams",description="High hazard dams rated Poor or Unsatisfactory that the National Inventory of Dams, dated December 17, 2026, marks EAP Prepared = No. Only the 120 North Carolina records were checked against a state record. See state_check.",
-     metadata=dict(limits="A record here means a federal file says No. It does not show that no plan exists, that a dam is about to fail or that a rule was broken. Before showing this on a map, keep state_check visible.",
-      location="Coordinates are the ones in the federal file. We did not survey them. WV04117 has none in the file, so it has no point.",names="Owner names are not included. Dam names are left out because some repeat the owner's name.",source="National Inventory of Dams and the North Carolina DEQ dam inventory, from scripts/dams_01_verify.py --raw"))
+     metadata=dict(limits="A record here means a federal file says No. It does not show that no plan exists, that a dam is about to fail or that a rule was broken. Keep state_check visible wherever this is shown.",
+      location="Coordinates are withheld on purpose, so this file cannot be used to locate private property. Every geometry is null. State and county are the only places given.",names="Owner names are not included. Dam names are left out because some repeat the owner's name.",source="National Inventory of Dams and the North Carolina DEQ dam inventory, from scripts/dams_01_verify.py --raw"))
     geo=json.dumps(top,ensure_ascii=False,indent=1)[:-2]+',\n "features": [\n'+",\n".join(feats)+"\n]\n}\n"
     first=[a for a in state if a["DAM_STATUS"]=="IMPOUNDING" and a["DAM_HAZARD_POTENTIAL_DESCRIPTI"]=="High" and a["CONDITION_ASSESSMENT"] in BAD and a["EAP"]=="No"]; check(len(first),102,"dams when starting from the state file alone")
     if bad: sys.exit("The original files do not match what the audit says. Nothing was written.")
@@ -100,6 +102,11 @@ def named(screen):
             for k in("Owner Names","Dam Name"): names.update({words(o):f"{k} of {i}" for o in re.split("[;|]",x[k]) if words(o) and words(o) not in NO_NAME})
     for p in published(): w=words(open(p,encoding="utf8").read()); hits|={f"{names[g]} in {p}" for n in range(1,max(map(len,names))+1) for g in zip(*(w[k:] for k in range(n))) if g in names}
     return sorted(hits),len(names)
+def located(v,at=""):
+    """Every key, at any depth, that could hold a location. Has to be empty."""
+    if isinstance(v,list): return [h for i,x in enumerate(v) for h in located(x,f"{at}[{i}]")]
+    if not isinstance(v,dict): return []
+    return [h for k,x in v.items() for h in ([f"{at}.{k}"] if k.lower() in LOCATION else [])+located(x,f"{at}.{k}")]
 def published(): return [NC,PLANS,LETTER,*[A+f for f in sorted(os.listdir(A))]]
 
 # 2. Every stated number, recounted from the files in this repo
@@ -120,9 +127,9 @@ def checks():
     T=[r for r in P if r["nid_eap"]=="Yes" and exact(r)==WAIT]; check((len(T),sum(r["nid_eap"]=="Yes" and r["state_eap"]==WAIT for r in P)),(437,437),"federal Yes, state Not Approved, matched on both IDs and on the federal ID alone")
     check((sum(r["nid_condition"]=="Poor" for r in T),sum(r["nid_condition"]=="Unsatisfactory" for r in T),sum(r["state_hazard"]=="High" and r["state_status"]=="IMPOUNDING" for r in T)),(52,8,420),"condition and status of the 437"); check({r["nid_id"] for r in T}&{r["nid_id"] for r in D},set(),"the 437 and the 120 share no dam")
     by={r["nid_id"]:r for r in D}; check({r["nid_id"] for r in P if r["nid_condition"] in BAD and r["nid_eap"]=="No"},{i for i,r in by.items() if r["nid_state_regulated"]=="Yes"},"the two tables hold the same regulated dams")
-    # the map
-    check((G["type"],len(F),len({f["properties"]["nid_id"] for f in F})),("FeatureCollection",626,626),"dams on the map, each once"); check([f["properties"]["nid_id"] for f in F if f["geometry"] is None],["WV04117"],"dams with no point")
-    pts=[f["geometry"] for f in F if f["geometry"]]; check(len(pts),625,"points on the map"); check(all(p["type"]=="Point" and -180<=p["coordinates"][0]<-60 and 13<p["coordinates"][1]<72 for p in pts),True,"points are longitude first and in the United States")
+    # the map file, which has no locations in it
+    check((G["type"],len(F),len({f["properties"]["nid_id"] for f in F})),("FeatureCollection",626,626),"dams in the map file, each once"); check(sum(f["geometry"] is None for f in F),626,"dams with no location")
+    check(located(G),[],"coordinates anywhere in the map file")
     check({tuple(f["properties"]) for f in F},{tuple(MAP_FIELDS)},"map fields"); check(all(f["properties"]["hazard"]=="High" and f["properties"]["condition"] in BAD and f["properties"]["eap_federal"]=="No" for f in F),True,"every map record meets the national screen")
     mine={f["properties"]["nid_id"]:f["properties"] for f in F if f["properties"]["state"]=="North Carolina"}; check(set(mine),set(by),"map and table list the same 120")
     for i in set(mine)&set(by):

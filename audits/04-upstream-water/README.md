@@ -143,4 +143,4 @@ These are requests, not final bills. Plants differ, so each needs its own estima
 
 **Funding:** [funding.json](funding.json) has every amount in section 5 with its link and exact words. Check it with `python scripts/audit_tools.py links audits/04-upstream-water/funding.json`.
 
-**Map:** [ok_water_network.geojson](ok_water_network.geojson) has the seven suppliers with their verdicts, their 29 buyers, and who buys from whom. Points sit inside service areas and are not treatment plants. Lines are not pipe routes. Washington Co. RWD #7 has no public location, so it is in the file with an empty geometry.
+**Map:** [ok_water_network.geojson](ok_water_network.geojson) has the seven suppliers with their verdicts, their 29 buyers, and who buys from whom. Points are rounded to about 1 km on purpose. They stand for a service area, a few fall just outside it, and none is a treatment plant. Lines are not pipe routes. Washington Co. RWD #7 has no public location, so it is in the file with an empty geometry.

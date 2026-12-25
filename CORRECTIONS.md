@@ -155,7 +155,7 @@ More checks followed on December 23 and 24, some by a Claude agent that had not 
 - ~~The report to Congress "only has to cover the last 36 months."~~
   **Corrected 2026-12-23, found while checking the wording.** The 2026 law can be read either way. Our main page said so, and this one did not.
 - ~~All 27 are "Section 8."~~
-  **Corrected 2026-12-23, same reviewer.** HUD's file puts Shirley Bridge in Seattle under Section 811, a program for people with disabilities.
+  **Corrected 2026-12-23, same reviewer.** HUD's file puts one small site under Section 811, a program for people with disabilities.
 
 - ~~We did not find anyone asking for HUD's failing-property reports to be public.~~
   **Corrected 2026-12-23, found by a blind second look within the hour.** At least four bills asked for it, in 2017, 2019, 2022 and 2023, from both parties. [Who asked before us](audits/06-failing-apartments/public-reports.md#who-asked-before-us)
@@ -175,3 +175,15 @@ More checks followed on December 23 and 24, some by a Claude agent that had not 
   **Corrected 2026-12-22, found by a reviewer.** Most are private. A few are former public housing.
 - ~~HUD stopped payments at Cloverleaf and the building emptied, reported March 2025~~ (one link, in known_outcomes.csv).
   **Corrected 2026-12-23, found by a second Claude session.** The facts were right, but the link only covered the first half and is from February 16, 2025. The second half came from another story on March 4. Both are now listed.
+
+## Taken out for privacy and safety, December 25, 2026
+
+These were not wrong numbers. Two AI reviews, by Claude and by GPT-6.3 Astra, asked how someone could misuse this repo, and we took these out. Every count stayed the same. They are not part of the count of mistakes.
+
+**Audit 8, dams.** The map file held exact points for 625 dams, many on private land. Every location is now empty. State and county stay.
+
+**Audit 6, apartments.** We no longer name 20 of the 112 properties, because they have 12 homes or fewer or are in a HUD program for older people or people with disabilities. One name was also taken out of an entry above. We took out links to single complaints from residents, links that held a street address, and details about fires and sales at empty buildings. The headlines are plainer.
+
+**Audit 4, water.** The national table no longer has a name column, because some small systems are named after a street, a school or a person. Points on the Oklahoma map are rounded to about 1 km.
+
+**Letters not sent.** Three drafts already said a person had reviewed them. That had not happened yet, so the line is now a reminder to add it only once it is true.

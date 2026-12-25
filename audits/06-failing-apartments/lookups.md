@@ -1,6 +1,8 @@
-# 27 apartment buildings failed badly. What happened to them?
+# What public records show about 27 low-scoring properties
 
-*Looked up December 23, 2026. Part of a [draft audit](README.md). No outside expert has checked it. Records can be wrong or out of date, so if you know one of these places and we have it wrong, please [tell us](https://github.com/prettierweb/public-gold/issues).*
+*Looked up December 23, 2026. Part of a [draft audit](README.md). No outside expert has checked it. Records can be wrong or out of date, so if you know one of these places and we have it wrong, please [tell us](https://github.com/prettierweb/public-gold/issues). That page is public, so leave out addresses and anything about a resident.*
+
+*These are people's homes, and some buildings are empty. Please do not visit, call or contact residents or staff because of this page. Questions belong with HUD.*
 
 ## Start here
 
@@ -13,6 +15,8 @@ We found 79 properties with a failing score more than 15 months old, no newer sc
 **What we found:** six of the 27 were reported empty. Two more were emptied or told to empty, with no recent news. Some of those reports are a year old or more, and one of the six is being renovated. HUD's file still marks all 8 as active, with 845 homes under contract. Most of this rests on local news and city records, so treat it as leads, not proof.
 
 **What that does not prove:** that HUD forgot them, or is still paying. HUD says its file ["does not purport to be complete"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database). There are good reasons a contract can stay open after a building empties. [Here is what we found](why-active.md).
+
+**What we left out:** three of the 27 have 12 homes or fewer, or are in a HUD program for older people or people with disabilities. They are in the totals, and we do not name them. We also left out street addresses, single complaints from residents, and links that point to an empty building.
 
 ## All 27 at a glance
 
@@ -34,24 +38,22 @@ We found 79 properties with a failing score more than 15 months old, no newer sc
 | [Blue Valley Court Apartments](#blue-valley-court-apartments-kansas-city-mo) | Kansas City, MO | 164 | 0 | Sold, repairs unknown |
 | [Benjamin Banneker Plaza](#benjamin-banneker-plaza-chester-pa) | Chester, PA | 70 | 8 | Court-ordered repairs, no recent news |
 | [Lakeview Apartments](#lakeview-apartments-fort-valley-ga) | Fort Valley, GA | 96 | 0 | Lived in, repairs unknown |
-| [Paul G. Stewart III Townhomes](#paul-g-stewart-iii-townhomes-chicago-il) | Chicago, IL | 10 | 0 | Probably open |
-| [Shirley Bridge Bungalows](#shirley-bridge-bungalows-seattle-wa) | Seattle, WA | 6 | 0 | Probably open |
 | [Emerald Square](#emerald-square-grand-forks-nd) | Grand Forks, ND | 182 | 21 | Could not tell |
 | [Hunter Haven Apartments](#hunter-haven-apartments-columbus-ga) | Columbus, GA | 21 | 10 | Could not tell |
 | [Bradford House](#bradford-house-cambridge-md) | Cambridge, MD | 121 | 0 | Could not tell |
-| [Covenant Manor](#covenant-manor-dayton-oh) | Dayton, OH | 50 | 22 | Could not tell |
 | [Dudley Burrell Apartments](#dudley-burrell-apartments-kankakee-il) | Kankakee, IL | 35 | 29 | Could not tell |
 | [Hillsboro Townhouse Apartments](#hillsboro-townhouse-apartments-el-dorado-ar) | El Dorado, AR | 150 | 0 | Could not tell |
 | [Wilshire Woods Apartments](#wilshire-woods-apartments-macon-ga) | Macon, GA | 20 | 4 | Could not tell |
 | [East Gate Village Apartments](#east-gate-village-apartments-union-city-tn) | Union City, TN | 100 | 8 | Could not tell |
 | [Lakepark Townhouses](#lakepark-townhouses-demopolis-al) | Demopolis, AL | 20 | 7 | Could not tell |
+| Three small or supportive sites, not named | | 66 | | Two probably open, one could not tell |
 
 ## Words you will see
 
 - **Homes:** apartments covered by the government's contract. A property can have more.
 - **Score of 0:** either the conditions were extremely bad, or the owner did not let inspectors in. HUD officials [said both happen](https://www.oversight.gov/sites/default/files/documents/reports/2026-08/2026-oe-0802_508.pdf). The public file does not say which.
 - **Section 8:** the common name for most of this rent help. The [contract](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) sets how many homes are covered and for how long.
-- **Section 811:** a HUD program for people with disabilities. One of the 27, Shirley Bridge in Seattle, is under this [kind of contract](https://www.hud.gov/program_offices/housing/mfh/progdesc/disab811) and not Section 8.
+- **Section 811:** a HUD program for people with disabilities. One of the 27 is under this [kind of contract](https://www.hud.gov/program_offices/housing/mfh/progdesc/disab811) and not Section 8.
 - **Voucher:** rent help that belongs to the family, not the building. A family that qualifies can use it for another rental that the local housing agency approves, if the landlord [will take it](https://www.hud.gov/topics/housing_choice_voucher_program_section_8).
 - **Condemned:** the city has said nobody may live there.
 - **One look, two looks:** how many times we searched. On the second look, a new agent searched without seeing the first answer.
@@ -74,26 +76,24 @@ Local TV reported HUD was pulling its Section 8 status, with payments to stop af
 
 The proof, word for word:
 
-- "multifamily community offered fully vacant via REO auction" [Auction listing, October 2026](https://rimarketplace.com/auction/3386/multifamily/topeka/ks)
 - "This has prompted the agency to pull its designation as Section 8 Housing, forcing residents to find a new place to live." [WIBW TV, Topeka, August 5, 2025](https://www.wibw.com/2025/08/05/timberlee-apartments-residents-forced-move-out-due-poor-conditions/)
 - "That housing assistance payment, or HAP, is going to stop after February." [WIBW TV, Topeka, January 4, 2025](https://www.wibw.com/2025/01/04/timberlee-apartment-residents-have-options-after-loss-hud-funding/)
 - "HUD has officially decided to drop the property from its subsidy program" [City of Topeka committee minutes, February 26, 2025](https://cot-wp-uploads.s3.us-east-1.amazonaws.com/wp-content/uploads/citycouncil/PublicHealth/03-19-2025+Public+Health+and+Safety+Committee+Agenda.pdf)
+
+We leave out the auction listing, because it points to an empty building.
 
 ## Villa West Apartments, Macon, GA
 
 **Empty.** Nobody lives there, by the newest record we found.
 
-Known locally as Blossom Hill. Vacant, with four fire calls in 2026. HUD's data says the property has 112 homes in all, with 22 under the contract. The county wants a court to approve tearing it down.
+Reported vacant in December 2026. HUD's data says the property has 112 homes in all, with 22 under the contract. The county wants a court to approve tearing it down.
 
 - **Size and score:** 22 homes. Scored 0 out of 100. The score came out September 24, 2024.
 - **Where people went:** We could not find out.
-- **What we are not sure about:** When and why it emptied. One of our two looks missed this. The two names are tied by the street address and by the phone number in HUD's file.
+- **What we are not sure about:** When and why it emptied. One of our two looks missed this. It goes by another name locally, and we tied the two names together through public records.
 - **Checked:** two looks.
 
-The proof, word for word:
-
-- "Fire crews have responded four times to the vacant Blossom Hill Apartments this year." [News story on NewsBreak, December 11, 2026](https://www.newsbreak.com/13wmaz-524559/5061903847409-macon-bibb-pushes-to-demolish-vacant-apartments-after-several-suspicious-fires)
-- "Blossom Hill Estates Apartments located at 4006 Mercer University Drive" [Bibb County Sheriff, November 21, 2017](https://bibbsheriff.us/?p=8756)
+This rests on a local news story from December 11, 2026 and a county record. We leave out both links, because they point to an empty building.
 
 ## Cloverleaf Apartments, Kansas City, MO
 
@@ -108,11 +108,12 @@ HUD stopped payments in February 2025 and the buildings were emptied and closed.
 
 The proof, word for word:
 
-- "permit_type":"CPPU - Building (Commercial)","work_class":"Renovation","permit_status":"Issued" [Kansas City public records, December 17, 2026](https://data.kcmo.org/resource/w8jz-wjgn.json?permit_number=CPBC-2026-00476)
 - "First homes available Fall & Winter 2026" [The new owners' website, opened December 23, 2026](https://www.enclavesouth.com/)
 - "The plan is to modernize every unit under the new name, The Enclave South. The property will not be HUD-designated housing." [KSHB TV, Kansas City, June 24, 2026](https://www.kshb.com/news/local-news/missouri/kansas-city/new-local-owners-plan-to-transform-former-cloverleaf-apartments-in-south-kansas-city)
 - "has ceased payments to Cloverleaf Apartments as of Feb. 1." [KSHB TV, Kansas City, February 17, 2025](https://www.kshb.com/news/local-news/hud-halts-payments-shuts-down-cloverleaf-apartments-over-unsafe-living-conditions)
 - "The Cloverleaf Apartments in Kansas City now sit empty" [KCTV, Kansas City, March 4, 2025](https://www.kctv5.com/2025/03/05/cloverleaf-apartments-officially-closed-after-multiple-problems-discovered/)
+
+We leave out the city permit records, because they give the address of a closed building.
 
 ## Bry Mard Apartments, Pittsburgh, PA
 
@@ -128,14 +129,14 @@ Condemned after a city inspector found no water service in 2024. A $3.63 million
 The proof, word for word:
 
 - "The total cost of renovations is $3.63 million, and the expected construction completion date is August 2025." [Pittsburgh Urban Redevelopment Authority, June 13, 2024](https://www.ura.org/media/W1siZiIsIjIwMjQvMDYvMTEvMm1ybGdmOWJicl9KVU5FXzIwMjRfVVJBX1JFR1VMQVJfQk9BUkRfTUVFVElOR19BR0VOREEucGRmIl1d/JUNE%202024%20URA%20REGULAR%20BOARD%20MEETING%20AGENDA.pdf)
-- "No update on this structure. Still condemned & vacant." [City of Pittsburgh inspection records, December 9, 2025](https://data.wprdc.org/api/3/action/datastore_search?resource_id=70c06278-92c5-4040-ab28-17671866f81c&q=8630+bricelyn&limit=60)
-- "The violation(s) still exists. Some progress made, but not fully finished." [City of Pittsburgh inspection records, June 1, 2026](https://data.wprdc.org/api/3/action/datastore_search?resource_id=70c06278-92c5-4040-ab28-17671866f81c&q=8630+bricelyn&limit=60)
+
+The dates above come from the city's public inspection records. We leave out the links, because they contain the street address.
 
 ## Serenity Housing, Memphis, TN
 
 **Empty.** Nobody lives there, by the newest record we found.
 
-HUD canceled the contract. The towers closed on May 22, 2025. An arson fire in December 2026 caused about $700,000 in damage.
+HUD canceled the contract. The towers closed on May 22, 2025.
 
 - **Size and score:** 216 homes. Scored 23 out of 100. The score came out October 3, 2023.
 - **Where people went:** By June 2025, 144 tenants had moved to permanent housing and 6 to temporary housing.
@@ -144,7 +145,6 @@ HUD canceled the contract. The towers closed on May 22, 2025. An arson fire in D
 
 The proof, word for word:
 
-- "The arson caused approximately $700,000 in damage to the complex." [Action News 5, Memphis, December 14, 2026](https://www.actionnews5.com/2026/12/14/arson-causes-700k-damage-former-serenity-towers-high-rise/)
 - "144 tenants have moved to permanent housing, while 6 relocated to temporary housing." [Local news story on Yahoo, June 10, 2025](https://www.yahoo.com/news/serenity-tower-tenants-relocated-city-170230259.html)
 - "The building officially closed on Thursday" [Local news story on Yahoo, May 22, 2025](https://www.yahoo.com/news/serenity-towers-closes-doors-last-174706900.html)
 
@@ -258,7 +258,7 @@ The city housing agency sold it on January 15, 2026. A new company manages it.
 The proof, word for word:
 
 - "On January 15, 2026, we successfully closed on the sales of Beechwood Gardens, Hawthorne Place, Blackburn Terrace, Twin Hills, Laurelwood, Rowney Terrace, and 16 Park Apartments." [Indianapolis Housing Agency newsletter, January 2026](https://www.indyhousing.org/bean-blast-issue-9)
-- "MGMT_AGENT_ORG_NAME":"SHP Management Corp" [HUD map data, October 2026](https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0/query?where=PROPERTY_ID%3D%27800246362%27&outFields=PROPERTY_ID,PROPERTY_NAME_TEXT,ADDRESS_LINE1_TEXT,MGMT_AGENT_ORG_NAME&returnGeometry=false&f=json)
+- "MGMT_AGENT_ORG_NAME":"SHP Management Corp" [HUD map data, October 2026](https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0/query?where=PROPERTY_ID%3D%27800246362%27&outFields=PROPERTY_ID,PROPERTY_NAME_TEXT,MGMT_AGENT_ORG_NAME&returnGeometry=false&f=json)
 
 ## Hawthorne Place and Beechwood Gardens, Indianapolis, IN
 
@@ -274,23 +274,20 @@ The city housing agency sold it on January 15, 2026. A new company manages it.
 The proof, word for word:
 
 - "On January 15, 2026, we successfully closed on the sales of Beechwood Gardens, Hawthorne Place, Blackburn Terrace, Twin Hills, Laurelwood, Rowney Terrace, and 16 Park Apartments." [Indianapolis Housing Agency newsletter, January 2026](https://www.indyhousing.org/bean-blast-issue-9)
-- "MGMT_AGENT_ORG_NAME":"SHP Management Corp" [HUD map data, October 2026](https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0/query?where=PROPERTY_ID%3D%27800245517%27&outFields=PROPERTY_ID,PROPERTY_NAME_TEXT,ADDRESS_LINE1_TEXT,MGMT_AGENT_ORG_NAME&returnGeometry=false&f=json)
+- "MGMT_AGENT_ORG_NAME":"SHP Management Corp" [HUD map data, October 2026](https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0/query?where=PROPERTY_ID%3D%27800245517%27&outFields=PROPERTY_ID,PROPERTY_NAME_TEXT,MGMT_AGENT_ORG_NAME&returnGeometry=false&f=json)
 
 ## Blue Valley Court Apartments, Kansas City, MO
 
 **Sold, repairs unknown.** It has a new owner. We could not find out what was fixed.
 
-HUD's file shows a new owner since September 2025. City records show requests naming the complex as late as November 2026, over heating, water, mold and structure. The city marks them resolved.
+HUD's file shows a new owner since September 2025. City records show several repair requests about the complex in 2026, and the city marks them resolved.
 
 - **Size and score:** 164 homes. Scored 0 out of 100. The score came out May 6, 2025.
 - **Where people went:** We could not find out.
 - **What we are not sure about:** What was repaired. A request is what a resident reported, not what an inspector found.
 - **Checked:** two looks.
 
-The proof, word for word:
-
-- "Blue Valley Court Townhomes" [Kansas City public records, November 13, 2026](https://data.kcmo.org/resource/d4px-6rwg.json?reported_issue=3508163)
-- "Heating or Ventilation| Water| Mold| Structural" [Kansas City public records, September 15, 2026](https://data.kcmo.org/resource/d4px-6rwg.json?reported_issue=3424972)
+We leave out links to single requests, because they come from residents and show a street address.
 
 ## Benjamin Banneker Plaza, Chester, PA
 
@@ -324,37 +321,6 @@ The proof, word for word:
 - "Residents have also contacted WGXA News about poor living conditions at the complex, including mold, water leaks and other maintenance issues." [WGXA TV, Macon, June 26, 2026](https://wgxa.tv/news/local/overdue-fort-valley-audits-leave-lakeview-apartments-ineligible-for-grants-stinson-says)
 - "The complex, which was built in 1971, has not undergone a major renovation in decades." [WGXA TV, Macon, June 26, 2026](https://wgxa.tv/news/local/overdue-fort-valley-audits-leave-lakeview-apartments-ineligible-for-grants-stinson-says)
 
-## Paul G. Stewart III Townhomes, Chicago, IL
-
-**Probably open.** A record suggests it is running, but does not prove it.
-
-The owner's website still has a rent payment link for these 10 townhomes.
-
-- **Size and score:** 10 homes. Scored 0 out of 100. The score came out July 18, 2024.
-- **Where people went:** We could not find out.
-- **What we are not sure about:** The townhomes' own street address. City violations at the mailing address are for a tower, not these homes.
-- **Checked:** two looks.
-
-The proof, word for word:
-
-- "BHCDC - Townhomes" [The building's own website, 2026](https://www.pgsapt.com/pgs-apts-chicago-il/portal/event)
-
-## Shirley Bridge Bungalows, Seattle, WA
-
-**Probably open.** A record suggests it is running, but does not prove it.
-
-The city rental registration for all 6 homes was renewed on February 2, 2026. These are homes for people with disabilities, under a different HUD program from Section 8, called Section 811.
-
-- **Size and score:** 6 homes. Scored 0 out of 100. The score came out July 11, 2025.
-- **Where people went:** We could not find out.
-- **What we are not sure about:** A registration does not prove the homes are lived in or repaired.
-- **Checked:** two looks.
-
-The proof, word for word:
-
-- "registereddate":"2026-02-02","expiresdate":"2028-03-19","statuscurrent":"Active Registration" [City of Seattle rental records, February 2, 2026](https://data.seattle.gov/resource/j2xh-c7vt.json?permitnum=001-0150139)
-- "PRAC PRAC/811 PRAC PRAC 202/811" [HUD's contract file, December 1, 2026](https://www.hud.gov/sites/default/files/Housing/documents/MF-Assistance-Sec8-Contracts1.xlsx)
-
 ## Emerald Square, Grand Forks, ND
 
 **Could not tell.** Two searches found nothing recent.
@@ -383,7 +349,7 @@ Now called Ballard Way. The water was cut off in August 2025 over an unpaid bill
 
 The proof, word for word:
 
-- "Ballard Way is the former Hunter Haven Apartments on Hunter Road." [Local news story on Yahoo, August 12, 2025](https://www.yahoo.com/news/articles/water-services-restored-east-columbus-214211162.html)
+- "Ballard Way is the former Hunter Haven Apartments" [Local news story on Yahoo, August 12, 2025](https://www.yahoo.com/news/articles/water-services-restored-east-columbus-214211162.html)
 - "This marks the second time within the year that water services have been shut off at the complex." [Local news story on Yahoo, August 12, 2025](https://www.yahoo.com/news/articles/water-services-restored-east-columbus-214211162.html)
 
 ## Bradford House, Cambridge, MD
@@ -400,17 +366,6 @@ The city said a new main owner and manager had taken over by October 2024.
 The proof, word for word:
 
 - "Bradford House is now under the primary ownership of Nuveen" [News story on NewsBreak, October 31, 2024](https://www.newsbreak.com/baytobaynews-com-1733089/3656740673301-cambridge-official-new-bradford-house-owners-management-on-right-track)
-
-## Covenant Manor, Dayton, OH
-
-**Could not tell.** Two searches found nothing recent.
-
-Two failing scores in a row. Nothing since.
-
-- **Size and score:** 50 homes. Scored 22 out of 100. The score came out March 21, 2023.
-- **Where people went:** We could not find out.
-- **What we are not sure about:** No dated page about it from the last 12 months.
-- **Checked:** two looks.
 
 ## Dudley Burrell Apartments, Kankakee, IL
 

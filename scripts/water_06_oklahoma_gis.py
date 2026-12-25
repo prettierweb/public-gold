@@ -1,6 +1,6 @@
 """Map the seven Oklahoma suppliers on the December 22 list, every community system that buys from them, and who buys from whom.
 Writes audits/04-upstream-water/ok_water_network.geojson, and data/clean/water_ok_working_lists.csv for all 43 suppliers.
-Points are a spot INSIDE each system's service area. They are not treatment plants. Lines are not pipe routes.
+Points start as a spot inside each system's service area and are then rounded to two decimals, about 1 km, so none can point at a house. They are not treatment plants. Lines are not pipe routes.
 Verdicts and money come from audits/04-upstream-water/funding.json, so the map and the audit cannot drift apart."""
 import collections,csv,json,math,re,subprocess,zipfile
 A="audits/04-upstream-water/"; W="data/raw/water/"; LISTS=("general","emerging","lead")
@@ -68,7 +68,7 @@ for l in open(W+"ok_census_places.txt",encoding="utf8").read().splitlines()[1:]:
 N={}; F=[]
 for p in ON:
     s=S[p]; x=y=None; g={}; how="no public location found: EPA boundaries, EPA facility registry and OWRB have none"
-    if p in G: x,y,how=spot(G[p]["geometry"]); g=G[p]["properties"]; N[p]=(round(x,5),round(y,5))
+    if p in G: x,y,how=spot(G[p]["geometry"]); g=G[p]["properties"]; N[p]=(round(x,2),round(y,2))
     t=re.sub(r" (PWA.*|MUNICIPAL AUTHORITY|PUBLIC WORKS.*)$","",s["PWS_NAME"].upper())
     q=dict(kind="supplier" if p in FUND else "buyer",pwsid=p,name=FUND[p]["name"] if p in FUND else s["PWS_NAME"],people_served=int(s["POPULATION_SERVED_COUNT"] or 0),byproduct_violations_since_2016=sum(v>="2016" for v in V[p].values()),byproduct_violations_since_2024=since(p),
         last_byproduct_violation_began=max(V[p].values(),default=None),health_violation_years_2016_2026=int(rep[p]["years"]) if p in rep else 0,repeat_byproduct_failure=bad(p),on_draft_plan_list=p in draft,on_working_lists_2026_11_05=live(p),deleted_from_working_lists=gone(p),
@@ -92,8 +92,9 @@ for s,m in FUND.items():
     assert m["verdict"] in("KEEP","DROP") and not live(s) and s not in draft,s
     assert abs(sum(v for i in m["funding"] for v in i["usd"].values())-m["found_since_2023_usd"])<.01,"money does not add up: "+s
 assert all(33.6<y<37.1 and -103.1<x<-94.4 for x,y in N.values()) and len({f["id"] for f in F})==len(F)
+assert all(round(v,2)==v for p in N.values() for v in p) and len(set(N.values()))==len(N),"points are rounded, and no two land on the same spot"
 with open("data/clean/water_ok_working_lists.csv","w",newline="",encoding="utf8") as f: w=csv.DictWriter(f,list(T[0]),lineterminator="\n"); w.writeheader(); w.writerows(T)
-note="Points sit inside service areas and are not treatment plants. Lines show who buys from whom and are not pipe routes. Violations: EPA download, 2026 third quarter, TTHM and HAA5 only, each violation counted once. Emergency connections are left out. Loan lists: Oklahoma DEQ working lists printed 11/5/2026, removed projects left out. Verdict: KEEP stays on the first request, DROP came off because a byproduct project or new plant is already funded. Money is what we found approved since 2023, not audited spending. "+"".join(f"{pr[p]['name']} ({p}) has no public location, so it and its line have an empty geometry. Count them, but do not draw them." for p in none)
+note="Points are rounded to two decimals, about 1 km, on purpose. They stand for a service area, a few fall just outside it, and none is a treatment plant. Lines show who buys from whom and are not pipe routes. Violations: EPA download, 2026 third quarter, TTHM and HAA5 only, each violation counted once. Emergency connections are left out. Loan lists: Oklahoma DEQ working lists printed 11/5/2026, removed projects left out. Verdict: KEEP stays on the first request, DROP came off because a byproduct project or new plant is already funded. Money is what we found approved since 2023, not audited spending. "+"".join(f"{pr[p]['name']} ({p}) has no public location, so it and its line have an empty geometry. Count them, but do not draw them." for p in none)
 json.dump(dict(type="FeatureCollection",name="ok_water_network",note=note,features=F),open(A+"ok_water_network.geojson","w",encoding="utf8",newline="\n"),indent=1)
 
 # 5. What the page says

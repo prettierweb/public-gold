@@ -225,7 +225,7 @@ MONEY_NOTE = {
     "OK1010319": "The announcements overlap and do not match, so there is no single price for the plant.",
 }
 # The audit's KEEP and DROP, in plain words.
-FUND_STATUS = {"gap": "Unfunded gap", "conditional": "Conditional", "funded": "Already funded"}
+FUND_STATUS = {"gap": "No project found", "conditional": "Conditional", "funded": "Already funded"}
 FUND_WHY = {
     "OK1021607": "No funded byproduct fix found", "OK1020609": "No funded byproduct fix found", "OK1010304": "No funded byproduct fix found",
     "OK1010412": "Stays on the list only if its March 2026 plant bid is not byproduct work",
@@ -279,7 +279,7 @@ def build_water():
          "OpenAI's GPT-6.3 Astra tried to break both", "Two answers are needed before anyone writes a letter", "sell to 22 community systems, and 19 of those had a violation", "the town is too **46% of the time**. When the supplier is not, it is **1.6%**", "Lines are not pipe routes",
          "water is sitting too long in the pipes after it leaves the plant", "If the final scope ties the work to byproduct control, Atoka #4 comes off the list", "adds a clarifier and one to four filters at the plant. The public page does not mention byproducts",
          "If the grant agreement covers byproduct control, Copan comes off too", "It shows no date for the money going out", "We do not give one price for the Sardis Lake plant, because the announcements overlap and do not match",
-         "but not where they stand today", "The state calls it a [byproduct project]", "new plant announced August 4, 2026", "Washington Co. RWD #7 has no public location", "from January 2024 through June 2026", "Points sit inside service areas")
+         "but not where they stand today", "The state calls it a [byproduct project]", "new plant announced August 4, 2026", "Washington Co. RWD #7 has no public location", "from January 2024 through June 2026", "Points are rounded to about 1 km on purpose")
     need(A4 + "funding.json", "The price is not confirmed", "Construction completion is estimated to occur in the summer of 2026", "We could not confirm that it targets byproducts or that it is open", "We could not confirm it is finished or that it worked")
     need(WATER_ASK, "likely May or June 2027", "Raw water line survey, booster station and generator", "review these five suppliers together with their buyers", "A buyer can have more than one supplier")
     find = {f["pwsid"]: f for f in rec["suppliers"]}
@@ -385,7 +385,7 @@ def build_water():
             ["The gap", "Nationwide, 46% of towns repeatedly break disinfection byproduct limits when their water supplier does too. When it does not, 1.6% do. Of the 22 systems buying from these five, 19 have a violation since 2024."],
             ["Proposed next step", "Settle two open funding scopes, Atoka Co. #4 and Copan. Then ask the Oklahoma Department of Environmental Quality (DEQ) to review the suppliers with their buyers before its next loan plan opens for comment, likely May or June 2027."]],
         "legend": [
-            {"cls": ["gap"], "label": "Supplier, unfunded gap", "n": cnt["gap"]}, {"cls": ["conditional"], "label": "Supplier, conditional", "n": cnt["conditional"]},
+            {"cls": ["gap"], "label": "Supplier, no byproduct project found", "n": cnt["gap"]}, {"cls": ["conditional"], "label": "Supplier, conditional", "n": cnt["conditional"]},
             {"cls": ["buyer"], "label": "Buyer, violation since 2024", "n": cnt["buyer"]}, {"cls": ["quiet"], "label": "Buyer, none since 2024", "n": cnt["quiet"]},
             {"cls": ["funded", "fbuyer", "fquiet"], "label": "Already funded: 2 suppliers, 7 buyers", "n": cnt["funded"] + cnt["fbuyer"] + cnt["fquiet"]}],
         "startHidden": ["funded", "fbuyer", "fquiet"],
@@ -397,7 +397,7 @@ def build_water():
             ["Conditional", "Atoka Co. #4 stays only if its March 2026 plant bid is not byproduct work. Copan stays only if its $1,100,000 grant is not. Both are open."],
             ["Already funded", "Checotah has a byproduct project and Sardis Lake a new plant. Funded does not mean finished, or that it worked."],
             ["Byproducts", "Chemicals that form when chlorine reacts with natural material in water. EPA limits them because of long-term health risk."],
-            ["Map", "Points sit inside a service area, not at a plant. Washington Co. RWD #7 buys from Copan but has no public location, so it is counted and not drawn."],
+            ["Map", "Points are rounded to about 1 km. They stand for a service area, not a plant. Washington Co. RWD #7 buys from Copan but has no public location, so it is counted and not drawn."],
             ["Limits", "Approved money is not finished work, and we may have missed some. EPA's file runs through June 2026."],
         ],
         "links": [link("EPA drinking water download", "https://echo.epa.gov/files/echodownloads/SDWA_latest_downloads.zip"), link("Oklahoma DEQ loan plans", rec["lists"]["sources"][0]["url"])],
@@ -436,8 +436,8 @@ GRID_DOCKET = {
     "PG&E": ["A.25-05-009", "ca_rate_case_page", "Exact 2027 dates are unknown."], "PNM": NM_DATE, "Portland General Electric": OR_DATE,
     "Entergy Texas": ["No 2027 comment window found", None, None], "Entergy Mississippi": ["No 2027 comment window found", None, None]}
 NO_CAUSE = "Does not prove causation or waste."
-COMED = ("On July 17, 2020 the US Department of Justice announced a deferred prosecution agreement. ComEd admitted conduct in a bribery investigation and agreed to pay $200 million. "
-         "It met the terms, and the charge was dismissed in 2023.")
+COMED = ("On July 17, 2020 the US Department of Justice announced a deferred prosecution agreement in which ComEd admitted conduct in a bribery investigation and agreed to pay $200 million; "
+         "it met the terms, and the charge was dismissed in 2023.")
 OR_ASK, NM_ASK = "outreach/oregon-ue473-pge.md", "outreach/new-mexico-26-0000205-pnm.md"
 GRID_SOURCES = {"PG&E": ["ca_epss_fact_sheet", "ca_rate_case_page", "ca_scoping_2025_07_31"], "PNM": ["nm_procedural_order"], "Entergy Texas": ["tx_agenda_2026_12_17"], "Entergy Mississippi": ["ms_agenda_2026_10_06"],
                 "Portland General Electric": ["or_rate_case_release", "or_ue473_notice"], "ComEd": ["doj_comed_2020_07_17", "sec_33_11248"]}
@@ -593,7 +593,7 @@ def build_dams():
     same("dam counts", (found["counts"]["national"], found["counts"]["north_carolina"], found["counts"]["meets_screen"]), (626, 120, 87))
     same("dam groups", dict(collections.Counter(r["group"] for r in table.values())), found["counts"]["groups"])
     need(AUDIT8, "We left out dam names too", "killing people or doing serious damage", "does not say how likely a failure is", "drained dams still need one", "We found no fixed deadline", "The federal ID is enough to find the public record", "OpenAI's GPT-6.3 Astra, told to break it",
-         "same 120, same 87", "the state has not confirmed it", "`No` may mean \"not logged.\"", "Leaving a dam out of the 87 does not mean it needs no plan", "one West Virginia dam (WV04117) with no coordinates", "The other 506 say so",
+         "same 120, same 87", "the state has not confirmed it", "`No` may mean \"not logged.\"", "Leaving a dam out of the 87 does not mean it needs no plan", "Coordinates are withheld on purpose", "The other 506 say so",
          "the state rates 75 Poor and 12 Unsatisfactory", "ask your county emergency management office what the plan is. Do not contact an owner because of this list", "**One record, NC07999,", "the federal file says the state does not regulate it")
     need(NC_ASK, "Does No mean that your department has no plan on file?", "none that we found")
     records = []

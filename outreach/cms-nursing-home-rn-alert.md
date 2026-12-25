@@ -37,7 +37,7 @@ OIG published your concern about surveyor workload, and we take it seriously. Th
 
 If surveyors already have something like this, please tell us where they can find it, and we will correct our page.
 
-AI models helped with the research and with drafting this letter. The counts come from a public script, and a person reviewed the letter before sending it. We name no nursing home. If we have something wrong, we will correct it publicly.
+AI models helped with the research and with drafting this letter. The counts come from a public script. [Add only once true: a person reviewed this letter] We name no nursing home. If we have something wrong, we will correct it publicly.
 
 Thank you for your time.
 

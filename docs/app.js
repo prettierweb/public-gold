@@ -721,7 +721,7 @@
         <p class="right">${e.right}</p>${e.context ?? ""}<pre>${esc(e.code_text)}</pre><p class="right">${e.note}</p>`;
       more.push(["Source", e.source]);
     } else {
-      body = (e.kind === "claim" ? `<p class="wrong"><span class="vh">Wrong claim: </span><s>${e.wrong}</s>${e.where ? ` <small>${e.where}</small>` : ""}</p>` : `<h2>${e.head}</h2>`) + `<p class="right">${e.right}</p>`;
+      body = (e.kind === "claim" ? `<p class="wrong"><span class="retracted">Retracted: </span><s>${e.wrong}</s>${e.where ? ` <small>${e.where}</small>` : ""}</p>` : `<h2>${e.head}</h2>`) + `<p class="right">${e.right}</p>`;
       more.push(["On GitHub", e.source]);
       if (e.page) more.push(["Audit", e.page]);
     }

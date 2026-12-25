@@ -30,7 +30,7 @@ Your [July to September 2026 report, page 111][q3], estimates a $10,032,689.32 r
 
 A link to any public decision, agreement or updated payment record would help. We know that costs were still changing and that waiting for final figures protects the state and the city from having to repay. If we have read something wrong, please tell us and we will correct it publicly.
 
-AI models helped find and compare the public records, check the arithmetic and draft this letter. A person reviewed it before sending.
+AI models helped find and compare the public records, check the arithmetic and draft this letter. [Add only once true: a person reviewed this letter]
 
 Thank you for your time.
 

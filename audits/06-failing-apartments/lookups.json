@@ -15,11 +15,6 @@
   "not_sure_about": "Whether the auction sale closed, and who bought it. City minutes back up the loss of HUD money, but we found no HUD document.",
   "sources": [
    {
-    "date": "October 2026",
-    "url": "https://rimarketplace.com/auction/3386/multifamily/topeka/ks",
-    "quote": "multifamily community offered fully vacant via REO auction"
-   },
-   {
     "date": "2025-08-05",
     "url": "https://www.wibw.com/2025/08/05/timberlee-apartments-residents-forced-move-out-due-poor-conditions/",
     "quote": "This has prompted the agency to pull its designation as Section 8 Housing, forcing residents to find a new place to live."
@@ -34,7 +29,8 @@
     "url": "https://cot-wp-uploads.s3.us-east-1.amazonaws.com/wp-content/uploads/citycouncil/PublicHealth/03-19-2025+Public+Health+and+Safety+Committee+Agenda.pdf",
     "quote": "HUD has officially decided to drop the property from its subsidy program"
    }
-  ]
+  ],
+  "left_out": "We leave out the auction listing, because it points to an empty building."
  },
  {
   "id": "800005037",
@@ -47,21 +43,11 @@
   "outcome": "empty",
   "newest_evidence": "December 2026",
   "looks": 2,
-  "what_happened": "Known locally as Blossom Hill. Vacant, with four fire calls in 2026. HUD's data says the property has 112 homes in all, with 22 under the contract. The county wants a court to approve tearing it down.",
+  "what_happened": "Reported vacant in December 2026. HUD's data says the property has 112 homes in all, with 22 under the contract. The county wants a court to approve tearing it down.",
   "where_people_went": "Not found",
-  "not_sure_about": "When and why it emptied. One of our two looks missed this. The two names are tied by the street address and by the phone number in HUD's file.",
-  "sources": [
-   {
-    "date": "2026-12-11",
-    "url": "https://www.newsbreak.com/13wmaz-524559/5061903847409-macon-bibb-pushes-to-demolish-vacant-apartments-after-several-suspicious-fires",
-    "quote": "Fire crews have responded four times to the vacant Blossom Hill Apartments this year."
-   },
-   {
-    "date": "2017-11-21",
-    "url": "https://bibbsheriff.us/?p=8756",
-    "quote": "Blossom Hill Estates Apartments located at 4006 Mercer University Drive"
-   }
-  ]
+  "not_sure_about": "When and why it emptied. One of our two looks missed this. It goes by another name locally, and we tied the two names together through public records.",
+  "sources": [],
+  "left_out": "This rests on a local news story from December 11, 2026 and a county record. We leave out both links, because they point to an empty building."
  },
  {
   "id": "800011513",
@@ -78,11 +64,6 @@
   "where_people_went": "Tenants had days to leave in early 2025. Where they went was not found.",
   "not_sure_about": "Whether anyone lives there yet. Two looks found no sign of it, and no record that says so either way. The website says both \"First homes available Fall & Winter 2026\" and \"Move-In Ready.\" Two rental listing sites would not open for our tools.",
   "sources": [
-   {
-    "date": "2026-12-17",
-    "url": "https://data.kcmo.org/resource/w8jz-wjgn.json?permit_number=CPBC-2026-00476",
-    "quote": "\"permit_type\":\"CPPU - Building (Commercial)\",\"work_class\":\"Renovation\",\"permit_status\":\"Issued\""
-   },
    {
     "date": "opened December 23, 2026",
     "url": "https://www.enclavesouth.com/",
@@ -104,7 +85,8 @@
     "quote": "The Cloverleaf Apartments in Kansas City now sit empty"
    }
   ],
-  "label": "Reported empty in March 2025, being renovated now"
+  "label": "Reported empty in March 2025, being renovated now",
+  "left_out": "We leave out the city permit records, because they give the address of a closed building."
  },
  {
   "id": "800018268",
@@ -125,20 +107,11 @@
     "date": "2024-06-13",
     "url": "https://www.ura.org/media/W1siZiIsIjIwMjQvMDYvMTEvMm1ybGdmOWJicl9KVU5FXzIwMjRfVVJBX1JFR1VMQVJfQk9BUkRfTUVFVElOR19BR0VOREEucGRmIl1d/JUNE%202024%20URA%20REGULAR%20BOARD%20MEETING%20AGENDA.pdf",
     "quote": "The total cost of renovations is $3.63 million, and the expected construction completion date is August 2025."
-   },
-   {
-    "date": "2025-12-09",
-    "url": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=70c06278-92c5-4040-ab28-17671866f81c&q=8630+bricelyn&limit=60",
-    "quote": "No update on this structure. Still condemned & vacant."
-   },
-   {
-    "date": "2026-06-01",
-    "url": "https://data.wprdc.org/api/3/action/datastore_search?resource_id=70c06278-92c5-4040-ab28-17671866f81c&q=8630+bricelyn&limit=60",
-    "quote": "The violation(s) still exists. Some progress made, but not fully finished."
    }
   ],
   "label": "Vacant in December 2025, by a city record",
-  "say": "A city inspector called it condemned and vacant on December 9, 2025. We found no newer note on whether it is still vacant."
+  "say": "A city inspector called it condemned and vacant on December 9, 2025. We found no newer note on whether it is still vacant.",
+  "left_out": "The dates above come from the city's public inspection records. We leave out the links, because they contain the street address."
  },
  {
   "id": "800020375",
@@ -149,17 +122,12 @@
   "score": 23,
   "failed_on": "2023-10-03",
   "outcome": "empty",
-  "newest_evidence": "December 2026",
+  "newest_evidence": "June 2025",
   "looks": 1,
-  "what_happened": "HUD canceled the contract. The towers closed on May 22, 2025. An arson fire in December 2026 caused about $700,000 in damage.",
+  "what_happened": "HUD canceled the contract. The towers closed on May 22, 2025.",
   "where_people_went": "By June 2025, 144 tenants had moved to permanent housing and 6 to temporary housing.",
   "not_sure_about": "Whether anyone will buy it.",
   "sources": [
-   {
-    "date": "2026-12-14",
-    "url": "https://www.actionnews5.com/2026/12/14/arson-causes-700k-damage-former-serenity-towers-high-rise/",
-    "quote": "The arson caused approximately $700,000 in damage to the complex."
-   },
    {
     "date": "2025-06-10",
     "url": "https://www.yahoo.com/news/serenity-tower-tenants-relocated-city-170230259.html",
@@ -359,7 +327,7 @@
    },
    {
     "date": "October 2026",
-    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0/query?where=PROPERTY_ID%3D%27800246362%27&outFields=PROPERTY_ID,PROPERTY_NAME_TEXT,ADDRESS_LINE1_TEXT,MGMT_AGENT_ORG_NAME&returnGeometry=false&f=json",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0/query?where=PROPERTY_ID%3D%27800246362%27&outFields=PROPERTY_ID,PROPERTY_NAME_TEXT,MGMT_AGENT_ORG_NAME&returnGeometry=false&f=json",
     "quote": "\"MGMT_AGENT_ORG_NAME\":\"SHP Management Corp\""
    }
   ]
@@ -386,7 +354,7 @@
    },
    {
     "date": "October 2026",
-    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0/query?where=PROPERTY_ID%3D%27800245517%27&outFields=PROPERTY_ID,PROPERTY_NAME_TEXT,ADDRESS_LINE1_TEXT,MGMT_AGENT_ORG_NAME&returnGeometry=false&f=json",
+    "url": "https://services.arcgis.com/VTyQ9soqVukalItT/arcgis/rest/services/MULTIFAMILY_PROPERTIES_ASSISTED/FeatureServer/0/query?where=PROPERTY_ID%3D%27800245517%27&outFields=PROPERTY_ID,PROPERTY_NAME_TEXT,MGMT_AGENT_ORG_NAME&returnGeometry=false&f=json",
     "quote": "\"MGMT_AGENT_ORG_NAME\":\"SHP Management Corp\""
    }
   ]
@@ -402,21 +370,11 @@
   "outcome": "sold, repairs unknown",
   "newest_evidence": "November 2026",
   "looks": 2,
-  "what_happened": "HUD's file shows a new owner since September 2025. City records show requests naming the complex as late as November 2026, over heating, water, mold and structure. The city marks them resolved.",
+  "what_happened": "HUD's file shows a new owner since September 2025. City records show several repair requests about the complex in 2026, and the city marks them resolved.",
   "where_people_went": "Not found",
   "not_sure_about": "What was repaired. A request is what a resident reported, not what an inspector found.",
-  "sources": [
-   {
-    "date": "2026-11-13",
-    "url": "https://data.kcmo.org/resource/d4px-6rwg.json?reported_issue=3508163",
-    "quote": "Blue Valley Court Townhomes"
-   },
-   {
-    "date": "2026-09-15",
-    "url": "https://data.kcmo.org/resource/d4px-6rwg.json?reported_issue=3424972",
-    "quote": "Heating or Ventilation| Water| Mold| Structural"
-   }
-  ]
+  "sources": [],
+  "left_out": "We leave out links to single requests, because they come from residents and show a street address."
  },
  {
   "id": "800018227",
@@ -473,55 +431,6 @@
   ]
  },
  {
-  "id": "800245390",
-  "name": "Paul G. Stewart III Townhomes",
-  "city": "Chicago",
-  "state": "IL",
-  "homes": 10,
-  "score": 0,
-  "failed_on": "2024-07-18",
-  "outcome": "probably open",
-  "newest_evidence": "July 2026",
-  "looks": 2,
-  "what_happened": "The owner's website still has a rent payment link for these 10 townhomes.",
-  "where_people_went": "Not found",
-  "not_sure_about": "The townhomes' own street address. City violations at the mailing address are for a tower, not these homes.",
-  "sources": [
-   {
-    "date": "2026",
-    "url": "https://www.pgsapt.com/pgs-apts-chicago-il/portal/event",
-    "quote": "BHCDC - Townhomes"
-   }
-  ]
- },
- {
-  "id": "800213376",
-  "name": "Shirley Bridge Bungalows",
-  "city": "Seattle",
-  "state": "WA",
-  "homes": 6,
-  "score": 0,
-  "failed_on": "2025-07-11",
-  "outcome": "probably open",
-  "newest_evidence": "February 2026",
-  "looks": 2,
-  "what_happened": "The city rental registration for all 6 homes was renewed on February 2, 2026. These are homes for people with disabilities, under a different HUD program from Section 8, called Section 811.",
-  "where_people_went": "Not found",
-  "not_sure_about": "A registration does not prove the homes are lived in or repaired.",
-  "sources": [
-   {
-    "date": "2026-02-02",
-    "url": "https://data.seattle.gov/resource/j2xh-c7vt.json?permitnum=001-0150139",
-    "quote": "\"registereddate\":\"2026-02-02\",\"expiresdate\":\"2028-03-19\",\"statuscurrent\":\"Active Registration\""
-   },
-   {
-    "date": "2026-12-01",
-    "url": "https://www.hud.gov/sites/default/files/Housing/documents/MF-Assistance-Sec8-Contracts1.xlsx",
-    "quote": "PRAC PRAC/811 PRAC PRAC 202/811"
-   }
-  ]
- },
- {
   "id": "800013494",
   "name": "Emerald Square",
   "city": "Grand Forks",
@@ -561,7 +470,7 @@
    {
     "date": "2025-08-12",
     "url": "https://www.yahoo.com/news/articles/water-services-restored-east-columbus-214211162.html",
-    "quote": "Ballard Way is the former Hunter Haven Apartments on Hunter Road."
+    "quote": "Ballard Way is the former Hunter Haven Apartments"
    },
    {
     "date": "2025-08-12",
@@ -591,22 +500,6 @@
     "quote": "Bradford House is now under the primary ownership of Nuveen"
    }
   ]
- },
- {
-  "id": "800016457",
-  "name": "COVENANT MANOR",
-  "city": "Dayton",
-  "state": "OH",
-  "homes": 50,
-  "score": 22,
-  "failed_on": "2023-03-21",
-  "outcome": "could not tell",
-  "newest_evidence": "none",
-  "looks": 2,
-  "what_happened": "Two failing scores in a row. Nothing since.",
-  "where_people_went": "Not found",
-  "not_sure_about": "No dated page about it from the last 12 months.",
-  "sources": []
  },
  {
   "id": "800005858",
@@ -687,5 +580,21 @@
   "where_people_went": "Not found",
   "not_sure_about": "No dated page about it from the last 12 months.",
   "sources": []
+ },
+ {
+  "withheld": "Small or supportive sites. Totals only, on purpose: no name, city, ID, date or source",
+  "properties": 3,
+  "homes": 66,
+  "looked_up_twice": 3,
+  "outcomes": {
+   "probably open": {
+    "properties": 2,
+    "homes": 16
+   },
+   "could not tell": {
+    "properties": 1,
+    "homes": 50
+   }
+  }
  }
 ]

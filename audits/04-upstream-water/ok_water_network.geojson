@@ -1,7 +1,7 @@
 {
  "type": "FeatureCollection",
  "name": "ok_water_network",
- "note": "Points sit inside service areas and are not treatment plants. Lines show who buys from whom and are not pipe routes. Violations: EPA download, 2026 third quarter, TTHM and HAA5 only, each violation counted once. Emergency connections are left out. Loan lists: Oklahoma DEQ working lists printed 11/5/2026, removed projects left out. Verdict: KEEP stays on the first request, DROP came off because a byproduct project or new plant is already funded. Money is what we found approved since 2023, not audited spending. WASHINGTON CO RWD #7 (OK3007415) has no public location, so it and its line have an empty geometry. Count them, but do not draw them.",
+ "note": "Points are rounded to two decimals, about 1 km, on purpose. They stand for a service area, a few fall just outside it, and none is a treatment plant. Lines show who buys from whom and are not pipe routes. Violations: EPA download, 2026 third quarter, TTHM and HAA5 only, each violation counted once. Emergency connections are left out. Loan lists: Oklahoma DEQ working lists printed 11/5/2026, removed projects left out. Verdict: KEEP stays on the first request, DROP came off because a byproduct project or new plant is already funded. Money is what we found approved since 2023, not audited spending. WASHINGTON CO RWD #7 (OK3007415) has no public location, so it and its line have an empty geometry. Count them, but do not draw them.",
  "features": [
   {
    "type": "Feature",
@@ -9,8 +9,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.04001,
-     34.75287
+     -95.04,
+     34.75
     ]
    },
    "properties": {
@@ -60,8 +60,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.31656,
-     34.67472
+     -95.32,
+     34.67
     ]
    },
    "properties": {
@@ -127,8 +127,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -96.1655,
-     34.30906
+     -96.17,
+     34.31
     ]
    },
    "properties": {
@@ -199,8 +199,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.54245,
-     35.44636
+     -95.54,
+     35.45
     ]
    },
    "properties": {
@@ -288,8 +288,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.80107,
-     34.94535
+     -95.8,
+     34.95
     ]
    },
    "properties": {
@@ -364,8 +364,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -96.09573,
-     36.91103
+     -96.1,
+     36.91
     ]
    },
    "properties": {
@@ -393,8 +393,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.92537,
-     36.90076
+     -95.93,
+     36.9
     ]
    },
    "properties": {
@@ -487,8 +487,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.38848,
-     35.7072
+     -95.39,
+     35.71
     ]
    },
    "properties": {
@@ -547,8 +547,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.936,
-     34.48813
+     -95.94,
+     34.49
     ]
    },
    "properties": {
@@ -576,8 +576,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.87294,
-     34.03288
+     -95.87,
+     34.03
     ]
    },
    "properties": {
@@ -605,8 +605,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.22658,
-     34.72481
+     -95.23,
+     34.72
     ]
    },
    "properties": {
@@ -636,8 +636,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.07097,
-     34.83937
+     -95.07,
+     34.84
     ]
    },
    "properties": {
@@ -665,8 +665,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -94.92218,
-     34.71267
+     -94.92,
+     34.71
     ]
    },
    "properties": {
@@ -696,8 +696,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.56352,
-     35.51054
+     -95.56,
+     35.51
     ]
    },
    "properties": {
@@ -725,8 +725,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.69721,
-     35.43776
+     -95.7,
+     35.44
     ]
    },
    "properties": {
@@ -754,8 +754,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.59731,
-     35.44543
+     -95.6,
+     35.45
     ]
    },
    "properties": {
@@ -783,8 +783,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.42893,
-     35.46098
+     -95.43,
+     35.46
     ]
    },
    "properties": {
@@ -812,8 +812,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.25134,
-     35.72231
+     -95.25,
+     35.72
     ]
    },
    "properties": {
@@ -841,8 +841,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.51229,
-     35.67868
+     -95.51,
+     35.68
     ]
    },
    "properties": {
@@ -872,8 +872,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.46566,
-     35.61058
+     -95.47,
+     35.61
     ]
    },
    "properties": {
@@ -901,8 +901,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.30896,
-     35.62398
+     -95.31,
+     35.62
     ]
    },
    "properties": {
@@ -930,8 +930,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.54345,
-     35.7644
+     -95.54,
+     35.76
     ]
    },
    "properties": {
@@ -959,8 +959,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.37396,
-     35.78505
+     -95.37,
+     35.79
     ]
    },
    "properties": {
@@ -988,8 +988,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.68807,
-     35.81602
+     -95.69,
+     35.82
     ]
    },
    "properties": {
@@ -1017,8 +1017,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.86245,
-     35.01577
+     -95.86,
+     35.02
     ]
    },
    "properties": {
@@ -1046,8 +1046,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.74187,
-     35.02842
+     -95.74,
+     35.03
     ]
    },
    "properties": {
@@ -1075,8 +1075,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.96201,
-     34.97218
+     -95.96,
+     34.97
     ]
    },
    "properties": {
@@ -1104,8 +1104,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.70347,
-     34.908
+     -95.7,
+     34.91
     ]
    },
    "properties": {
@@ -1133,8 +1133,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.77659,
-     34.84815
+     -95.78,
+     34.85
     ]
    },
    "properties": {
@@ -1162,8 +1162,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.0776,
-     34.66689
+     -95.08,
+     34.67
     ]
    },
    "properties": {
@@ -1191,8 +1191,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.37697,
-     34.57084
+     -95.38,
+     34.57
     ]
    },
    "properties": {
@@ -1222,8 +1222,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.35622,
-     34.58562
+     -95.36,
+     34.59
     ]
    },
    "properties": {
@@ -1251,8 +1251,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.19225,
-     34.48632
+     -95.19,
+     34.49
     ]
    },
    "properties": {
@@ -1280,8 +1280,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.45019,
-     35.84461
+     -95.45,
+     35.84
     ]
    },
    "properties": {
@@ -1309,8 +1309,8 @@
    "geometry": {
     "type": "Point",
     "coordinates": [
-     -95.30262,
-     35.8552
+     -95.3,
+     35.86
     ]
    },
    "properties": {
@@ -1362,12 +1362,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.04001,
-      34.75287
+      -95.04,
+      34.75
      ],
      [
-      -95.22658,
-      34.72481
+      -95.23,
+      34.72
      ]
     ]
    },
@@ -1394,12 +1394,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.04001,
-      34.75287
+      -95.04,
+      34.75
      ],
      [
-      -95.07097,
-      34.83937
+      -95.07,
+      34.84
      ]
     ]
    },
@@ -1424,12 +1424,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.04001,
-      34.75287
+      -95.04,
+      34.75
      ],
      [
-      -94.92218,
-      34.71267
+      -94.92,
+      34.71
      ]
     ]
    },
@@ -1456,12 +1456,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.04001,
-      34.75287
+      -95.04,
+      34.75
      ],
      [
-      -95.0776,
-      34.66689
+      -95.08,
+      34.67
      ]
     ]
    },
@@ -1486,12 +1486,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.31656,
-      34.67472
+      -95.32,
+      34.67
      ],
      [
-      -95.22658,
-      34.72481
+      -95.23,
+      34.72
      ]
     ]
    },
@@ -1518,12 +1518,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.31656,
-      34.67472
+      -95.32,
+      34.67
      ],
      [
-      -95.37697,
-      34.57084
+      -95.38,
+      34.57
      ]
     ]
    },
@@ -1550,12 +1550,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.31656,
-      34.67472
+      -95.32,
+      34.67
      ],
      [
-      -95.35622,
-      34.58562
+      -95.36,
+      34.59
      ]
     ]
    },
@@ -1580,12 +1580,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.31656,
-      34.67472
+      -95.32,
+      34.67
      ],
      [
-      -95.19225,
-      34.48632
+      -95.19,
+      34.49
      ]
     ]
    },
@@ -1610,12 +1610,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -96.1655,
-      34.30906
+      -96.17,
+      34.31
      ],
      [
-      -95.936,
-      34.48813
+      -95.94,
+      34.49
      ]
     ]
    },
@@ -1640,12 +1640,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -96.1655,
-      34.30906
+      -96.17,
+      34.31
      ],
      [
-      -95.87294,
-      34.03288
+      -95.87,
+      34.03
      ]
     ]
    },
@@ -1670,12 +1670,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.54245,
-      35.44636
+      -95.54,
+      35.45
      ],
      [
-      -95.56352,
-      35.51054
+      -95.56,
+      35.51
      ]
     ]
    },
@@ -1700,12 +1700,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.54245,
-      35.44636
+      -95.54,
+      35.45
      ],
      [
-      -95.69721,
-      35.43776
+      -95.7,
+      35.44
      ]
     ]
    },
@@ -1730,12 +1730,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.54245,
-      35.44636
+      -95.54,
+      35.45
      ],
      [
-      -95.59731,
-      35.44543
+      -95.6,
+      35.45
      ]
     ]
    },
@@ -1760,12 +1760,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.54245,
-      35.44636
+      -95.54,
+      35.45
      ],
      [
-      -95.42893,
-      35.46098
+      -95.43,
+      35.46
      ]
     ]
    },
@@ -1790,12 +1790,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.80107,
-      34.94535
+      -95.8,
+      34.95
      ],
      [
-      -95.86245,
-      35.01577
+      -95.86,
+      35.02
      ]
     ]
    },
@@ -1820,12 +1820,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.80107,
-      34.94535
+      -95.8,
+      34.95
      ],
      [
-      -95.74187,
-      35.02842
+      -95.74,
+      35.03
      ]
     ]
    },
@@ -1850,12 +1850,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.80107,
-      34.94535
+      -95.8,
+      34.95
      ],
      [
-      -95.96201,
-      34.97218
+      -95.96,
+      34.97
      ]
     ]
    },
@@ -1880,12 +1880,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.80107,
-      34.94535
+      -95.8,
+      34.95
      ],
      [
-      -95.70347,
-      34.908
+      -95.7,
+      34.91
      ]
     ]
    },
@@ -1910,12 +1910,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.80107,
-      34.94535
+      -95.8,
+      34.95
      ],
      [
-      -95.77659,
-      34.84815
+      -95.78,
+      34.85
      ]
     ]
    },
@@ -1940,12 +1940,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.92537,
-      36.90076
+      -95.93,
+      36.9
      ],
      [
-      -96.09573,
-      36.91103
+      -96.1,
+      36.91
      ]
     ]
    },
@@ -1988,12 +1988,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.38848,
-      35.7072
+      -95.39,
+      35.71
      ],
      [
-      -95.25134,
-      35.72231
+      -95.25,
+      35.72
      ]
     ]
    },
@@ -2018,12 +2018,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.38848,
-      35.7072
+      -95.39,
+      35.71
      ],
      [
-      -95.51229,
-      35.67868
+      -95.51,
+      35.68
      ]
     ]
    },
@@ -2050,12 +2050,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.38848,
-      35.7072
+      -95.39,
+      35.71
      ],
      [
-      -95.46566,
-      35.61058
+      -95.47,
+      35.61
      ]
     ]
    },
@@ -2080,12 +2080,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.38848,
-      35.7072
+      -95.39,
+      35.71
      ],
      [
-      -95.30896,
-      35.62398
+      -95.31,
+      35.62
      ]
     ]
    },
@@ -2110,12 +2110,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.38848,
-      35.7072
+      -95.39,
+      35.71
      ],
      [
-      -95.54345,
-      35.7644
+      -95.54,
+      35.76
      ]
     ]
    },
@@ -2140,12 +2140,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.38848,
-      35.7072
+      -95.39,
+      35.71
      ],
      [
-      -95.37396,
-      35.78505
+      -95.37,
+      35.79
      ]
     ]
    },
@@ -2170,12 +2170,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.38848,
-      35.7072
+      -95.39,
+      35.71
      ],
      [
-      -95.68807,
-      35.81602
+      -95.69,
+      35.82
      ]
     ]
    },
@@ -2200,12 +2200,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.38848,
-      35.7072
+      -95.39,
+      35.71
      ],
      [
-      -95.45019,
-      35.84461
+      -95.45,
+      35.84
      ]
     ]
    },
@@ -2230,12 +2230,12 @@
     "type": "LineString",
     "coordinates": [
      [
-      -95.38848,
-      35.7072
+      -95.39,
+      35.71
      ],
      [
-      -95.30262,
-      35.8552
+      -95.3,
+      35.86
      ]
     ]
    },

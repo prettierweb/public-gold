@@ -244,6 +244,7 @@ input::placeholder { color: var(--soft); opacity: 1; }
 .entry .meta b { font-weight: 600; color: var(--ink); }
 .entry h2, .entry .wrong { font: 400 22px/1.32 var(--serif); letter-spacing: -0.005em; max-width: 58ch; text-wrap: pretty; }
 .entry s { color: var(--soft); text-decoration-color: rgba(180, 83, 9, .5); text-decoration-thickness: 1px; }
+.entry .retracted { font: 500 14.5px var(--sans); color: var(--ochre); margin-right: 3px; }
 .entry .wrong small { font: 14px var(--sans); color: var(--soft); }
 .entry .right { margin-top: 9px; max-width: 68ch; font-size: 16px; line-height: 1.55; overflow-wrap: anywhere; }
 .entry .answer { margin-top: 6px; font: 400 18px/1.4 var(--serif); }

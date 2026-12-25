@@ -1,4 +1,4 @@
-# Audit 8: North Carolina lists 87 high hazard dams in bad shape with no emergency plan recorded
+# Draft: 87 North Carolina high-hazard dam records rated Poor or Unsatisfactory list no emergency plan
 
 **Status: draft. Do not rely on it yet.** No outside expert has checked this, the state has not confirmed it, and nothing has been sent. Records can be out of date or wrong. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
 
@@ -99,9 +99,9 @@ The legislature's site refused our script, so these three PDFs were read by GPT-
 
 **If you live near a dam,** ask your county emergency management office what the plan is. Do not contact an owner because of this list.
 
-## The map and the names
+## No locations and no names
 
-[high_hazard_dams.geojson](high_hazard_dams.geojson) has all 626 records from the national screen: 625 points, and one West Virginia dam (WV04117) with no coordinates in the federal file. Only the 120 in North Carolina were checked against a state record. The other 506 say so.
+[high_hazard_dams.geojson](high_hazard_dams.geojson) has all 626 records from the national screen. **Coordinates are withheld on purpose.** Every location in the file is empty, so it cannot be used to locate private property. State and county are the closest it gets. Only the 120 in North Carolina were checked against a state record. The other 506 say so.
 
 **We publish no owner names. We left out dam names too,** because some dams are named after the person who owns them. The federal ID is enough to find the public record.
 
@@ -113,7 +113,7 @@ The legislature's site refused our script, so these three PDFs were read by GPT-
 
 All three used the same two government files. They show we counted correctly, not that the files are right.
 
-**Before anything is sent, a person should:** open the three law PDFs, look at the state record for NC07999, and decide if publishing exact map points is right.
+**Before anything is sent, a person should:** open the three law PDFs, and look at the state record for NC07999. Exact map points were taken out on December 25, 2026.
 
 ## Run it yourself
 
@@ -121,6 +121,6 @@ All three used the same two government files. They show we counted correctly, no
 python scripts/run_all.py dams
 ```
 
-It works offline from the map, the [120 North Carolina records](../../data/clean/nc_dams_reconciled.csv) and the [1,435 plan answers](../../data/clean/nc_dams_plan_answers.csv), and stops if a count in either table above, the map, the findings file or the draft letter does not match. `python scripts/dams_01_verify.py --raw` first rebuilds those three files from the originals in [sources.csv](sources.csv), and is the only run that checks the 102. Both inventories change often, so a new download will probably stop with "CHANGED." That is on purpose.
+It works offline from the national list, the [120 North Carolina records](../../data/clean/nc_dams_reconciled.csv) and the [1,435 plan answers](../../data/clean/nc_dams_plan_answers.csv), and stops if a count in either table above, the national list, the findings file or the draft letter does not match, or if a coordinate gets back in. `python scripts/dams_01_verify.py --raw` first rebuilds those three files from the originals in [sources.csv](sources.csv), and is the only run that checks the 102. Both inventories change often, so a new download will probably stop with "CHANGED." That is on purpose.
 
 Exact words and links: [findings.json](findings.json).

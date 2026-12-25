@@ -27,7 +27,7 @@ That is close to what a tenant, a mayor or a reporter would need. It could answe
 
 So we are not saying HUD broke that law. By our reading, the law does not ask for this report to be public.
 
-**HUD has lost track of it before.** In 2024 HUD's inspector general checked 18 of these reports. HUD "could not support that it submitted 11." The other 7 were late, by 67 to 287 days. ([Report 2024-CH-0001, page 14](https://www.oversight.gov/sites/default/files/documents/reports/2024-02/2024-CH-0001.pdf))
+**HUD could not document submission of 11 of 18 reports reviewed.** That is from HUD's inspector general in 2024, who wrote that HUD "could not support that it submitted 11." The other 7 were late, by 67 to 287 days. ([Report 2024-CH-0001, page 14](https://www.oversight.gov/sites/default/files/documents/reports/2024-02/2024-CH-0001.pdf))
 
 ## Other agencies already do this
 

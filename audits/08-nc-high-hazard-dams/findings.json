@@ -31,7 +31,7 @@
   "federal_yes_state_not_approved": 437,
   "starting_from_state_file_alone": 102
  },
- "privacy": "No owner names and no dam names. Some dams are named after their owner.",
+ "privacy": "No owner names, no dam names and no locations. Some dams are named after their owner, and many are on private land. Coordinates are withheld on purpose: all 626 geometries in high_hazard_dams.geojson are null.",
  "sources": [
   {
    "id": "state_layer",

@@ -28,7 +28,7 @@ We matched the National Inventory of Dams dated December 17, 2026 to your invent
 
 We are asking about status only. Please leave out owner names, contact details, maps, plan contents and security information. We would welcome anything that helps us describe the records fairly.
 
-AI models helped with the research and with drafting this letter. The counts come from a public script, and a person reviewed the letter before sending it. If we have something wrong, we will correct it publicly.
+AI models helped with the research and with drafting this letter. The counts come from a public script. [Add only once true: a person reviewed this letter] If we have something wrong, we will correct it publicly.
 
 Thank you for your time.
 

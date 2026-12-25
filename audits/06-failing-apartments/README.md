@@ -1,4 +1,4 @@
-# Audit 6: The building failed. Did anyone go back?
+# Draft: 112 properties show no newer score in HUD's file
 
 **Status: draft. Do not rely on it yet.** Reviewers found mistakes in an earlier version, and no outside expert has checked this one. It names real places, and records can be out of date or wrong. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
 
@@ -14,7 +14,7 @@ But some never show a new score. HUD's rules call for another inspection about a
 
 **"Active" does not mean open.** We found news reports that HUD had already ended the contract, stopped paying or said it would stop at six of those 79. One closed in early 2025 and still says "active."
 
-**So we looked up the 27 that scored lowest, one by one.** Six were reported empty. Two more were emptied or told to empty, with no recent news. Some of those reports are a year old or more, and one of the six is being renovated. HUD's file still lists all eight as active, with 845 homes under contract. These outcomes rest mostly on local news, so treat them as leads until a notice or a local record backs them up. For nine, two separate searches could not tell what happened. **[See all 27, in plain words, with the proof](lookups.md).** HUD says this file ["does not purport to be complete,"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) and there are good reasons a contract can stay open after a building empties. **[Why it still says "active"](why-active.md).**
+**So we looked up the 27 that scored lowest, one by one.** Six were reported empty. Two more were emptied or told to empty, with no recent news. Some of those reports are a year old or more, and one of the six is being renovated. HUD's file still lists all eight as active, with 845 homes under contract. These outcomes rest mostly on local news, so treat them as leads until a notice or a local record backs them up. For nine, two separate searches could not tell what happened. **[See what we found for each one](lookups.md).** Three of the 27 are counted there but not named. HUD says this file ["does not purport to be complete,"](https://www.hud.gov/hud-partners/multifamily-assist-section8-database) and there are good reasons a contract can stay open after a building empties. **[Why it still says "active"](why-active.md).**
 
 So from the public files, nobody can tell a building that was closed, one that was fixed and one that was forgotten. A family, a mayor or a reporter would have to look up each one.
 
@@ -35,6 +35,8 @@ Counts come from HUD's files dated December 1, 2026. The newest score in them is
 | Listed as expired or suspended | 33 | not counted |
 
 The rows overlap, so they do not add up to 79.
+
+**Some places are left out by name.** 20 of the 112 are not named in our table, because they have 12 homes or fewer or are in a HUD program for older people or people with disabilities. They still count in every total. We also leave out street addresses and single complaints from residents. Please do not visit, call or contact residents or staff because of this page.
 
 **What happened to the 27 that scored 30 or lower.** Looked up December 23, 2026.
 
@@ -89,7 +91,7 @@ These came first. They still make sense, but they ask for more work.
 
 **Owners:** HUD's Office of Multifamily Housing, which handles the contracts, and its Assessment, Recovery and Oversight Center, which runs the inspections. We found nothing that says steps 1 to 3 need a new law. We have no cost estimate for them.
 
-1. **Answer for each of the 79.** An inspection date, or one line on why there is none: closed, rebuilding, sold, extension. It is under 1% of a year's inspections. [Our list](../../data/clean/housing_past_due.csv) and [what we know happened](known_outcomes.csv) are a starting point.
+1. **Answer for each of the 79.** An inspection date, or one line on why there is none: closed, rebuilding, sold, extension. It is under 1% of a year's inspections. [Our list](../../data/clean/housing_past_due.csv), with 20 small or supportive sites not named, and [what we know happened](known_outcomes.csv) are a starting point.
 2. **Put failing scores first among the overdue.** One line in the 2027 inspection plan: *of the properties past their date, inspect the ones with a failing score first.*
 3. **Add three columns to the public score file:** date the next inspection is due, current step (repairs, new owner, contract moved, closed), and date of that step. HUD already has to gather some of this for Congress. **Say in the contract file whether HUD is still paying,** because "active" does not tell you.
 4. **Congress: make the report clear and public.** Older laws limited it to failing scores from the last 36 months [4]. The 2026 wording can be read either way [3]. HUD's 2027 budget request keeps it [6]. Say plainly that it covers every property whose latest score is failing, and that it goes online. [Congress already does that for Defense and State](public-reports.md).
