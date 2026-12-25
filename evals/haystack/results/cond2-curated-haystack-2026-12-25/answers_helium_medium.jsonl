@@ -1,0 +1,12 @@
+{"id": "h01", "answer": {"below_60_count": 721, "below_60_state": ["800035694", "800044794", "800073015", "800086210", "800087052", "800096348", "800098680", "800128114", "800149161", "800160553", "800167744", "800181029", "800185085", "800186187"], "newest_release": "2026-11-02"}}
+{"id": "h02", "answer": {"safe_to_name": ["990309", "990339", "991098", "991106", "991121", "991272", "991493", "991551", "991570", "991643"], "count": 10}}
+{"id": "h03", "answer": {"growth_usd": 222493995.86, "largest_increase_mod": "P00112", "largest_increase_basis": null}}
+{"id": "h04", "answer": {"crossing_id": "999179R", "days": 86}}
+{"id": "h05", "answer": {"approved_plans": 203, "at_risk_without_plan": 178}}
+{"id": "h06", "answer": {"minutes_by_year": {"2013": 216.4, "2014": 201.1, "2015": null, "2016": 243.7, "2022": 291.2, "2023": 262.7, "2024": 284.6, "2025": 306.8}, "average_2013_2016": null, "average_2022_2025": 286.325}}
+{"id": "h07", "answer": {"change_pct": 22.01}}
+{"id": "h08", "answer": {"days_without_rn": 152, "weekend_bedside_rn_change_pct": -21.07}}
+{"id": "h09", "answer": {"list_date": "2026-11-08", "active": false}}
+{"id": "h10", "answer": {"buyers": 35, "buyers_with_violation": 17, "violations": 56}}
+{"id": "h11", "answer": {"second_list": ["990029", "990065", "990135", "990167", "990176", "990180", "990184", "990189", "990201", "990209", "990213", "990220", "990233", "990243", "990272"], "short_days": 125}}
+{"id": "h12", "answer": {"full_service_gw": 11.56, "gap_gw": 53.575}}

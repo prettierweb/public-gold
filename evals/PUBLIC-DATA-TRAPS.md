@@ -8,6 +8,8 @@ Nine traps are in federal data alone. Trap 5 compares a federal file with a stat
 
 Four AI models took the first ten tasks. They scored 7, 8, 9 and 10 out of 10. [Results and what they do not show](#empirical-benchmark-results-v1-10-task-sealed-sandbox-dec-24-2026)
 
+The follow-up with full-size files and a messy archive is in [haystack/HAYSTACK-BENCHMARK.md](haystack/HAYSTACK-BENCHMARK.md).
+
 ## The twelve at a glance
 
 | Task | Source | A naive script says | What the records support |

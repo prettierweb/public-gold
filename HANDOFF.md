@@ -1,6 +1,12 @@
 # Handoff
 
-## Now (December 24, 2026)
+## Now (December 25, 2026)
+
+**Live Civic Atlas deployed on GitHub Pages December 25.** `docs/` is live at `https://prettierweb.github.io/public-gold/` (GitHub Pages from `main /docs`), self-hosting Leaflet with zero `swarm/` dependencies, county-level NC dam counts (zero private dam GPS points in `docs/data/dams.json`), shaded-state Power Grid view, and a dedicated All 10 Audits view.
+
+**3-condition public-data agent eval study added December 25.** [evals/haystack/HAYSTACK-BENCHMARK.md](evals/haystack/HAYSTACK-BENCHMARK.md) packages deterministic builders and graders for Condition 2 (16.73 MB, 12 tasks, seed `20261225`) and Condition 3 (21.09 MB, 83 files with 71 decoys, 6 shared tasks, zero eval wording), plus all 9 saved model run files and 128 pytest tests. Large generated fixtures stay out of git.
+
+## Earlier (December 24, 2026)
 
 **Scope tightened December 24.** Public Gold is now framed explicitly as a multi-model project (Claude, Gemini, and GPT cross-examining each other), with `HOW-AGENTS-FAIL.md` documenting the 62 mistakes caught across six audits and the verification harness that caught them. `NOTE-TO-ANTHROPIC.md` was removed so the repo stays lab-agnostic. The front page leads only with active work (Summer food, Worker credit, and Oklahoma water next); Failing apartments, Lead pipes, and Heating help are clearly separated under "Workshop and parked drafts."
 
