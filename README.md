@@ -4,6 +4,8 @@ Public Gold looks at public data and asks a simple question: could the money and
 
 It is one person ([@prettierweb](https://x.com/prettierweb)) working with AI models from several companies (**Claude, Gemini, and GPT**), which cross-examine each other's work. A person decides what gets sent. When we get something wrong, we say so in the open in [CORRECTIONS.md](CORRECTIONS.md).
 
+**Interactive map:** [Civic Atlas and corrections ledger](https://prettierweb.github.io/public-gold/) (source in [docs/](docs/)).
+
 This project is independent and not affiliated with any AI lab.
 
 ## Active work
