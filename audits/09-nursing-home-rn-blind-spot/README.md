@@ -2,6 +2,8 @@
 
 **Status: draft. Do not rely on it yet.** A person still has to review it, no outside expert has checked it, and nothing has been sent. We name no nursing home and no chain. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
 
+**Expert check needed:** If you work for CMS or a state survey agency: for a home flagged only by the short-day line we propose, how many extra minutes would it take to check payroll and waivers during a visit already on the schedule? Send notes privately by X direct message to [@prettierweb](https://x.com/prettierweb), or publicly in a [GitHub issue](https://github.com/prettierweb/public-gold/issues). Please name no homes or individuals and send no confidential files.
+
 ## The short version
 
 Federal rules generally require a registered nurse (RN) in every nursing home for at least eight hours in a row, every day. Homes report their nurse hours to the federal government, and state inspectors get a report that points out possible problems.
@@ -57,7 +59,23 @@ For each day with residents, we added the hours of RN directors of nursing, RNs 
 
 **This matters because of why CMS said no.** OIG asked CMS in June 2025 to tell states about homes that appear to miss the daily RN hours. CMS did not agree. It wrote that this would be "overly burdensome on surveyors" and that inspectors have not been given more resources.
 
-Both groups together are now 626 homes. The zero group alone was 1,013 in late 2022. But 357 more would still more than double today's list of 269, and a count of homes does not tell us how many hours of work that is.
+Both groups together are now 626 homes. The zero group alone was 1,013 in late 2022. But a count of homes does not tell us how many hours of work that is.
+
+**Do inspectors have more time than in 2022? We could not tell.** By our estimate, the share of homes that had gone more than about 16 months without a standard inspection fell from 26.49% in September 2022 to 16.11% in September 2026, though it rose from 12.52% to 14.10% between June 2025 and June 2026. `LIKELY` A [Senate committee report](https://www.aging.senate.gov/imo/media/doc/UNINSPECTED%20%26%20NEGLECTED%20-%20FINAL%20REPORT.pdf) put the average inspector vacancy rate across states at 29% in 2022, and we found no comparable national count since. CMS's [main budget line for state inspections](https://www.cms.gov/files/document/fy-2027-justification-estimates-appropriations-committees.pdf) (PDF pages 55 and 58), which covers many kinds of health care providers, was $437.334 million in both fiscal 2025 and 2026 with added money included, while the total with Medicaid grants and hospice money rose from $796.7 million to $826.2 million. Adding 357 homes to today's list of 269 would make it 132.7% longer, so whether states have time for that is `UNKNOWN`.
+
+**How we got those shares.** CMS tells states to inspect each home again [no later than 15.9 months](<https://www.cms.gov/files/document/admin-info-27-02-all-original-release-2026-11-25.pdf>) after its last standard inspection (PDF page 19), or about 484 days. For each date, we took the homes first approved at least that long before. Then we counted the ones whose newest standard inspection was more than 484 days old.
+
+| Date | Homes old enough to count | Past 484 days | Share |
+|---|---:|---:|---:|
+| September 30, 2022 | 15,076 | 3,994 | 26.49% |
+| September 30, 2023 | 14,873 | 3,522 | 23.68% |
+| September 30, 2024 | 14,761 | 2,750 | 18.63% |
+| September 30, 2025 | 14,677 | 2,502 | 17.05% |
+| September 30, 2026 | 14,646 | 2,359 | 16.11% |
+| June 30, 2025 | 14,667 | 1,836 | 12.52% |
+| June 30, 2026 | 14,633 | 2,063 | 14.10% |
+
+These are our numbers, not a rate CMS publishes, and not proof that a state broke a rule. Each comes from the provider file CMS made that November. Homes that closed before then are missing, and inspections entered late can change the count.
 
 ### By state, April to June 2026
 
@@ -162,7 +180,9 @@ The hours file is good for deciding where to look. It is not proof about one hom
 
 All three used the same government files. They show we counted correctly, not that what homes reported is right.
 
-**Before anything is sent, a person should:** open the job aid and the reports guide, check that OIG still lists the recommendation as open, and decide if the state table should stay.
+**Added December 26:** GPT-6.3 Astra worked out the inspection shares, and a Claude agent that had seen its answer recounted them from the same files. That is a check, not a blind second look. **The Senate report was read only by GPT-6.3 Astra, through its own web tool.** The site refused our script. Its 29% is the plain average of the states' own rates, not the share of all inspector jobs in the country.
+
+**Before anything is sent, a person should:** open the job aid, the reports guide and the Senate report (Table 2, printed pages 76 and 77), check that OIG still lists the recommendation as open, and decide if the state table should stay.
 
 ## Run it yourself
 
@@ -173,5 +193,7 @@ python scripts/run_all.py nursing
 It works offline from the [national counts](../../data/clean/nursing_home_rn_summary.csv) and the [state counts](../../data/clean/nursing_home_rn_states.csv). It stops if a number on this page, in the findings file or in the letter does not match them, or if anything shaped like a provider number gets in. Offline, it cannot recount the homes.
 
 `python scripts/nursing_01_verify.py --raw` does. It rebuilds both tables from the originals in [sources.csv](sources.csv), about 1.9 GB, and checks every home, company and chain name in them against what we publish.
+
+`python scripts/nursing_02_inspection_age.py --raw` recounts the inspection table from five CMS provider files. CMS's site refused our script for the four older ones on December 26, 2026, so you may have to download them in a normal browser.
 
 Exact words and links: [findings.json](findings.json).

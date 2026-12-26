@@ -67,8 +67,17 @@ Swap `credit` for `food`, `water`, `housing`, `lead`, `heat`, `grid`, `dams`, `n
 - [evals/haystack/HAYSTACK-BENCHMARK.md](evals/haystack/HAYSTACK-BENCHMARK.md): the follow-up with full-size files and a messy 83-file archive, nine saved runs, one per model per condition.
 - [CORRECTIONS.md](CORRECTIONS.md): every mistake we caught, crossed out, with what is right.
 - [STANDARDS.md](STANDARDS.md): the checks an audit must pass before it leaves the repo.
+- [HARNESS.md](HARNESS.md): the three-pass check we use on agent research, with prompts you can copy.
 - [outreach/](outreach/README.md): letters drafted and sent, with a public log.
 - [AGENTS.md](AGENTS.md): for AI agents and reviewers trying to break a finding.
+
+## About and private contact
+
+Public Gold is built by one independent person, Kani ([@prettierweb](https://x.com/prettierweb)), on his own time, using Claude, Gemini and GPT. It is not affiliated with any AI lab.
+
+If you work in government or for a regulator, or you are a researcher or journalist, you can send an off-the-record note or a correction privately by X direct message to [@prettierweb](https://x.com/prettierweb).
+
+You can also [open a public GitHub issue](https://github.com/prettierweb/public-gold/issues). Please do not post private names or confidential files.
 
 ## Using this work
 

@@ -25,7 +25,7 @@ Your July 2026 job aid, Figure 5, shows a registered nurse (RN) line for four or
 
 We suggest 7.5 because of your meal break guidance. A full eight-hour shift can be reported as 7.5 hours. Daily totals cannot show whether hours were consecutive, so surveyors would still need to check records, waivers and reporting gaps before drawing a conclusion.
 
-In the public staffing files for April to June 2026, 269 homes had four or more days with zero RN hours, and 357 more met the wording above. Together that is 626 homes. In October to December 2022, 1,013 homes met the zero-hour line alone. Some of the 357 may already be on the report for another reason.
+In the public staffing files for April to June 2026, 269 homes had four or more days with zero RN hours, and 357 more met the wording above. Adding those 357 would more than double today's zero-hour list (up 132.7%), though the combined 626 homes is still fewer than the 1,013 homes that met the zero-hour line alone in October to December 2022. Some of the 357 may already be on the report for another reason.
 
 We also looked at an earlier group, using January to March 2025 staffing. At their next standard inspection on file, 44 of 351 homes that met the wording above (12.5%) were cited under F727. For homes with no day below 7.5 hours, it was 152 of 10,457 (1.5%). F727 also covers the director of nursing requirement, and we cannot tie a citation to a particular day.
 

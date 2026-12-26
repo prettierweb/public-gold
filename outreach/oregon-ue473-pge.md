@@ -6,7 +6,8 @@
 
 1. *Check the [commission's September 16 notice, page 2](https://web.archive.org/web/20261222053540/https://edocs.puc.state.or.us/efdocs/HCG/ue473hcg349410029.pdf) and the docket for schedule changes.*
 2. *Open each link in the source note and read the numbers yourself.*
-3. *Leave out account numbers and private details. Assume the comment will be public.*
+3. *Open Portland's original 2024 FERC Form 1, Schedule 204, and confirm the $184.2 million for energy storage equipment. We read it only in a public copy of the filing.*
+4. *Leave out account numbers and private details. Assume the comment will be public.*
 
 **To:** Oregon Public Utility Commission
 
@@ -20,7 +21,7 @@ To the Oregon Public Utility Commission,
 
 Please ask Portland General Electric to identify the distribution projects in this request that it expects to reduce outages. For the largest of those projects, where in the record can customers see the cost, the starting level of service and the expected reduction in annual outage minutes per customer once the work is in service?
 
-From 2013 through 2016, Portland General Electric reported an average of 81.8 minutes without power per customer per year, excluding major event days. From 2022 through 2025, the average was 115.5 minutes, up 41.3%. Over the same periods, the annual value of distribution assets added per customer rose from about $240 to $551 in 2025 dollars.
+From 2013 through 2016, Portland General Electric reported an average of 81.8 minutes without power per customer per year, excluding major event days. From 2022 through 2025, the average was 115.5 minutes, up 41.3%. Over the same periods, the annual value of distribution assets added per customer rose from about $240 to $551 in 2025 dollars. That includes $184.2 million recorded in 2024 as energy storage equipment, such as batteries. Without storage, it rose from about $240 to $501, or 108.9%.
 
 These figures cannot show whether spending caused outages or was wasted. Work to replace aging equipment or withstand severe weather can protect customers in ways this measure misses.
 

@@ -26,7 +26,7 @@ Please ask Public Service Company of New Mexico to explain which investments in 
 
 Excluding major event days, annual outage minutes per customer rose from about 77 to 109 between the 2013 through 2016 and 2022 through 2025 averages. That is a 41.0% increase. The number of interruptions per customer rose only about 6%. The annual value of distribution assets added per customer rose from about $165 to $396 in 2025 dollars.
 
-These figures cannot establish that spending caused outages or was wasted. New connections and safety work may have other benefits. The difference between outage frequency and time lost makes restoration time worth examining separately.
+These figures cannot establish that spending caused outages or was wasted. New connections and safety work may have other benefits, and because much of PNM's spending jump is recent, newer distribution investments may take several years to show up in reliability figures. The difference between outage frequency and time lost makes restoration time worth examining separately.
 
 Please point customers to any existing analysis, or ask the company to identify the main causes of longer interruptions and the cost of the work intended to address them. What reduction in minutes per interruption does it expect, by what year, and where can customers compare that estimate with the result?
 

@@ -1,6 +1,8 @@
 # Audit 4: Start at the plant upstream
 
-**Status: draft. Do not rely on it yet.** Three separate AI checks on December 24, 2026 agreed on which suppliers to keep, but two of the five still need an answer, and no outside expert has checked this. It names real places, and records can be out of date or wrong. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
+**Status: draft. Do not rely on it yet.** Three separate AI checks on December 24, 2026 agreed on which suppliers to keep, but two of the five still need an answer, and no outside expert has checked this. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
+
+**Expert check needed:** If you work at the Oklahoma Water Resources Board (OWRB) or Oklahoma's Department of Environmental Quality (DEQ): does the Atoka Co. #4 bid (Quest 10062974) or Copan's $1,100,000 grant (state record 2816) include work on disinfection byproducts? Send notes privately by X direct message to [@prettierweb](https://x.com/prettierweb), or publicly in a [GitHub issue](https://github.com/prettierweb/public-gold/issues). Please name no individuals and send no confidential files.
 
 ## The short version
 

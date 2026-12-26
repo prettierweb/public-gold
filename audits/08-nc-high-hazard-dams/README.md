@@ -1,6 +1,8 @@
 # Draft: 87 North Carolina high-hazard dam records rated Poor or Unsatisfactory list no emergency plan
 
-**Status: draft. Do not rely on it yet.** No outside expert has checked this, the state has not confirmed it, and nothing has been sent. Records can be out of date or wrong. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
+**Status: draft. Do not rely on it yet.** No outside expert has checked this, the state has not confirmed it, and nothing has been sent. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
+
+**Expert check needed:** If you work in dam safety at North Carolina's Department of Environmental Quality (DEQ): what does `No` mean in the public inventory, and are there plans on file that it does not show? Send notes privately by X direct message to [@prettierweb](https://x.com/prettierweb), or publicly in a [GitHub issue](https://github.com/prettierweb/public-gold/issues). Please name no dams, owners or individuals and send no confidential files.
 
 ## The short version
 

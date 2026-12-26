@@ -1,6 +1,8 @@
 # Audit 10: Plattsmouth's flood money waits for a federal closeout, and the grant ends July 7, 2027
 
-**Status: draft. Do not rely on it yet.** No outside expert has checked this, the state has not confirmed it, and nothing has been sent. Records can be out of date or wrong. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
+**Status: draft. Do not rely on it yet.** No outside expert has checked this, the state has not confirmed it, and nothing has been sent. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
+
+**Expert check needed:** If you work at Nebraska's Department of Economic Development (DED) or the federal housing department (HUD): can part of the documented match be paid before federal closeout, and has the state's December 12, 2025 request for more time been decided? Send notes privately by X direct message to [@prettierweb](https://x.com/prettierweb), or publicly in a [GitHub issue](https://github.com/prettierweb/public-gold/issues). Please name no individuals and send no confidential files.
 
 ## The short version
 

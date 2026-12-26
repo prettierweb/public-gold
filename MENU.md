@@ -108,4 +108,6 @@ Pick one and take it. 6 are audited, 1 has a first test, and 43 are leads.
 
 ---
 
+**Parked until January, not checked:** city data. Where do housing permits wait longest, which city-owned lots sit empty, and which buses and trains run late most? The idea comes from independent sites built on open city data, such as [Open Cambridge](https://burhanazeem.github.io/open-cambridge/) and [Build Philly Now](https://buildphillynow.org/). We have not picked a city or opened the data.
+
 Scored notes on some of these are in [GAPS.md](GAPS.md). To change this page, edit `scripts/menu.py` and run it.

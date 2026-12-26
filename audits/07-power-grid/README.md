@@ -2,13 +2,15 @@
 
 **Status: draft. Do not rely on it yet.** No outside expert has checked this, and nothing has been sent. It names real companies, and records can be out of date or wrong. [What draft means](../../STANDARDS.md#draft-or-ready) · [Mistakes so far](../../CORRECTIONS.md)
 
+**Expert check needed:** If you engineer or plan a utility's local network, or work on a state utility commission's staff: what is the fairest way to compare new local equipment with outage minutes, and how many years should the benefit take to show? Send notes privately by X direct message to [@prettierweb](https://x.com/prettierweb), or publicly in a [GitHub issue](https://github.com/prettierweb/public-gold/issues). Please name no individuals and send no confidential files.
+
 ## The short version
 
 Private power companies report two things to the federal government every year: what they added to their local wires and equipment, and how many minutes the average customer went without power.
 
 At seven utilities, the yearly value of what was added per customer rose **86% to 241%** after inflation. Average outage minutes rose **41% to 125%**, even after leaving out the days with the most severe interruptions. At each of the seven, every year from 2022 through 2025 was worse than any year from 2013 through 2016. `PROVEN`
 
-One large utility, Commonwealth Edison (ComEd) in Illinois, went the other way. It added about the same as before, and outage minutes fell 46%. `PROVEN`
+One large utility, Commonwealth Edison (ComEd) in Illinois, went the other way. Outage minutes fell 46%. What it added per customer was 4.0% lower after consumer prices, 2.2% lower after economy-wide prices, and 30.9% lower if everything bought is priced like a power transformer. `PROVEN`
 
 **What this does not show.** It does not show that the money was wasted, that spending caused outages, or what happened to anyone's bill. `UNKNOWN` These are eight chosen examples, not a national trend.
 
@@ -28,6 +30,8 @@ Each pair is a four-year average, 2013 to 2016 and then 2022 to 2025. Dollars ar
 | Entergy Mississippi | $288 to $621 | +115.2% | 196.9 to 341.1 | +73.2% |
 | Nevada Power | $152 to $283 | +86.3% | 37.3 to 52.8 | +41.7% |
 | ComEd, Illinois | $405 to $389 | -4.0% | 67.8 to 36.6 | -46.0% |
+
+**Portland's figure includes batteries.** Without them its increase is +108.9%, not +129.8%. [Details below](#how-this-could-be-wrong).
 
 Percentages use unrounded averages. Every year for all eight is in [findings.json](findings.json).
 
@@ -68,6 +72,15 @@ Both come from the public copy kept by [Catalyst Cooperative](https://docs.catal
 
 **The best case for the utilities.** An old network needs work, and the work can keep things from getting even worse. A project can take years to pay off. Growth adds equipment without improving anyone's service. We cannot see what would have happened without the spending. `UNKNOWN`
 
+**Time to pay off.** A [Berkeley Lab study of 203 US utilities](https://www.osti.gov/biblio/1766491) found that spending in the same year went with worse reliability, and that spending over the three years before went with better reliability. We read only its summary. So we looked at the years in between:
+
+- Six of our seven had already raised what they added by 2019 to 2021, by 39.8% to 135.9% over 2013 to 2016. Every year from 2022 through 2025 still had more outage minutes than any year from 2013 through 2016. `PROVEN`
+- New Mexico's PNM is the exception. It was only 5.0% higher in 2019 to 2021, so most of its increase is recent. `PROVEN` This objection fits PNM best.
+
+That does not show the earlier work failed. Some projects take longer than this to help. `UNKNOWN`
+
+**Portland's batteries.** $184.2 million of what Portland General Electric added in 2024 is labeled energy storage equipment in the public copy of its federal filing. We read that as batteries. Batteries can help the whole power system without cutting outages on local wires. Leaving out all storage, its yearly average goes from $240 to $501 per customer, up **108.9%** instead of 129.8%. That is still more than double. `PROVEN` in that copy. Nobody here has opened Portland's original filing. Until December 26, 2026, this page did not mention the batteries.
+
 **Storms.** Leaving a severe day out of the outage count does not take the cost of rebuilding out of the accounts.
 
 **Better counting.** Utilities that install automatic outage detection can report more minutes because they now see more. We cannot rule this out for any of the seven. `UNKNOWN`
@@ -105,7 +118,9 @@ Schedules as of December 24, 2026. `PROVEN` as scheduled. Check for changes befo
 3. **Third pass,** OpenAI's GPT-6.3 Astra, told to break it: it agreed on all eight, explained every difference between the first two, and cut wording that went too far.
 4. **Quotes:** 68 on 26 pages. On December 24 a script found 65 on the live pages and again in saved copies. A rerun that evening found 61, because the Internet Archive did not answer for two pages. No run found a page that was missing its quote. The other three are on two California documents whose site timed out for us. Only GPT-6.3 Astra has read those. They are marked in [findings.json](findings.json).
 
-**Before anything is sent, a person should:** read both draft comments against the linked orders, look at the New Mexico, Portland and Nevada years where retirement entries change the dollar figure, and open the two California documents by hand.
+**Added December 26:** the battery figures and the 2019 to 2021 figures came after those three passes. Our script works them out from the same federal records. They have not had a blind second look.
+
+**Before anything is sent, a person should:** open Portland's original 2024 federal filing to confirm the battery line, read both draft comments against the linked orders, look at the New Mexico, Portland and Nevada years where retirement entries change the dollar figure, and open the two California documents by hand.
 
 ## Run it yourself
 

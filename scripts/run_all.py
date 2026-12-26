@@ -10,7 +10,7 @@ A["housing"]=["audit_tools.py fetch audits/06-failing-apartments","audit_tools.p
 A["credit"]=["audit_tools.py fetch audits/05-worker-credit","audit_tools.py quotes audits/05-worker-credit","credit_01_numbers"]
 A["grid"]=["grid_01_analyze"]  # offline, from two small tables in data/clean. grid_01_test is the older lead and is not part of the audit
 A["dams"]=["dams_01_verify"]  # offline, from three small files in this repo. Add --raw to the script itself to rebuild those from the originals
-A["nursing"]=["nursing_01_verify"]  # offline, from two small tables of totals. Add --raw to the script itself to recount them from the originals, about 1.9 GB
+A["nursing"]=["nursing_01_verify","nursing_02_inspection_age"]  # offline, from two small tables of totals and the numbers on the page. Add --raw to each script itself to recount them from the originals, about 1.9 GB
 A["disaster"]=["disaster_01_verify"]  # offline, from one small table. Add --raw to the script itself to check that table against the original reports
 want=sys.argv[1:] or list(A)
 if set(want)-set(A): sys.exit(f"pick from: {', '.join(A)}")

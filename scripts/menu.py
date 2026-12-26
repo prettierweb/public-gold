@@ -63,5 +63,5 @@ for r in R:
     k+=1
     if r[0]!=g: g=r[0]; o+=["",f"## {g}","","| # | Problem | Helps | Status | The question | First test | Data | Who could fix it | Watch out for |","|---|---|---|---|---|---|---|---|---|"]
     o.append(f"| {k} | **{r[3]}** | {r[1]} | {r[2]} | {r[4]} | {r[5]} | [{'Open' if r[7]=='open' else 'Browser'}]({r[6]}) | {r[8]} | {r[9]} |")
-o+=["","---","","Scored notes on some of these are in [GAPS.md](GAPS.md). To change this page, edit `scripts/menu.py` and run it.",""]
+o+=["","---","","**Parked until January, not checked:** city data. Where do housing permits wait longest, which city-owned lots sit empty, and which buses and trains run late most? The idea comes from independent sites built on open city data, such as [Open Cambridge](https://burhanazeem.github.io/open-cambridge/) and [Build Philly Now](https://buildphillynow.org/). We have not picked a city or opened the data.","","Scored notes on some of these are in [GAPS.md](GAPS.md). To change this page, edit `scripts/menu.py` and run it.",""]
 open("MENU.md","w",encoding="utf8",newline="\n").write("\n".join(o)); print(len(R),n)

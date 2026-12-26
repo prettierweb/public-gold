@@ -2,6 +2,13 @@
 
 ## Now (December 26, 2026)
 
+**Audits 7 and 9 qualified, expert questions added, and [HARNESS.md](HARNESS.md) written, December 26.** Nothing was sent. No headline count changed.
+- **Audit 7:** Portland's 2024 figure includes $184.2 million of battery storage. Without it, the increase is 108.9%, not 129.8%. The page and the unsent [Oregon draft](outreach/oregon-ue473-pge.md) now say so. ComEd's change is given under three price indexes (-4.0%, -2.2%, -30.9%). Six of the seven had already raised what they added by 2019 to 2021. PNM was up only 5.0%, so "the work needs time to pay off" fits PNM best. The [New Mexico draft](outreach/new-mexico-26-0000205-pnm.md) does not say that yet.
+- **Audit 9:** an estimate of overdue inspections, 26.49% in September 2022 and 16.11% in September 2026, with inspector vacancies and funding next to it. We still cannot say if states have time for a second alert. `python scripts/nursing_02_inspection_age.py --raw` recounts it.
+- **Audits 4, 7, 8, 9 and 10:** one **Expert check needed** line each, near the top. Replies come by X direct message or GitHub issue. Never publish a private reply.
+- **A person still has to open:** Portland's original 2024 federal filing, and the Senate inspector vacancy report (Table 2). Its site refused our script.
+- **Next, Phase 3:** rebuild `docs/` (charts and Overview) from `origin/main` once this work is pushed.
+
 **Known Bug 12 fixed December 26 (zero skipped tests).** `scripts/heat_01_extract.py` now recovers the Hoh Tribe row in `fy26_final_tribes.pdf` (whose first table cell `pdfplumber` left blank, misattributed earlier to Jamestown S'Klallam) by matching its exact dollar sequence on the same page's text layer. FY2026 tribal totals now match HHS printed totals to the dollar (`$41,289,948` CR, `$4,803,963` final), `KNOWN_GAP` is removed, and the full test suite passes with `296 passed, 0 skipped`.
 
 **Codebase slop and test audit shipped December 26.** Two-stage read-only review (Claude Opus 5.6 read all 58 code/test files in full, GPT-6.3 Astra adversarially filtered 56 findings down to 27 approved `SHIP` items, implemented cleanly):

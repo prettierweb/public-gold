@@ -14,7 +14,9 @@ NAMED={146:("AES Indiana",166,567,241.4,53.9,90.6,68.3,247.7,146.6),113:("Enterg
  244:("Pacific Gas and Electric",362,877,142.4,110.6,248.8,125.0,146.8,75.7),274:("Public Service Company of New Mexico",165,396,139.9,77.05,108.615,41.0,144.3,74.1),
  263:("Portland General Electric",240,551,129.8,81.8,115.5,41.3,134.0,66.4),109:("Entergy Mississippi",288,621,115.2,196.9,341.1,73.2,119.1,55.5),
  204:("Nevada Power",152,283,86.3,37.3,52.8,41.7,89.7,34.5),17499:("ComEd",405,389,-4.0,67.8,36.6,-46.0,-2.2,-30.9)}
-COMED=17499; bad=[]
+# Portland's battery storage inside its local additions, by year, in dollars. Left out to see what changes
+PORTLAND=263; STORAGE={2013:351741,2014:33192,2015:2283,2016:-2283,2019:8258,2020:5924,2021:1151347,2022:27130,2023:1658159,2024:184162485}
+COMED=17499; PNM=274; bad=[]
 def check(ok,what):
     if not ok: bad.append(what); print("MISMATCH",what)
 def near(got,want,places,what): check(abs(got-want)<=.5*10**-places+1e-9,f"{what}: got {got:.4f}, stated {want}")
@@ -38,6 +40,9 @@ def originals():
     g=r.groupby(k); M=pd.DataFrame(dict(utility=g.utility_name_eia.last(),states=g.state.agg("/".join),standard=g.standard.agg(lambda v:"/".join(sorted(set(v)))),customers=g.customers.sum(),minutes=weighted("saidi_wo_major_event_days_minutes"),interruptions=weighted("saifi_wo_major_event_days_customers")))
     p=rd("core_ferc1__yearly_plant_in_service_sched204",columns=["utility_id_ferc1","report_year","ferc_account_label","additions"]).merge(f,on="utility_id_ferc1"); p["l"]=p.ferc_account_label.astype(str)
     for n,l in dict(additions_usd="distribution_plant",retirement_cost_usd="asset_retirement_costs_for_distribution_plant_distribution_plant").items(): M[n]=p[p.l==l].groupby(["utility_id_pudl","report_year"]).additions.sum(min_count=1).rename_axis(k)
+    b=p[(p.l=="energy_storage_equipment_distribution_plant")&(p.utility_id_pudl==PORTLAND)&p.report_year.isin(YEARS)].groupby("report_year").additions.sum(min_count=1).dropna().round().astype(int).to_dict()
+    if b!=STORAGE: sys.exit(f"Portland's battery storage no longer matches the original file: {b}. Nothing was written.")
+    print("matches the original files: Portland's battery storage,",len(b),"years")
     s=rd("core_eia861__yearly_sales"); s=s[s.service_type.astype(str).isin(["bundled","delivery"])&(s.customer_class.astype(str)!="total")&s.state.notna()].copy(); s["year"]=year(s)
     M["sales_customers"]=s.merge(e,on="utility_id_eia").groupby(k).customers.sum(); M=M.reset_index()
     u=summarize(M,{y:1. for y in YEARS}).index; M=M[M.utility_id_pudl.isin(u)].sort_values(k)
@@ -53,10 +58,10 @@ def originals():
         print("matches the original files:",path,len(d),"rows")
 
 # 2. The comparison. Every year counts the same. Retirement cost entries are bookkeeping, so they come off
-def summarize(M,index):
+def summarize(M,index,late=L):
     M=M.assign(net=M.additions_usd.astype(float)-M.retirement_cost_usd.astype(float).fillna(0)); M=M[M.minutes.gt(0)&M.net.gt(0)]
     M=M.assign(dollars=M.net/M.customers*M.year.map({y:index[2025]/index[y] for y in index})); c=["customers","dollars","minutes","interruptions"]
-    a,b=[M[M.year.isin(w)].groupby("utility_id_pudl")[c].agg("mean").join(M[M.year.isin(w)].groupby("utility_id_pudl").size().rename("n")) for w in(E,L)]
+    a,b=[M[M.year.isin(w)].groupby("utility_id_pudl")[c].agg("mean").join(M[M.year.isin(w)].groupby("utility_id_pudl").size().rename("n")) for w in(E,late)]
     S=a.add_suffix("_a").join(b.add_suffix("_b"),how="inner"); S=S[(S.n_a>=3)&(S.n_b>=3)]
     for x in c: S[x+"_change"]=S[x+"_b"]/S[x+"_a"]-1
     return S
@@ -102,6 +107,11 @@ def checks(M,P,S):
     up=ok[ok.dollars_change>.8]; check((len(up),(up.minutes_change>0).sum(),(up.minutes_change<0).sum())==(27,20,7),"27 of the 74 added over 80% more, 20 with more minutes and 7 with fewer")
     check(set(up.index[(up.minutes_change>0)&(up.trend_q<.05)])==set(seven),"the seven are the only ones with dollars up over 80% and a rise in minutes that holds after adjusting for many tests")
     near(100*S.dollars_change[156],17.9,1,"Jersey Central dollars"); near(100*S.minutes_change[156],79.8,1,"Jersey Central minutes")
+    # Portland without batteries, and how much had already been added by 2019 to 2021
+    cpi=P.cpi.to_dict(); w=summarize(M.assign(additions_usd=M.additions_usd-M.year.map(STORAGE).fillna(0).where(M.utility_id_pudl==PORTLAND,0)),cpi).loc[PORTLAND]
+    near(w.dollars_a,240,0,"Portland without batteries, before"); near(w.dollars_b,501,0,"Portland without batteries, after"); near(100*w.dollars_change,108.9,1,"Portland without batteries, change"); near(STORAGE[2024]/1e6,184.2,1,"Portland batteries in 2024, millions")
+    mid=100*summarize(M,cpi,range(2019,2022)).dollars_change; six=mid.loc[[u for u in seven if u!=PNM]]
+    near(six.min(),39.8,1,"2019 to 2021, lowest of six"); near(six.max(),135.9,1,"2019 to 2021, highest of six"); near(mid[PNM],5.0,1,"2019 to 2021, New Mexico")
     # the same numbers in findings.json
     F=json.load(open(A+"findings.json",encoding="utf8")); check({x["pudl_utility_id"] for x in F["utilities"]}==set(NAMED),"findings.json lists the eight")
     for x in F["utilities"]:
@@ -123,7 +133,8 @@ def checks(M,P,S):
     # the same numbers in the words people read
     page=open(A+"README.md",encoding="utf8").read()
     for u,(n,a,b,c,m1,m2,mc,gd,tr) in NAMED.items(): row=f"| ${a} to ${b} | {c:+.1f}% | {m1} to {m2} | {mc:+.1f}% |"; check(any(n in l and row in l for l in page.splitlines()),f"README row for {n}: {row}")
-    for f,want in{"outreach/oregon-ue473-pge.md":("NOT SENT","81.8","115.5","41.3%","$240 to $551"),"outreach/new-mexico-26-0000205-pnm.md":("NOT SENT","77 to 109","41.0%","$165 to $396")}.items():
+    for x in("4.0% lower","2.2% lower","30.9% lower","$184.2 million","+108.9%","**108.9%**","$240 to $501","39.8% to 135.9%","5.0% higher"): check(x in page,f"README says {x}")
+    for f,want in{"outreach/oregon-ue473-pge.md":("NOT SENT","81.8","115.5","41.3%","$240 to $551","$184.2 million","$240 to $501","108.9%"),"outreach/new-mexico-26-0000205-pnm.md":("NOT SENT","77 to 109","41.0%","$165 to $396")}.items():
         t=open(f,encoding="utf8").read(); check(all(w in t for w in want),f"{f} states the same numbers and says NOT SENT")
 def main():
     os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
