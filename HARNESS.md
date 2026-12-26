@@ -22,6 +22,12 @@ Give the goal, not the steps. Ask for each finding in this shape, so a script ca
 
 Labels are `PROVEN`, `LIKELY` (name what is missing) and `UNKNOWN`. Calculated numbers have to come out of a script that anyone can rerun.
 
+Before the draft moves on, check it for three slips we saw when [models wrote without being asked to fact-check](evals/open-world/OPEN-WORLD-BENCHMARK.md#4b-results-author-mode):
+
+- **Totals.** Do not turn total minutes or a count into "longer" or "more often" unless length or frequency was measured separately.
+- **Scope.** Do not headline one activity's or one fund's `$0` as the total for a whole city or state.
+- **Matching.** Before comparing two dates of the same file, check that the IDs overlap and still point to the same names.
+
 ## Pass 2: Blind second look
 
 Start a new session in an empty folder. Do not paste the first answer, its numbers, its file names or the headline. If you have to give names or claims away, write that down, and call it a check instead of a blind look.

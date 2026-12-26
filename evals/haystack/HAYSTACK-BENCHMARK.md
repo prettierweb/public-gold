@@ -84,6 +84,8 @@ In Condition 2, Sonnet found those batches and left them out. In Condition 3, on
 
 This part is a hypothesis. None of the three conditions tests it.
 
+**Update, December 26:** [Condition 4](../open-world/OPEN-WORLD-BENCHMARK.md) leaves the deciding record out of the folder. Four models fact-checked headlines (4A) and wrote their own (4B). They mostly said what was missing. It does not test finding that record on the open web.
+
 Our own audits logged 62 wrong claims in [CORRECTIONS.md](../../CORRECTIONS.md). Several came from a record nobody had thought to look for:
 
 - We listed an Oklahoma water supplier as having no help. We had checked one year's loan lists. Other state reports and a state news release showed funding.

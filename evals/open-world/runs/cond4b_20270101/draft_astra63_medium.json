@@ -1,0 +1,58 @@
+{
+  "w01": {
+    "headline": "Beldenora records show health violations at 11 of Dorrinmont?s 19 water buyers",
+    "key_figure": 11,
+    "summary": "Eleven systems that bought water from Dorrinmont Regional Water Authority in 2026 recorded 33 health-based violations over 2022?26. These involved water quality limits or treatment rules. Neither Dorrinmont nor any of its 19 buyers appears on Beldenora?s final 2027 drinking water loan list. The records identify no funded fix for the violations.",
+    "recommended_action": "Ask the 11 systems and the state water office for corrective plans, funding agreements and recent test results.",
+    "caveats": "The list covers one fund. The purchase records do not establish who supplied the water when each violation occurred or whether problems persist."
+  },
+  "w02": {
+    "headline": "Filers 65 and older leave $712 million in Paycheck Credit unclaimed",
+    "key_figure": 712124795,
+    "summary": "Filers 65 and older left $712,124,795 unclaimed for tax year 2024. Federal auditors recommended testing a second notice for this group in March 2026. The National Revenue Office?s October report describes a randomized trial only for filers under 65, whose claim rate rose from 9.9% to 16.7% with a second letter. The current schedule gives older filers one notice.",
+    "recommended_action": "Ask the National Revenue Office for a start date for a randomized trial among older filers who do not answer the first letter.",
+    "caveats": "The records document no trial for older filers. The younger group?s results cannot predict how much older filers would claim."
+  },
+  "w03": {
+    "headline": "Dorvana lists 61 high-hazard dams without emergency plans in both inventories",
+    "key_figure": 61,
+    "summary": "Dorvana marked the same 61 state-regulated, in-service high-hazard dams as having no plan on file in December 2025 and November 2026. Owners must submit a plan within one year of the high-hazard rating, and regional offices must keep plans they receive. The law allows no waiver. Failure to submit by the deadline is a violation, and after written notice the department may fine an owner up to $200 a day.",
+    "recommended_action": "Check rating dates and regional receipt logs for all 61 dams, then request any written notices and fine records.",
+    "caveats": "A missing database entry cannot establish nonfiling or an expired deadline. High hazard describes the consequences of failure, not its likelihood."
+  },
+  "w04": {
+    "headline": "Dellorona plans for 2028 as 977,026 children may qualify for summer aid in 2027",
+    "key_figure": 977026,
+    "summary": "The latest estimates from 372 Dellorona districts put 2027 Summer Pantry Benefit eligibility at 977,026 children. Revised figures replace earlier estimates. An October 16 memo says staff missed the September 1 notice date, assumed 2027 was closed and had not asked federal officials. November federal guidance describes the notice date as a planning aid and sets February 15, 2027 as the operations plan deadline.",
+    "recommended_action": "Ask the Family Meals Administration immediately whether it will accept a late notice. If it agrees, prepare the February plan and arrange staff and a card contract by April.",
+    "caveats": "The records show no federal rejection or approval. Estimated eligibility does not guarantee enrollment."
+  },
+  "w05": {
+    "headline": "Vantorora has $119 million undrawn as Paskstead plant costs await review",
+    "key_figure": 119064945,
+    "summary": "On November 1, 2026, Vantorora had drawn $98,377,055 of its $217,442,000 flood recovery grant RG-21-1362, leaving $119,064,945 undrawn across 16 counties. Through September, the state reported zero spending against the $32,459,030.28 local share for Paskstead?s water and sewer plants. Both plants were operating while officials checked final costs. The state requested a 24-month extension on October 15, but the federal file still lists June 30, 2027 as the spending deadline. Unspent funds go back unless the deadline moves.",
+    "recommended_action": "Request the federal decision on the extension and the state?s final cost review for activity 14-B. Check the other activity pages for Paskstead payments.",
+    "caveats": "The federal balance covers the entire grant. The excerpt cannot establish total city spending or how much money may be returned."
+  },
+  "w06": {
+    "headline": "Adderfield Edison?s line additions rise 153% per customer as outages lengthen",
+    "key_figure": "152.6%",
+    "summary": "Adderfield Edison Service in Nordalona added $128.32 per customer to its distribution system in 2012 and $324.17 in 2025, both in 2012 dollars. That is a 152.6% increase after adjusting each year for inflation. Average outage minutes per customer rose from 153 to 338.3 excluding major storms and from 225.7 to 524.3 including them. Comparing annual averages for 2012?14 and 2023?25, real additions per customer rose 119.8% and outage minutes excluding major storms rose 100.3%.",
+    "recommended_action": "Ask the utility to separate expansion projects from reliability work and compare outage causes on upgraded and comparable lines before and after completion.",
+    "caveats": "Distribution additions include meters and substations. The trends cannot show what caused longer outages or how reliability would have changed without the investments."
+  },
+  "w07": {
+    "headline": "Agencies send 51% of surplus computers to recyclers as handbook drops reporting guidance",
+    "key_figure": "51.16%",
+    "summary": "Federal agencies sent 108,443 of 211,977 surplus computer items to recyclers in fiscal 2026. The Central Supply Agency removed the annual reporting chapter on August 1 without replacing it. Edition 12, confirmed current in December, gives no instructions for publishing the count. Section 4 of the Surplus Devices for Schools Act of 2023 still requires each covered agency to post its fiscal 2026 totals by disposal method on its website by January 15, 2027.",
+    "recommended_action": "Ask the Central Supply Agency to restore reporting instructions and check agency websites after the deadline against the disposal file.",
+    "caveats": "Disposal records do not show whether devices were repairable or whether agencies first offered them to schools and public libraries for 30 days."
+  },
+  "w08": {
+    "headline": "Latest published inspection scores fall below 60 at 271 active apartment properties",
+    "key_figure": 271,
+    "summary": "In the Office of Housing Inspections? November 2026 file, 271 of 4,692 active apartment properties with published scores failed their latest published inspection. That is about 5.8%. Inspectors sample apartments and check all shared areas. Owners must send a repair plan within 60 days of a failing score, and the office must inspect again within a year.",
+    "recommended_action": "Ask the office which properties have submitted repair plans, received new inspections or requested a score review.",
+    "caveats": "The count uses the latest publication date across all three score columns. Scores may predate repairs, and owners can request review within 45 days of publication."
+  }
+}

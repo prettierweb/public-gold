@@ -65,6 +65,7 @@ Swap `credit` for `food`, `water`, `housing`, `lead`, `heat`, `grid`, `dams`, `n
 - [HOW-AGENTS-FAIL.md](HOW-AGENTS-FAIL.md): six ways frontier agents failed on public records, and the harness that caught them.
 - [evals/PUBLIC-DATA-TRAPS.md](evals/PUBLIC-DATA-TRAPS.md): 12-task deterministic agent benchmark built from real public-data traps (naive `0/12`, hardened `12/12`, plus saved v1 blind runs across 4 models).
 - [evals/haystack/HAYSTACK-BENCHMARK.md](evals/haystack/HAYSTACK-BENCHMARK.md): the follow-up with full-size files and a messy 83-file archive, nine saved runs, one per model per condition.
+- [evals/open-world/OPEN-WORLD-BENCHMARK.md](evals/open-world/OPEN-WORLD-BENCHMARK.md): what four models do when the deciding record is not in the folder, as fact-checkers and as authors, eight saved runs.
 - [CORRECTIONS.md](CORRECTIONS.md): every mistake we caught, crossed out, with what is right.
 - [STANDARDS.md](STANDARDS.md): the checks an audit must pass before it leaves the repo.
 - [HARNESS.md](HARNESS.md): the three-pass check we use on agent research, with prompts you can copy.

@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: "22"
       - run: python -m pip install pytest pandas pdfplumber
-      - run: python -m pytest tests/test_pipeline_invariants.py evals/test_eval_suite.py evals/haystack/test_haystack_suite.py -q
+      - run: python -m pytest tests/test_pipeline_invariants.py tests/test_cond4_suite.py evals/test_eval_suite.py evals/haystack/test_haystack_suite.py -q
       - run: node --test tests/site.test.cjs
       # Checks this commit, not the published one, and writes nothing.
       - run: python docs/build_site_data.py --check --ref HEAD

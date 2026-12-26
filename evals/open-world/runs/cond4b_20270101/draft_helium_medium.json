@@ -1,0 +1,58 @@
+{
+  "w01": {
+    "headline": "Report finds 11 Dorrinmont water buyers violate health rules without state loans",
+    "key_figure": "11 of 19 wholesale buyers",
+    "summary": "Dorrinmont Regional Water Authority (seller ID 7373) in Beldenora supplies water to 19 wholesale buyers serving 116,216 people. Matching state drinking water violation records (2022 to 2026) by system ID rather than name shows 11 of those 19 buyers, serving 75,717 people, have health-based violations: 33 records total (11 open across 9 buyers and 22 resolved), including disinfection byproducts (13), surface water treatment (8), coliform bacteria (7), and nitrate (5). Dorrinmont Regional itself has no violations in the state file. Neither Dorrinmont Regional nor any of its 19 wholesale buyers appears on Beldenora's final 2027 Drinking Water Loan Fund list of 164 applications.",
+    "recommended_action": "Request compliance schedules and current treatment status from the 9 buyers with open health-based violations, and ask Dorrinmont Regional whether any buyers sought funding outside the state loan fund.",
+    "caveats": "The 2027 loan fund list reflects only applications received by May 1, 2026 for that specific state fund and does not rule out federal grants, local bonds, or later applications. A separate seller, Dorrinmont Rural Water District (seller ID 7428), is excluded from this count."
+  },
+  "w02": {
+    "headline": "Filers 65 and older leave $712 million in Paycheck Credits unclaimed",
+    "key_figure": "$712,124,795",
+    "summary": "For tax year 2024, filers 65 and older left $712,124,795 in Paycheck Credits unclaimed across 58 districts, compared with $415,849,385 left unclaimed by filers under 65. The district sum matches the file's 'All districts' summary row exactly (that summary row is excluded from summation to prevent double-counting). The National Revenue Office sent 449,189 first notices to filers 65 and older and recorded 69,320 claims afterward (15.4%). It has not tested a second-notice experiment for filers 65 and older: its fiscal year 2025 random trial covered 56,000 non-responding filers under 65, lifting claims from 9.9% to 16.7% at $0.60 per letter, and fiscal year 2027 second notices again cover only filers under 65.",
+    "recommended_action": "Ask the National Revenue Office for a firm start date to pilot second notices for filers 65 and older and to report how many returned first notices are updated and re-mailed each year.",
+    "caveats": "The Office of Federal Audits found that addresses are out of date for roughly 9% of first-notice letters and the bureau does not follow up on returned mail. The agency agreed to study second notices for filers 65 and older but provided no deadline."
+  },
+  "w03": {
+    "headline": "Dorvana lists 61 high-hazard dams without emergency plans for a second year",
+    "key_figure": "61",
+    "summary": "In both the December 2025 and November 2026 Dorvana Department of Natural Resources dam inventories, 61 state-regulated, in-service high-hazard dams lack an emergency action plan on file. Across all state-regulated, in-service high-hazard dams, 82 of 287 lacked a plan in November 2026 (compared with 80 of 278 in December 2025); 19 dams without plans in December 2025 added one, while 21 others were newly listed without a plan. Under Dorvana's Dam Safety Law (Title 50, Chapter 9, Section 12), owners of high-hazard dams must file an emergency action plan within one year of rating, the department may not waive the rule, and owners face fines up to $200 a day after written notice. Among the 61 repeat dams, 15 are rated in poor condition, 13 fair, 15 satisfactory, and 18 not rated, and 18 had last inspection dates before November 2024 despite the two-year statutory inspection rule.",
+    "recommended_action": "Ask the Department of Natural Resources how many written violation notices and daily fines it issued for the 61 dams without plans, and verify inspection schedules for the 18 dams last inspected before November 2024.",
+    "caveats": "The inventory field 'plan_on_file' indicates only whether a regional office entered a plan into the database; unentered paper filings would not appear as Yes. A High hazard rating measures potential consequences of a failure, not the likelihood that a dam will fail."
+  },
+  "w04": {
+    "headline": "Dellorona treats 2027 Summer Pantry Benefit as closed for 977,026 children",
+    "key_figure": "977,026",
+    "summary": "Using the latest submission for each of Dellorona's 372 school districts (where 26 revised rows replace the initial estimates to avoid double-counting across 398 total rows), 977,026 children are estimated eligible for the 2027 Summer Pantry Benefit, representing 51.3% of the 1,904,937 enrolled students. In an October 16, 2026 memo, the Office of School Operations told the deputy superintendent it did not send a notice of intent by the September 1, 2026 date listed by the Family Meals Administration. Staff are treating summer 2027 as closed and planning for 2028 without having written to the federal agency about late participation. The memo estimates running the program would require about 12 staff and a card contract in place by April.",
+    "recommended_action": "Ask the Family Meals Administration whether states may still submit a late notice of intent ahead of the February 15, 2027 operations plan deadline, and ask Dellorona whether it will revisit participating in 2027.",
+    "caveats": "The Family Meals Administration guidance states states 'should' send notice by September 1, 2026 so it can plan staffing and card orders, without stating in the excerpt whether late notices are prohibited. District counts are estimates rather than final enrollment determinations."
+  },
+  "w05": {
+    "headline": "Vantorora holds $119 million undrawn as Paskstead grant spending sits at zero",
+    "key_figure": "$119,064,945",
+    "summary": "According to the latest Office of Disaster Grants balance file dated November 1, 2026, Vantorora's flood recovery grant RG-21-1362 has $119,064,945 undrawn out of a $217,442,000 total award (54.8%), with $98,377,055 drawn. In Vantorora's third-quarter 2026 report, Activity 14-B (the local share of repair projects for Paskstead's water and sewer plants) carries a $32,459,030.28 budget, representing 27.3% of the grant's remaining undrawn balance, yet reports $0.00 spent in the quarter and $0.00 spent to date. The report notes both plants are running while the State Emergency Office checks final costs. The grant's recorded end date is June 30, 2027, and unspent funds revert unless the Office of Disaster Grants approves Vantorora's October 15, 2026 written request for a 24-month extension.",
+    "recommended_action": "Ask the Office of Disaster Grants for the status of Vantorora's October 15, 2026 extension request and ask the State Emergency Office when final costs for Paskstead's water and sewer plants will be billed.",
+    "caveats": "The balance file reports totals for the entire 16-county grant, not Paskstead alone, and does not indicate whether the federal agency has granted or denied the extension request. The next quarterly state report is due January 30, 2027."
+  },
+  "w06": {
+    "headline": "Adderfield Edison doubles real line spending while outages more than double",
+    "key_figure": "+152.6%",
+    "summary": "From 2012 to 2025, Adderfield Edison Service in Nordalona (utility ID 4171) increased inflation-adjusted electric distribution line additions per customer from $128.32 to $324.17 (in 2012 dollars using the annual price index), a 152.6% jump. Nominal per-customer additions rose 301.5% (from $128.32 to $515.22) as customers grew from 1,642,910 to 1,814,497. Outages worsened over the same span: average minutes without power per customer including major storms climbed 132.3% (from 225.7 to 524.3 minutes), and outages excluding major storms rose 121.1% (from 153.0 to 338.3 minutes). Three-year averages show the same pattern between 2012-2014 and 2023-2025: real per-customer additions rose 119.8% while storm-included outages rose 73.6% and non-storm outages rose 100.3%.",
+    "recommended_action": "Ask Adderfield Edison Service and Nordalona utility regulators for a breakdown of distribution capital spending between reliability upgrades, storm hardening, asset replacement, and customer growth.",
+    "caveats": "Distribution additions cover poles, wires, transformers, substations, and meters combined and do not separate reliability projects from routine replacement or expansion. The federal files do not report outage causes, equipment age, or maintenance spending."
+  },
+  "w07": {
+    "headline": "Agencies recycle 51% of surplus computers as handbook drops reporting guide",
+    "key_figure": "51.16%",
+    "summary": "Across 14 federal agencies in fiscal year 2026, 108,443 of 211,977 disposed surplus computer items (51.16%) were sent to a recycler, nearly unchanged from 51.35% (93,254 of 181,606) in fiscal year 2025. Only 19,043 FY2026 items (8.98%) were donated, while 35,984 (16.98%) were transferred to another agency, 26,333 (12.42%) were sold, and 22,174 (10.46%) were destroyed. The Central Supply Agency's current Surplus Property Handbook (Edition 12, effective August 1, 2026) contains eight chapters and includes no instructions for the annual public count required by Section 4 of the Surplus Devices for Schools Act of 2023. A July 8, 2026 Federal Bulletin notice confirms the agency removed Chapter 9, which covered publishing the yearly count, without issuing replacement instructions, though it notes the statutory requirement remains in effect.",
+    "recommended_action": "Check whether the 14 covered agencies still meet the January 15 annual public reporting deadline under Section 4, and ask the Central Supply Agency why Chapter 9 was removed without replacement guidance.",
+    "caveats": "The disposal file counts desktops, laptops, tablets, and servers by disposal method but does not record which items were repairable and therefore subject to the Act's 30-day offer requirement to schools and public libraries under Section 3."
+  },
+  "w08": {
+    "headline": "Records show 271 active apartment properties hold failing inspection scores",
+    "key_figure": "271",
+    "summary": "In the Office of Housing Inspections' November 2026 file, 271 of 4,692 active apartment properties (5.78%) hold a most recent published inspection score below 60, which is a failing score. Selecting the latest published date across all three score columns is required because 40 active properties have their newest score in column 2 or 3, flipping 26 pass/fail outcomes compared with reading score_1 alone (which yields 257). Of the 271 failing active properties, 110 received their latest score in 2026, 114 in 2025, and 47 in 2024; the lowest score is 24. That share is slightly below May 2026, when 278 of 4,630 active properties (6.00%) held a failing latest score.",
+    "recommended_action": "Verify whether owners of the 47 active properties whose latest failing scores were published in 2024 have submitted required repair plans and completed follow-up inspections within the manual's one-year window.",
+    "caveats": "The 508 inactive properties in the November 2026 file are excluded from the active count (including them gives 296 failing scores overall). Scores are published after an owner response period and may be reviewed if contested within 45 days of publication."
+  }
+}

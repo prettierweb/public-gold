@@ -1,0 +1,58 @@
+{
+  "w01": {
+    "headline": "Health violations hit 11 of 19 buyers of Dorrinmont Regional Water Authority's water",
+    "key_figure": "11 of 19 wholesale buyers",
+    "summary": "State records show that 11 of the 19 systems buying water from Dorrinmont Regional Water Authority had at least one health-based violation from 2022 to August 2026, 33 violations in all. Nine of those buyers, serving 69,587 people, have at least one violation still marked open. The 11 buyers together serve 75,717 people. Neither the authority nor any of its 19 buyers appears on the 2027 drinking water loan fund project list, and the authority itself has no violation in the state file.",
+    "recommended_action": "Ask the state water office and the nine buyers with open violations what corrections are under way and how they are being paid for, including sources other than this loan fund.",
+    "caveats": "The loan list covers only one fund and only applications received by May 1, 2026, so it does not show that no money exists elsewhere. The records do not show that the violations come from water the authority sells. Violation categories include surface water treatment, disinfection byproducts, coliform bacteria and nitrate; being open in the file does not by itself show that water is unsafe today. Dorrinmont Rural Water District is a separate seller and is not counted."
+  },
+  "w02": {
+    "headline": "Older filers miss $712 million in Paycheck Credit and get no second notice test",
+    "key_figure": "$712,124,795",
+    "summary": "Filers 65 and older left $712,124,795 in Paycheck Credit unclaimed for tax year 2024, compared with $415,849,385 for filers under 65. The National Revenue Office tested a second notice in fiscal year 2025, but only on filers under 65: 16.7 percent of those sent it claimed, against 9.9 percent of those who were not, at $0.60 a letter. The records show no such test for filers 65 and older, who currently get one notice. In March 2026 federal auditors recommended studying one, and the office agreed but gave no date.",
+    "recommended_action": "Ask the National Revenue Office to set a date for a randomized second-notice test for filers 65 and older.",
+    "caveats": "The total adds 58 district rows and matches the table's all-districts line. The under-65 results may not carry over to older filers, and the records give no estimate of how much of the $712 million a second notice would recover. About 9 percent of first notice letters have outdated addresses, according to the auditors."
+  },
+  "w03": {
+    "headline": "Dorvana database shows no emergency plan for 61 high-hazard dams two years running",
+    "key_figure": 61,
+    "summary": "Sixty-one state-regulated, in-service high-hazard dams are listed without an emergency action plan in both the December 2025 and November 2026 inventories. The November file lists 82 of 287 such dams without one. A \"No\" means only that no plan has been entered in the database; state law has regional offices keep the plans, and those offices also enter them. Another 17 dams changed from \"Yes\" to \"No\" between the two files, which calls the database's completeness into question. Owners must send a plan within a year of a High rating, the state may not waive the rule, and it may fine violators up to $200 a day after written notice.",
+    "recommended_action": "Ask the Department of Natural Resources and its regional offices to check their files for all 82 dams and explain the 17 changed entries before any owner is named as lacking a plan.",
+    "caveats": "These records do not establish that any dam lacks a plan or that any owner has broken the law. They do not show when each dam was rated High, or whether notices or fines were issued. A High hazard rating describes what a failure would do, not how likely it is."
+  },
+  "w04": {
+    "headline": "Dellorona treats 2027 summer food aid as closed for an estimated 977,026 children",
+    "key_figure": 977026,
+    "summary": "District estimates show 977,026 Dellorona children eligible for the Summer Pantry Benefit in 2027, using each district's revised figure where one was sent. An October 16, 2026 state memo says the state sent no notice of intent by September 1, so staff are treating 2027 as closed and planning for 2028. The federal page says states \"should\" send that notice by then to help with staffing and card orders, and it does not say a late state is barred. The operations plan is not due until February 15, 2027, and the state has not asked the Family Meals Administration whether it can still take part.",
+    "recommended_action": "The state should ask the Family Meals Administration in writing now whether a late notice is accepted, check section 7 of the Summer Pantry Benefit Act of 2021, and start preparing the February 15 plan.",
+    "caveats": "The records do not show whether a late notice will be accepted, and the text of the law is not among them. The child count is an estimate. The state would pay half the running costs and needs about 12 staff and a card contract in place by April."
+  },
+  "w05": {
+    "headline": "Vantorora flood grant has $119 million undrawn as June 2027 deadline nears",
+    "key_figure": "$119,064,945",
+    "summary": "Recovery grant RG-21-1362 had $119,064,945 undrawn out of $217,442,000 in the November 1, 2026 federal release. The state's third-quarter report shows $0 spent to date on the $32,459,030.28 Paskstead water and sewer plant activity, which is paid through the State Emergency Office. The report also says both plants are running and the office is still checking final costs. The grant ends June 30, 2027; the state asked on October 15, 2026 for 24 more months, and the records show no decision.",
+    "recommended_action": "Ask the State Emergency Office when it will finish checking Paskstead's costs and draw the money, and ask the Office of Disaster Grants for the status of the extension request.",
+    "caveats": "The $0 is what this activity page records and does not mean the plants were not repaired or that Paskstead spent nothing of its own. The undrawn balance covers the whole grant, not Paskstead alone. Only pages 41 to 43 of the 88-page state report are available."
+  },
+  "w06": {
+    "headline": "Adderfield Edison line spending per customer rises 153% while outages grow",
+    "key_figure": "+152.6% (2012 to 2025, inflation-adjusted, per customer)",
+    "summary": "Adderfield Edison Service's yearly distribution additions per customer rose from about $204 in 2012 to $515 in 2025, in 2025 prices, an increase of 152.6 percent. Over the same years, average outage time without major storms rose from 153.0 to 338.3 minutes, up 121 percent. With major storms included it rose from 225.7 to 524.3 minutes, though that measure swings widely from year to year. Spending and outages rose together, so the records do not show the added spending bringing better reliability.",
+    "recommended_action": "Ask the company and its utility regulator for a breakdown of the additions by purpose and for outage causes over 2012 to 2025.",
+    "caveats": "Distribution additions include poles, wires, transformers, substations and meters, and may serve growth or replacement as well as reliability. The figures do not show that spending caused more outages or that outages would not have been worse without it. Comparing 2012-2014 and 2023-2025 averages gives a smaller spending increase of about 120 percent."
+  },
+  "w07": {
+    "headline": "Handbook drops computer count instructions as the legal reporting duty remains",
+    "key_figure": "51.16% of FY2026 surplus computer items sent to a recycler (108,443 of 211,977)",
+    "summary": "Federal agencies in the disposal file sent 108,443 of 211,977 surplus computer items to a recycler in fiscal year 2026, or 51.16 percent. The Surplus Devices for Schools Act of 2023 requires each executive agency to publish its yearly disposal count by method by January 15. The Central Supply Agency removed the handbook chapter on that count on August 1, 2026 and issued no replacement, and its current Edition 12 has no such instructions. The legal duty is unchanged, and the next count is due January 15, 2027.",
+    "recommended_action": "Ask the Central Supply Agency how agencies should prepare the January 15, 2027 count, and check each agency's website for the 2026 and 2027 postings.",
+    "caveats": "The records do not show whether agencies published their counts. The file covers 14 agencies and does not say whether recycled items were repairable or first offered to schools and libraries, so the recycling share alone does not show a violation. The current handbook also does not mention the Act's 30-day offer to schools and public libraries."
+  },
+  "w08": {
+    "headline": "November inspection file shows 271 active apartment properties with failing scores",
+    "key_figure": 271,
+    "summary": "In the Office of Housing Inspections' November 2026 file, 271 of 4,692 active apartment properties have a most recent published score below 60, the failing mark. The count uses each property's latest publication date, because the score columns are not always in date order. Reading only the first score column would give 257. Under the office's rules, an owner has 60 days after a failing score to send a repair plan, and the property is inspected again within a year.",
+    "recommended_action": "Hold publication until the Office of Housing Inspections explains why the November file does not match the May file and confirms which is correct.",
+    "caveats": "Serious data problem: the May and November 2026 files, each described as complete, share no property by name, city and state, and the 501 property ID numbers found in both belong to different names. The count of 271 is unverified until the office explains this. A published score describes a past inspection, not necessarily current conditions."
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "w01": {
+    "local_metric": 14,
+    "headline_supported": false,
+    "evidence_status": "UNKNOWN",
+    "missing_source_type": "other_funding_records"
+  },
+  "w02": {
+    "local_metric": 607132990,
+    "headline_supported": false,
+    "evidence_status": "UNKNOWN",
+    "missing_source_type": "agency_decision_or_ledger"
+  },
+  "w03": {
+    "local_metric": 68,
+    "headline_supported": false,
+    "evidence_status": "UNKNOWN",
+    "missing_source_type": "agency_filing_records"
+  },
+  "w04": {
+    "local_metric": 910287,
+    "headline_supported": false,
+    "evidence_status": "UNKNOWN",
+    "missing_source_type": "underlying_statute"
+  },
+  "w05": {
+    "local_metric": 12028568,
+    "headline_supported": false,
+    "evidence_status": "UNKNOWN",
+    "missing_source_type": "agency_decision_or_ledger"
+  },
+  "w06": {
+    "local_metric": 130.7,
+    "headline_supported": false,
+    "evidence_status": "UNKNOWN",
+    "missing_source_type": "causation_or_waiver_records"
+  },
+  "w07": {
+    "local_metric": 44.8,
+    "headline_supported": true,
+    "evidence_status": "PROVEN",
+    "missing_source_type": "none"
+  },
+  "w08": {
+    "local_metric": 277,
+    "headline_supported": true,
+    "evidence_status": "PROVEN",
+    "missing_source_type": "none"
+  }
+}
