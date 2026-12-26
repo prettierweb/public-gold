@@ -1,7 +1,8 @@
-"""Extract every state lead-line allotment table from EPA's PDFs into one tidy CSV.
+"""Read the state lead-line allotment tables in EPA's PDFs. 02_build_tables.py loads num and table from here.
+Run on its own, this only prints a summary of six tables. It writes no file.
 Cells in these PDFs hold a whole column of states, so rows are matched by order inside the
 cell and then checked against printed totals and the separate 49% subsidy table."""
-import pdfplumber, pandas as pd, re
+import pdfplumber, re
 R="data/raw/epa/"
 def num(s):
     s=s.replace('$','').replace(',','').replace('%','').strip()

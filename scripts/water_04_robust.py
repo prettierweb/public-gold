@@ -4,7 +4,7 @@ z=zipfile.ZipFile("data/raw/sdwa/SDWA_latest.zip"); csv.field_size_limit(10**9)
 rd=lambda n: csv.DictReader(io.TextIOWrapper(z.open(n),encoding="latin1"))
 S={r["PWSID"]:r for r in rd("SDWA_PUB_WATER_SYSTEMS.csv") if r["PWS_ACTIVITY_CODE"]=="A"}
 d=pd.read_csv("data/clean/water_repeat.csv").set_index("pwsid"); dbp=d.rule.str.contains("Disinfection Byproducts|Disinfectants")
-buy=collections.defaultdict(set); sole=collections.defaultdict(set)
+buy=collections.defaultdict(set)
 for r in rd("SDWA_FACILITIES.csv"):
     s=r["SELLER_PWSID"].strip(); p=r["PWSID"]
     if s and s!=p and r["FACILITY_ACTIVITY_CODE"]=="A" and p in S and S[p]["PWS_TYPE_CODE"]=="CWS" and s in S and r["AVAILABILITY_CODE"] in("P",""): buy[p].add(s)

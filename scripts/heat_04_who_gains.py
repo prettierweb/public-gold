@@ -21,4 +21,4 @@ print("lose under all three:",[s for s in o.index if max(o.chg_override_removed[
 print("dollars per low income home:",o.paid_per_low_income_home.sort_values().round(0).to_dict())
 print("spread: US",round(act.sum()/o.low_income_homes.sum(),2))
 print("corr paid share vs 1981 pct",round(o.paid_share.corr(o.pct_1981),3),"vs need21",round(o.paid_share.corr(o.pct_need_fy21),3))
-w=o.index; print(o[["pct_1981","pct_need_fy21","pct_need_census24","paid_share","chg_override_removed","chg_straight_need_hhs21","chg_straight_need_census24"]].round(2).to_string())
+print(o[["pct_1981","pct_need_fy21","pct_need_census24","paid_share","chg_override_removed","chg_straight_need_hhs21","chg_straight_need_census24"]].round(2).to_string())

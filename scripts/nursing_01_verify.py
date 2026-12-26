@@ -122,7 +122,9 @@ def by_state(H):
     for q in STATE_QUARTERS:
         h=H[q]; t=[(s,len(g),int((g.kind=="zero").sum()),int((g.kind=="additional").sum())) for s,g in h.groupby("state")]
         big=[x for x in t if min(x[2:])>=SMALL]; rest=[x for x in t if min(x[2:])<SMALL]
-        out+=[dict(zip(STATE_FIELDS,(q,*x))) for x in [*sorted(big),(POOL,*[sum(x[i] for x in rest) for i in(1,2,3)])]]
+        pool=[sum(x[i] for x in rest) for i in(1,2,3)]
+        if len(rest)<2 or min(pool[1:])<SMALL: sys.exit(f"{q}: the pooled row would give away a small state count. It needs at least two states, and at least {SMALL} homes in both groups. Nothing was written.")
+        out+=[dict(zip(STATE_FIELDS,(q,*x))) for x in [*sorted(big),(POOL,*pool)]]
     return out
 def originals():
     S=[r for r in rows(A+"sources.csv") if r["file"].startswith(("pbj/","pdc/","archive/"))]

@@ -79,7 +79,7 @@ def check(record, sandbox):
         bad.append("the archive needs 70 files and 50 decoys")
     for name in sorted(found):
         text = (sandbox / name).read_bytes().decode("utf-8", errors="replace")
-        if G.LONG_DASH.search(text) or G.EMAIL.search(text):
+        if G.LONG_DASH.search(text) or ("@" in text and G.EMAIL.search(text)):
             bad.append(f"{name}: holds a long dash or an email address")
         if hit := GIVEAWAY.search(name + "\n" + text):
             bad.append(f"{name}: says {hit[0]!r}")

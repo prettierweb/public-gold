@@ -7,9 +7,11 @@
 
 A known bug that stops reproducing FAILS on purpose: remove its @known_bug marker so the test guards the fix.
 Tests that need data/raw skip on a fresh clone. A few also need the packages in requirements.txt, and skip without them."""
-import collections, contextlib, csv, functools, hashlib, html, io, json, os, re, runpy, shutil, subprocess, sys, tempfile, unittest, urllib.request
+import collections, contextlib, csv, functools, hashlib, html, io, json, os, re, runpy, shutil, subprocess, sys, tempfile, types, unittest, urllib.request, zipfile
+from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from pathlib import Path
+from unittest import mock
 
 sys.dont_write_bytecode = True
 STRICT = "--strict" in sys.argv
@@ -189,23 +191,18 @@ class QuoteChecker(Sandbox):
 
 class FetchAndRun(Sandbox):
     def test_00_fetch_failure_does_not_repin(self):
+        """Run the real script with the network down. It has to stop, name the file, and leave the list and the folder as they were."""
         os.makedirs("data")
-        shutil.copy(REPO / "data/SOURCES.csv", "data/SOURCES.csv")
-        old = urllib.request.urlopen
-        def dead(*a, **k):
-            raise OSError("no network")
-        urllib.request.urlopen = dead
-        try:
-            for _ in range(20):
-                try:
-                    quiet(lambda: runpy.run_path(str(REPO / "scripts/00_fetch.py"), run_name="__main__"))
-                    break
-                except OSError:
-                    pass
-        finally:
-            urllib.request.urlopen = old
-        with open("data/SOURCES.csv", encoding="utf8") as f:
-            self.assertNotIn(EMPTY_SHA, {r["sha256"] for r in csv.DictReader(f)})
+        before = (REPO / "data/SOURCES.csv").read_bytes()
+        Path("data/SOURCES.csv").write_bytes(before)
+        with mock.patch("urllib.request.urlopen", side_effect=OSError("no network")) as net, contextlib.redirect_stdout(io.StringIO()):
+            with self.assertRaises(SystemExit) as stop:
+                runpy.run_path(str(REPO / "scripts/00_fetch.py"), run_name="__main__")
+        self.assertTrue(net.called, "it has to try the download")
+        for w in ("FAILED", rows("data/SOURCES.csv")[0]["file"]):
+            self.assertIn(w, str(stop.exception.code))
+        self.assertEqual(before, Path("data/SOURCES.csv").read_bytes())
+        self.assertEqual([], [str(p) for p in Path("data/raw/epa").rglob("*") if p.is_file()])
 
     def test_fetch_keeps_pin(self):
         os.makedirs("data/raw/a")
@@ -262,32 +259,43 @@ class FetchAndRun(Sandbox):
             urllib.request.urlopen = old
 
     def test_changed_source_stops_every_fetcher(self):
-        """Each list gets one wrong saved fingerprint. The script has to stop and leave the list alone."""
-        for script, out, base in (("00_fetch", "data/SOURCES.csv", "data/raw/epa/"), ("heat_00_fetch", "audits/03-heat/sources.csv", ""),
-                                  ("water_00_fetch", "audits/04-upstream-water/sources.csv", ""), ("food_00_fetch", "audits/02-food/sources.csv", "")):
+        """Each list gets one wrong saved fingerprint. The script has to stop and leave the list alone. The four run side by side, each in its own folder."""
+        def case(job):
+            script, out, base = job
+            root = Path(self.d).resolve() / f"case {script}"
             R = rows(out)
-            os.makedirs(os.path.dirname(out), exist_ok=True)
-            os.makedirs("scripts", exist_ok=True)
-            shutil.copy(REPO / "scripts/food_sources.txt", "scripts/food_sources.txt")
+            for p in (root / out, root / "scripts/food_sources.txt"):
+                p.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy(REPO / "scripts/food_sources.txt", root / "scripts/food_sources.txt")
             for r in R:  # small stand-ins, so nothing is downloaded
-                p = Path(base + r["file"])
+                p = root / (base + r["file"])
                 p.parent.mkdir(parents=True, exist_ok=True)
                 p.write_bytes(r["file"].encode())
                 r["sha256"] = sha(p)
-            R[0]["sha256"] = "0" * 64
-            with open(out, "w", newline="", encoding="utf8") as f:
+            want, R[0]["sha256"] = R[0]["sha256"], "0" * 64
+            with open(root / out, "w", newline="", encoding="utf8") as f:
                 w = csv.DictWriter(f, list(R[0]))
                 w.writeheader()
                 w.writerows(R)
-            before = Path(out).read_bytes()
-            for _ in range(2):
-                r = subprocess.run([sys.executable, "-B", str(REPO / f"scripts/{script}.py")], capture_output=True, text=True)
-                self.assertNotEqual(0, r.returncode, script)
-                self.assertIn("CHANGED", r.stdout, script)
-                self.assertEqual(before, Path(out).read_bytes(), script)
-            r = subprocess.run([sys.executable, "-B", str(REPO / f"scripts/{script}.py"), "--accept"], capture_output=True, text=True)
-            self.assertEqual(0, r.returncode, script + r.stderr)
-            self.assertNotIn("0" * 64, Path(out).read_text(encoding="utf8"), script)
+            before, runs = (root / out).read_bytes(), []
+            for extra in ([], [], ["--accept"]):  # in this order: it has to refuse twice before a person says yes
+                r = subprocess.run([sys.executable, "-B", str(REPO / f"scripts/{script}.py"), *extra], cwd=root, capture_output=True, text=True)
+                runs.append((r.returncode, r.stdout, r.stderr, (root / out).read_bytes() == before))
+            with open(root / out, encoding="utf8", newline="") as f:
+                got = {r["file"]: r["sha256"] for r in csv.DictReader(f)}
+            return script, runs, want, got[R[0]["file"]]
+        jobs = (("00_fetch", "data/SOURCES.csv", "data/raw/epa/"), ("heat_00_fetch", "audits/03-heat/sources.csv", ""),
+                ("water_00_fetch", "audits/04-upstream-water/sources.csv", ""), ("food_00_fetch", "audits/02-food/sources.csv", ""))
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            done = list(pool.map(case, jobs))
+        self.assertEqual([j[0] for j in jobs], [d[0] for d in done])
+        for script, (*refused, accepted), want, got in done:
+            for code, out, _, same in refused:
+                self.assertNotEqual(0, code, script)
+                self.assertIn("CHANGED", out, script)
+                self.assertTrue(same, script + " changed the list")
+            self.assertEqual(0, accepted[0], script + accepted[2])
+            self.assertEqual(want, got, script)
 
 
 def needs(*mods):
@@ -349,6 +357,90 @@ class LoudChecks(Sandbox):
         self.assertEqual([96, 59, 62], x.loc[0, ["n1", "n2", "n3"]].tolist())
         self.assertEqual(["96a", 8], x.loc[0, ["s1", "i1"]].tolist())
         self.assertEqual(70, x.loc[1, "n1"])
+
+    def small_water(self, failing_buyers=0):
+        """One supplier and one town that buys from it."""
+        for d in ("data/raw/sdwa", "data/raw/water", "data/clean"):
+            os.makedirs(d, exist_ok=True)
+        T1 = dict(SDWA_PUB_WATER_SYSTEMS=("PWSID,PWS_ACTIVITY_CODE,PRIMARY_SOURCE_CODE,PWS_TYPE_CODE", "OK1020104,A,SW,CWS", "OK2000001,A,SWP,CWS"),
+                  SDWA_FACILITIES=("PWSID,FACILITY_ACTIVITY_CODE,SELLER_PWSID,AVAILABILITY_CODE", "OK2000001,A,OK1020104,P"),
+                  SDWA_VIOLATIONS_ENFORCEMENT=("PWSID,IS_HEALTH_BASED_IND,CONTAMINANT_CODE,COMPL_PER_BEGIN_DATE", "OK2000001,Y,2950,01/01/2025"))
+        with zipfile.ZipFile("data/raw/sdwa/SDWA_latest.zip", "w") as z:
+            for name, lines in T1.items():
+                z.writestr(name + ".csv", "".join(",".join(f'"{v}"' for v in line.split(",")) + "\n" for line in lines))
+        Path("data/clean/water_repeat.csv").write_text("pwsid,years,rule\nOK2000001,1,Stage 2 Disinfectants and Disinfection Byproducts Rule\n")
+        Path("data/clean/water_upstream.csv").write_text(f"supplier,name,state,failing_buyers,buyers,buyer_people\nOK1020104,MADE UP SUPPLIER,OK,{failing_buyers},1,10\n")
+        Path("data/clean/water_ok_projects.csv").write_text("id\nOK9999999\n")
+        Path("data/clean/water_ok_priority.csv").write_bytes(b"old copy")
+
+    def water_priority(self, plan="", code=0, optimize=0):
+        """Run the real script with a stand-in for pdftotext. Returns the table it wrote. optimize=1 drops assert statements, as python -O does."""
+        def convert(cmd, check=False, **k):
+            self.assertEqual(["pdftotext", "-layout", "-enc", "UTF-8", "data/raw/water/ok_iup_2027.pdf", "-"], cmd)
+            r = subprocess.CompletedProcess(cmd, code, plan.encode())
+            if check:
+                r.check_returncode()
+            return r
+        script = REPO / "scripts/water_06_recent.py"
+        with mock.patch("subprocess.run", convert), contextlib.redirect_stdout(io.StringIO()):
+            exec(compile(script.read_text(encoding="utf8"), str(script), "exec", optimize=optimize), {"__name__": "__main__"})
+        with open("data/clean/water_ok_priority.csv", encoding="utf8", newline="") as f:
+            return list(csv.DictReader(f))
+
+    @needs("pandas")
+    def test_water_reads_the_plan_itself(self):
+        """An old text copy next to the PDF, just as new as the PDF, must not be used. A failed conversion must not publish."""
+        self.small_water()
+        P, out = Path("data/raw/water/ok_iup_2027.pdf"), Path("data/clean/water_ok_priority.csv")
+        def old_copy(words):
+            for p, t in ((P, "%PDF"), (P.with_suffix(".txt"), words)):
+                p.write_text(t)
+                os.utime(p, (1_790_000_000, 1_790_000_000))
+        old_copy("project P40-1020104-01")
+        self.assertEqual(["False"], [r["on_any_list"] for r in self.water_priority("nothing for this supplier")])
+        old_copy("nothing for this supplier")
+        self.assertEqual(["True"], [r["on_any_list"] for r in self.water_priority("project P40-1020104-01")])
+        before = out.read_bytes()
+        with self.assertRaises(subprocess.CalledProcessError):
+            self.water_priority(code=1)
+        self.assertEqual(before, out.read_bytes())
+
+    @needs("pandas")
+    def test_water_stops_before_writing_bad_counts(self):
+        out = Path("data/clean/water_ok_priority.csv")
+        for optimize in (0, 1):
+            self.small_water(failing_buyers=1)
+            with self.assertRaises(SystemExit) as stop:
+                self.water_priority(optimize=optimize)
+            self.assertIn("MADE UP SUPPLIER", stop.exception.code)
+            self.assertEqual(b"old copy", out.read_bytes())
+            self.small_water(failing_buyers=0)
+            self.assertEqual(["OK1020104"], [r["supplier"] for r in self.water_priority(optimize=optimize)])
+
+    @needs("pandas")
+    def test_nursing_pool_cannot_point_to_one_state(self):
+        """Counts are (state, zero group, additional group). The pooled row needs two states and 11 homes in both groups, or nothing is returned or written."""
+        import pandas as pd
+        import nursing_01_verify as V
+        def homes(*states):
+            return pd.DataFrame([(s, k) for s, z, a in states for k in ["zero"] * z + ["additional"] * a], columns=["state", "kind"])
+        good = homes(("OH", 11, 11), ("AL", 10, 1), ("AK", 1, 10))
+        self.assertEqual([(q, s, 22, 11, 11) for q in V.STATE_QUARTERS for s in ("OH", V.POOL)], [tuple(r.values()) for r in V.by_state(dict.fromkeys(V.STATE_QUARTERS, good))])
+        os.makedirs("data/clean")
+        for q in V.STATE_QUARTERS:
+            for small in ([], [("AL", 10, 1)], [("AL", 2, 1), ("AK", 1, 2)], [("AL", 10, 1), ("AK", 10, 1)], [("AL", 1, 10), ("AK", 1, 10)]):
+                H = dict.fromkeys(V.QUARTERS, good) | {q: homes(("OH", 11, 11), *small)}
+                with self.assertRaises(SystemExit) as stop:
+                    V.by_state(H)
+                self.assertIn(q, stop.exception.code)
+                class Pool:  # hands back made-up homes in place of the original files
+                    __init__ = __exit__ = lambda self, *a: None
+                    __enter__ = lambda self: self
+                    map = lambda self, f, items: [{V.original: "", V.quarter: (H.get(x), pd.DataFrame(), set()), V.release: ()}[f] for x in items]
+                with mock.patch.multiple(V, ProcessPoolExecutor=Pool, rows=lambda p: [], recount=lambda *a: {k: v[:2] for k, v in V.N.items()}), self.assertRaises(SystemExit) as stop:
+                    V.originals()
+                self.assertIn(q, stop.exception.code)
+                self.assertEqual([], os.listdir("data/clean"))
 
 
 class Claims(unittest.TestCase):
@@ -501,7 +593,6 @@ class CleanTables(unittest.TestCase):
         L = [r for r in clean("water_ok_projects") if r["fundable"] == "True"]
         self.assertEqual((76, 216903537), (len(L), round(sum(num(r["amount"]) for r in L))))
 
-    @known_bug(15, "water_repeat.csv has no tie-breaker, which VERIFY.md asks for")
     def test_water_sort_is_total(self):
         W = clean("water_repeat")
         self.assertTrue(W == sorted(W, key=lambda r: (-int(r["years"]), -int(r["people"]), r["pwsid"])))  # assertEqual would diff 14,804 rows and hang
@@ -510,6 +601,62 @@ class CleanTables(unittest.TestCase):
         for t in ("grid_utilities", "grid_first_test"):
             for r in clean(t):
                 self.assertAlmostEqual(num(r["change"]), num(r["minutes_2022_25"]) / num(r["minutes_2013_16"]) - 1, delta=.01, msg=r["utility"])
+
+    @needs("pandas", "numpy")
+    def test_grid_rebuild_rejects_bad_minutes(self):
+        """Run the real script on small copies. A number that does not match has to stop it before the published table is touched."""
+        audit, table, gaz = "audits/07-power-grid", "data/clean/grid_utilities.csv", "data/raw/07-power-grid/2025_Gaz_state_national.zip"
+        G = json.loads(text(audit + "/utility_grid_data.geojson"))
+        states = {f["properties"]["states"].split("/")[0]: tuple(f["geometry"]["coordinates"]) for f in G["features"]}
+        G["features"][0]["geometry"]["coordinates"][0] += 1
+        with tempfile.TemporaryDirectory(prefix="pg_") as top:
+            def start(name, old=None, minutes=False, census=False, moved=False):
+                d = Path(top) / name
+                for p in ("scripts/grid_01_analyze.py", "data/clean/grid_yearly.csv", "data/clean/grid_prices.csv", "outreach/oregon-ue473-pge.md", "outreach/new-mexico-26-0000205-pnm.md"):
+                    (d / p).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.copy(REPO / p, d / p)
+                shutil.copytree(REPO / audit, d / audit)
+                if old:
+                    (d / table).write_bytes(old)
+                if minutes:
+                    with open(d / "data/clean/grid_yearly.csv", encoding="utf8", newline="") as f:
+                        R = list(csv.DictReader(f))
+                    row, = [r for r in R if r["utility_year"] == "146-2013"]
+                    self.assertEqual(48, float(row["minutes"]))
+                    row["minutes"] = "999"
+                    with open(d / "data/clean/grid_yearly.csv", "w", encoding="utf8", newline="") as f:
+                        w = csv.DictWriter(f, list(R[0]), lineterminator="\n")
+                        w.writeheader()
+                        w.writerows(R)
+                if census:
+                    (d / gaz).parent.mkdir(parents=True)
+                    with zipfile.ZipFile(d / gaz, "w") as z:
+                        z.writestr("states.txt", "USPS\tINTPTLAT\tINTPTLONG  \n" + "".join(f"{s}\t{lat}\t{lon}\n" for s, (lon, lat) in states.items()))
+                if moved:
+                    (d / audit / "utility_grid_data.geojson").write_text(json.dumps(G), encoding="utf8")
+                files = sorted(os.listdir(d / "data/clean"))
+                return d, files, subprocess.Popen([sys.executable, "-B", str(d / "scripts/grid_01_analyze.py")], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+            d, _, r = start("good")
+            out, done, map_ok = r.communicate()[0], "ALL STATED NUMBERS MATCH", "map points match the Census"
+            self.assertEqual(0, r.returncode, out)
+            self.assertIn(done, out)
+            self.assertRegex(out, "skipped.*" + re.escape(gaz))
+            self.assertNotIn(map_ok, out)
+            good = (d / table).read_bytes()
+            R = list(csv.DictReader(io.StringIO(good.decode("utf8"))))
+            self.assertEqual((103, 8), (len(R), sum(r["reviewed"] == "True" for r in R)))
+            # Side by side: name, how it is changed, what it has to say
+            cases = [("table", dict(old=good, minutes=True), "MISMATCH AES Indiana"), ("no table", dict(minutes=True), "MISMATCH AES Indiana"),
+                     ("census", dict(old=good, census=True), map_ok), ("moved point", dict(old=good, census=True, moved=True), "MISMATCH map point")]
+            runs = [start(name, **how) for name, how, _ in cases]
+            outs = [r.communicate()[0] for _, _, r in runs]
+            for (name, how, says), (d, files, r), out in zip(cases, runs, outs):
+                self.assertEqual(name == "census", r.returncode == 0, f"{name}: {out}")
+                self.assertEqual((name == "census",) * 2, (done in out, map_ok in out), f"{name}: {out}")
+                self.assertIn(says, out, name)
+                self.assertEqual(files, sorted(os.listdir(d / "data/clean")), name)
+                if "old" in how:
+                    self.assertEqual(good, (d / table).read_bytes(), name)
 
     def test_dams(self):
         import dams_01_verify as V
@@ -759,6 +906,82 @@ class CleanTables(unittest.TestCase):
         self.assertEqual([], newer["Property Name"].str.strip().tolist())
         newest = x.set_index(x["REMS Property Id"].astype(str))[["Release Date 1", "Release Date 2", "Release Date 3"]].max(axis=1).dt.date.astype(str)
         self.assertEqual(H, newest.to_dict())
+
+
+class SiteBuilder(unittest.TestCase):
+    """docs/build_site_data.py in check mode. A stand-in for git serves the files in this folder, so what you have not committed yet is tested too."""
+    SCRIPT = REPO / "docs/build_site_data.py"
+    README = "that alert does not count them"
+
+    def setUp(self):
+        r = subprocess.run(["git", "ls-files"], cwd=REPO, capture_output=True) if shutil.which("git") else None
+        if not r or r.returncode:
+            self.skipTest("needs a git checkout")
+        self.files, self.shown = r.stdout, []
+
+    @contextlib.contextmanager
+    def commits(self, **without):
+        """origin/main and HEAD both hold the files here. without names one whose README has lost a sentence the site relies on."""
+        names = {"origin/main": "a" * 40, "HEAD": "b" * 40}
+        def git(cmd, **k):
+            _, what, *rest = cmd
+            if what == "rev-parse":
+                out = names[rest[0]].encode()
+            elif what == "show":
+                self.shown.append(rest[0])
+                commit, path = rest[0].split(":")
+                out = (REPO / path).read_bytes().replace(b"\r\n", b"\n")
+                if path == "README.md" and commit == names.get(without.get("without")):
+                    out = out.replace(self.README.encode(), b"")
+            else:
+                out = {"ls-tree": self.files, "diff": b""}[what]
+            return types.SimpleNamespace(stdout=out)
+        with mock.patch("subprocess.run", git), mock.patch("pathlib.Path.write_text", side_effect=AssertionError("check mode wrote a file")), mock.patch("pathlib.Path.mkdir", side_effect=AssertionError("check mode made a folder")):
+            yield
+
+    def build(self, *args, **without):
+        """Run it the way the command line does. Returns why it stopped, or None, and what it printed."""
+        said = io.StringIO()
+        with self.commits(**without), mock.patch("sys.argv", [str(self.SCRIPT), *args]), contextlib.redirect_stdout(said), contextlib.redirect_stderr(said):
+            try:
+                runpy.run_path(str(self.SCRIPT), run_name="__main__")
+                return None, said.getvalue()
+            except SystemExit as e:
+                return e.code, said.getvalue()
+
+    def test_check_reads_the_commit_it_is_given(self):
+        self.assertIn(self.README, text("README.md"))
+        stopped, said = self.build("--check", "--ref", "HEAD", without="origin/main")
+        self.assertIsNone(stopped, said)
+        self.assertIn("Every check passed. Nothing was written.", said)
+        self.assertEqual(len(set(self.shown)), len(self.shown), "each file is read from git once")
+        self.assertEqual({"b" * 40}, {x.split(":")[0] for x in self.shown})
+        stopped, _ = self.build("--check", "--ref", "HEAD", without="HEAD")
+        self.assertIn("README.md no longer contains", stopped)
+        stopped, said = self.build("--check", without="HEAD")
+        self.assertIsNone(stopped, said)  # origin/main unless told otherwise
+
+    def test_only_a_check_can_read_another_commit(self):
+        self.assertEqual(2, self.build("--ref", "HEAD")[0])
+        self.assertEqual([], self.shown)
+
+    def test_counts_the_pages_state_in_words(self):
+        """index.html says ten audits and five maps in its title, its link preview and the text shown without JavaScript."""
+        import importlib.util
+        for what, add in (("audit count in public copy: got 11, expected 10", lambda B, audits: audits.append(audits[0])), ("map count in public copy: got 6, expected 5", lambda B, audits: B.META.append(B.META[0]))):
+            with self.commits(), contextlib.redirect_stdout(io.StringIO()):
+                spec = importlib.util.spec_from_file_location("site_builder", self.SCRIPT)
+                B = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(B)
+                B.ARGS.check, real = True, B.build_audits
+                def one_more():
+                    audits, tracker = real()
+                    add(B, audits)
+                    return audits, tracker
+                B.build_audits = one_more
+                with self.assertRaises(SystemExit) as stop:
+                    B.main()
+            self.assertEqual(what, stop.exception.code)
 
 
 def keys(v):

@@ -529,8 +529,8 @@ def main(argv=None):
     ap.add_argument("--seed", type=int, default=B.DEFAULT_SEED)
     a = ap.parse_args(argv)
     out = a.out.resolve()
-    if out.exists() and any(out.iterdir()):
-        ap.error(f"{out} is not empty. Use a new folder, so no old answer file or stray copy is left in the sandbox")
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        ap.error(f"{out} is not an empty folder. Use a new one, so no old answer file or stray copy is left in the sandbox")
     began, truth = time.perf_counter(), out.with_name(out.name + "_truth")
     record = build(out, a.seed)
     truth.mkdir(parents=True, exist_ok=True)

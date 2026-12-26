@@ -1,5 +1,5 @@
 """Do towns that buy water fail more often when their supplier fails too? Compared inside each state."""
-import zipfile,csv,io,collections,pandas as pd,random,math
+import zipfile,csv,io,collections,pandas as pd,random
 z=zipfile.ZipFile("data/raw/sdwa/SDWA_latest.zip"); csv.field_size_limit(10**9)
 rd=lambda n: csv.DictReader(io.TextIOWrapper(z.open(n),encoding="latin1"))
 S={r["PWSID"]:r for r in rd("SDWA_PUB_WATER_SYSTEMS.csv") if r["PWS_ACTIVITY_CODE"]=="A"}

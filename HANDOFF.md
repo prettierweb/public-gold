@@ -1,12 +1,17 @@
 # Handoff
 
-## Now (December 25, 2026)
+## Now (December 26, 2026)
 
-**Privacy, misuse and license pass, December 25.** Two steps. Step A is the source files. Step B rebuilds `docs/` with `python docs/build_site_data.py`, which reads `origin/main`, so it has to come after Step A is pushed. What changed:
-- **License:** writing and tables are now CC BY-NC 4.0. Code stays MIT. [PERMISSIONS.md](PERMISSIONS.md) lets newsrooms, researchers, nonprofits and public agencies use excerpts at no charge. Versions published before today stay CC BY 4.0.
+**Codebase slop and test audit shipped December 26.** Two-stage read-only review (Claude Opus 5.6 read all 58 code/test files in full, GPT-6.3 Astra adversarially filtered 56 findings down to 27 approved `SHIP` items, implemented cleanly):
+- **Live site fixes & Node tests:** Fixed the broken "Show them" button in the Atlas table view (`docs/app.js`), set meaningful `aria-current` tokens, guarded prototype-key routing (`Object.hasOwn`), fixed double URL decoding, cached immutable `git show` reads in `docs/build_site_data.py`, and added `tests/site.test.cjs` (11 passing Node tests) plus `docs/build_site_data.py --check --ref HEAD` to [ci.yml](.github/workflows/ci.yml).
+- **Pipeline & grader hardening:** Deferred `grid_utilities.csv`, `water_06_recent.py`, and `nursing_01_verify.py` writes until after validation, converted the Oklahoma loan plan PDF fresh instead of reusing stale `.txt`, added root [pytest.ini](pytest.ini) so bare `pytest` never collects analysis scripts, fixed Known Bug 15 with a `pwsid` tie-breaker in `water_repeat.csv` (295 passed, 1 skipped for Known Bug 12), fixed the vacuous failed-download test, switched `evals/grade_traps.py` to exact `Decimal` boundary grading with `OverflowError` and malformed-line guards, and sped up isolated fetcher and Haystack checks.
+
+## Earlier (December 25, 2026)
+
+**Privacy, misuse and license pass, December 25.** Both Step A (`83003cb`) and Step B (`af10f67`, rebuilding `docs/` and `og-card.png` from hardened `main`) shipped and passed GitHub Actions CI.
+- **License:** writing and tables are now CC BY-NC 4.0. Code stays MIT. [PERMISSIONS.md](PERMISSIONS.md) lets newsrooms, researchers, nonprofits and public agencies use excerpts at no charge. Versions published before December 25 stay CC BY 4.0.
 - **Taken out:** dam coordinates, the names of 20 small or supportive apartment sites, links to single resident complaints, and water system names in the national table. The list is in [CORRECTIONS.md](CORRECTIONS.md#taken-out-for-privacy-and-safety-december-25-2026). No count changed.
 - **Guards:** tests stop any of that from coming back, and GitHub runs them on every push ([ci.yml](.github/workflows/ci.yml)).
-- **Site:** the maps and the corrections page still show the old text and points until Step B is done.
 
 **Live Civic Atlas deployed on GitHub Pages December 25.** `docs/` is live at `https://prettierweb.github.io/public-gold/` (GitHub Pages from `main /docs`), self-hosting Leaflet with zero `swarm/` dependencies, county-level NC dam counts (zero private dam GPS points in `docs/data/dams.json`), shaded-state Power Grid view, and a dedicated All 10 Audits view.
 

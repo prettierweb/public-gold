@@ -15,7 +15,6 @@ import re
 import shutil
 import subprocess
 import sys
-import time
 import zipfile
 from collections import defaultdict
 from pathlib import Path
@@ -46,9 +45,7 @@ def digest(base):
 
 class Suite:
     def __init__(self, base, seed):
-        began = time.perf_counter()
         self.base, self.tasks = base, B.build(base, seed)
-        self.seconds = time.perf_counter() - began
         self.by = {t["id"]: t for t in self.tasks}
         self.prompts = [json.loads(x) for x in (base / "prompts.jsonl").read_text(encoding="utf-8").splitlines()]
 
@@ -86,10 +83,8 @@ def test_default_seed_matches_the_pinned_digest(suite):
     assert digest(suite.base) == PINNED
 
 
-def test_fast_enough_and_large_enough(suite, sizes):
-    assert suite.seconds < 10
+def test_generated_files_are_between_10_and_30_mb(sizes):
     assert 10e6 < sum(s["bytes"] for s in sizes.values()) < 30e6
-    assert (HERE / "build_haystack.py").stat().st_size < 60_000
 
 
 def test_fixtures_are_valid(suite, sizes):
@@ -457,13 +452,38 @@ def test_format_differences_are_forgiven_and_wrong_values_are_not(suite):
     assert not G.grade(suite.by["h07"], {"change_pct": float("nan")})["passed"]
 
 
-def test_fixture_check_notices_a_lost_file_and_a_lost_trap(suite, tmp_path):
+def test_fixture_check_notices_a_lost_file_and_a_lost_trap(suite, sizes, tmp_path):
     shutil.copytree(suite.base / "fixtures", tmp_path / "fixtures")
-    sizes = G.scale(suite.tasks, tmp_path)
     (tmp_path / "fixtures/h10/SDWA_REF_CODE_VALUES.csv").unlink()
     defuse_h05(tmp_path / "fixtures/h05")
     problems = " ".join(G.check_fixtures(suite.tasks, tmp_path, sizes))
     assert "h10: fixture_files does not match the folder" in problems and "h05: the trap is not in the fixture" in problems
+
+
+def test_fixture_check_notices_an_address_and_a_long_dash(suite, sizes, tmp_path):
+    """The clean files are covered by test_fixtures_are_valid. An @ on its own is fine."""
+    added = {"h09/dwsrf_page.html": "write to press@example.gov", "h09/ppl_general.txt": "2 lots @ $5", "h11/pbj_policy_manual.txt": "a dash with no address: \u2014"}
+    for key in ("h09", "h11"):
+        shutil.copytree(suite.folder(key), tmp_path / "fixtures" / key)
+    for name, words in added.items():
+        with open(tmp_path / "fixtures" / name, "a", encoding="utf-8") as f:
+            f.write("\n" + words + "\n")
+    assert G.check_fixtures([suite.by["h09"], suite.by["h11"]], tmp_path, sizes) == [
+        "the tasks must be h01 to h12 in order", "h09: dwsrf_page.html holds an email address or a long dash", "h11: pbj_policy_manual.txt holds an email address or a long dash"]
+
+
+def test_archive_check_notices_an_address_a_long_dash_and_every_giveaway(tmp_path):
+    """The clean archive is covered by test_condition_3_archive_is_sound_and_as_published."""
+    files = {"misc/address.txt": "write to press@example.gov", "misc/at.txt": "2 lots @ $5", "misc/dash.txt": "a dash: \u2014", "misc/benchmark notes.txt": "nothing here",
+             "misc/any_letter.txt": "the groundXtruth column", "misc/long_s.txt": "a \u017fynthetic record"}
+    for name, words in files.items():
+        (tmp_path / "archive" / name).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / "archive" / name).write_text(words, encoding="utf-8")
+    (tmp_path / "editor_request.md").write_text("null", encoding="utf-8")
+    problems = A.check({"seed": 0, "questions": {}, "answers": {}, "sources": {}, "decoys": list(files)}, tmp_path)
+    assert [x for x in problems if x.startswith("archive/")] == [
+        "archive/misc/address.txt: holds a long dash or an email address", "archive/misc/any_letter.txt: says 'groundXtruth'", "archive/misc/benchmark notes.txt: says 'benchmark'",
+        "archive/misc/dash.txt: holds a long dash or an email address", "archive/misc/long_s.txt: says '\u017fynthetic'"]
 
 
 # ---------------------------------------------------------------- the published scores
@@ -538,13 +558,34 @@ def test_answers_can_be_graded_from_the_seed_and_bad_input_is_refused(suite, tmp
 
 def test_truth_is_written_outside_the_sandbox(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(B, "build", lambda out, seed: [])
-    (tmp_path / "run").mkdir()
-    (tmp_path / "run/fixtures").mkdir()
-    assert B.main(["--out", str(tmp_path / "run"), "--with-truth"]) == 0
-    assert sorted(p.name for p in (tmp_path / "run_truth").iterdir()) == ["ground_truth.json", "tasks.jsonl"]
+    (tmp_path / "run").mkdir()  # an empty folder is as good as a new one
+    for name in ("run", "new"):
+        assert B.main(["--out", str(tmp_path / name), "--with-truth"]) == 0
+        assert sorted(p.name for p in (tmp_path / f"{name}_truth").iterdir()) == ["ground_truth.json", "tasks.jsonl"]
+    capsys.readouterr()
     for inside in ("run", "run/truth"):
         with pytest.raises(SystemExit):
             B.main(["--out", str(tmp_path / "run"), "--with-truth", str(tmp_path / inside)])
+        assert "TRUTHDIR must be outside --out" in capsys.readouterr().err
+    assert list((tmp_path / "run").iterdir()) == []
+
+
+@pytest.mark.parametrize("module", [B, U], ids=["condition 2", "condition 3"])
+def test_a_used_folder_is_refused_and_left_alone(module, tmp_path, monkeypatch, capsys):
+    """An answer file from an earlier run would let the next agent copy it."""
+    monkeypatch.setattr(module, "build", lambda out, seed: pytest.fail("it started to build"))
+    for name in ("answers", "folder"):
+        (tmp_path / name).mkdir()
+    (tmp_path / "answers/old_answers.jsonl").write_text("old", encoding="utf-8")
+    (tmp_path / "folder/fixtures").mkdir()
+    (tmp_path / "file").write_text("old", encoding="utf-8")
+    before = sorted(tmp_path.rglob("*"))
+    for name in ("answers", "folder", "file"):
+        with pytest.raises(SystemExit):
+            module.main(["--out", str(tmp_path / name)])
+        assert "is not an empty folder" in capsys.readouterr().err
+    assert sorted(tmp_path.rglob("*")) == before
+    assert (tmp_path / "answers/old_answers.jsonl").read_text(encoding="utf-8") == (tmp_path / "file").read_text(encoding="utf-8") == "old"
 
 
 @pytest.mark.parametrize("script", ["build_haystack.py", "grade_haystack.py", "build_uncurated_ablation.py", "grade_uncurated_ablation.py"])

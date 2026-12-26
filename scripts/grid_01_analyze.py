@@ -1,5 +1,5 @@
 """Audit 7: did the value of local wires and equipment added per customer rise while ordinary outage minutes got worse?
-  python scripts/grid_01_analyze.py          offline. Rebuilds data/clean/grid_utilities.csv from two small tables in this repo, then checks every stated number
+  python scripts/grid_01_analyze.py          offline. Works out data/clean/grid_utilities.csv from two small tables in this repo, checks every stated number, and only then writes it
   python scripts/grid_01_analyze.py --pudl   first rebuilds those two tables from the original files, and stops if anything differs
 The two tables are data/clean/grid_yearly.csv (one row per utility and year) and data/clean/grid_prices.csv (yearly price indexes).
 Originals: EIA Form 861 and FERC Form 1 as published by PUDL (Catalyst Cooperative), and price indexes from FRED. Addresses and fingerprints are in audits/07-power-grid/sources.csv.
@@ -116,9 +116,10 @@ def checks(M,P,S):
         check(max(abs(p["minutes_2013_16"]-r.minutes_a),abs(p["minutes_2022_25"]-r.minutes_b))<.0501 and abs(p["real_capital_per_customer_change"]-r.dollars_change)<.000501,f"map numbers {r.utility}"); check("not the service area" in p["location_note"],f"map location note {r.utility}")
     gaz=R+"2025_Gaz_state_national.zip"
     if os.path.exists(gaz):
-        z=zipfile.ZipFile(gaz); t=z.read(z.namelist()[0]).decode("utf8"); g=pd.read_csv(io.StringIO(t),sep="|" if "|" in t[:200] else "\t"); g.columns=g.columns.str.strip(); g=g.set_index("USPS")
+        before=len(bad); z=zipfile.ZipFile(gaz); t=z.read(z.namelist()[0]).decode("utf8"); g=pd.read_csv(io.StringIO(t),sep="|" if "|" in t[:200] else "\t"); g.columns=g.columns.str.strip(); g=g.set_index("USPS")
         for f in by.values(): s=f["properties"]["states"].split("/")[0]; check(f["geometry"]["coordinates"]==[float(g.INTPTLONG[s]),float(g.INTPTLAT[s])],f"map point for {f['properties']['utility']}")
-        print("map points match the Census state points")
+        if len(bad)==before: print("map points match the Census state points")
+    else: print("skipped: map points were not compared with the Census state points, because this file is missing:",gaz)
     # the same numbers in the words people read
     page=open(A+"README.md",encoding="utf8").read()
     for u,(n,a,b,c,m1,m2,mc,gd,tr) in NAMED.items(): row=f"| ${a} to ${b} | {c:+.1f}% | {m1} to {m2} | {mc:+.1f}% |"; check(any(n in l and row in l for l in page.splitlines()),f"README row for {n}: {row}")
@@ -127,8 +128,9 @@ def checks(M,P,S):
 def main():
     os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     if "--pudl" in sys.argv: originals()
-    M,P,S=analyze(); t=table(S); save(t,TABLE); checks(M,P,S)
+    M,P,S=analyze(); t=table(S); checks(M,P,S)
     print(t[t.reviewed][["utility","dollars_2013_16","dollars_2022_25","dollars_change","minutes_2013_16","minutes_2022_25","change"]].to_string(index=False))
-    if bad: sys.exit(f"{len(bad)} stated number(s) do not match")
+    if bad: sys.exit(f"{len(bad)} stated number(s) do not match. {TABLE} was left alone.")
+    save(t,TABLE)
     print(f"ALL STATED NUMBERS MATCH. {len(S)} utilities, {S.passes_checks.sum()} pass every check. {TABLE} written")
 if __name__=="__main__": main()

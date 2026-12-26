@@ -788,11 +788,13 @@ def write_truth(tasks, folder, seed):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Build the haystack eval fixtures")
-    ap.add_argument("--out", required=True, type=Path, help="sandbox folder: fixtures and prompts only")
+    ap.add_argument("--out", required=True, type=Path, help="new or empty sandbox folder: fixtures and prompts only")
     ap.add_argument("--seed", type=int, default=DEFAULT_SEED)
     ap.add_argument("--with-truth", nargs="?", const="", metavar="TRUTHDIR", help="also write the answers, outside --out")
     a = ap.parse_args(argv)
     out, truth, began = a.out.resolve(), None, time.perf_counter()
+    if out.exists() and (not out.is_dir() or any(out.iterdir())):
+        ap.error(f"{out} is not an empty folder. Use a new one, so no old answer file or stray copy is left in the sandbox")
     if a.with_truth is not None:
         truth = Path(a.with_truth).resolve() if a.with_truth else out.with_name(out.name + "_truth")
         if truth == out or out in truth.parents:

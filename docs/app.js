@@ -86,6 +86,9 @@
   const pickList = (d, { ids, say, names }, n) => `<ul class="related">${ids.map((id, i) => `<li><button type="button" data-id="${esc(id)}"><span>${esc(names ? names[i] : d.byId.get(id).name)}</span><span class="n">${esc(say ? say[i] : n(d.byId.get(id)))}</span></button></li>`).join("")}</ul>`;
   const plural = (n, d) => `${fmt.format(n)} ${n === 1 ? d.regions.one : d.regions.many}`;
 
+  // The styles match any aria-current, so a link that is not current must not carry the attribute at all.
+  const current = (a, on, token) => on ? a.setAttribute("aria-current", token) : a.removeAttribute("aria-current");
+
   const right = (t) => ["num", "num1", "pct", "usd"].includes(t);
 
   // Search ignores case, accents, curly quotes and the difference between & and "and".
@@ -582,7 +585,7 @@
   }
 
   async function showAtlas(parts, stale) {
-    const layerId = MARKS[parts[0]] ? parts[0] : "water";
+    const layerId = Object.hasOwn(MARKS, parts[0]) ? parts[0] : "water";
     const rest = parts.slice(1);
     const nextMode = rest[0] === "table" ? (rest.shift(), "table") : "map";
     const [d, b] = await Promise.all([get(layerId), get("base")]);
@@ -593,7 +596,7 @@
     const changed = shown !== d, before = picked, wasMode = mode, wasMissing = missingId;
     shown = d;
     mode = nextMode;
-    const rawId = rest[0] ? decodeURIComponent(rest[0]) : null;
+    const rawId = rest[0] || null;  // route() already decoded the address once
     const record = rawId && d.byId.get(rawId), place = rawId && regionsOf(d).get(rawId);
     picked = record || place?.records.length || place && d.id === "grid" ? rawId : null;
     missingId = rawId && !picked ? rawId : null;
@@ -608,7 +611,7 @@
       topOfTable = true;
       cameFrom = null;
       $("view-atlas").dataset.layer = layerId;
-      for (const a of document.querySelectorAll("#layers a")) a.toggleAttribute("aria-current", a.dataset.layer === layerId);
+      for (const a of document.querySelectorAll("#layers a")) current(a, a.dataset.layer === layerId, "true");
       $("funnel").hidden = !d.funnel;
       $("funnel").innerHTML = (d.funnel ?? []).map((t) => `<span>${esc(t)}</span>`).join(" \u2192 ");
     }
@@ -777,7 +780,7 @@
     $("fail").hidden = true;
     try {
       for (const v of VIEWS) $("view-" + v).hidden = v !== view;
-      for (const a of document.querySelectorAll("[data-nav]")) a.toggleAttribute("aria-current", a.dataset.nav === view);
+      for (const a of document.querySelectorAll("[data-nav]")) current(a, a.dataset.nav === view, "page");
       if (view !== lastView) scrollTo(0, 0);
       lastView = view;
       if (view === "overview") showOverview();
@@ -820,7 +823,7 @@
     $("table").addEventListener("click", (e) => {
       if (e.target.closest('[data-act="reveal"]')) {
         const q = query("q");
-        reveal(new Set(shown.records.filter((r) => hay(r).includes(q)).map((r) => r.cls)));
+        reveal(new Set(shown.records.filter((r) => hay(shown, r).includes(q)).map((r) => r.cls)));
         drawTable();
         $("q").focus();
         return;

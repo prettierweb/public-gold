@@ -17,7 +17,7 @@ rows=[]
 for p,v in Y.items():
     s=S[p]; top=max(C[p],key=lambda k:len(C[p][k]))
     rows.append(dict(pwsid=p,agency=s["PRIMACY_AGENCY_CODE"],owner=s["OWNER_TYPE_CODE"],people=int(s["POPULATION_SERVED_COUNT"] or 0),years=len(v),last=max(v),since2022=len([q for q in v if q>=2022]),rule=ref.get(("RULE_CODE",top),top),open=p in O))
-d=pd.DataFrame(rows).sort_values(["years","people"],ascending=False); d.to_csv("data/clean/water_repeat.csv",index=False)
+d=pd.DataFrame(rows).sort_values(["years","people","pwsid"],ascending=[False,False,True]); d.to_csv("data/clean/water_repeat.csv",index=False)
 r=d[d.years>=5]; print(len(r),f"{r.people.sum():,}"); print(r.groupby("rule").agg(n=("people","size"),people=("people","sum")).sort_values("n",ascending=False).head(10))
 print(r.groupby("agency").agg(n=("people","size"),people=("people","sum")).sort_values("n",ascending=False).head(15)); print(r.owner.value_counts()); print("still new violations 2025+",(r["last"]>=2025).sum(), "open",r.open.sum())
 print(r.head(12).to_string())

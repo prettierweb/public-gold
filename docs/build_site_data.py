@@ -1,6 +1,7 @@
 """Compile the Public Gold explorer data from the audits, tables and ledger in this repo.
 
-    python docs/build_site_data.py
+    python docs/build_site_data.py                      build from origin/main and write ./data
+    python docs/build_site_data.py --check --ref HEAD   run every check on another commit and write nothing (CI does this)
 
 Reads every audit file from the newest public commit (origin/main), not from the working folder,
 so the site can only say what is already on GitHub. Push an audit change first, then rebuild.
@@ -9,10 +10,12 @@ Needs Python 3.10 or newer and a git clone of the repo. No other packages.
 Every number typed into a sentence below is checked against its source file with
 need(), so the build stops if a source changes and the sentence goes stale.
 """
+import argparse
 import collections
 import csv
 import datetime
 import decimal
+import functools
 import hashlib
 import html
 import io
@@ -21,6 +24,7 @@ import pathlib
 import posixpath
 import re
 import subprocess
+import sys
 import urllib.parse
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -31,18 +35,34 @@ CHECKED = "2026-12-24"  # the day the audits were last checked against their sou
 EVALS_RUN = "2026-12-25"  # the day the newest agent runs were made
 USED = {}
 META = []
+MADE = {}  # file name: the text this run produced
+
+
+def options(argv):
+    ap = argparse.ArgumentParser(description="Compile the Public Gold explorer data")
+    ap.add_argument("--check", action="store_true", help="run every check and write nothing")
+    ap.add_argument("--ref", help="with --check, the commit to read instead of origin/main")
+    a = ap.parse_args(argv)
+    if a.ref and not a.check:
+        ap.error("--ref needs --check. The site is only ever built from origin/main")
+    a.ref = a.ref or "origin/main"
+    return a
+
+
+ARGS = options(sys.argv[1:] if __name__ == "__main__" else [])
 
 
 def git(*args):
     return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=True).stdout
 
 
-SHA = git("rev-parse", "origin/main").decode().strip()
+SHA = git("rev-parse", ARGS.ref).decode().strip()  # one commit for the whole run, so text() can remember what it read
 PUBLIC = set(git("ls-tree", "-r", "--name-only", SHA).decode("utf-8").splitlines())
 
 
 # ---------- helpers
 
+@functools.cache
 def text(rel):
     body = git("show", f"{SHA}:{rel}")
     USED[rel] = hashlib.sha256(body).hexdigest()
@@ -82,13 +102,15 @@ def clean(v):
 
 
 def write(name, obj):
-    OUT.mkdir(exist_ok=True)
     if "legend" in obj:
         META.append({k: obj[k] for k in ("id", "title", "status", "checks", "blurb")})
     body = json.dumps(clean(obj), ensure_ascii=False, separators=(",", ":"))
     if re.search("[\u2013\u2014]", body):
         raise SystemExit(f"dash left in {name}")
-    (OUT / name).write_text(body, encoding="utf-8", newline="\n")
+    MADE["data/" + name] = body
+    if not ARGS.check:
+        OUT.mkdir(exist_ok=True)
+        (OUT / name).write_text(body, encoding="utf-8", newline="\n")
     print(f"  data/{name}: {len(body.encode()) / 1024:.0f} KB")
 
 
@@ -103,10 +125,6 @@ def month(s):
     if not s:
         return None
     return f"{datetime.date.fromisoformat(s[:7] + '-01'):%B %Y}"
-
-
-def quarter(s):
-    return f"Q{s[-1]} {s[:4]}" if s else None
 
 
 def on_github(rel):
@@ -1161,9 +1179,12 @@ VENDOR = {"leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d5759
 
 
 def main():
-    print("Building from", SHA[:12], "into", OUT)
+    print("Checking" if ARGS.check else "Building from", SHA[:12], "and writing nothing" if ARGS.check else f"into {OUT}")
     counts = {"water": build_water(), "grid": build_grid(), "dams": build_dams(), "nursing": build_nursing(), "disaster": build_disaster(), "ledger": build_ledger()}
     audits, tracker = build_audits()
+    # The front page, its link preview and the text shown without JavaScript say "ten audits" and "five maps". See index.html and app.js.
+    same("audit count in public copy", len(audits), 10)
+    same("map count in public copy", len(META), 5)
     evals = build_evals(counts["ledger"]["wrong_claims"])
     need("STANDARDS.md", "**Ready to send:** passes every check on this page, every claim has its exact line and link, a fresh reviewer has tried to break it, a blind second look agreed or the difference was settled, and being wrong would harm no one.",
          "**Confirmed:** someone who works on the subject has read it and agreed.")
@@ -1171,23 +1192,24 @@ def main():
     same("files outside the public commit", sorted(f for f in USED if f not in PUBLIC or f.startswith("swarm")), [])
     inputs = [{"file": k, "sha256": v} for k, v in sorted(USED.items())]
     write("site.json", {"checked": day(CHECKED), "repo": REPO, "commit": SHA, "layers": META, "audits": audits, "tracker": tracker, "evals": evals, "counts": counts, "inputs": inputs})
-    for f in sorted(HERE.rglob("*")):
-        if not f.is_file() or f.suffix in (".pyc", ".png"):
-            continue
-        body = f.read_text(encoding="utf-8")
-        name = f.relative_to(HERE).as_posix()
+    # Every file the site serves. For the data files that is the text made in this run, even when nothing was written.
+    pages = {f.relative_to(HERE).as_posix(): f for f in HERE.rglob("*") if f.is_file() and f.suffix not in (".pyc", ".png")}
+    for name in sorted({*pages, *MADE}):
+        body = MADE[name] if name in MADE else pages[name].read_text(encoding="utf-8")
         if re.search("[\u2013\u2014]", body):
             raise SystemExit(f"dash found in {name}")
         for file in re.findall(re.escape(REPO) + r'/blob/(?:main|[0-9a-f]{40})/([^\s"<>?#\\]+)', body):
             if urllib.parse.unquote(file) not in PUBLIC:
-                raise SystemExit(f"{name} links to a file missing on origin/main: {file}")
+                raise SystemExit(f"{name} links to a file missing on {ARGS.ref}: {file}")
     for name, want in VENDOR.items():
         got = hashlib.sha256((HERE / "vendor" / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
         same(f"vendor/{name}", got, want)
     edited = [f for f in git("diff", "--name-only", SHA, "--", *USED).decode().split() if f]
     if edited:
-        print("Not used yet, because these local edits are not on GitHub:", ", ".join(edited))
+        print("Not used yet, because these local edits are not", "on GitHub:" if ARGS.ref == "origin/main" else f"in {ARGS.ref}:", ", ".join(edited))
     print(json.dumps(counts, indent=1))
+    if ARGS.check:
+        print("Every check passed. Nothing was written.")
 
 
 if __name__ == "__main__":

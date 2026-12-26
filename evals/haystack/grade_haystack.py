@@ -509,7 +509,7 @@ def check_fixtures(tasks, base, sizes=None):
             bad.append(f"{key}: fixture_files does not match the folder")
         for p in sorted(folder.iterdir()):
             text = p.read_bytes().decode("utf-8", errors="replace")
-            if EMAIL.search(text) or LONG_DASH.search(text):
+            if ("@" in text and EMAIL.search(text)) or LONG_DASH.search(text):  # every address has an @, and that is far quicker to look for
                 bad.append(f"{key}: {p.name} holds an email address or a long dash")
             if p.suffix == ".csv":
                 lines = list(csv.reader(text.splitlines()[p.name == "nid_export.csv":]))

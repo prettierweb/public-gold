@@ -457,7 +457,7 @@ def as_number(x):
         x = re.sub(r"[$,%\s]", "", x)
     try:
         x = float(x)
-    except (TypeError, ValueError):
+    except (TypeError, ValueError, OverflowError):
         return None
     return x if math.isfinite(x) else None
 
@@ -468,7 +468,8 @@ def field_matches(rule, truth, given):
         return truth is None and given is None
     if kind == "number":
         n = as_number(given)
-        return n is not None and abs(n - truth) <= rule["abs_tol"]
+        # Compared as printed decimals. In binary floats 134.05 is a hair more than 0.05 away from 134.0, though the limit is inclusive.
+        return n is not None and abs(Decimal(str(n)) - Decimal(str(truth))) <= Decimal(str(rule["abs_tol"]))
     if kind == "number_map":
         return isinstance(given, dict) and {str(k) for k in given} == set(truth) and all(
             field_matches({"match": "number", "abs_tol": rule["abs_tol"]}, truth[str(k)], v) for k, v in given.items())
@@ -502,10 +503,16 @@ def read_answers(path, tasks):
     for n, line in enumerate(Path(path).read_text(encoding="utf-8-sig").splitlines(), 1):
         if not line.strip():
             continue
-        item = json.loads(line)
-        if item["id"] not in known or item["id"] in answers:
-            raise SystemExit(f"line {n}: unknown or repeated id {item['id']}")
-        answers[item["id"]] = item["answer"]
+        try:
+            item = json.loads(line)
+            key, answer = item["id"], item["answer"]
+            if not isinstance(key, str):
+                raise TypeError("the id has to be text")
+        except (ValueError, KeyError, TypeError):
+            raise SystemExit(f'line {n}: expected {{"id": "{tasks[0]["id"]}", "answer": {{...}}}}')
+        if key not in known or key in answers:
+            raise SystemExit(f"line {n}: unknown or repeated id {key}")
+        answers[key] = answer
     return answers
 
 

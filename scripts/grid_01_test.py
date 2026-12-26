@@ -1,7 +1,7 @@
 """First test for the power grid lead. For large private utilities: did minutes without power fall as spending on local wires rose?
 Data: PUDL, Catalyst Cooperative's public copy of EIA Form 861 and FERC Form 1. Dollars are not adjusted for inflation.
 Audit 7 (scripts/grid_01_analyze.py) replaced this with stricter checks and 2025 dollars. This one is kept so the lead can be rerun."""
-import os,subprocess,numpy as np,pandas as pd
+import os,subprocess,pandas as pd
 D="data/raw/07-grid/"; B="https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/stable/"; os.makedirs(D,exist_ok=True)
 T=["core_eia861__yearly_reliability","core_pudl__assn_eia_pudl_utilities","core_pudl__assn_ferc1_pudl_utilities","core_ferc1__yearly_plant_in_service_sched204"]
 def rd(t,**k):

@@ -261,6 +261,47 @@ def test_format_differences_are_forgiven_and_wrong_values_are_not():
     assert not G.grade(BY_KEY["t09"], {"list_date": "2026-11-05", "fennel_creek_active": 0})["passed"]
 
 
+def number(truth, tol, given):
+    return G.field_matches({"match": "number", "abs_tol": tol}, truth, given)
+
+
+def test_a_value_exactly_at_the_limit_counts_and_one_past_it_does_not():
+    """Binary floats put 134.05 a hair more than 0.05 away from 134.0. The limits are written as decimals, so they are compared as decimals."""
+    for truth, tol, given in ((134.0, 0.05, 134.05), (134.0, 0.05, 133.95), (2.973, 0.002, 2.975)):
+        assert number(truth, tol, given) and number(truth, tol, str(given))
+    assert G.field_matches({"match": "number_map", "abs_tol": 0.05}, {"2013": 96.4}, {"2013": 96.35})
+    assert not number(2.973, 0.002, 2.9750001)
+    assert number(1, 0, 1) and not number(1, 0, 1.0000000005), "a limit of zero means equal"
+
+
+def test_every_limit_in_the_task_file_is_inclusive():
+    checked = 0
+    for t in TASKS:
+        for field, rule in t["grading_rules"]["fields"].items():
+            truth = t["ground_truth"][field]
+            for name, want in (truth.items() if rule["match"] == "number_map" else [(None, truth)] if rule["match"] == "number" else []):
+                if want is None:
+                    continue
+                for sign in (1, -1):
+                    edge = G.Decimal(str(want)) + sign * G.Decimal(str(rule["abs_tol"]))
+                    for value, passes in ((edge, True), (edge + sign * G.Decimal("0.00001"), False)):
+                        given = float(value) if name is None else truth | {name: float(value)}
+                        assert G.field_matches(rule, truth, given) == passes, (t["id"], field, name, value)
+                        checked += 1
+    assert checked >= 84
+
+
+def test_a_number_too_large_for_a_float_is_wrong_and_does_not_stop_the_run(tmp_path, capsys):
+    big = json.loads("9" * 400)
+    assert G.as_number(big) is None and not number(1, 0, big)
+    assert not G.field_matches({"match": "number_map", "abs_tol": 0.05}, {"2013": 96.4}, {"2013": big})
+    f = tmp_path / "answers.jsonl"
+    f.write_text("\n".join(json.dumps({"id": t["id"], "answer": answer}) for t, answer in (
+        (BY_KEY["t07"], {"change_pct": big}), (BY_KEY["t08"], BY_KEY["t08"]["ground_truth"]))), encoding="utf-8")
+    G.main(["--answers", str(f)])
+    assert [t["id"][:3] for t in json.loads(capsys.readouterr().out)["agent"]["tasks"] if t["passed"]] == ["t08"]
+
+
 def test_fixture_check_notices_a_lost_file_and_a_lost_trap(tmp_path):
     shutil.copytree(HERE / "fixtures", tmp_path / "fixtures")
     (tmp_path / "fixtures/t10/SDWA_REF_CODE_VALUES.csv").unlink()
@@ -288,6 +329,27 @@ def test_answers_mode_grades_an_agent(tmp_path, capsys):
     f.write_text("\n".join(json.dumps({"id": t["id"], "answer": t["ground_truth"]}) for t in TASKS[:7]), encoding="utf-8")
     assert G.main(["--answers", str(f)]) == 1
     assert json.loads(capsys.readouterr().out)["agent"]["score"] == "7/12"
+
+
+def test_bad_answer_files_name_the_line(tmp_path):
+    f, full = tmp_path / "answers.jsonl", BY_KEY["t01"]["id"]
+    line = lambda key, **answer: json.dumps({"id": key} | answer)
+    def read(second, tasks=TASKS):
+        f.write_text("\ufeff" + line(BY_KEY["t02"]["id"], answer={}) + "\n\n" + second + "\n", encoding="utf-8")
+        return G.read_answers(f, tasks)
+    assert read(line(full, answer={"below_60": []})) == {BY_KEY["t02"]["id"]: {}, full: {"below_60": []}}
+    assert G.grade(BY_KEY["t01"], {"below_60": []})["wrong_fields"] == ["below_60", "newest_release"], "a missing field is a wrong answer, not a bad file"
+    shape = r'^line 3: expected \{"id": "t01-[^"]+", "answer": \{\.\.\.\}\}$'
+    for bad in ("not json", "7", '"text"', "[]", line(full), line([full], answer={}), line(None, answer={})):
+        with pytest.raises(SystemExit, match=shape):
+            read(bad)
+    for key in ("t01", "t01garbage", BY_KEY["t02"]["id"]):
+        with pytest.raises(SystemExit, match=f"^line 3: unknown or repeated id {key}$"):
+            read(line(key, answer={}))
+    t11 = line(BY_KEY["t11"]["id"], answer={})
+    assert len(read(t11)) == 2
+    with pytest.raises(SystemExit, match="^line 3: unknown or repeated id t11"):
+        read(t11, TASKS[:10])
 
 
 V1 = {"haiku55": (7, ["t03", "t04", "t07"]), "sonnet56": (8, ["t03", "t07"]), "astra63": (9, ["t07"]), "opus56": (10, [])}
