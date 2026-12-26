@@ -553,10 +553,11 @@ class CleanTables(unittest.TestCase):
         for k, want in (("fy26_cr_state", 3554500706), ("fy26_final_state", 414657319), ("fy27_first90_state", 3569741735), ("fy25_cr_tribal", 41088527), ("fy27_first90_tribal", 43965767)):
             self.assertEqual(want, sum(num(r[k]) for r in A), k)
 
-    @known_bug(12, "one Washington tribe split across a page break is dropped, so FY2026 tribal money misses the printed total")
     def test_heat_fy26_tribal_totals_match_printed(self):
         A = clean("heat_allotments")
         self.assertEqual((41289948, 4803963), tuple(sum(num(r[k]) for r in A) for k in ("fy26_cr_tribal", "fy26_final_tribal")))
+        wa = next(r for r in A if r["state"] == "Washington")
+        self.assertEqual((2810018, 314147), (num(wa["fy26_cr_tribal"]), num(wa["fy26_final_tribal"])))
 
     def test_food(self):
         E = {r["state"].lower().replace(" ", "-").replace("district-of-columbia", "dc"): r for r in clean("food_summer_ebt_by_state")}
