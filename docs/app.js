@@ -107,6 +107,48 @@
     return esc(v);
   }
 
+  // ---------- charts
+  // Plain SVG. Everything across is in percent and everything down is in pixels, so the words keep their size at any width.
+
+  const BAR = "#536074";  // the darker slate, so white numbers read on it
+  const pc = (n) => `${+n.toFixed(2)}%`;
+  const keyed = (items) => `<p class="scale">${items.map(([fill, label]) => `<span>${svgMark({ box: true, fill, stroke: fill }, 18)}${esc(label)}</span>`).join("")}</p>`;
+
+  // Two changes per row, both measured from one zero line. With open, each row leads to its own record.
+  function changeChart({ keys, rows }, front, open) {
+    const ZERO = 43, PER = 0.155, bar = front ? 9 : 10, step = front ? 30 : 34, top = 18, gap = 12;
+    const said = (v) => front ? `${v > 0 ? "+" : ""}${Math.round(v)}%` : `${cell(v, "pct")}%`;
+    const turn = rows.findIndex((r) => r.change[0] < 0);  // the rows that went the other way sit under a hairline
+    const y = (i) => top + i * step + (i >= turn ? gap : 0), end = y(rows.length - 1) + step - 4;
+    const line = (r) => `${r.name}: ${keys.map((k, n) => `${k.split(",")[0].toLowerCase()} ${cell(r.change[n], "pct")}%`).join(", ")}`;
+    const body = rows.map((r, i) => {
+      const t = y(i) + 4, bars = r.change.map((v, n) => {
+        const at = t + n * (bar + 2);
+        return `<rect x="${pc(ZERO + Math.min(0, v) * PER)}" y="${at}" width="${pc(Math.abs(v) * PER)}" height="${bar}" fill="${[BAR, OCHRE][n]}"/><text class="v" x="${pc(ZERO + Math.max(0, v) * PER)}" dx="5" y="${at + bar - 0.5}">${said(v)}</text>`;
+      }).join("");
+      const row = `<text class="who" x="0" y="${t + bar + 5}">${esc(r.name)}</text>${bars}`;
+      return open ? `<a href="#atlas/${open}/${esc(r.id)}" data-id="${esc(r.id)}" aria-label="${esc(line(r))}"><rect x="0" y="${y(i)}" width="100%" height="${step - 4}" fill="transparent"/>${row}</a>` : row;
+    }).join("");
+    return `<svg class="chart" width="100%" height="${end}" role="${open ? "group" : "img"}" aria-label="${esc(open ? "Change at each utility. Each row opens its record." : rows.map(line).join(". "))}">
+      <text class="axis" x="${ZERO}%" y="10" text-anchor="middle">No change</text><line class="cut" x1="0" x2="100%" y1="${y(turn) - gap / 2 - 1}" y2="${y(turn) - gap / 2 - 1}"/>
+      ${body}<line class="zero" x1="${ZERO}%" x2="${ZERO}%" y1="${top - 2}" y2="${end}"/></svg>`;
+  }
+
+  // Two lists on one scale. The second one is what the alert counts now, plus the homes it does not.
+  function stackChart({ rows: [then, now] }, front) {
+    const all = now.zero + now.more, wide = (n) => pc(100 * n / then.zero), bar = front ? 54 : 38, two = bar + 46, first = 25 + bar / 2, second = two + 13 + bar / 2;
+    return `<svg class="chart" width="100%" height="${two + bar + 31}" role="img" aria-label="${esc(`${then.when}: ${fmt.format(then.zero)} zero-hour homes. ${now.when}: ${now.zero} zero-hour homes and ${now.more} more homes with short days, ${all} together.`)}">
+      <text class="who" x="0" y="12">${esc(then.when)}</text>
+      <rect x="0" y="20" width="100%" height="${bar}" fill="${BAR}"/><text class="in" x="0" dx="9" y="${first}"><tspan class="big">${fmt.format(then.zero)}</tspan> zero-hour homes</text>
+      <text class="who" x="0" y="${two}">${esc(now.when)}</text>
+      <rect x="0" y="${two + 8}" width="${wide(now.zero)}" height="${bar}" fill="${BAR}"/><text class="in" x="0" dx="9" y="${second}"><tspan class="big">${now.zero}</tspan></text>
+      <rect x="${wide(now.zero)}" y="${two + 8}" width="${wide(now.more)}" height="${bar}" fill="${OCHRE}"/><text class="in" x="${wide(now.zero)}" dx="9" y="${second}"><tspan class="big">${now.more}</tspan></text>
+      <line class="split" x1="${wide(now.zero)}" x2="${wide(now.zero)}" y1="${two + 8}" y2="${two + 8 + bar}"/>
+      <text x="${wide(all)}" dx="9" y="${second}"><tspan class="big">${all}</tspan> combined</text>
+      <text class="under" x="0" y="${two + bar + 25}">Zero-hour</text><text class="under" x="${wide(now.zero)}" dx="1" y="${two + bar + 25}">Short days, not on the alert</text></svg>`;
+  }
+  const draw = (c, front, open) => keyed(c.keys.map((k, i) => [[BAR, OCHRE][i], k])) + (c.kind === "change" ? changeChart(c, front, open) : stackChart(c, front));
+
   // ---------- shapes
 
   const pairs = (flat) => { const out = []; for (let i = 0; i < flat.length; i += 2) out.push([flat[i], flat[i + 1]]); return out; };
@@ -428,6 +470,11 @@
     }
   }
 
+  const figure = (d) => `<figure class="fig"><h2>${esc(d.chart.title)}</h2><p class="key">${esc(d.chart.sub)}</p>${draw(d.chart, false, d.id)}<figcaption>${d.chart.notes.map((n) => `<p>${esc(n)}</p>`).join("")}</figcaption></figure>`;
+  // The question comes from the audit. Private notes go to X, and anything public goes to GitHub.
+  const expert = ({ ask, care }) => `<section class="ask" tabindex="-1"><h2>Expert check needed</h2><p class="say">${esc(ask)}</p>
+      <p class="key">Answer privately by ${anchor({ label: "X direct message to @prettierweb", url: site.contact.x })}, or in a ${anchor({ label: "public GitHub issue", url: site.contact.issues })}. ${esc(care)}</p></section>`;
+
   let missingId = null;  // non-null when a deep link named a record not in this layer
   function overview(d) {
     const off = hidden[d.id];
@@ -435,7 +482,8 @@
     const jump = d.regions && `<label class="jump">${esc(d.regions.jump)} <select id="jump"><option value="">choose a ${d.regions.kind}</option>${[...regionsOf(d).values()].filter((g) => d.id !== "dams" || g.records.length && g.kind === "county")
       .sort((a, b) => a.name.localeCompare(b.name)).map((g) => `<option value="${esc(g.id)}">${esc(g.name)}${many(g)}</option>`).join("")}</select></label>`;
     return `${missingId ? `<p class="care">Record ${esc(missingId)} is not in this layer. Showing the layer summary instead.</p>` : ""}<h1>${esc(d.headline)}</h1>
-      <p class="status">${esc(d.status)}. No outside expert has checked this.</p>
+      <p class="status">${esc(d.status)}. No outside expert has checked this. <button type="button" data-act="ask">Are you one?</button></p>
+      ${d.chart ? figure(d) : ""}
       ${d.brief.map(([h, p, warn]) => `<h2>${esc(h)}</h2><p class="say">${esc(p)}</p>${warn ? `<p class="warn">${esc(warn)}</p>` : ""}`).join("")}
       ${d.dates ? factList(d.dates) : ""}
       ${d.compare ? mini(d.compare) : ""}
@@ -445,6 +493,7 @@
       ${d.scale ? `<p class="scale">${d.scale.map(([n, label]) => `<span>${svgMark({ box: true, fill: SHADES[n], stroke: OCHRE }, 18)}${esc(label)}</span>`).join("")}</p>` : ""}
       ${d.key ? `<p class="key">${esc(d.key)}</p>` : ""}
       ${jump || ""}
+      ${expert(d.expert)}
       ${d.caveat ? `<p class="care">${esc(d.caveat)}</p>` : ""}
       <p class="acts">${d.actions.map(anchor).join("")}</p>
       ${caveats(d.notes, `<p class="acts">${[...d.links, { label: "This layer as JSON", url: `data/${d.id}.json` }].map(anchor).join("")}</p>`)}`;
@@ -477,7 +526,7 @@
     const id = d.id === "water" ? `, <span class="id">${esc(r.id)}</span>` : "";
     const care = r.caveat ?? d.caveat;
     return `<p class="backs">${back("", "Back to summary")}${near ? back(near, regionsOf(d).get(near).name) : ""}${r.lat !== null ? '<button type="button" class="back" data-act="map">Show on the map</button>' : ""}</p>
-      <h1>${whole(esc(r.name))}</h1><p class="where">${esc(r.role ? r.role + ", " + r.place : r.place)}${id}</p>
+      <h1 tabindex="-1">${whole(esc(r.name))}</h1><p class="where">${esc(r.role ? r.role + ", " + r.place : r.place)}${id}</p>
       <p class="status">${esc(d.status)}</p>${tools(d, r.id, r.name)}
       ${r.callout ? `<p class="care">${esc(r.callout)}</p>` : ""}
       ${d.id === "nursing" && r.n ? compare + factList(r.facts) : factList(r.facts) + compare}${care ? `<p class="care">${esc(care)}</p>` : ""}${sources}${related}${r.notes.length || money ? caveats(r.notes.map((n) => ["", n]), money) : ""}`;
@@ -489,6 +538,10 @@
     if (g) cameFrom = g.id;
     $("rail").innerHTML = r ? card(shown, r) : g ? area(shown, g) : overview(shown);
     if (!phone.matches) $("rail").scrollTop = 0;
+    if (focus) {
+      const h = $("rail").querySelector("h1");
+      if (h) { h.tabIndex = -1; h.focus?.({ preventScroll: true }); }
+    }
     if (focus && phone.matches) {
       const y = picked ? $("rail").getBoundingClientRect().top + scrollY - innerHeight * 0.42 : $("layers").getBoundingClientRect().top + scrollY;
       scrollTo({ top: y, behavior: calm.matches ? "auto" : "smooth" });
@@ -649,6 +702,14 @@
   const scorecard = ({ head, rows }) => `<table class="mini scores"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(([who, ...got]) =>
     `<tr><th scope="row">${esc(who)}</th>${got.map((g) => `<td${g === "Not run" ? ' class="none"' : ""}>${esc(g)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
 
+  // On the front page and under Methodology.
+  function about() {
+    const x = (label) => anchor({ label, url: site.contact.x });
+    return `<dl class="terms"><dt>Who</dt><dd>Built by one independent person, Kani (${x("@prettierweb")}), on his own time using Claude, Gemini and GPT; not affiliated with any AI lab.</dd>
+      <dt>Private notes</dt><dd>Government staff, regulators, researchers and journalists can send an off-the-record note by ${x("X direct message to @prettierweb")}.</dd>
+      <dt>Public corrections</dt><dd>Report an error in a ${anchor({ label: "GitHub issue", url: site.contact.issues })}, and never post private names or confidential files in a public issue.</dd></dl>`;
+  }
+
   function showOverview() {
     if (!$("tracker").innerHTML) {
       const audits = new Map(site.audits.map((a) => [a.n, a]));
@@ -656,9 +717,11 @@
         const a = audits.get(t.n);
         return `<tr><th scope="row">${anchor({ label: a.name, url: a.url })}</th><td class="${a.status.includes("raft") ? "stand-now" : "stand-now live"}">${esc(a.status)}</td><td class="now">${esc(t.now)}</td><td class="when"><b>${esc(t.when)}</b> <small>${esc(t.why)}</small></td><td class="open">${a.layer ? `<a href="#atlas/${a.layer}">Map</a>` : anchor({ label: "Letter", url: a.letter })}</td></tr>`;
       }).join("")}</tbody></table>`;
+      $("leads").innerHTML = site.leads.map((l) => `<article class="lead"><h3><a href="#atlas/${l.layer}">${esc(l.title)}</a></h3>${draw(l.chart, true)}<p class="key">${esc(l.say)}</p><p class="open" aria-hidden="true">Open the map</p></article>`).join("");
+      $("about").innerHTML = about();
       $("maps").innerHTML = site.layers.map((l) => `<li><a href="#atlas/${l.id}">${esc(l.title)}</a><p>${esc(l.blurb)}</p></li>`).join("");
-      const { learned, fails, traps, haystack } = site.evals;
-      $("learned").innerHTML = `<p>${esc(learned)}</p><p class="acts"><a href="#ledger">Read the mistakes</a>${anchor({ label: "How the agents failed", url: fails })}</p>
+      const { learned, fails, harness, traps, haystack } = site.evals;
+      $("learned").innerHTML = `<p>${esc(learned)}</p><p class="acts"><a href="#ledger">Read the mistakes</a>${anchor({ label: "How the agents failed", url: fails })}${anchor({ label: "Our 3-pass check", url: harness })}</p>
         <h3>${anchor({ label: "Test scores, three conditions", url: haystack.url })}</h3>${scorecard(haystack)}<p class="fine">${esc(haystack.limits)}</p><p class="fine">${esc(haystack.guess)}</p><p class="acts">${anchor({ label: traps.title, url: traps.url })}<a href="#audits">More on both tests</a></p>`;
     }
     document.title = "Public Gold: civic atlas, audits and corrections";
@@ -756,6 +819,7 @@
   function showMethod() {
     if (!$("checks").innerHTML) {
       $("checked").textContent = site.checked;
+      $("method-about").innerHTML = about();
       $("checks").innerHTML = `<table class="plain stack"><thead><tr><th scope="col">Atlas layer</th>${PASSES.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${site.layers.map((l) =>
         `<tr><th scope="row">${esc(l.title)}</th>${[...l.checks, l.status].map((c, i) => `<td data-h="${PASSES[i]}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
       $("downloads").innerHTML = [...site.layers.map((l) => l.id), "ledger"].map((n) => `<a href="data/${n}.json">${n}.json</a>`).join(", ");
@@ -806,6 +870,8 @@
     $("zooms").addEventListener("click", (e) => { if (e.target.closest("button")) home(shown); });
     $("rail").addEventListener("change", (e) => { if (e.target.id === "jump" && e.target.value) go({ id: e.target.value }); });
     $("rail").addEventListener("click", (e) => {
+      const bar = e.target.closest("a[data-id]");  // a chart row. Ours to handle, so the table view stays open
+      if (bar && !e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); go({ id: bar.dataset.id }); return; }
       const b = e.target.closest("button");
       if (!b) return;
       if (b.dataset.cls) {
@@ -817,6 +883,7 @@
         drawMarks(shown);
       } else if (b.dataset.act === "copy") copyLink(b);
       else if (b.dataset.act === "map") go({ view: "map" });
+      else if (b.dataset.act === "ask") { const s = $("rail").querySelector(".ask"); s.focus({ preventScroll: true }); s.scrollIntoView({ block: phone.matches ? "start" : "nearest", behavior: calm.matches ? "auto" : "smooth" }); }
       else if (b.dataset.back !== undefined) go({ id: b.dataset.back || null });
       else if (b.dataset.id) go({ id: b.dataset.id });
     });

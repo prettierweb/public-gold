@@ -47,10 +47,14 @@
     <p class="stand">Public Gold is one person working with Claude, Gemini and GPT, which cross-examine each other on public data. Every check is shown, and every mistake we catch is logged.</p>
     <h2>Active tracker</h2>
     <div id="tracker"></div>
+    <h2>Two findings, drawn to scale</h2>
+    <div class="leads" id="leads"></div>
     <div class="halves">
       <section aria-labelledby="maps-title"><h2 id="maps-title">Five maps</h2><ul id="maps"></ul></section>
       <section aria-labelledby="learned-title"><h2 id="learned-title">What we learned about AI agents</h2><div id="learned"></div></section>
     </div>
+    <h2>About and private contact</h2>
+    <div id="about"></div>
   </section>
 
   <section id="view-atlas" class="atlas" hidden>
@@ -100,6 +104,7 @@
 
     <h2>Three passes</h2>
     <p>The first pass reads the original records. In a <strong>blind second look</strong>, a fresh Claude Opus 5.6 answers the same question without seeing the first answer. A <strong>targeted repeat check</strong> is weaker: the second model is told which names to check, so it can confirm the numbers but not discover them on its own. The third pass goes to GPT-6.3 Astra, from another company, with orders to break both.</p>
+    <p>The prompts are there to copy: <a href="https://github.com/prettierweb/public-gold/blob/main/HARNESS.md">Our 3-pass check</a>.</p>
     <div class="scroll" id="checks"></div>
 
     <h2>Draft, ready, confirmed</h2>
@@ -134,9 +139,11 @@
       <div class="scroll" id="inputs"></div>
     </details>
 
+    <h2>About and private contact</h2>
+    <div id="method-about"></div>
+
     <h2>Credits</h2>
-    <p>Made by Kani, <a href="https://x.com/prettierweb">@prettierweb</a>.</p>
-    <p>Writing and data: <a href="https://github.com/prettierweb/public-gold/blob/main/LICENSE">CC BY-NC 4.0</a>, with <a href="https://github.com/prettierweb/public-gold/blob/main/PERMISSIONS.md">extra permission for news, research and public service</a>. Code: <a href="https://github.com/prettierweb/public-gold/blob/main/LICENSE-CODE">MIT</a>. Base map: Census Bureau boundaries from <a href="https://github.com/topojson/us-atlas">us-atlas</a>, and <a href="https://www.naturalearthdata.com">Natural Earth</a>. Map library: <a href="https://leafletjs.com">Leaflet</a>, <a href="vendor/LEAFLET-LICENSE.txt">BSD 2-Clause</a>. Not affiliated with any AI lab. Not legal, tax or medical advice.</p>
+    <p>Writing and data: <a href="https://github.com/prettierweb/public-gold/blob/main/LICENSE">CC BY-NC 4.0</a>, with <a href="https://github.com/prettierweb/public-gold/blob/main/PERMISSIONS.md">extra permission for news, research and public service</a>. Code: <a href="https://github.com/prettierweb/public-gold/blob/main/LICENSE-CODE">MIT</a>. Base map: Census Bureau boundaries from <a href="https://github.com/topojson/us-atlas">us-atlas</a>, and <a href="https://www.naturalearthdata.com">Natural Earth</a>. Map library: <a href="https://leafletjs.com">Leaflet</a>, <a href="vendor/LEAFLET-LICENSE.txt">BSD 2-Clause</a>. Not legal, tax or medical advice.</p>
   </section>
 
   <p id="fail" class="page" hidden></p>

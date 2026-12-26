@@ -33,8 +33,10 @@ OUT = HERE / "data"
 REPO = "https://github.com/prettierweb/public-gold"
 CHECKED = "2026-12-24"  # the day the audits were last checked against their sources
 EVALS_RUN = "2026-12-25"  # the day the newest agent runs were made
+XDM = "https://x.com/prettierweb"  # where private notes go
 USED = {}
 META = []
+LEADS = {}  # layer: its chart on the front page
 MADE = {}  # file name: the text this run produced
 
 
@@ -175,6 +177,15 @@ def title(s, keep=KEEP_UPPER):
 
 def link(label, url):
     return {"label": label, "url": url}
+
+
+def expert(rel):
+    """The question an audit asks people who work on the subject, word for word, and what it asks them to leave out."""
+    m = re.search(r"^\*\*Expert check needed:\*\* (.+\?) Send notes privately by X direct message to \[@prettierweb\]\((\S+)\), or publicly in a \[GitHub issue\]\((\S+)\)\. (Please name no .+ confidential files\.)$", text(rel), re.M)
+    if not m:
+        raise SystemExit(f"{rel} no longer asks for an expert check the way the site reads it")
+    same(f"{rel} contact links", (m[2], m[3]), (XDM, REPO + "/issues"))
+    return {"ask": m[1].replace("`", ""), "care": m[4]}
 
 
 # ---------- layer 1: Oklahoma water
@@ -406,7 +417,7 @@ def build_water():
             {"cls": ["gap"], "label": "Supplier, no byproduct project found", "n": cnt["gap"]}, {"cls": ["conditional"], "label": "Supplier, conditional", "n": cnt["conditional"]},
             {"cls": ["buyer"], "label": "Buyer, violation since 2024", "n": cnt["buyer"]}, {"cls": ["quiet"], "label": "Buyer, none since 2024", "n": cnt["quiet"]},
             {"cls": ["funded", "fbuyer", "fquiet"], "label": "Already funded: 2 suppliers, 7 buyers", "n": cnt["funded"] + cnt["fbuyer"] + cnt["fquiet"]}],
-        "startHidden": ["funded", "fbuyer", "fquiet"],
+        "expert": expert(A4 + "README.md"), "startHidden": ["funded", "fbuyer", "fquiet"],
         "key": "Lines show who buys from whom, not pipe routes.",
         "count": "water systems",
         "actions": [link("Audit 4, draft", on_github(A4 + "README.md")), link("Letter, not sent", on_github(WATER_ASK))],
@@ -435,19 +446,26 @@ STATES = {code: v["name"] for code, v in load("docs/data/base.json")["states"].i
 GRID_NOTES = {
     "PG&E": ["More minutes is not always worse. PG&E uses fast safety settings that cut power within a tenth of a second when something hits a line. The state regulator says PG&E reports that they reduced wildfire ignitions, and that they also increased the frequency and duration of outages. We cannot say how much of the increase they explain.",
              "The rate case is A.25-05-009. The regulator's case page expects a proposed decision in the second quarter of 2027. The public gets 30 days to comment once it is out. Exact dates are unknown."],
-    "PNM": ["The number of interruptions per customer rose about 6%, far less than the minutes."],
+    "PNM": ["The number of interruptions per customer rose about 6%, far less than the minutes.",
+            "Of the seven, the argument that new work has not had time to help fits PNM best. The 2019-21 figure was added December 26, after the three passes, and has not had a blind second look."],
     "AES Indiana": ["It has improved lately. Minutes peaked at about 112 in 2022 and were down to 76 in 2025."],
     "Entergy Texas": ["We found no 2027 public comment window that we could prove. That does not mean there is none."],
     "Entergy Mississippi": ["Minutes ended at 410 in 2025, its highest year here. We found no 2027 public comment window that we could prove."],
     "Nevada Power": ["Low base. It started near 37 minutes, and its later average is still under an hour."],
-    "Portland General Electric": ["A decision is expected in June 2027."],
+    "Portland General Electric": ["A decision is expected in June 2027.",
+                                  "We read the storage as batteries. They can help the whole power system without cutting outages on local wires. This was added December 26, after the three passes, and has not had a blind second look."],
     "ComEd": ["It started from the highest additions of the eight, so earlier work may still be paying off. It is not a model to copy from this comparison."],
 }
 # One line of context and one docket line for the click panel. The longer notes stay folded.
 GRID_CONTEXT = {
-    "PG&E": "Fast wildfire safety settings also add outages, the state says", "PNM": "Outage minutes rose far more than the number of outages",
-    "AES Indiana": "Better lately: 112 minutes in 2022, 76 in 2025", "Entergy Mississippi": "2025 was its worst year here, at 410 minutes",
-    "Nevada Power": "Low base. Still under an hour a year", "ComEd": "Started from the highest additions of the eight"}
+    "PG&E": ["Fast wildfire safety settings also add outages, the state says"],
+    "PNM": ["Most of the increase is recent", "Additions were only 5.0% higher in 2019-21 than in 2013-16, so newer work may not show in the minutes yet"],
+    "Portland General Electric": ["Includes $184.2 million of energy storage in 2024", "Without storage, additions rose 108.9%, from $240 to $501. This is from a public copy of its filing. Nobody here has opened the original"],
+    "AES Indiana": ["Better lately: 112 minutes in 2022, 76 in 2025"], "Entergy Mississippi": ["2025 was its worst year here, at 410 minutes"],
+    "Nevada Power": ["Low base. Still under an hour a year"], "ComEd": ["Started from the highest additions of the eight"]}
+# Short names for the chart. The full name is on the panel each row opens.
+GRID_BAR = {"PGE": "PG&E, California", "PNM": "PNM, New Mexico", "PortlandGeneralElectric": "Portland General", "ComEd": "ComEd, Illinois"}
+CHOSEN = "Eight chosen examples, not a national trend."
 OR_DATE = ["UE 473: Feb 15, 2027", "or_ue473_notice", "Cutoff to be included in staff's rebuttal testimony. Later comments are still accepted."]
 NM_DATE = ["26-0000205: Mar 12, 2027", "nm_procedural_order", "Deadline to intervene as a formal party. Written public comments have no fixed cutoff through the May 10-21 hearing."]
 GRID_DOCKET = {
@@ -475,12 +493,17 @@ def build_grid():
          "Nevada Power started near 37 minutes, and its later average is still under an hour", "We found no 2027 public comment window that we could prove in either state", "It started from the highest spending of the eight, so earlier work may still be paying off", "ComEd is not a model to copy",
          "ComEd admitted conduct in a bribery investigation and agreed to pay $200 million. It met the terms", "dismissed the charge in 2023", "Later ones are posted and reviewed", "expected in June", "does not show that the money was wasted, that spending caused outages", "on July 17, 2020, the [US Department of Justice announced]", "a deferred prosecution agreement", "It can rise because outages got longer, more frequent, or both", "It is not cash paid that year, and it is not a bill",
          "**86% to 241%** after inflation", "**41% to 125%**", "Comments received by **February 15, 2027** are summarized in staff's rebuttal testimony. Later ones are posted and reviewed", "**March 12, 2027** is the deadline to ask to become a party", "**May 10 to 21**", "No fixed cutoff",
-         "These are eight chosen examples, not a national trend", "in 2025 dollars", "leaving out \"major event days,\"", "Ordinary bad weather still counts")
+         "These are eight chosen examples, not a national trend", "in 2025 dollars", "leaving out \"major event days,\"", "Ordinary bad weather still counts",
+         "Outage minutes fell 46%. What it added per customer was 4.0% lower after consumer prices, 2.2% lower after economy-wide prices, and 30.9% lower if everything bought is priced like a power transformer", "as if everything bought were a transformer | 34.5% to 146.6% |",
+         "$184.2 million of what Portland General Electric added in 2024 is labeled energy storage equipment", "We read that as batteries. Batteries can help the whole power system without cutting outages on local wires", "goes from $240 to $501 per customer, up **108.9%** instead of 129.8%", "Nobody here has opened Portland's original filing",
+         "Six of our seven had already raised what they added by 2019 to 2021, by 39.8% to 135.9% over 2013 to 2016", "It was only 5.0% higher in 2019 to 2021, so most of its increase is recent", "This objection fits PNM best", "Some projects take longer than this to help",
+         "the battery figures and the 2019 to 2021 figures came after those three passes", "They have not had a blind second look")
     geo = load(A7 + "utility_grid_data.geojson")
     table = {r["utility"]: r for r in rows("data/clean/grid_utilities.csv")}
     found = load(A7 + "findings.json")
     urls = {q["id"]: q["url"] for q in found["quotes"]}
     exact = {u["name"]: u for u in found["utilities"]}  # the eight named utilities, unrounded
+    drawn = {}  # record id: the two changes in the chart, unrounded, so a whole number and a tenth both round from the real one
     group = found["comparison_group"]
     same("comparison group", (group["utilities_with_enough_years"], group["pass_every_check"], group["of_the_74_more_minutes"], group["of_the_74_fewer_minutes"]), (103, 74, 43, 31))
     cases = found["dockets"]
@@ -489,8 +512,12 @@ def build_grid():
     pnm = exact["Public Service Company of New Mexico"]
     same("PNM minutes against frequency", pnm["minutes_change_pct"] > 40 and pnm["interruptions_change_pct"] < 6, True)
     s = lambda i: link(GRID_LABEL[i], urls[i])
-    need(OR_ASK, "February 15, 2027", "identify the distribution projects in this request that it expects to reduce outages")
-    need(NM_ASK, "**March 12, 2027:** deadline to ask to become a party", "no fixed cutoff", "explain which investments in this rate request would shorten the time")
+    need(OR_ASK, "That includes $184.2 million recorded in 2024 as energy storage equipment", "Without storage, it rose from about $240 to $501, or 108.9%", "February 15, 2027", "identify the distribution projects in this request that it expects to reduce outages")
+    need(NM_ASK, "because much of PNM's spending jump is recent, newer distribution investments may take several years to show up", "**March 12, 2027:** deadline to ask to become a party", "no fixed cutoff", "explain which investments in this rate request would shorten the time")
+    # Additions priced as if everything bought were a power transformer, the harshest price index in the audit.
+    as_transformers = {n: u["dollars_change_pct_transformers"] for n, u in exact.items()}
+    seven = sorted(v for n, v in as_transformers.items() if n != "ComEd")
+    same("transformer prices", [tenth(x) for x in (seven[0], seven[-1], as_transformers["ComEd"], as_transformers["Portland General Electric"])], ["34.5", "146.6", "-30.9", "66.4"])
     records = []
     for f in geo["features"]:
         p = f["properties"]
@@ -505,6 +532,7 @@ def build_grid():
             u = exact.pop({"PG&E": "Pacific Gas and Electric", "PNM": "Public Service Company of New Mexico"}.get(key, key))
             same(f"{key} spending change", abs(u["dollars_change_pct"] / 100 - capc) < 0.0006, True)
             capc, gdp = u["dollars_change_pct"] / 100, u["dollars_change_pct_gdp"] / 100
+            same(f"{key} transformer prices", abs(as_transformers[u["name"]] / 100 - num(a["dollars_change_transformers"])) < 0.0006, True)
         # The audit's own test: does the rise or fall hold after adjusting for testing 103 utilities?
         trend = "No clear trend in outage minutes" if q is None or q >= 0.05 else "Outage minutes rose" if mc > 0 else "Outage minutes fell"
         val = lambda x, fmt: "" if x is None else format(x, fmt)
@@ -517,11 +545,15 @@ def build_grid():
         notes = []
         if named:
             if key in GRID_CONTEXT:
-                facts.append(["Context", GRID_CONTEXT[key]])
+                line, *more = GRID_CONTEXT[key]
+                facts.append(["Context", line, None, *more])
+            facts.append(["With transformer prices", f"Additions {pct(as_transformers[u['name']])}"])
             if key in GRID_DOCKET:
                 t, i, why = GRID_DOCKET[key]
                 facts.append(["2027 rate case", t, urls[i] if i else None, why])
             notes = [*GRID_NOTES[key], f"With economy-wide prices instead of consumer prices, additions are {pct(gdp * 100)}."]
+        if named:
+            drawn[re.sub(r"\W", "", key)] = [u["dollars_change_pct"], u["minutes_change_pct"]]
         records.append({"id": re.sub(r"\W", "", key) if named else "U" + hashlib.sha256(p["utility"].encode()).hexdigest()[:8],
                         "name": LONG_NAME.get(key, key), "alias": f"{key} {p['utility']}", "label": STATE_LINES.get(key, [key]) if named else None, "place": ", ".join(STATES[x] for x in p["states"].split("/")), "cls": cls,
                         "regions": p["states"].split("/"), "callout": COMED if key == "ComEd" else None, "caveat": NO_CAUSE if named else None,
@@ -537,18 +569,30 @@ def build_grid():
     same("grid classes", dict(cnt), {"held": 7, "outlier": 1, "other": 66, "aside": 29})
     order = {"held": 0, "outlier": 1, "other": 2, "aside": 3}
     records.sort(key=lambda r: (order[r["cls"]], -(r["t"][3] or 0)))
+    # The chart: the same eight, checked against the table a reader sees in the audit.
+    eight = [r for r in records if r["cls"] in ("held", "outlier")]
+    said = {m[1].split(" (")[0].split(",")[0]: [float(m[2]), float(m[3])] for m in re.finditer(r"^\| ([^|]+) \| \$\d+ to \$\d+ \| ([+-][\d.]+)% \| [\d.]+ to [\d.]+ \| ([+-][\d.]+)% \|$", text(AUDIT7), re.M)}
+    same("chart and audit table", {r["name"].split(" (")[0]: [r["t"][3], r["t"][7]] for r in eight}, said)
+    same("chart order", (eight[0]["id"], eight[-1]["id"], [r["t"][3] < 0 or r["t"][7] < 0 for r in eight]), ("AESIndiana", "ComEd", [False] * 7 + [True]))
+    bars = {"kind": "change", "keys": ["Local equipment added, after inflation (CPI)", "Annual outage minutes, major event days left out"],
+            "rows": [{"id": r["id"], "name": GRID_BAR.get(r["id"], r["name"]), "change": drawn[r["id"]]} for r in eight]}
+    same("chart and records", [[float(tenth(v)) for v in drawn[r["id"]]] for r in eight], [[r["t"][3], r["t"][7]] for r in eight])
+    LEADS["grid"] = {"title": "At seven utilities, equipment added and outage minutes both rose. ComEd went the other way.", "chart": bars, "say": f"Change per customer, 2013-16 to 2022-25. {CHOSEN} {NO_CAUSE}"}
     counts = {"utilities": 103, "all_passes_agree": 7, "outlier": 1, "other": cnt["other"], "set_aside": cnt["aside"]}
     write("grid.json", {
         "id": "grid", "title": "Power grid", "status": "Draft, not sent", "blurb": "103 utilities by state. At seven, equipment added and outage minutes both rose",
         "checks": ["Claude Opus 5.6, all 103 utilities", "Targeted repeat check by Claude Opus 5.6, not a blind look. It was given the eight names, so it is not a separate discovery. Agreed on all eight", "GPT-6.3 Astra, told to break it. Agreed on all eight"],
         "headline": "At 7 utilities, grid plant additions and annual outage minutes both rose",
+        "chart": {**bars, "title": "Change per customer, 2013-16 to 2022-25", "sub": CHOSEN,
+                  "notes": [f"Using BLS transformer prices instead of CPI: the 7 rose +{seven[0]:.0f}% to +{seven[-1]:.0f}%; ComEd fell {-as_transformers['ComEd']:.0f}%. Portland includes $184.2M in 2024 energy storage (+108.9% CPI without it)."]},
+        "expert": expert(AUDIT7),
         "brief": [
             ["The gap", "Between 2013-16 and 2022-25, yearly additions per customer rose 86% to 241% after inflation, and annual outage minutes rose 41% to 125%.", NO_CAUSE],
             ["What is measured", "Additions are the value of local equipment added to plant in service, not cash bills. Annual outage minutes outside major events can rise from more frequent outages, longer outages, or both."],
             ["Proposed next step", "Ask state regulators which projects should cut outages, by how much and by when."]],
         "dates": [["Oregon Public Utility Commission (PUC)", OR_DATE[0], urls[OR_DATE[1]], OR_DATE[2]], ["New Mexico Public Regulation Commission (PRC)", NM_DATE[0], urls[NM_DATE[1]], NM_DATE[2]]],
         "regions": {"kind": "state", "jump": "Utilities in", "one": "utility", "many": "utilities"},
-        "legend": [{"cls": ["held"], "label": "State with one of the 7", "n": 7}, {"cls": ["outlier"], "label": "Illinois, ComEd: additions flat, minutes fell", "n": 1},
+        "legend": [{"cls": ["held"], "label": "State with one of the 7", "n": 7}, {"cls": ["outlier"], "label": "Illinois, ComEd: additions down 4%, minutes fell", "n": 1},
                    {"cls": ["other"], "label": "Other utilities, first pass only", "n": cnt["other"]}, {"cls": ["aside"], "label": "Not comparable", "n": cnt["aside"]}],
         "key": "Shading marks the whole state, not a service area. Select any state for its utilities.",
         "count": "utilities", "startHidden": ["other", "aside"],
@@ -556,6 +600,8 @@ def build_grid():
         "notes": [
             ["Status", "Three AI checks agree on all eight. The second was given their names, so it is a targeted repeat, not a separate discovery. No outside expert has checked it."],
             ["Not a trend", "These were picked because they stand out. Among 74 comparable utilities, minutes rose at 43 and fell at 31."],
+            ["Time to pay off", "Six of the seven had already raised additions by 2019-21, by 39.8% to 135.9%. PNM had not: 5.0%. Some projects take longer than this to help."],
+            ["Added December 26", "The storage and 2019-21 figures came after the three passes. They have not had a blind second look."],
             ["Measure", "Additions are in 2025 dollars and cover growth, replacement, safety work and storm rebuilding. Minutes leave out major event days, not all storms."],
             ["Map", "A utility is listed under every state it reports from, and most serve only part of a state. Alaska, Hawaii and Nebraska have none in this comparison."],
         ],
@@ -673,7 +719,7 @@ def build_dams():
         "brief": [
             ["The gap", f"State inventory lists No for these 87, in {counties} counties. All are high hazard, rated Poor or Unsatisfactory, state regulated and holding water.", MAY_EXIST],
             ["Proposed next step", "Ask the North Carolina Department of Environmental Quality (DEQ) what No means for these 87, and which ones still need a plan."]],
-        "caveat": OWNERS, "recordLinks": shared,
+        "expert": expert(AUDIT8), "caveat": OWNERS, "recordLinks": shared,
         "regions": {"kind": "county", "jump": "Dams in", "one": "dam", "many": "dams"},
         "legend": [{"cls": ["listed_no"], "label": "Meets all checks, by county", "n": cnt["listed_no"]}, {"cls": ["gone"], "label": "Set aside: drained, breached or failed", "n": cnt["gone"]},
                    {"cls": ["aside"], "label": "Set aside: other reasons", "n": cnt["aside"]},
@@ -728,7 +774,12 @@ def build_nursing():
          "We list a state only if both groups have at least 11 homes. The rest, with DC and Puerto Rico, are added together so a small count cannot point to a home. This is not a ranking. States differ in size, reporting and waivers.",
          "same 357, 804 and 1,013", "The state counts were added after that, and only our script has checked them", "recounted from the same files", "Waivers are not marked in the file", "Some may be on the same report for another reason", "is a day with residents and fewer than 7.5 reported RN hours. Zero counts too",
          "So an RN who was there for a full eight hours can show up as 7.5", "with an update expected June 11, 2027. That is when OIG expects news. It is not a deadline for CMS to act", "four or more short days, but fewer than four zero days", "The file holds hours that homes reported", "CMS did not agree")
-    need(CMS_ASK, "# DRAFT / NOT SENT", "Could CMS test one lower-priority line in the report", "We name no nursing home")
+    need(AUDIT9, "By our estimate, the share of homes that had gone more than about 16 months without a standard inspection fell from 26.49% in September 2022 to 16.11% in September 2026, though it rose from 12.52% to 14.10% between June 2025 and June 2026",
+         "| September 30, 2022 | 15,076 | 3,994 | 26.49% |", "| September 30, 2026 | 14,646 | 2,359 | 16.11% |", "| June 30, 2025 | 14,667 | 1,836 | 12.52% |", "| June 30, 2026 | 14,633 | 2,063 | 14.10% |", "about 484 days", "not a rate CMS publishes",
+         "put the average inspector vacancy rate across states at 29% in 2022, and we found no comparable national count since", "Adding 357 homes to today's list of 269 would make it 132.7% longer, so whether states have time for that is `UNKNOWN`", "a count of homes does not tell us how many hours of work that is",
+         "That is a check, not a blind second look", "The Senate report was read only by GPT-6.3 Astra, through its own web tool", "Its 29% is the plain average of the states' own rates")
+    same("shares of late inspections", [f"{100 * a / b:.2f}" for a, b in ((3994, 15076), (2359, 14646), (1836, 14667), (2063, 14633))], ["26.49", "16.11", "12.52", "14.10"])
+    need(CMS_ASK, "# DRAFT / NOT SENT", "(up 132.7%)", "Could CMS test one lower-priority line in the report", "We name no nursing home")
     # A new column could carry a home, chain or provider number, so an unknown one stops the build.
     data = rows("data/clean/nursing_home_rn_states.csv")
     same("nursing columns", set().union(*data), {"quarter", "state", "homes_with_residents", "zero_group", "additional_group"})
@@ -772,6 +823,13 @@ def build_nursing():
                                    "t": [POOL, "Pooled total, places differ by quarter", *table[NOW][POOL], *table[THEN][POOL]]})
     for i in range(3):  # what a reader gets by adding up a column of the download
         same("nursing table adds up", [sum(r["t"][k + i] for r in records if r["t"][k + i] != "Pooled") for k in (2, 5)], [total[NOW][i], total[THEN][i]])
+    # The chart compares the alert as it was with the alert plus the new line. The missed homes of 2022 are named, not drawn.
+    zero, more = total[NOW][2], total[NOW][1]
+    same("a longer alert list", (tenth(100 * more / zero), zero + more), ("132.7", 626))
+    bars = {"kind": "stack", "keys": ["Four or more days with zero RN hours. On the alert", "Four or more short days, fewer than four of them at zero. Not on the alert"],
+            "rows": [{"when": THEN_IS, "zero": total[THEN][2]}, {"when": NOW_IS, "zero": zero, "more": more}]}
+    then_too = f"In late 2022, {total[THEN][1]} more homes had short days that the alert did not count either."
+    LEADS["nursing"] = {"title": f"Add the {more} nursing homes a federal alert does not count, and its list is still shorter than in late 2022.", "chart": bars, "say": f"Counts reconstructed from public CMS staffing files. RN means registered nurse. {then_too} {NO_RULE}"}
     counts = {"additional_homes": 357, "zero_hour_homes": 269, "states_with_their_own_count": 7, "pooled_places_on_the_map": 44}
     write("nursing.json", no_provider_numbers({
         "id": "nursing", "title": "Nursing home nurse hours", "status": "Draft, not sent", "blurb": "Seven states with their own count, and the rest pooled. No homes named",
@@ -780,6 +838,9 @@ def build_nursing():
         "brief": [
             ["The gap", "A federal report alerts state inspectors when a home has four or more days in a quarter with zero registered nurse (RN) hours. In April to June 2026, 357 more homes reported four or more days that were too short, and that alert does not count them.", NO_RULE],
             ["Proposed next step", "Ask the Centers for Medicare & Medicaid Services (CMS) to test a second, lower-priority line in the report."]],
+        "chart": {**bars, "title": "Zero-hour count in late 2022, and now with the 357 added", "sub": "Counts reconstructed from public CMS staffing files (not actual alert lists). RN means registered nurse.",
+                  "notes": [then_too, f"Adding {more} homes would raise today's {zero}-home zero-hour count by 132.7%. By our estimate, overdue inspections fell from 26.5% of homes in Sep 2022 to 16.1% in Sep 2026, though June 2025 to June 2026 ticked up, from 12.5% to 14.1%. We found no national count of inspector vacancies after 2022's 29% average."]},
+        "expert": expert(AUDIT9),
         "compare": {"head": ["Nationwide", THEN_IS, NOW_IS], "rows": [["Homes with residents", f"{total[THEN][0]:,}", f"{total[NOW][0]:,}"], ["Additional homes", str(total[THEN][1]), str(total[NOW][1])], ["Zero-hour homes", f"{total[THEN][2]:,}", str(total[NOW][2])], ["States with a count", str(len(own[THEN])), str(len(own[NOW]))]]},
         "regions": {"kind": "state", "jump": "Look up", "one": "state", "many": "states"},
         "legend": [{"cls": ["separate"], "label": "State with its own count", "n": 7}, {"cls": ["pooled", "pool"], "label": "Pooled: too few homes to show. Not zero", "n": 44}],
@@ -794,6 +855,8 @@ def build_nursing():
             ["Pooled", "A state has its own count only if both groups have at least 11 homes. The rest are added together so a small count cannot point to a home. Puerto Rico is in the pool and is not shaded."],
             ["Not a ranking", "States differ in size, reporting and waivers."],
             ["Limits", "These are hours that homes reported, not proof of who was there. Waivers are not marked in the file, and some of these homes may be on the same report for another reason."],
+            ["Overdue inspections", "Homes more than about 16 months (484 days) past their last standard inspection. This is our estimate from CMS files, not a rate CMS publishes, and a count of homes does not show how many hours of work a longer list means."],
+            ["Added December 26", "A second agent recounted the inspection shares after seeing the first answer, so that is a check and not a blind second look. The 29% is a plain average across states, from a Senate report that only GPT-6.3 Astra has read. The site refused our script."],
             ["Next date", "The inspector general expects an update on June 11, 2027. It is not a deadline for CMS, which turned down the idea in 2025."],
         ],
         "links": [link("Inspector general's 2025 report", "https://oig.hhs.gov/documents/evaluation/10335/OEI-04-22-00550.pdf"), link("Status of its recommendation", "https://oig.hhs.gov/reports/all/2025/cms-use-of-staffing-data-to-inform-state-oversight-of-nursing-homes"),
@@ -912,7 +975,7 @@ def build_disaster():
             ["What the records show", "On November 1, 2026, $120,609,921 across the eight had not been taken out of the federal account. Undrawn does not mean unassigned. Eight is not a national total: of 245 HUD disaster grants, 73 had no end date on USAspending and six were not found.", "It does not show that money will be lost."],
             ["Plattsmouth, Nebraska", "The state estimates $10,032,689.32 for two water projects, and pays only after a federal closeout. Nebraska's whole grant, housing included, had $48,660,033 undrawn."],
             ["Proposed next step", "Ask the Nebraska Department of Economic Development (DED) if part of the documented cost could be paid sooner, and if the US Department of Housing and Urban Development (HUD) has given it more time."]],
-        "caveat": NOT_A_PAYMENT,
+        "expert": expert(AUDIT10), "caveat": NOT_A_PAYMENT,
         "regions": {"kind": "county", "jump": "Look up", "one": "grant", "many": "grants"},
         "list": {"title": "Undrawn on November 1, 2026", "ids": list(grants), "names": [f"{GRANT_FOR[r['state']]}, {i}" for i, r in grants.items()], "say": [usd(int(r["undrawn_2026_11_01"])) for r in grants.values()]},
         "legend": [{"cls": ["nebraska"], "label": "Nebraska's grant, 84 counties", "n": 1}, {"cls": ["other"], "label": "Seven other grants, 131 counties", "n": 7}, {"cls": ["city"], "label": "Plattsmouth, center of the city", "n": 1}],
@@ -1103,7 +1166,7 @@ TRACKER = [
     (2, "The Indiana Department of Education and Indy Hunger Network both replied the same day. Waiting for public word from the state or USDA.", "Dec 28, 2026", "Look for a public update"),
     (5, "The IRS counted 452,000 returns for 2022 that looked eligible and did not claim the credit. The letter asks for a second reminder to families.", "Apr 15, 2027", "Last day to claim 2023"),
     (10, "The state estimates $10,032,689.32 for two water projects and pays only after a federal closeout. Held for human review.", "Jan 7, 2027", "Agreements may expire, if the 2023 manual still applies"),
-    (7, "At seven utilities, equipment added and outage minutes both rose. It does not show waste or a cause.", "Feb 15, 2027", "Oregon comments. New Mexico follows on Mar 12"),
+    (7, "At seven utilities, equipment added and outage minutes both rose. It does not show waste or a cause.", "Feb 15, 2027", "Oregon comments. New Mexico party deadline is Mar 12"),
     (4, "Five suppliers have no funded fix we could find. Two funding questions have to be settled first.", "May or June 2027", "Likely comment window"),
     (9, "357 more homes reported short nurse days that a federal alert does not count. We name no homes.", "Jun 11, 2027", "The inspector general expects an update"),
     (8, "The state inventory lists No emergency plan for 87 dams. A plan may exist that was not logged.", "No fixed date", "We found no deadline"),
@@ -1116,6 +1179,8 @@ def build_audits():
          "112 properties have a failing score older than 15 months with no newer one", "whether seven states decline 2026 funds before September 30, 2027", "77.5% of states' FY2026 energy aid still follows 1981 percentages", "$1.13 billion in December 2025 reallotments followed older pipe counts (about $164 million shifted)",
          "could the money and effort already there help more people?", "It is one person", "working with AI models from several companies (**Claude, Gemini, and GPT**), which cross-examine each other's work", "Include families (CP09) in the second-letter reminder", "**Draft, not sent.** Two answers needed first",
          "**Feb 15, 2027** (Oregon comments) / **Mar 12, 2027** (New Mexico, deadline to become a party)", "It does not show waste or a cause", "No fixed deadline found", "It does not show that money will be lost")
+    # The about and contact block is in app.js.
+    need("README.md", "Public Gold is built by one independent person, Kani ([@prettierweb](https://x.com/prettierweb)), on his own time, using Claude, Gemini and GPT. It is not affiliated with any AI lab.", "you can send an off-the-record note or a correction privately by X direct message", "Please do not post private names or confidential files")
     need("RESULTS.md", "Sent December 23 to Indiana Department of Education and Indy Hunger Network; both replied the same day. Waiting for public word from the state or USDA", "**December 28, 2026** (check for public announcement)", "| Ready to send; not sent yet. |",
          "**January 7, 2027**, when agreements under the grant may expire", "**June 11, 2027**, when the inspector general expects an update", "No fixed deadline found", "**May or June 2027**, when the next loan plan is likely to open for public comment", "**February 15, 2027** (Oregon comments in staff testimony)",
          "CMS turned down the same idea from its inspector general in 2025")
@@ -1151,6 +1216,7 @@ def build_evals(wrong_claims):
          "This part is a hypothesis. None of the three conditions tests it.", "an agent has to suspect that it exists and then go and find it", "All the data is synthetic except one public price index", "Claude Opus 5.6 wrote the generator, the traps and the grader")
     need(FAILS, "**69 entries in [CORRECTIONS.md](CORRECTIONS.md), including 62 wrong claims**", "Across six audits", "Nearly all of the initial research was done by Claude", "shifted dollar amounts onto the wrong states", "Stopping at search summaries instead of reading primary records", "Recommending actions an agency already tried or already took",
          "**Automated source and quote verification**", "**Blind second looks**", "**Cross-provider adversarial review**")
+    need("HARNESS.md", "# A three-pass check for agent research", "You can copy it for your own project", "| 2. Blind second look |", "A model from a different company")
     need("CORRECTIONS.md", "fresh Claude reviewers were given the files and told to break them")
     same("wrong claims in the front page text", wrong_claims, 62)
     # The scores are read out of the page, so the table here can only say what the page says.
@@ -1164,7 +1230,7 @@ def build_evals(wrong_claims):
     return {
         "run": day(EVALS_RUN),
         "learned": f"Across six audits we logged {wrong_claims} wrong claims. Nearly all of the first research was Claude's. Typical mistakes: dollar amounts copied beside the wrong state, a search summary trusted over the record itself, and asking an agency to do something it had already done. Fresh reviewers, blind second looks, quote checks and models from other companies caught them.",
-        "fails": on_github(FAILS),
+        "fails": on_github(FAILS), "harness": on_github("HARNESS.md"),
         "traps": {"title": "12-task Public-Data Traps", "url": on_github(TRAPS), "text": "Twelve small tests built from traps in real agency files. A script that trusts the files gets 0 of 12, and one with every check gets 12 of 12. Four AI models took the first ten once each and scored 7, 8, 9 and 10."},
         "haystack": {
             "title": "Bigger files and a messy folder", "url": on_github(HAYSTACK),
@@ -1191,7 +1257,7 @@ def main():
     same("date of the last check", {load(a + "findings.json")["as_of"] for a in (A7, A8, A9, A10)}, {CHECKED})
     same("files outside the public commit", sorted(f for f in USED if f not in PUBLIC or f.startswith("swarm")), [])
     inputs = [{"file": k, "sha256": v} for k, v in sorted(USED.items())]
-    write("site.json", {"checked": day(CHECKED), "repo": REPO, "commit": SHA, "layers": META, "audits": audits, "tracker": tracker, "evals": evals, "counts": counts, "inputs": inputs})
+    write("site.json", {"checked": day(CHECKED), "repo": REPO, "commit": SHA, "contact": {"x": XDM, "issues": REPO + "/issues"}, "layers": META, "leads": [{"layer": k, **v} for k, v in LEADS.items()], "audits": audits, "tracker": tracker, "evals": evals, "counts": counts, "inputs": inputs})
     # Every file the site serves. For the data files that is the text made in this run, even when nothing was written.
     pages = {f.relative_to(HERE).as_posix(): f for f in HERE.rglob("*") if f.is_file() and f.suffix not in (".pyc", ".png")}
     for name in sorted({*pages, *MADE}):
