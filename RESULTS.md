@@ -22,4 +22,4 @@ Most reports never check. This page does. One row per fix, updated on the date s
 | **Lead pipes:** states say early if they will use 2026 money | **September 30, 2027** | Declined money is offered to other states before then | Parked draft; not sent. |
 | **Heating help:** Congress changes the 1981 override sentence or dollar dial | **March 19, 2027**, when the stopgap law is reported to end | The final 2027 law changes the dial or removes the override | Parked (zero-sum fight between states); not sent. The House bill raises the dial by $5 million. |
 
-Last updated December 24, 2026.
+Last updated December 27, 2026.
