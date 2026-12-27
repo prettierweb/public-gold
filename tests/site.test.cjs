@@ -263,6 +263,17 @@ test("the 3-pass check is linked from the front page and the methodology", async
   assert.ok(method.includes(`<a href="${harness}">Our 3-pass check</a>`));
 });
 
+test("Condition 4A and 4B is linked from #overview and #audits", async () => {
+  const url = "https://github.com/prettierweb/public-gold/blob/main/evals/open-world/OPEN-WORLD-BENCHMARK.md";
+  const over = await open("#overview");
+  assert.ok(over.el("learned").innerHTML.includes(url));
+  assert.ok(over.el("learned").innerHTML.includes("0 of 24 unproven headlines were approved"));
+  const audits = await open("#audits");
+  assert.ok(audits.el("evals").innerHTML.includes("Three tests for AI agents"));
+  assert.ok(audits.el("evals").innerHTML.includes(url));
+  assert.ok(audits.el("evals").innerHTML.includes("8 of 8 for Opus 5.6, GPT-6.3 Astra and Gemini Helium; 7 of 8 for Sonnet 5.6"));
+});
+
 test("no em or en dashes in anything the site serves", () => {
   for (const name of ["index.html", "app.js", "styles.css", ...["site", "ledger", "base", "detail", ...LAYERS].map((n) => `data/${n}.json`)]) assert.doesNotMatch(read(name), /[\u2013\u2014]/, name);
 });

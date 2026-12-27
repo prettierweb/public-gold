@@ -720,9 +720,9 @@
       $("leads").innerHTML = site.leads.map((l) => `<article class="lead"><h3><a href="#atlas/${l.layer}">${esc(l.title)}</a></h3>${draw(l.chart, true)}<p class="key">${esc(l.say)}</p><p class="open" aria-hidden="true">Open the map</p></article>`).join("");
       $("about").innerHTML = about();
       $("maps").innerHTML = site.layers.map((l) => `<li><a href="#atlas/${l.id}">${esc(l.title)}</a><p>${esc(l.blurb)}</p></li>`).join("");
-      const { learned, fails, harness, traps, haystack } = site.evals;
+      const { learned, fails, harness, traps, haystack, open_world } = site.evals;
       $("learned").innerHTML = `<p>${esc(learned)}</p><p class="acts"><a href="#ledger">Read the mistakes</a>${anchor({ label: "How the agents failed", url: fails })}${anchor({ label: "Our 3-pass check", url: harness })}</p>
-        <h3>${anchor({ label: "Test scores, three conditions", url: haystack.url })}</h3>${scorecard(haystack)}<p class="fine">${esc(haystack.limits)}</p><p class="fine">${esc(haystack.guess)}</p><p class="acts">${anchor({ label: traps.title, url: traps.url })}<a href="#audits">More on both tests</a></p>`;
+        <h3>${anchor({ label: "Test scores, three conditions", url: haystack.url })}</h3>${scorecard(haystack)}<p class="fine">${esc(haystack.limits)}</p><p class="fine">${esc(haystack.guess)}</p><p class="acts">${anchor({ label: traps.title, url: traps.url })}${anchor({ label: "Missing-record tests (4A and 4B)", url: open_world.url })}<a href="#audits">More on all three tests</a></p>`;
     }
     document.title = "Public Gold: civic atlas, audits and corrections";
   }
@@ -738,9 +738,10 @@
         ${part("Active", "active")}${part("Parked while the active work is finished", "parked")}</table>`;
       const n = (test) => site.audits.filter((a) => test(a.status)).length;
       $("audit-stand").textContent = `${n((s) => s.startsWith("Sent"))} sent, ${n((s) => s === "Ready to send")} ready to send, ${n((s) => s === "Draft, not sent")} drafts and ${n((s) => s === "Parked draft")} parked. No outside expert has confirmed any of them yet.`;
-      const { run, traps, haystack } = site.evals;
-      $("evals").innerHTML = `<h2>Two tests for AI agents</h2><p class="fine">Drafts. Last run ${esc(run)}.</p><h3>${anchor({ label: traps.title, url: traps.url })}</h3><p>${esc(traps.text)}</p>
-        <h3>${anchor({ label: haystack.title, url: haystack.url })}</h3><p>${esc(haystack.text)}</p>${scorecard(haystack)}<p>${esc(haystack.limits)}</p><p>${esc(haystack.guess)}</p>`;
+      const { run, traps, haystack, open_world } = site.evals;
+      $("evals").innerHTML = `<h2>Three tests for AI agents</h2><p class="fine">Drafts. Last run ${esc(run)}.</p><h3>${anchor({ label: traps.title, url: traps.url })}</h3><p>${esc(traps.text)}</p>
+        <h3>${anchor({ label: haystack.title, url: haystack.url })}</h3><p>${esc(haystack.text)}</p>${scorecard(haystack)}<p>${esc(haystack.limits)}</p>
+        <h3>${anchor({ label: open_world.title, url: open_world.url })}</h3><p>${esc(open_world.text)}</p>`;
     }
     document.title = "All 10 audits | Public Gold";
   }

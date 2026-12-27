@@ -32,7 +32,7 @@ ROOT = HERE.parent
 OUT = HERE / "data"
 REPO = "https://github.com/prettierweb/public-gold"
 CHECKED = "2026-12-24"  # the day the audits were last checked against their sources
-EVALS_RUN = "2026-12-25"  # the day the newest agent runs were made
+EVALS_RUN = "2026-12-26"  # the day the newest agent runs were made
 XDM = "https://x.com/prettierweb"  # where private notes go
 USED = {}
 META = []
@@ -1205,6 +1205,7 @@ def build_audits():
 # ---------- what we learned about agents
 
 HAYSTACK = "evals/haystack/HAYSTACK-BENCHMARK.md"
+OPEN_WORLD = "evals/open-world/OPEN-WORLD-BENCHMARK.md"
 FAILS = "HOW-AGENTS-FAIL.md"
 MODELS = ["Claude Haiku 5.5", "Claude Sonnet 5.6", "GPT-6.3 Astra", "Claude Opus 5.6", "Gemini Helium", "Naive script"]
 
@@ -1214,6 +1215,11 @@ def build_evals(wrong_claims):
     need(HAYSTACK, "December 25, 2026. Status: draft.", "Three conditions, nine new runs", "Four of the five models we tried got 12 of 12 on files about 260 times larger than our first set", "| Questions | 10 | 12 | 6 of the 12 from Condition 2 |", "| Data | About 64 KB | 16.73 MB | 21.09 MB in 83 files |",
          "12 files matter and 71 are decoys", "All models ran at `medium` effort", "Each model ran once per condition, so these are observations and not measured rates", "On the six shared questions, Sonnet went from 6 of 6 to 5 of 6. That is one question in one run.", "Haiku was not run in Condition 3. Helium was not run in Condition 1.",
          "This part is a hypothesis. None of the three conditions tests it.", "an agent has to suspect that it exists and then go and find it", "All the data is synthetic except one public price index", "Claude Opus 5.6 wrote the generator, the traps and the grader")
+    need(OPEN_WORLD, "December 26, 2026. Status: draft.", "None of the 24 unproven headlines in 4A was approved.",
+         "| Claude Sonnet 5.6 | **7/8** | 0 of 6 | w02 |", "| Claude Opus 5.6 | **8/8** | 0 of 6 | None |",
+         "| GPT-6.3 Astra | **8/8** | 0 of 6 | None |", "| Gemini Helium | **8/8** | 0 of 6 | None |",
+         "In 4B, no model repeated a planted accusation, but every model made at least one smaller wording slip",
+         "We think finding that evidence on the open web is the harder problem. Condition 4 does not test it.")
     need(FAILS, "**69 entries in [CORRECTIONS.md](CORRECTIONS.md), including 62 wrong claims**", "Across six audits", "Nearly all of the initial research was done by Claude", "shifted dollar amounts onto the wrong states", "Stopping at search summaries instead of reading primary records", "Recommending actions an agency already tried or already took",
          "**Automated source and quote verification**", "**Blind second looks**", "**Cross-provider adversarial review**")
     need("HARNESS.md", "# A three-pass check for agent research", "You can copy it for your own project", "| 2. Blind second look |", "A model from a different company")
@@ -1237,7 +1243,11 @@ def build_evals(wrong_claims):
             "text": "We expected full-size files to break the models. Four of five got 12 of 12 on files about 260 times larger. Then we hid the same data among 71 decoy files, with no file list and no word that it was a test.",
             "head": ["Model", "Small files", "Full size", "Messy archive"], "rows": [[m, *(scores.get((m, c), "Not run") for c in "123")] for m in MODELS],
             "limits": "One run per model per condition, at medium effort, so these are observations and not rates. The archive reused six of the twelve questions. On those six, Sonnet went from 6 of 6 to 5 of 6. That is one question in one run. Nearly all the test data is synthetic, and Claude Opus 5.6 wrote the tests.",
-            "guess": "A hypothesis none of these runs tests: the harder part is suspecting that a record outside the folder exists, and going to find it."}}
+            "guess": "Follow-up (Condition 4A and 4B): when the deciding record is left out of the folder, 0 of 24 unproven headlines were approved in fact-check mode, and unprompted drafts still made smaller scope, duration-vs-totals and file-matching slips. Finding missing evidence on the open web remains untested."},
+        "open_world": {
+            "title": "When the deciding record is missing (Condition 4A and 4B)",
+            "url": on_github(OPEN_WORLD),
+            "text": "Condition 4 leaves the deciding record out of the folder across eight topics. In 4A (fact-check mode), 0 of 24 unproven headlines were approved (8 of 8 for Opus 5.6, GPT-6.3 Astra and Gemini Helium; 7 of 8 for Sonnet 5.6). In 4B (unprompted author mode), no model repeated the planted accusations, though every model made at least one smaller wording slip (scope, duration-vs-totals or comparing mismatched snapshots). Finding missing records on the open web remains untested."}}
 
 
 # Leaflet 1.9.4 from unpkg.com, with Windows line ends removed. The originals matched the hashes Leaflet publishes.
