@@ -7,8 +7,11 @@ Reads every audit file from the newest public commit (origin/main), not from the
 so the site can only say what is already on GitHub. Push an audit change first, then rebuild.
 Writes only to ./data next to this file. base.json has to be there, from build_basemap.py.
 Needs Python 3.10 or newer and a git clone of the repo. No other packages.
+The name, status, next date and letters of every audit come from audits/index.json.
 Every number typed into a sentence below is checked against its source file with
 need(), so the build stops if a source changes and the sentence goes stale.
+Sources are the audits, letters, RESULTS.md, STANDARDS.md, HARNESS.md, HOW-AGENTS-FAIL.md and evals/.
+The front page and HANDOFF.md are not sources, so both can be reworded without touching the site.
 """
 import argparse
 import collections
@@ -73,6 +76,12 @@ def text(rel):
 
 def load(rel):
     return json.loads(text(rel))
+
+
+@functools.cache
+def register():
+    """Audit number: its entry in audits/index.json, in the order the site shows them."""
+    return {a["n"]: a for a in load("audits/index.json")}
 
 
 def rows(rel):
@@ -407,7 +416,7 @@ def build_water():
     counts = {"features": 66, "suppliers": 7, "unfunded_gap": 3, "conditional": 2, "already_funded": 2, "buyers": 29, "buyers_of_the_five": 22, "of_those_with_a_violation": 19,
               "connections": 30, "points_drawn": drawn, "lines_drawn": len(lines), "no_location": 1}
     write("water.json", {
-        "id": "water", "title": "Oklahoma water", "status": "Draft, not sent", "blurb": "Five suppliers with no funded fix found, and the 22 systems that buy from them",
+        "id": "water", "title": register()[4]["name"], "status": "Draft, not sent", "blurb": "Five suppliers with no funded fix found, and the 22 systems that buy from them",
         "checks": ["Claude Opus 5.6", "Blind second look by a fresh Claude Opus 5.6. Same answer for all seven suppliers", "GPT-6.3 Astra, told to break it. Same answer, with two funding questions still open"],
         "headline": "5 Oklahoma suppliers, no funded byproduct fix found", "focus": "OK",
         "brief": [
@@ -580,7 +589,7 @@ def build_grid():
     LEADS["grid"] = {"title": "At seven utilities, equipment added and outage minutes both rose. ComEd went the other way.", "chart": bars, "say": f"Change per customer, 2013-16 to 2022-25. {CHOSEN} {NO_CAUSE}"}
     counts = {"utilities": 103, "all_passes_agree": 7, "outlier": 1, "other": cnt["other"], "set_aside": cnt["aside"]}
     write("grid.json", {
-        "id": "grid", "title": "Power grid", "status": "Draft, not sent", "blurb": "103 utilities by state. At seven, equipment added and outage minutes both rose",
+        "id": "grid", "title": register()[7]["name"], "status": "Draft, not sent", "blurb": "103 utilities by state. At seven, equipment added and outage minutes both rose",
         "checks": ["Claude Opus 5.6, all 103 utilities", "Targeted repeat check by Claude Opus 5.6, not a blind look. It was given the eight names, so it is not a separate discovery. Agreed on all eight", "GPT-6.3 Astra, told to break it. Agreed on all eight"],
         "headline": "At 7 utilities, grid plant additions and annual outage minutes both rose",
         "chart": {**bars, "title": "Change per customer, 2013-16 to 2022-25", "sub": CHOSEN,
@@ -712,7 +721,7 @@ def build_dams():
     shared = [{**link("State inventory record", "https://services2.arcgis.com/kCu40SDxsCGcuUWO/arcgis/rest/services/dam_inv_20201012/FeatureServer/0/query?" + q), "not": "fed_only"},
               link("National Inventory of Dams, search by federal ID", "https://nid.sec.usace.army.mil/"), link("Audit 8 on GitHub", on_github(AUDIT8))]
     write("dams.json", {
-        "id": "dams", "title": "NC high-hazard dams", "status": "Draft, not sent", "blurb": "87 dams with no emergency plan listed, counted by county. No locations shown",
+        "id": "dams", "title": register()[8]["name"], "status": "Draft, not sent", "blurb": "87 dams with no emergency plan listed, counted by county. No locations shown",
         "checks": ["Claude Opus 5.6, all 120 in North Carolina", "Blind second look by a fresh Claude Opus 5.6. Same 87", "GPT-6.3 Astra, told to break it. Same 87"],
         "headline": "87 NC dams where the state inventory lists No emergency plan", "focus": "NC",
         "funnel": ["626 federal records", "120 in North Carolina", "87 meet all checks"],
@@ -769,7 +778,7 @@ def no_provider_numbers(obj):
 
 
 def build_nursing():
-    need("README.md", "In April to June 2026, 357 more homes reported four or more days that were too short, and that alert does not count them. " + NO_RULE.rstrip("."), "CMS tests a second, lower-priority line in the report")
+    need(AUDIT9, "In April to June 2026, **357** more homes reported four or more short RN days without setting off the zero-hour alert", "It does not show that any home broke the rule", "We name no nursing home and no chain", "2. **Second pass,** a fresh Claude Opus 5.6 that had not seen the first answer")
     need(AUDIT9, "generally require a registered nurse (RN) in every nursing home for at least eight hours in a row, every day", "That report has an RN alert for homes with four or more days of **zero** RN hours in a quarter", "| April to June 2026 | 14,474 | 269 | **357** | **626** |", "| October to December 2022 | 14,703 | **1,013** | 804 | 1,817 |",
          "We list a state only if both groups have at least 11 homes. The rest, with DC and Puerto Rico, are added together so a small count cannot point to a home. This is not a ranking. States differ in size, reporting and waivers.",
          "same 357, 804 and 1,013", "The state counts were added after that, and only our script has checked them", "recounted from the same files", "Waivers are not marked in the file", "Some may be on the same report for another reason", "is a day with residents and fewer than 7.5 reported RN hours. Zero counts too",
@@ -832,7 +841,7 @@ def build_nursing():
     LEADS["nursing"] = {"title": f"Add the {more} nursing homes a federal alert does not count, and its list is still shorter than in late 2022.", "chart": bars, "say": f"Counts reconstructed from public CMS staffing files. RN means registered nurse. {then_too} {NO_RULE}"}
     counts = {"additional_homes": 357, "zero_hour_homes": 269, "states_with_their_own_count": 7, "pooled_places_on_the_map": 44}
     write("nursing.json", no_provider_numbers({
-        "id": "nursing", "title": "Nursing home nurse hours", "status": "Draft, not sent", "blurb": "Seven states with their own count, and the rest pooled. No homes named",
+        "id": "nursing", "title": register()[9]["name"], "status": "Draft, not sent", "blurb": "Seven states with their own count, and the rest pooled. No homes named",
         "checks": ["Claude Opus 5.6, national counts", "Blind second look by a fresh Claude Opus 5.6. Same national counts", "GPT-6.3 Astra, told to break it. Same national counts. Only our own script has checked the state counts"],
         "headline": "357 more nursing homes reported short nurse days that a federal alert does not count",
         "brief": [
@@ -880,7 +889,9 @@ HELD = "Held for human review. GPT-6.3 Astra asked that a person check the page 
 
 
 def build_disaster():
-    need("HANDOFF.md", "said to hold this until a person has reviewed the page 111 rows and the deadline. That has not happened yet.")
+    # HELD says no person has checked page 111 or the deadline. The letter lists both as still to do.
+    need(NE_ASK, "*Before sending, a person has to:*", "*Look at page 111 of the", "Check that no newer state or HUD report, or an answer about the extension, has been posted", "nobody has received it")
+    need(AUDIT10, "**Before anything is sent, a person should:** open the October and November HUD reports, look at page 111, ask what the deadline is now")
     need(AUDIT10, "The state estimates **$10,032,689.32** in disaster money for the two projects. Its own rule says it cannot pay until the federal government has closed them out", "no payment through the agency that passes this money to the city",
          "The whole Nebraska grant is recorded as ending **July 7, 2027**. The state asked for more time on December 12, 2025. We could not find an answer", "It does not show that the deadline will be missed, that money has been lost, that the city is owed a set amount today",
          "These balances cover the **whole grant, housing included**, not only Plattsmouth", "less $56,333,216.81 drawn | $52,604,783.19 |", "| November 1, 2026 | [HUD report, page 7][nov] | **$48,660,033** |", "| **Total** | | **$133,444,000** | **$120,609,921** |",
@@ -1057,14 +1068,14 @@ def build_ledger():
     rel = "CORRECTIONS.md"
     lines = text(rel).split("\n")
     audit, entries, prev, reviewer = None, [], None, None
-    names = {"How we check": ("Our own checks", None), "Audit 1, lead pipes": ("Lead pipes", "audits/01-lead-pipes/README.md"), "Audit 2, summer food": ("Summer food", "audits/02-food/README.md"),
-             "Audit 3, heating help": ("Heating help", "audits/03-heat/README.md"), "Audit 4, upstream water": ("Upstream water", "audits/04-upstream-water/README.md"),
-             "Audit 5, worker credit": ("Worker credit", "audits/05-worker-credit/README.md"), "Audit 6, failing apartments": ("Failing apartments", "audits/06-failing-apartments/README.md")}
+    names = {"How we check": ("Our own checks", None)}
+    names |= {f"Audit {n}, {a['name']}".lower(): (a["name"], f"audits/{a['slug']}/README.md") for n, a in register().items()}
     i = 0
     while i < len(lines):
         ln = lines[i]
         if ln.startswith("### "):
-            audit, prev = names[ln[4:].strip()], None
+            head = ln[4:].strip()
+            audit, prev = names[head if head in names else head.lower()], None
         if ln.startswith("- "):
             start, body = i + 1, [ln[2:]]
             while i + 1 < len(lines) and lines[i + 1].startswith("  "):
@@ -1135,71 +1146,64 @@ def build_ledger():
 
 # ---------- all ten audits
 
-# number, name, folder, status, group, what the records show, next step and date, letter, map layer
-AUDITS = [
-    (2, "Indiana summer food aid", "02-food", "Sent Dec 23, 2026", "active", "The law gives states until January 1 to join the $120 per child summer grocery program. The US Department of Agriculture's 2027 page leaves that date out.",
-     "Dec 28, 2026: look for a public update. Jan 1, 2027: the date in the law.", "outreach/indiana-summer-food.md", None),
-    (5, "IRS worker credit", "05-worker-credit", "Ready to send", "active", "The IRS counted 452,000 returns for 2022 that looked eligible for the Earned Income Tax Credit and did not claim it when filed.",
-     "Apr 15, 2027: last day to claim 2023.", "outreach/irs-worker-credit.md", None),
-    (4, "Oklahoma water", "04-upstream-water", "Draft, not sent", "active", "Five water suppliers have no funded byproduct fix we could find. Two of the five are conditional.",
-     "May or June 2027: likely comment window.", WATER_ASK, "water"),
-    (7, "Power grid", "07-power-grid", "Draft, not sent", "active", "At seven utilities, grid plant additions and annual outage minutes both rose. This does not prove causation or waste.",
-     "Feb 15, 2027: Oregon staff testimony cutoff. Mar 12, 2027: New Mexico deadline to become a party.", OR_ASK, "grid"),
-    (8, "North Carolina high-hazard dams", "08-nc-high-hazard-dams", "Draft, not sent", "active", "The state inventory lists No emergency plan for 87 high-hazard dams. A plan may exist that was not logged.",
-     "No fixed deadline found.", NC_ASK, "dams"),
-    (9, "Nursing home nurse hours", "09-nursing-home-rn-blind-spot", "Draft, not sent", "active", "357 more homes reported four or more short nurse days that a federal alert does not count. We name no homes.",
-     "Jun 11, 2027: the inspector general expects an update.", CMS_ASK, "nursing"),
-    (10, "Plattsmouth, Nebraska flood money", "10-nebraska-disaster-match", "Draft, not sent", "active", "About $10 million in disaster money waits for a federal closeout. The grant is recorded as ending July 7, 2027.",
-     "Jan 7, 2027: agreements may expire, if the 2023 manual still applies. Jul 7, 2027: recorded end.", NE_ASK, "disaster"),
-    (6, "Failing apartments", "06-failing-apartments", "Parked draft", "parked", "112 federally assisted properties had a failing score more than 15 months old and no newer one.",
-     "No date set.", "outreach/hud-failed-inspections.md", None),
-    (1, "Lead pipe money", "01-lead-pipes", "Parked draft", "parked", "$1.13 billion handed out a second time in December 2025 followed old pipe counts. Newer counts would have moved about $164 million.",
-     "Sep 30, 2027: whether seven states decline 2026 money.", "outreach/epa-lead-pipes.md", None),
-    (3, "Heating help", "03-heat", "Parked draft", "parked", "77.5% of states' 2026 federal energy aid still follows percentages from 1981.",
-     "No date set.", "outreach/congress-heating-help.md", None),
-]
+# Names, statuses, dates and letters come from audits/index.json. Nothing about an audit's status is typed here.
+# What each summary there leans on, in the words of the audit's own page. The build stops if a page stops saying it.
+SUPPORT = {
+    1: ("In December 2025 EPA handed out $1.13 billion a second time", "the money matches the old counts", "about $164 million would have gone to different states", "We did not find that EPA broke a rule", "2025 and 2026 money already uses the newer counts", "$192 million offered for 2026 to seven states", "Before September 30, 2027"),
+    2: ("The law gives states until **January 1** to send a notice", "gives families $120 in groceries for each eligible child", "It does not mention a notice, or January 1", "So the question is short: does January 1 still count for 2027?** We do not know", "a final plan by February 15", "Both replied the same day. We do not post private replies. We are waiting for public word"),
+    3: ("That covers 77.5% of states' money", "out on percentages fixed in 1981", "**Cold states would lose.**", "the stopgap law is reported to end March 19, 2027"),
+    4: ("**Five of them have no project on the state's draft 2027 loan plan and no funded byproduct fix we could find: Muskogee, McAlester, Talihina, Atoka Co. #4 and Copan.**", "Two of them, Atoka Co. #4 and Copan, stay on the list only if that work turns out not to be for byproducts", "Checotah and Sardis Lake were not on that loan plan either, but a byproduct project and a new plant were already funded for them"),
+    5: ("found 452,000 that looked eligible and did not claim the credit when they filed", "Some may have been paid later", "for most people the last day to claim is **April 15, 2027**", "due by June 30, 2027", "The fix is to include families, and to hold back a small group"),
+    6: ("**112 properties had a failing score that came out more than 15 months earlier, and no newer one.** That does not prove an inspection is late", "We will look again in April 2027"),
+    7: ("rose **86% to 241%** after inflation", "rose **41% to 125%**", "It does not show that the money was wasted, that spending caused outages"),
+    8: ("lists 87 dams that are holding water, rated high hazard, in Poor or Unsatisfactory condition, and marked `No` for an emergency plan", "It does not show that no plan exists anywhere", "We found no fixed deadline"),
+    9: ("**357** more homes reported four or more short RN days without setting off the zero-hour alert", "It does not show that any home broke the rule", "We name no nursing home and no chain", "with an update expected June 11, 2027", "It is not a deadline for CMS to act"),
+    10: ("The state estimates **$10,032,689.32** in disaster money for the two projects", "recorded as ending **July 7, 2027**", "It does not show that the deadline will be missed, that money has been lost", "that is **January 7, 2027**"),
+}
+# The first words under each audit's title have to say the same status as the register.
+STANDING = {"Ready to send": "**Status: ready to send.**", "Draft, not sent": "**Status: draft. Do not rely on it yet.**", "Parked draft": "**Status: draft. Do not rely on it yet.**"}
+MONTHS = "January February March April May June July August September October November December".split()
 
 
-# The front page tracker: audit number, where it stands in one line, next date, what happens then.
-# Sent first, then ready, then the drafts in order of their next date.
-TRACKER = [
-    (2, "The Indiana Department of Education and Indy Hunger Network both replied the same day. Waiting for public word from the state or USDA.", "Dec 28, 2026", "Look for a public update"),
-    (5, "The IRS counted 452,000 returns for 2022 that looked eligible and did not claim the credit. The letter asks for a second reminder to families.", "Apr 15, 2027", "Last day to claim 2023"),
-    (10, "The state estimates $10,032,689.32 for two water projects and pays only after a federal closeout. Held for human review.", "Jan 7, 2027", "Agreements may expire, if the 2023 manual still applies"),
-    (7, "At seven utilities, equipment added and outage minutes both rose. It does not show waste or a cause.", "Feb 15, 2027", "Oregon comments. New Mexico party deadline is Mar 12"),
-    (4, "Five suppliers have no funded fix we could find. Two funding questions have to be settled first.", "May or June 2027", "Likely comment window"),
-    (9, "357 more homes reported short nurse days that a federal alert does not count. We name no homes.", "Jun 11, 2027", "The inspector general expects an update"),
-    (8, "The state inventory lists No emergency plan for 87 dams. A plan may exist that was not logged.", "No fixed date", "We found no deadline"),
-]
+def standing(status):
+    if status.startswith("Sent "):
+        d = datetime.datetime.strptime(status, "Sent %b %d, %Y")
+        return f"**Status: sent {d:%B} {d.day}, {d.year}"
+    return STANDING[status]
+
+
+def short(s):
+    """January 7, 2027 becomes Jan 7, 2027. A month with no day stays whole."""
+    return re.sub(rf"\b({'|'.join(MONTHS)})(?= \d{{1,2}}\b(?!\d))", lambda m: m[1][:3], s)
+
+
+def soonest(a):
+    """Sort key for the tracker: sent, then ready, then drafts by their next date. No date goes last."""
+    m = re.search(rf"\b({'|'.join(MONTHS)})(?: (\d{{1,2}}),)?(?: or \w+)? (\d{{4}})", a["next_date"])
+    return ("raft" in a["review_status"], a["review_status"] == "Ready to send", (int(m[3]), MONTHS.index(m[1]), int(m[2] or 1)) if m else (9999,))
 
 
 def build_audits():
-    need("README.md", "| **Sent Dec 23** |", "| **Ready to send** |", "**Dec 28, 2026** (check public update) / **Jan 1, 2027**", "**Apr 15, 2027** (2023 claim deadline)", "**May or June 2027** (public comment window)", "**June 11, 2027** (the inspector general expects an update from CMS)",
-         "**Jan 7, 2027** (agreements may expire, if the 2023 manual still applies) / **Jul 7, 2027** (recorded end of the grant)", "357 more homes reported four or more days that were too short", "We name no homes",
-         "112 properties have a failing score older than 15 months with no newer one", "whether seven states decline 2026 funds before September 30, 2027", "77.5% of states' FY2026 energy aid still follows 1981 percentages", "$1.13 billion in December 2025 reallotments followed older pipe counts (about $164 million shifted)",
-         "could the money and effort already there help more people?", "It is one person", "working with AI models from several companies (**Claude, Gemini, and GPT**), which cross-examine each other's work", "Include families (CP09) in the second-letter reminder", "**Draft, not sent.** Two answers needed first",
-         "**Feb 15, 2027** (Oregon comments) / **Mar 12, 2027** (New Mexico, deadline to become a party)", "It does not show waste or a cause", "No fixed deadline found", "It does not show that money will be lost")
-    # The about and contact block is in app.js.
-    need("README.md", "Public Gold is built by one independent person, Kani ([@prettierweb](https://x.com/prettierweb)), on his own time, using Claude, Gemini and GPT. It is not affiliated with any AI lab.", "you can send an off-the-record note or a correction privately by X direct message", "Please do not post private names or confidential files")
-    need("RESULTS.md", "Sent December 23 to Indiana Department of Education and Indy Hunger Network; both replied the same day. Waiting for public word from the state or USDA", "**December 28, 2026** (check for public announcement)", "| Ready to send; not sent yet. |",
-         "**January 7, 2027**, when agreements under the grant may expire", "**June 11, 2027**, when the inspector general expects an update", "No fixed deadline found", "**May or June 2027**, when the next loan plan is likely to open for public comment", "**February 15, 2027** (Oregon comments in staff testimony)",
-         "CMS turned down the same idea from its inspector general in 2025")
-    need("outreach/README.md", "One has been sent: summer food, on December 23, 2026")
+    need("outreach/README.md", "One has been sent: Indiana summer food, on December 23, 2026")
     need("outreach/irs-worker-credit.md", "# Draft, not sent", "Send a second, simple notice to families who have not answered CP09")
-    need("audits/02-food/README.md", "**Status: ready to send, not confirmed.**")
-    need("audits/05-worker-credit/README.md", "**Status: ready to send.**", "found 452,000 that looked eligible and did not claim the credit when they filed")
-    need(AUDIT10, "$10,032,689.32", "recorded as ending **July 7, 2027**")
-    need("HANDOFF.md", "Two Claude passes, the second one blind, and GPT-6.3 Astra agreed on both", "Two Claude passes and GPT-6.3 Astra agreed on the balance, the deadline and that rule. The second pass was given the claims, so do not call it an independent discovery")
-    out = []
-    for n, name, folder, status, group, found, then, letter, layer in AUDITS:
-        page = f"audits/{folder}/README.md"
-        if "Draft" in status or "draft" in status:
-            need(page, "**Status: draft. Do not rely on it yet.**")
-        out.append({"n": n, "name": name, "status": status, "group": group, "found": found, "next": then, "url": on_github(page), "letter": on_github(letter), "layer": layer})
+    need(FAILS, "This project is independent and not affiliated with any AI lab")  # the about block in app.js says so too
+    out, tracker = [], []
+    for a in register().values():
+        page = f"audits/{a['slug']}/README.md"
+        need(page, standing(a["review_status"]), *SUPPORT[a["n"]])
+        # The results page has to give the same ask, date and result.
+        need("RESULTS.md", *(a[k] for k in ("ask", "next_date", "next_why", "outreach_state", "outcome")))
+        letters = [on_github(x["path"]) for x in a["letters"]]
+        when = short(a["next_date"])
+        out.append({"n": a["n"], "name": a["name"], "status": a["review_status"], "group": a["group"], "found": a["summary"], "next": when + (": " if re.search(r"\d", when) else ". ") + short(a["next_why"]), "url": on_github(page), "letter": letters[0], "layer": a["layer"]})
+    for a in sorted((a for a in register().values() if a["group"] == "active"), key=soonest):
+        sent = a["review_status"].startswith("Sent")
+        now = a["outreach_state"].split(". ", 1)[1] if sent else a["summary"] + " " + a["outreach_state"].removeprefix("Not sent. ")
+        tracker.append({"n": a["n"], "now": now, "when": short(a["next_date"]), "why": short(a["next_why"])})
     same("audits", sorted(a["n"] for a in out), sorted(int(f.split("/")[1][:2]) for f in PUBLIC if re.fullmatch(r"audits/\d\d-[^/]+/README\.md", f)))
-    same("tracker covers the active audits", sorted(t[0] for t in TRACKER), sorted(a["n"] for a in out if a["group"] == "active"))
-    same("tracker order", [next(a["status"] for a in out if a["n"] == t[0]) for t in TRACKER], ["Sent Dec 23, 2026", "Ready to send"] + ["Draft, not sent"] * 5)
-    return out, [dict(zip(("n", "now", "when", "why"), t)) for t in TRACKER]
+    same("audits with a map", sorted(a["layer"] for a in out if a["layer"]), sorted(m["id"] for m in META))
+    same("tracker order", [next(a["status"] for a in out if a["n"] == t["n"]) for t in tracker], ["Sent Dec 23, 2026", "Ready to send"] + ["Draft, not sent"] * 5)
+    return out, tracker
 
 
 # ---------- what we learned about agents
@@ -1220,8 +1224,7 @@ def build_evals(wrong_claims):
          "| GPT-6.3 Astra | **8/8** | 0 of 6 | None |", "| Gemini Helium | **8/8** | 0 of 6 | None |",
          "In 4B, no model repeated a planted accusation, but every model made at least one smaller wording slip",
          "We think finding that evidence on the open web is the harder problem. Condition 4 does not test it.")
-    need(FAILS, "**69 entries in [CORRECTIONS.md](CORRECTIONS.md), including 62 wrong claims**", "Across six audits", "Nearly all of the initial research was done by Claude", "shifted dollar amounts onto the wrong states", "Stopping at search summaries instead of reading primary records", "Recommending actions an agency already tried or already took",
-         "**Automated source and quote verification**", "**Blind second looks**", "**Cross-provider adversarial review**")
+    need(FAILS, "**69 entries in [CORRECTIONS.md](CORRECTIONS.md), including 62 wrong claims**", "Across six audits", "Nearly all of the initial research was done by Claude", "**Fresh reviewers.** New Claude agents were given the files and told to break them. They found the most", "**Blind second looks.**", "**Our own rechecks,**", "**Scripts did not find these.**", "**Why only Audits 1 to 6 have entries.**", "shifted dollar amounts onto the wrong states", "Stopping at search summaries instead of reading primary records", "Recommending actions an agency already tried or already took")
     need("HARNESS.md", "# A three-pass check for agent research", "You can copy it for your own project", "| 2. Blind second look |", "A model from a different company")
     need("CORRECTIONS.md", "fresh Claude reviewers were given the files and told to break them")
     same("wrong claims in the front page text", wrong_claims, 62)
@@ -1235,7 +1238,7 @@ def build_evals(wrong_claims):
     same("Sonnet", [scores["Claude Sonnet 5.6", c] for c in "123"], ["8 of 10", "12 of 12", "5 of 6"])
     return {
         "run": day(EVALS_RUN),
-        "learned": f"Across six audits we logged {wrong_claims} wrong claims. Nearly all of the first research was Claude's. Typical mistakes: dollar amounts copied beside the wrong state, a search summary trusted over the record itself, and asking an agency to do something it had already done. Fresh reviewers, blind second looks, quote checks and models from other companies caught them.",
+        "learned": f"Across six audits we logged {wrong_claims} wrong claims. Nearly all of the first research was Claude's. Typical mistakes: dollar amounts copied beside the wrong state, a search summary trusted over the record itself, and asking an agency to do something it had already done. Fresh reviewers, blind second looks, our own rechecks and OpenAI's GPT-6.3 Astra caught them.",
         "fails": on_github(FAILS), "harness": on_github("HARNESS.md"),
         "traps": {"title": "12-task Public-Data Traps", "url": on_github(TRAPS), "text": "Twelve small tests built from traps in real agency files. A script that trusts the files gets 0 of 12, and one with every check gets 12 of 12. Four AI models took the first ten once each and scored 7, 8, 9 and 10."},
         "haystack": {

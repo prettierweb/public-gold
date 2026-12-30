@@ -7,7 +7,7 @@
 
 A known bug that stops reproducing FAILS on purpose: remove its @known_bug marker so the test guards the fix.
 Tests that need data/raw skip on a fresh clone. A few also need the packages in requirements.txt, and skip without them."""
-import collections, contextlib, csv, functools, hashlib, html, io, json, os, re, runpy, shutil, subprocess, sys, tempfile, types, unittest, urllib.request, zipfile
+import collections, contextlib, csv, datetime, functools, hashlib, html, io, json, os, re, runpy, shutil, subprocess, sys, tempfile, types, unittest, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from decimal import Decimal
 from pathlib import Path
@@ -912,17 +912,18 @@ class CleanTables(unittest.TestCase):
 class SiteBuilder(unittest.TestCase):
     """docs/build_site_data.py in check mode. A stand-in for git serves the files in this folder, so what you have not committed yet is tested too."""
     SCRIPT = REPO / "docs/build_site_data.py"
-    README = "that alert does not count them"
+    PAGE, SENTENCE = "audits/09-nursing-home-rn-blind-spot/README.md", "without setting off the zero-hour alert"
 
     def setUp(self):
-        r = subprocess.run(["git", "ls-files"], cwd=REPO, capture_output=True) if shutil.which("git") else None
+        r = subprocess.run(["git", "-c", "core.quotepath=off", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=REPO, capture_output=True) if shutil.which("git") else None
         if not r or r.returncode:
             self.skipTest("needs a git checkout")
-        self.files, self.shown = r.stdout, []
+        here = [f for f in r.stdout.decode("utf8").splitlines() if (REPO / f).exists()]  # new files count, deleted ones do not
+        self.files, self.shown = "\n".join(here).encode("utf8"), []
 
     @contextlib.contextmanager
     def commits(self, **without):
-        """origin/main and HEAD both hold the files here. without names one whose README has lost a sentence the site relies on."""
+        """origin/main and HEAD both hold the files here. without names one where an audit page has lost a sentence the site relies on."""
         names = {"origin/main": "a" * 40, "HEAD": "b" * 40}
         def git(cmd, **k):
             _, what, *rest = cmd
@@ -932,8 +933,8 @@ class SiteBuilder(unittest.TestCase):
                 self.shown.append(rest[0])
                 commit, path = rest[0].split(":")
                 out = (REPO / path).read_bytes().replace(b"\r\n", b"\n")
-                if path == "README.md" and commit == names.get(without.get("without")):
-                    out = out.replace(self.README.encode(), b"")
+                if path == self.PAGE and commit == names.get(without.get("without")):
+                    out = out.replace(self.SENTENCE.encode(), b"")
             else:
                 out = {"ls-tree": self.files, "diff": b""}[what]
             return types.SimpleNamespace(stdout=out)
@@ -951,14 +952,17 @@ class SiteBuilder(unittest.TestCase):
                 return e.code, said.getvalue()
 
     def test_check_reads_the_commit_it_is_given(self):
-        self.assertIn(self.README, text("README.md"))
+        self.assertIn(self.SENTENCE, text(self.PAGE))
         stopped, said = self.build("--check", "--ref", "HEAD", without="origin/main")
         self.assertIsNone(stopped, said)
         self.assertIn("Every check passed. Nothing was written.", said)
         self.assertEqual(len(set(self.shown)), len(self.shown), "each file is read from git once")
         self.assertEqual({"b" * 40}, {x.split(":")[0] for x in self.shown})
+        read = {x.split(":")[1] for x in self.shown}
+        self.assertEqual(set(), read & {"README.md", "HANDOFF.md"}, "the front page and the diary are not sources for the site")
+        self.assertLessEqual({"audits/index.json", "RESULTS.md", "STANDARDS.md", "HARNESS.md", "HOW-AGENTS-FAIL.md", "CORRECTIONS.md"} | {f"audits/{a['slug']}/README.md" for a in json.loads(text("audits/index.json"))}, read)
         stopped, _ = self.build("--check", "--ref", "HEAD", without="HEAD")
-        self.assertIn("README.md no longer contains", stopped)
+        self.assertIn(self.PAGE + " no longer contains", stopped)
         stopped, said = self.build("--check", without="HEAD")
         self.assertIsNone(stopped, said)  # origin/main unless told otherwise
 
@@ -983,6 +987,132 @@ class SiteBuilder(unittest.TestCase):
                 with self.assertRaises(SystemExit) as stop:
                     B.main()
             self.assertEqual(what, stop.exception.code)
+
+
+def register_problems(read=text):
+    """Everything that disagrees with audits/index.json. read returns the text of a file, so a test can hand in a changed one."""
+    I, bad = json.loads(read("audits/index.json")), []
+    def check(ok, what):
+        if not ok:
+            bad.append(what)
+    def table(rel, name, path):
+        """The one table row that links to this audit by its name."""
+        found = [ln for ln in read(rel).splitlines() if ln.startswith("|") and f"[{name}]({path})" in ln]
+        check(len(found) == 1, f"{rel}: {len(found)} rows for {name}")
+        return found[0] if found else ""
+    fields = {"n", "slug", "name", "group", "review_status", "outreach_state", "summary", "what_it_does_not_show", "ask", "outcome", "next_date", "next_why", "letters", "layer", "why_parked"}
+    status = {"Ready to send": "**Status: ready to send.**", "Draft, not sent": "**Status: draft.", "Parked draft": "**Status: draft."}
+    for a in I:  # "Sent Dec 23, 2026" has to read "sent December 23, 2026" on the audit's page
+        if a["review_status"].startswith("Sent "):
+            d = datetime.datetime.strptime(a["review_status"], "Sent %b %d, %Y")
+            status[a["review_status"]] = f"**Status: sent {d:%B} {d.day}, {d.year}"
+    check(sorted(a["n"] for a in I) == list(range(1, 11)), "numbers 1 to 10, once each")
+    check(sorted(a["slug"] for a in I) == sorted(p.name for p in (REPO / "audits").iterdir() if p.is_dir()), "one entry per audit folder")
+    check([a["group"] for a in I] == ["active"] * 7 + ["parked"] * 3, "active audits first, then parked")
+    check(len({a["name"] for a in I}) == 10, "names are unique")
+    letters = [x["path"] for a in I for x in a["letters"]]
+    check(sorted(letters) == sorted("outreach/" + p.name for p in (REPO / "outreach").glob("*.md") if p.name != "README.md"), "every letter belongs to one audit")
+    for a in I:
+        n, page = a["name"], f"audits/{a['slug']}/README.md"
+        check(set(a) == fields, f"{n}: fields")
+        check(a["slug"].startswith(f"{a['n']:02d}-"), f"{n}: number and folder")
+        check(a["review_status"] in status, f"{n}: review_status")
+        check((a["group"] == "parked") == bool(a["why_parked"]) == (a["review_status"] == "Parked draft"), f"{n}: parked")
+        check(a["layer"] in ("water", "grid", "dams", "nursing", "disaster", None), f"{n}: layer")
+        check(bool(a["letters"]) and all(a[k] for k in fields - {"layer", "why_parked"}), f"{n}: empty field")
+        lines = [ln for ln in read(page).splitlines() if ln.startswith("**Status:")]
+        check(len(lines) == 1 and lines[0].startswith(status.get(a["review_status"], "?")), f"{page}: status line")
+        for v in re.findall(r"\$?\d[\d,.]*\d%?", a["summary"]):  # every number of two digits or more is on the audit's own page
+            check(re.search(rf"(?<![\d.,]){re.escape(v)}(?![\d%]|[.,]\d)", read(page)), f"{page}: {v}")
+        sent = a["review_status"].startswith("Sent")
+        check(a["outreach_state"].startswith(status[a["review_status"]].replace("**Status: s", "S") if sent else "Not sent."), f"{n}: outreach_state")
+        for x in a["letters"]:
+            check(("sent" in read(x["path"])[:200].lower()) if sent else re.match(r"# (Draft, not sent|DRAFT / NOT SENT)", read(x["path"])), f"{x['path']}: sent or not")
+        row = table("RESULTS.md", n, page)
+        for k in ("ask", "next_date", "next_why", "outreach_state", "outcome"):
+            check(a[k] in row, f"RESULTS.md, {n}: {k}")
+        check((read("RESULTS.md").index(row or "#") < read("RESULTS.md").index("## Parked drafts")) == (a["group"] == "active"), f"RESULTS.md, {n}: section")
+        row = table("README.md", n, page)
+        check(row.startswith(f"| {a['n']} | ") and f"| {a['summary']} | {a['review_status']} |" in row, f"README.md, {n}: number, finding or status")
+        check((f"#atlas/{a['layer']})" in row) if a["layer"] else "#atlas" not in row, f"README.md, {n}: map")
+        row = table("audits/README.md", n, a["slug"] + "/README.md")
+        check(row.startswith(f"| {a['n']} | ") and f"| {a['review_status']} | {a['next_date']} |" in row and all(f"](../{x['path']})" in row for x in a["letters"]), f"audits/README.md, {n}")
+        check(f"[Audit {a['n']}, {n}](../{page})" in read("leads/MENU.md"), f"leads/MENU.md, {n}")
+        check(f"[{n}](../{page})" in read("scripts/README.md"), f"scripts/README.md, {n}")
+    N = collections.Counter("Sent" if a["review_status"].startswith("Sent ") else a["review_status"] for a in I)
+    front = f"{len(I)} audits: {N['Sent']} sent, {N['Ready to send']} ready to send, {N['Draft, not sent']} drafts and {N['Parked draft']} parked."
+    check(front in read("README.md"), "README.md: the count of audits")
+    check(f"has {len(json.loads(read('claims.json')))} claims" in read("README.md"), "README.md: the count of claims")
+    check(f"has {len(re.findall('^- ~~', read('CORRECTIONS.md'), re.M))} wrong claims" in read("README.md"), "README.md: the count of wrong claims")
+    return bad
+
+
+def anchors(md):
+    """The heading links GitHub makes for a page."""
+    seen, out = collections.Counter(), set()
+    for h in re.findall(r"^#{1,6} (.+?)\s*$", re.sub(r"^```.*?^```", "", md, flags=re.S | re.M), re.M):
+        h = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", h).lower()
+        s = re.sub(r"[^\w\- ]", "", h).replace(" ", "-")
+        out.add(s + (f"-{seen[s]}" if seen[s] else ""))
+        seen[s] += 1
+    return out
+
+
+class Register(unittest.TestCase):
+    """audits/index.json is the one place an audit's name, status and dates are set. Every other page has to agree with it."""
+
+    def test_every_page_agrees(self):
+        self.assertEqual([], register_problems())
+
+    def test_it_notices_a_change_anywhere(self):
+        """Each of these really happened, or is one edit away."""
+        cases = [("audits/02-food/README.md", "**Status: sent December 23, 2026", "**Status: ready to send"),
+                 ("audits/08-nc-high-hazard-dams/README.md", "**Status: draft.", "**Status: ready to send.**"),
+                 ("audits/06-failing-apartments/README.md", "112", "113"),
+                 ("RESULTS.md", "**April 2027.**", "**May 2027.**"),
+                 ("RESULTS.md", "[Oklahoma water](audits", "[Water](audits"),
+                 ("README.md", "[Oklahoma water](audits", "[Small-town water](audits"),
+                 ("README.md", "| Ready to send |", "| Sent Dec 23, 2026 |"),
+                 ("README.md", "5 drafts", "6 drafts"),
+                 ("README.md", "#atlas/dams", "#atlas/grid"),
+                 ("audits/README.md", "| January 1, 2027 |", "| December 28, 2026 |"),
+                 ("audits/README.md", ", [Comment to New Mexico](../outreach/new-mexico-26-0000205-pnm.md)", ""),
+                 ("audits/index.json", '"slug": "10-nebraska-disaster-match"', '"slug": "10-gone"'),
+                 ("audits/index.json", "$10,032,689.32", "$10,032,639.32"),
+                 ("outreach/irs-worker-credit.md", "# Draft, not sent", "# Sent January 4, 2027")]
+        for rel, old, new in cases:
+            self.assertIn(old, text(rel), rel)
+            def read(p):
+                if p.startswith("audits/10-gone"):
+                    p = p.replace("10-gone", "10-nebraska-disaster-match")
+                return text(p).replace(old, new) if p == rel else text(p)
+            self.assertTrue(register_problems(read), f"{rel}: {old} became {new} and nothing noticed")
+
+    def test_front_page_and_site_ask_the_same_question(self):
+        for p in ("README.md", "docs/index.html"):
+            self.assertIn("could the money and effort already there help more people?", text(p).lower(), p)
+
+    def test_links_and_plain_punctuation(self):
+        """Every relative link in our own pages opens a real file, and a real heading if it names one."""
+        pages = []
+        for folder, below, files in os.walk(REPO):
+            below[:] = [d for d in below if d not in (".venv", ".git", "swarm", "raw")]  # not ours, or not published
+            pages += [Path(folder) / f for f in files if f.endswith(".md")]
+        self.assertGreater(len(pages), 40)
+        bad = []
+        for p in pages:
+            t, rel = p.read_text(encoding="utf8"), p.relative_to(REPO).as_posix()
+            bad += [f"{rel}: long dash" for _ in re.findall("[\u2012-\u2015]", t)]
+            for url in re.findall(r"\]\(<?([^)>\s]+)>?\)", re.sub(r"^```.*?^```|`[^`\n]*`", "", t, flags=re.S | re.M)) + re.findall(r"^\[[^\]]+\]: (\S+)", t, re.M):
+                if re.match(r"[a-z]+:", url):
+                    continue
+                path, _, head = url.partition("#")
+                to = (p.parent / path).resolve() if path else p
+                if not to.exists():
+                    bad.append(f"{rel}: {url}")
+                elif head and to.suffix == ".md" and head not in anchors(to.read_text(encoding="utf8")):
+                    bad.append(f"{rel}: {url} has no such heading")
+        self.assertEqual([], bad)
 
 
 def keys(v):

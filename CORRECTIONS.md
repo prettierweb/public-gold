@@ -14,7 +14,7 @@ More checks followed on December 23 and 24, some by a Claude agent that had not 
 - ~~Every calculated number comes from a script that fails loudly on mismatch.~~
   **Corrected 2026-12-24, found when an agent tested our own scripts.** Several scripts printed a mismatch and carried on. A failed download could be saved as an empty file. The quote checker could pass a cut-off number, a lost minus sign, a blank quote or crossed-out text. We found no published quote that was false because of it. These now stop the run, and [tests](tests/test_pipeline_invariants.py) guard them. Not every number on every page is compared by a script yet.
 
-### Audit 1, lead pipes
+### Audit 1, lead pipe money
 
 - ~~When states do not use their share, EPA hands it to others. It handed out $1.13 billion this way.~~
   **Corrected 2026-12-22, found by a reviewer.** States turned down about $652 million. The other $480 million came from fixing bad data for Florida and Texas.
@@ -33,7 +33,7 @@ More checks followed on December 23 and 24, some by a Claude agent that had not 
   **Corrected 2026-12-22, before release.** That version missed Illinois by about $31 million in 2025. Every state gets 1% first, and the rest is split by how far each state is above 1%. That version matches to within about $100,000 per state on average.
 - **A trap for anyone reusing these files:** copying text out of EPA's 2026 allotment PDF puts dollar amounts beside the wrong states. Illinois's $295.6 million lands next to Iowa. We read the tables by position and checked them against a second EPA table.
 
-### Audit 2, summer food
+### Audit 2, Indiana summer food
 
 - ~~USDA's deadline comes 139 days before the law's.~~
   **Corrected 2026-12-22, found by a reviewer.** The rule does say August 15. But we missed a USDA memo from August 2024 saying it would accept notices "by the January 1 statutory deadline" for 2025. The new version asks USDA to say the same for 2027.
@@ -71,7 +71,7 @@ More checks followed on December 23 and 24, some by a Claude agent that had not 
 - ~~Thirty states would lose something.~~
   **Corrected 2026-12-22, found by a reviewer.** Twenty-eight states and DC.
 
-### Audit 4, upstream water
+### Audit 4, Oklahoma water
 
 - ~~43 supplier plants sit upstream of the failing towns.~~
   **Corrected 2026-12-22, found by a reviewer.** 43 suppliers. Nine of them buy their own water from someone else.

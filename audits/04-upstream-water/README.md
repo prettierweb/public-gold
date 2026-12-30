@@ -10,9 +10,9 @@ Many small towns do not treat their own water. They buy it from a bigger system 
 
 We checked every community water system in the US. When a town's supplier is a repeat failure on disinfection byproducts, the town is too **46% of the time**. When the supplier is not, it is **1.6%**.
 
-In Oklahoma, 43 suppliers sit upstream of 95 of those towns. **70 of the 95 have had a new violation since the start of 2024.** Thirteen suppliers have two or more towns still failing. **Seven of the thirteen had no project on any list in the state's draft 2027 loan plan**, even though low-cost loans exist for this.
+In Oklahoma, 43 suppliers sit upstream of 95 of those towns. **70 of the 95 have had a new violation since the start of 2024.** Thirteen suppliers have two or more towns still failing. **Five of them have no project on the state's draft 2027 loan plan and no funded byproduct fix we could find: Muskogee, McAlester, Talihina, Atoka Co. #4 and Copan.** Low-cost loans exist for this. All five have had money for other work since 2023. Two of them, Atoka Co. #4 and Copan, stay on the list only if that work turns out not to be for byproducts.
 
-Then we checked what those seven already have underway. Two, Checotah and Sardis Lake, already have a byproduct project or a new plant funded, so they came off the list. **Five are left: Muskogee, McAlester, Talihina, Atoka Co. #4 and Copan.** All five have had money for other work since 2023, and two of them stay only if that work turns out not to be for byproducts.
+*Changed December 24, 2026: our first list had seven. Checotah and Sardis Lake were not on that loan plan either, but a byproduct project and a new plant were already funded for them, so they came off. [What we got wrong](../../CORRECTIONS.md#audit-4-oklahoma-water)*
 
 The fix is for the state to look at those five together with the towns that buy from them.
 

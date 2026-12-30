@@ -1,6 +1,8 @@
 # Summer grocery money: the January 1 date is still in the law, but it is gone from USDA's page
 
-**Status: ready to send, not confirmed.** Checked December 23, 2026. A fresh reviewer tried to break it twice. Then an agent that had not seen our answers researched the same questions. It agreed on the main point and found two things we had missed, now added below. No outside expert has read it yet. [What these labels mean](../../STANDARDS.md#draft-or-ready)
+**Status: sent December 23, 2026, not confirmed.** It went to the Indiana Department of Education, with a short version to Indy Hunger Network. Both replied the same day. We do not post private replies. We are waiting for public word from Indiana or the US Department of Agriculture (USDA). On December 30, 2026 we looked again and found none: the [state's page](https://www.in.gov/doe/nutrition/indiana-sun-bucks-summer-ebt/) still showed its December 16 release, and USDA's [forms page](https://www.fna.usda.gov/sebt/implementing-agency/toolkit/templates) still had no date for a notice.
+
+**How it was checked.** Checked December 23, 2026. A fresh reviewer tried to break it twice. Then an agent that had not seen our answers researched the same questions. It agreed on the main point and found two things we had missed, now added below. No outside expert has read it yet. [What these labels mean](../../STANDARDS.md#draft-or-ready)
 
 ## The short version
 
@@ -60,7 +62,7 @@ USDA had a fair reason for August: it [wrote](https://www.govinfo.gov/content/pk
 ## How this could be wrong
 
 - **USDA may have stopped accepting January notices.** Leaving the line off its page could be on purpose. That is why this is a question.
-- **USDA may already have answered Indiana.** The state says talks have begun. We found no report of an answer as of December 23.
+- **USDA may already have answered Indiana.** The state says talks have begun. We found no report of an answer as of December 30.
 - **Indiana may go ahead either way.** On December 22 the governor [told a TV station](https://www.wthitv.com/2026/12/22/indiana-intends-opt-back-into-sun-bucks-program-braun-says/) he does not expect a problem, and that without USDA's approval "we would weave it into the budget." We have not seen a written plan or a cost for that. USDA's answer would still matter for who pays for the food.
 - **The deadline may not have been the only reason Indiana was out.** News reports say the state had decided in July not to join. We did not find that in an official document.
 - **Indiana may have sent more than the public can see,** including a full notice.

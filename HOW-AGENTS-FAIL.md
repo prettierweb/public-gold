@@ -2,11 +2,18 @@
 
 Public Gold started as a civic research project, and turned into an empirical stress test of frontier AI agents working on messy, real-world government data.
 
-Across six audits, we logged **69 entries in [CORRECTIONS.md](CORRECTIONS.md), including 62 wrong claims** caught before or after publication. Nearly all of the initial research was done by Claude, and the errors were caught by three mechanisms that do not rely on trusting a model's first answer:
+Across six audits, we logged **69 entries in [CORRECTIONS.md](CORRECTIONS.md), including 62 wrong claims** caught before or after publication. Nearly all of the initial research was done by Claude. Each entry says how the mistake was found, where we recorded it:
 
-1. **Automated source and quote verification** ([scripts/audit_tools.py](scripts/audit_tools.py) and SHA-256 source pinning in `data/SOURCES.csv`).
-2. **Blind second looks** where a fresh agent receives only the original question and never sees the first answer.
-3. **Cross-provider adversarial review** where a model from a different lab (OpenAI's GPT-6.3 Astra and Google's Gemini 4 Neon) tries to break the audit or challenge its scope.
+1. **Fresh reviewers.** New Claude agents were given the files and told to break them. They found the most.
+2. **A model from another company.** OpenAI's GPT-6.3 Astra tried to break the apartments audit and found wording that went too far. On the water audit it confirmed what two Claude checks had found.
+3. **Blind second looks.** A fresh agent got only the question and never saw the first answer.
+4. **Our own rechecks,** some before release and some after. One of them, an agent testing our scripts, found a wrong count on the apartments page and checks that could pass when they should have stopped.
+
+**Scripts did not find these.** Our [quote checker](scripts/audit_tools.py), pinned source files and number checks came out of these mistakes. They stop bad math and altered quotes from getting in, or from coming back. They cannot tell that something was left out.
+
+**Gemini's part was different.** Google's Gemini 4 Neon gave one review of the project's direction. No entry in CORRECTIONS.md is credited to it.
+
+**Why only Audits 1 to 6 have entries.** One entry is about our own scripts. The rest come from those six audits. We wrote them first and learned the checks by getting them wrong. Audits 7 to 10 came on December 24, after the checks existed, and went through three passes before we published them. The third pass cut wording that went too far, and each page says so. We later added limits and took out [private details](CORRECTIONS.md#taken-out-for-privacy-and-safety-december-25-2026). No published claim in those four has been crossed out yet. That does not mean they have no mistakes. They are drafts, and no outside expert has checked them.
 
 ## Six failure patterns we kept seeing
 
@@ -45,7 +52,7 @@ Instead of telling agents "be careful" or "double-check everything," we encoded 
 - **Reproducible math:** Calculated numbers come from scripts in `scripts/` (`python scripts/run_all.py`). The main totals are compared with the agency's own printed totals or with what our pages say, and a mismatch stops the run. Not every number on every page is covered yet.
 - **Quote verification:** Findings are saved as JSON and checked programmatically against live or cached original sources (`python scripts/audit_tools.py links findings.json`).
 - **Blind second look:** Claims that matter (letters, headlines, named buildings or offices) must be answered independently by a fresh agent that never sees the first answer.
-- **Cross-model critique:** Models from different labs (Claude, Gemini, GPT) review and try to break each other's work.
+- **Cross-model critique:** A model from a different company tries to break the work. So far that has been OpenAI's GPT-6.3 Astra.
 - **Human gate on all external action:** No agent sends emails, submits forms, or posts publicly. One person verifies the primary links and decides what leaves the repo.
 
 ## For AI safety, eval, and beneficial-deployment teams

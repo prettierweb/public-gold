@@ -50,6 +50,6 @@ def main():
     bad=stale({W:[f"{len(F)} had failed their latest inspection",f"Of the {g} follow-up scores in our sample, {ps} passed. That is **{pct(got.nn>=60)}.**",f"**{a} properties had a failing score",f"still lists {v} of the {a} as active, covering {h} homes",f"newest score in them is from {asof:%B} {asof.day}, {asof.year}",
         f"| **{v}** | **{h}** |",f"more than 3 years old | {len(old)} | {old.homes.sum():,} |",f"expired or suspended | {a-v} |",f"Of {len(T)} failing scores since October 2023, at {T.id.nunique()} properties, that are old enough to judge, {pct(ok)} had",f"{ps} passed and {g-ps} failed again",f"{(V.d1+pd.DateOffset(years=1)<='2025-12-31').sum()} of the {v} were due by the end of 2025",f"{hide.sum()} of the {a} are not named"],
         "claims.json":[f"{a} failed properties had no newer score after 15 months, and {v} of them ({h} homes)",f"Of the {g} follow-up scores in our sample, {ps} passed, or {pct(got.nn>=60)}"],
-        "outreach/hud-failed-inspections.md":[f"shows {a} properties with a failing score"],"README.md":[f"{a} properties have a failing score older than 15 months"]})
+        "outreach/hud-failed-inspections.md":[f"shows {a} properties with a failing score"],"audits/index.json":[f"{a} federally assisted properties had a failing score more than 15 months old and no newer one"]})
     if bad: sys.exit("The table was rebuilt, but these pages do not say what it says:\n  "+"\n  ".join(bad))
 if __name__=="__main__": main()

@@ -1,100 +1,71 @@
 # Public Gold
 
-Public Gold looks at public data and asks a simple question: could the money and effort already there help more people? Sometimes that means a better way to tackle an old problem, sometimes it means spotting a new one.
+Public Gold reads public records and asks one question: could the money and effort already there help more people? When the evidence holds up, we draft one short letter to the office that can act, and track what happens.
 
-It is one person ([@prettierweb](https://x.com/prettierweb)) working with AI models from several companies (**Claude, Gemini, and GPT**), which cross-examine each other's work. A person decides what gets sent. When we get something wrong, we say so in the open in [CORRECTIONS.md](CORRECTIONS.md).
+**December 30, 2026:** 10 audits: 1 sent, 1 ready to send, 5 drafts and 3 parked. Five have maps. No outside expert has confirmed any of them yet.
 
-**Interactive map:** [Civic Atlas and corrections ledger](https://prettierweb.github.io/public-gold/) (source in [docs/](docs/)).
+[![The Power grid map in the Civic Atlas](docs/atlas-preview.png)](https://prettierweb.github.io/public-gold/)
 
-This project is independent and not affiliated with any AI lab.
+*The live atlas. At seven chosen utilities, equipment added and outage minutes both rose. That does not show waste or a cause.*
 
-## Active work
+**[Explore the 5 maps](https://prettierweb.github.io/public-gold/)** | **[Read all 10 audits](audits/README.md)** and [results](RESULTS.md) | **[See how the AI is tested](evals/README.md)**
 
-Only audits that passed code checks, quote checks, and a blind second look appear here as ready to send. Everything else stays in the workshop below.
+## One audit, start to finish
 
-| Audit | Status | What we found | The fix | Next date |
+By law, states have until January 1 to tell the US Department of Agriculture (USDA) they want a $120 per child summer grocery program. USDA's 2027 page leaves that date out, and Indiana thought it was late. On December 23, 2026 we [wrote to the state](outreach/indiana-summer-food.md) with the law, the rule and what USDA said in 2024. It replied the same day, and we are waiting for a public answer, which goes in [RESULTS.md](RESULTS.md) either way. [Read the audit](audits/02-food/README.md)
+
+## The 10 audits
+
+**Active**
+
+| # | Audit | What the records show | Status | Map |
 |---|---|---|---|---|
-| [**Summer food (Indiana)**](audits/02-food/README.md) | **Sent Dec 23** | The law gives states until January 1 to notify USDA for the $120 per child summer grocery program. USDA's 2027 page leaves that date out, and Indiana thought it was late | Ask USDA if January 1 still counts, and put the date back on its page | **Dec 28, 2026** (check public update) / **Jan 1, 2027** |
-| [**Worker credit (IRS)**](audits/05-worker-credit/README.md) | **Ready to send** | The IRS counted 452,000 returns for 2022 that looked eligible for the Earned Income Tax Credit and did not claim it ($848 million; $802 million for families) | Include families (CP09) in the second-letter reminder the Taxpayer Advocate recommended for childless workers, with a held-back control group | **Apr 15, 2027** (2023 claim deadline) / **Jun 30, 2027** |
-| [**Small-town water (Oklahoma)**](audits/04-upstream-water/README.md) | **Draft, not sent.** Two answers needed first | Towns have repeat recorded disinfection-byproduct violations 46% of the time when their water supplier does too (149 of 323 buying systems), vs 1.6% when it does not (176 of 10,669). Seven Oklahoma suppliers with multiple failing towns had no project on the 2027 draft loan plan. Two already had the big work funded, which leaves five | The state reviews those five suppliers together with the towns that buy from them | **May or June 2027** (public comment window) |
-| [**Power grid**](audits/07-power-grid/README.md) | **Draft, not sent.** A person has to review it first | At seven utilities, the value of local wires and equipment added per customer rose 86% to 241% after inflation, while ordinary outage minutes rose 41% to 125%. It does not show waste or a cause | Regulators ask which projects should cut outages, by how much, and by when | **Feb 15, 2027** (Oregon comments) / **Mar 12, 2027** (New Mexico, deadline to become a party) |
-| [**High hazard dams (North Carolina)**](audits/08-nc-high-hazard-dams/README.md) | **Draft, not sent.** A person has to review it first | The state's inventory lists 87 high hazard dams that hold water, are in Poor or Unsatisfactory condition and have no emergency plan recorded. 81 of them were already listed that way, as high hazard with no plan, in December 2023. It does not show that no plan exists or that a rule was broken | The state says what "No" means for the 87 and which still need a plan | No fixed deadline found |
-| [**Nursing home nurse hours (CMS)**](audits/09-nursing-home-rn-blind-spot/README.md) | **Draft, not sent.** A person has to review it first | A federal report alerts state inspectors when a home has four or more days with zero registered nurse hours. In April to June 2026, 357 more homes reported four or more days that were too short, and that alert does not count them. It does not show that a home broke a rule. We name no homes | CMS tests a second, lower-priority line in the report. Both groups together are 626 homes, fewer than the 1,013 with zero-hour days alone in late 2022 | **June 11, 2027** (the inspector general expects an update from CMS) |
-| [**Flood recovery money (Plattsmouth, Nebraska)**](audits/10-nebraska-disaster-match/README.md) | **Draft, not sent.** A person has to review it first | The state estimates $10,032,689.32 in disaster money for two water projects, and will not pay until the federal government closes them out. The grant is recorded as ending July 7, 2027, with $48,660,033 of the whole state grant undrawn on November 1, 2026. Undrawn does not mean unassigned. It does not show that money will be lost | The state says if part of the documented cost could be paid sooner, and if HUD has given it more time | **Jan 7, 2027** (agreements may expire, if the 2023 manual still applies) / **Jul 7, 2027** (recorded end of the grant) |
+| 2 | [Indiana summer food](audits/02-food/README.md) | The law gives states until January 1 to join a $120 per child grocery program. USDA's 2027 page leaves that date out. It may not still count. | Sent Dec 23, 2026 |  |
+| 5 | [Worker credit](audits/05-worker-credit/README.md) | 452,000 returns for 2022 looked eligible for the Earned Income Tax Credit and did not claim it when filed. Some may have been paid later. | Ready to send |  |
+| 4 | [Oklahoma water](audits/04-upstream-water/README.md) | Five suppliers with buyers in violation have no funded byproduct fix we could find. Two of the five depend on open funding questions. | Draft, not sent | [Map](https://prettierweb.github.io/public-gold/#atlas/water) |
+| 7 | [Power grid](audits/07-power-grid/README.md) | At seven utilities, equipment added per customer (after inflation) and ordinary outage minutes both rose. That does not show waste or a cause. | Draft, not sent | [Map](https://prettierweb.github.io/public-gold/#atlas/grid) |
+| 8 | [North Carolina dams](audits/08-nc-high-hazard-dams/README.md) | The state lists no emergency plan for 87 high hazard dams rated Poor or Unsatisfactory. A plan may exist that the list does not show. | Draft, not sent | [Map](https://prettierweb.github.io/public-gold/#atlas/dams) |
+| 9 | [Nursing home nurse hours](audits/09-nursing-home-rn-blind-spot/README.md) | 357 more homes reported four or more short nurse days that a federal alert does not count. That does not show a home broke a rule. | Draft, not sent | [Map](https://prettierweb.github.io/public-gold/#atlas/nursing) |
+| 10 | [Plattsmouth flood money](audits/10-nebraska-disaster-match/README.md) | An estimated $10,032,689.32 in disaster money waits for a federal closeout. That does not show it will be lost. | Draft, not sent | [Map](https://prettierweb.github.io/public-gold/#atlas/disaster) |
 
-Did any of this actually work? Tracked honestly in [RESULTS.md](RESULTS.md).
+**Parked** while the active work is finished
 
-## What we learned about AI agents
+| # | Audit | What the records show | Status |
+|---|---|---|---|
+| 6 | [Failing apartments](audits/06-failing-apartments/README.md) | 112 federally assisted properties had a failing score more than 15 months old and no newer one. That does not prove an inspection is late. | Parked draft |
+| 1 | [Lead pipe money](audits/01-lead-pipes/README.md) | $1.13 billion handed out again in December 2025 followed older pipe counts. Newer ones would have moved about $164 million. We found no broken rule. | Parked draft |
+| 3 | [Heating help](audits/03-heat/README.md) | 77.5% of states' 2026 energy aid still follows percentages from 1981. If that changed, cold states would lose money. | Parked draft |
 
-Pointing frontier models at real government PDFs, statutes, and agency datasets exposed **62 concrete mistakes** across six audits, from misaligned PDF tables to recommending actions an agency already took.
+Dates are in [RESULTS.md](RESULTS.md). Unchecked ideas are in [leads/](leads/README.md).
 
-Read the failure breakdown and the multi-model verification harness we built from it in **[HOW-AGENTS-FAIL.md](HOW-AGENTS-FAIL.md)**, or run our 12-task deterministic benchmark derived from these traps in **[evals/PUBLIC-DATA-TRAPS.md](evals/PUBLIC-DATA-TRAPS.md)** (`python evals/grade_traps.py`).
+## How we check the work
 
-## How to read the labels
+Claude does most of the research. Fresh Claude agents and OpenAI's GPT-6.3 Astra try to break it. Google's Gemini gave one review of the project's direction and takes our agent tests. A person decides what gets sent.
 
-- **PROVEN:** an original document says it, or our code shows it from original data.
-- **LIKELY:** the evidence points this way, and we name what is missing.
-- **UNKNOWN:** we could not find out.
+- **A mistake we fixed:** we said 113 apartment properties had no newer inspection score. It is 112. [CORRECTIONS.md](CORRECTIONS.md) has 62 wrong claims, from Audits 1 to 6 and our own checks. [Why none from 7 to 10 yet](HOW-AGENTS-FAIL.md)
+- **A claim you can break:** the IRS did not make a second letter to families routine. False if the IRS shows it mails one. [claims.json](claims.json) has 52 claims like it, across all 10 audits.
+- **Our method:** [a three-pass check you can copy](HARNESS.md) and [the standards](STANDARDS.md) every audit has to pass.
 
-The full verification rules are in [STANDARDS.md](STANDARDS.md).
-
-## Workshop and parked drafts
-
-These drafts remain in the repo for transparency and reproducibility, but are paused while we finish and track the active work above. Do not rely on them without checking the originals.
-
-| Draft | Why it is parked |
-|---|---|
-| [**Failing apartments (HUD)**](audits/06-failing-apartments/README.md) | 112 properties have a failing score older than 15 months with no newer one; we reviewed the 27 lowest published scores among listed-active contracts. HUD reports to Congress twice a year on failing properties, and we found no public copy. Four bipartisan bills since 2017 already tried to publish them and stalled, so this is a slow federal lift |
-| [**Lead pipes (EPA)**](audits/01-lead-pipes/README.md) | $1.13 billion in December 2025 reallotments followed older pipe counts (about $164 million shifted). 2025 and 2026 funds already use newer counts; the remaining check is whether seven states decline 2026 funds before September 30, 2027 |
-| [**Heating help (LIHEAP)**](audits/03-heat/README.md) | 77.5% of states' FY2026 energy aid still follows 1981 percentages. Congress keeps the override intentionally because changing it is a zero-sum fight between states (28 states and DC lose) |
-
-Longer lists of unchecked ideas stay separated from the audits in [MENU.md](MENU.md) and [GAPS.md](GAPS.md).
-
-## Check it yourself
+## Reproduce it
 
 ```
-pip install -r requirements.txt
-python scripts/run_all.py credit
+python scripts/run_all.py dams
 ```
 
-Swap `credit` for `food`, `water`, `housing`, `lead`, `heat`, `grid`, `dams`, `nursing`, or `disaster`, or leave it off to run everything. You need Python 3.10 or newer and `pdftotext`. The water audit downloads a 560 MB file from EPA.
-
-## More in this repo
-
-- [RESULTS.md](RESULTS.md): did any of this work? Updated either way.
-- [HOW-AGENTS-FAIL.md](HOW-AGENTS-FAIL.md): six ways frontier agents failed on public records, and the harness that caught them.
-- [evals/PUBLIC-DATA-TRAPS.md](evals/PUBLIC-DATA-TRAPS.md): 12-task deterministic agent benchmark built from real public-data traps (naive `0/12`, hardened `12/12`, plus saved v1 blind runs across 4 models).
-- [evals/haystack/HAYSTACK-BENCHMARK.md](evals/haystack/HAYSTACK-BENCHMARK.md): the follow-up with full-size files and a messy 83-file archive, nine saved runs, one per model per condition.
-- [evals/open-world/OPEN-WORLD-BENCHMARK.md](evals/open-world/OPEN-WORLD-BENCHMARK.md): what four models do when the deciding record is not in the folder, as fact-checkers and as authors, eight saved runs.
-- [CORRECTIONS.md](CORRECTIONS.md): every mistake we caught, crossed out, with what is right.
-- [STANDARDS.md](STANDARDS.md): the checks an audit must pass before it leaves the repo.
-- [HARNESS.md](HARNESS.md): the three-pass check we use on agent research, with prompts you can copy.
-- [outreach/](outreach/README.md): letters drafted and sent, with a public log.
-- [AGENTS.md](AGENTS.md): for AI agents and reviewers trying to break a finding.
+That recounts the dam audit from tables in this repo. [Commands for every audit](scripts/README.md). AI agents and reviewers: start with [AGENTS.md](AGENTS.md).
 
 ## About and private contact
 
-Public Gold is built by one independent person, Kani ([@prettierweb](https://x.com/prettierweb)), on his own time, using Claude, Gemini and GPT. It is not affiliated with any AI lab.
-
-If you work in government or for a regulator, or you are a researcher or journalist, you can send an off-the-record note or a correction privately by X direct message to [@prettierweb](https://x.com/prettierweb).
+Public Gold is built by one independent person, Kani ([@prettierweb](https://x.com/prettierweb)), and is not affiliated with any AI lab. Send an off-the-record note or a correction by X direct message.
 
 You can also [open a public GitHub issue](https://github.com/prettierweb/public-gold/issues). Please do not post private names or confidential files.
 
 ## Using this work
 
-Read it, share it, change it and build on it for noncommercial work. Please credit **Kani, [@prettierweb](https://x.com/prettierweb)**, with a link back here.
+Free for noncommercial use with credit to **Kani, [@prettierweb](https://x.com/prettierweb)**, and a link back. Writing, charts and our own tables: [CC BY-NC 4.0](LICENSE). Code: [MIT](LICENSE-CODE). Newsrooms, researchers, nonprofits and public agencies get more in [PERMISSIONS.md](PERMISSIONS.md). Government records and other people's work keep their own terms.
 
-- Writing, charts and our own tables: [CC BY-NC 4.0](LICENSE)
-- Code: [MIT](LICENSE-CODE)
-- Newsrooms, researchers, nonprofits and public agencies can also quote and reproduce reasonable excerpts at no charge, including in paid or ad-supported publications. The terms are in [PERMISSIONS.md](PERMISSIONS.md).
-
-Government records and other people's work keep their own terms.
-
-**Responsible use:** these audits raise questions about public records. They are not proof of fraud, wrongdoing, danger or negligence.
-Please keep the dates and limits with the numbers, take questions to the public office, and do not contact or target residents, patients, private owners or individual staff.
-
-**Found a mistake?** [Open an issue](https://github.com/prettierweb/public-gold/issues). It goes in [CORRECTIONS.md](CORRECTIONS.md), with your name if you want it there.
+**Responsible use:** these audits raise questions about public records. They are not proof of fraud, wrongdoing, danger or negligence. Keep the dates and limits with the numbers, take questions to the public office, and do not contact or target residents, patients, private owners or individual staff.
 
 ## Not advice
 
-This is research. It is not legal, tax or medical advice.
+This is research, not legal, tax or medical advice.

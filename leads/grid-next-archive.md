@@ -1,3 +1,5 @@
+**Archived December 30, 2026. Do not work from this page.** It was the plan for the power grid audit, written before any of the work. [Audit 7](../audits/07-power-grid/README.md) replaced it, and that page has what we found, its limits and its sources.
+
 # Next: is the power grid getting better for the money? (plan only, no findings)
 
 **The question.** For each large US utility, 2013 to the newest year: as spending on wires went up, did customers lose power for fewer minutes, with and without major storms? Then: how long do new power plants wait to connect, and where?

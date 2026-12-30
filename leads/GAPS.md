@@ -1,6 +1,6 @@
 # The gap map: what to audit next
 
-The full list of 50 is in [MENU.md](MENU.md). This page has longer notes on a few.
+The full list is in [MENU.md](MENU.md). This page has longer notes on a few.
 
 Every idea is scored on four questions. An idea needs a yes on all four before it becomes an audit.
 
@@ -13,12 +13,12 @@ These are **leads, not findings**. Numbers here were read in the original source
 
 | Idea | Real | Provable | Fixable | Same money | Where to start |
 |---|---|---|---|---|---|
-| **Unclaimed tax credits for workers.** The IRS estimates [about 18% of eligible workers](https://www.irs.gov/tax-professionals/eitc-central/eitc-participation-rate-by-state) did not get the Earned Income Tax Credit in 2023. **Now [Audit 5](audits/05-worker-credit/README.md)** | Yes | Yes, by state | Yes, IRS and states | Yes | IRS participation table |
+| **Unclaimed tax credits for workers.** The IRS estimates [about 18% of eligible workers](https://www.irs.gov/tax-professionals/eitc-central/eitc-participation-rate-by-state) did not get the Earned Income Tax Credit in 2023. **Now [Audit 5](../audits/05-worker-credit/README.md)**, ready to send | Yes | Yes, by state | Yes, IRS and states | Yes | IRS participation table |
 | **Health coverage lost to paperwork.** Some states drop far more people over missing forms than others | Yes | Yes, monthly by state | Yes, state Medicaid offices | Mostly | CMS monthly snapshots (*not checked*, the site blocked our download) |
 | **Rural wells going dry.** Groundwater is dropping under farms and small towns in parts of the country | Yes | Yes, well by well | Partly, states and local water districts | Partly | USGS groundwater levels (*not checked*) |
 | **Farm help against farm failures.** Does federal farm money reach the farms at risk of closing? | Yes | Yes, by county | Yes, USDA and Congress | Yes | USDA payments and farm bankruptcy filings (*not checked*) |
 | **Abandoned oil and gas wells.** They leak near homes, and Congress already funded plugging | Yes | Yes, by well | Yes, Interior and states | Yes | Interior's orphaned well data. The federal file of plugged wells we opened has no cost column, so price per well must come from state records |
-| **Power grid: spending against outages.** Are we paying more for the same reliability? | Yes | Partly | Yes, state utility commissions | Yes | [First test](leads/power-grid.md) |
+| **Power grid: spending against outages.** Are we paying more for the same reliability? **Now [Audit 7](../audits/07-power-grid/README.md)**, a draft | Yes | Partly. The records show both rose at seven utilities. They do not show waste or a cause | Yes, state utility commissions | Yes | The audit. The older [first test](power-grid.md) asked a different question |
 | **Homes without working plumbing** | Yes | Yes, Census | Yes, USDA and states | Partly | Census housing survey |
 | **Computing power for public work.** Who has access to it, and what does it do to local bills? | Yes | Partly | Unclear | Unclear | Goes with the grid audit |
 | **Keeping older cars running.** In most of the US, a broken car can cost someone their job | Yes | Weak: we found no good public repair price data | Partly, Congress and states | Yes | Repair access bills in Congress (*not checked*) |

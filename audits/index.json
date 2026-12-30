@@ -1,0 +1,194 @@
+[
+ {
+  "n": 2,
+  "slug": "02-food",
+  "name": "Indiana summer food",
+  "group": "active",
+  "review_status": "Sent Dec 23, 2026",
+  "outreach_state": "Sent December 23, 2026 to the Indiana Department of Education and Indy Hunger Network. Both replied the same day. Waiting for public word from the state or USDA.",
+  "summary": "The law gives states until January 1 to join a $120 per child grocery program. USDA's 2027 page leaves that date out. It may not still count.",
+  "what_it_does_not_show": "It does not show that USDA will accept a notice sent by January 1, or that it has turned Indiana down.",
+  "ask": "USDA says if January 1 still counts for 2027, and puts the date back on its page.",
+  "outcome": "No public answer from USDA found on December 30, 2026.",
+  "next_date": "January 1, 2027",
+  "next_why": "The date in the law for a state's notice. The final plan is due February 15, 2027.",
+  "letters": [
+   {"label": "Letter to Indiana", "path": "outreach/indiana-summer-food.md"},
+   {"label": "Short version", "path": "outreach/indiana-who-can-help.md"}
+  ],
+  "layer": null,
+  "why_parked": null
+ },
+ {
+  "n": 5,
+  "slug": "05-worker-credit",
+  "name": "Worker credit",
+  "group": "active",
+  "review_status": "Ready to send",
+  "outreach_state": "Not sent. A person has to read the letter and send it.",
+  "summary": "452,000 returns for 2022 looked eligible for the Earned Income Tax Credit and did not claim it when filed. Some may have been paid later.",
+  "what_it_does_not_show": "It does not show how many people would claim because of a second letter. Everyone in the 2010 test got one.",
+  "ask": "The IRS sends families (CP09) the second letter the Taxpayer Advocate asked for, and holds back a small group to measure it.",
+  "outcome": "No result yet.",
+  "next_date": "April 15, 2027",
+  "next_why": "Last day for most people to claim the 2023 credit. Our own check is June 30, 2027, when the Taxpayer Advocate's next report is due.",
+  "letters": [
+   {"label": "Letter to the Taxpayer Advocate", "path": "outreach/irs-worker-credit.md"}
+  ],
+  "layer": null,
+  "why_parked": null
+ },
+ {
+  "n": 4,
+  "slug": "04-upstream-water",
+  "name": "Oklahoma water",
+  "group": "active",
+  "review_status": "Draft, not sent",
+  "outreach_state": "Not sent. Atoka Co. #4 and Copan have to be settled first.",
+  "summary": "Five suppliers with buyers in violation have no funded byproduct fix we could find. Two of the five depend on open funding questions.",
+  "what_it_does_not_show": "It does not show that no other money exists, or that fixing a supplier would fix the towns that buy from it.",
+  "ask": "Oklahoma reviews five suppliers together with the towns that buy from them.",
+  "outcome": "No result yet.",
+  "next_date": "May or June 2027",
+  "next_why": "The next loan plan is likely to open for public comment.",
+  "letters": [
+   {"label": "Letter to Oklahoma", "path": "outreach/oklahoma-water.md"}
+  ],
+  "layer": "water",
+  "why_parked": null
+ },
+ {
+  "n": 7,
+  "slug": "07-power-grid",
+  "name": "Power grid",
+  "group": "active",
+  "review_status": "Draft, not sent",
+  "outreach_state": "Not sent. A person has to review both comments first.",
+  "summary": "At seven utilities, equipment added per customer (after inflation) and ordinary outage minutes both rose. That does not show waste or a cause.",
+  "what_it_does_not_show": "It does not show that money was wasted, that spending caused outages, or a national trend. These are eight chosen examples.",
+  "ask": "Regulators in Oregon and New Mexico ask which projects should cut outages, by how much, and by when.",
+  "outcome": "No result yet.",
+  "next_date": "February 15, 2027",
+  "next_why": "Oregon comments, to be summarized in staff testimony. New Mexico's deadline to become a party is March 12, 2027.",
+  "letters": [
+   {"label": "Comment to Oregon", "path": "outreach/oregon-ue473-pge.md"},
+   {"label": "Comment to New Mexico", "path": "outreach/new-mexico-26-0000205-pnm.md"}
+  ],
+  "layer": "grid",
+  "why_parked": null
+ },
+ {
+  "n": 8,
+  "slug": "08-nc-high-hazard-dams",
+  "name": "North Carolina dams",
+  "group": "active",
+  "review_status": "Draft, not sent",
+  "outreach_state": "Not sent. A person has to review it first.",
+  "summary": "The state lists no emergency plan for 87 high hazard dams rated Poor or Unsatisfactory. A plan may exist that the list does not show.",
+  "what_it_does_not_show": "It does not show that no plan exists, that a dam is about to fail, or that an owner broke a rule.",
+  "ask": "North Carolina says what \"No\" means in its emergency plan field for the 87, and which of them still need a plan.",
+  "outcome": "No result yet.",
+  "next_date": "No fixed deadline found",
+  "next_why": "We set a date when the letter goes out.",
+  "letters": [
+   {"label": "Letter to North Carolina", "path": "outreach/nc-deq-high-hazard-dams.md"}
+  ],
+  "layer": "dams",
+  "why_parked": null
+ },
+ {
+  "n": 9,
+  "slug": "09-nursing-home-rn-blind-spot",
+  "name": "Nursing home nurse hours",
+  "group": "active",
+  "review_status": "Draft, not sent",
+  "outreach_state": "Not sent. A person has to review it first.",
+  "summary": "357 more homes reported four or more short nurse days that a federal alert does not count. That does not show a home broke a rule.",
+  "what_it_does_not_show": "It does not show that a home broke a rule, that no nurse was there, or that inspectors knew nothing about it.",
+  "ask": "CMS tests a second, lower-priority line for short nurse days in its report to state inspectors.",
+  "outcome": "No result yet. CMS turned down the same idea from its inspector general in 2025.",
+  "next_date": "June 11, 2027",
+  "next_why": "The inspector general expects an update. It is not a deadline for CMS.",
+  "letters": [
+   {"label": "Letter to CMS", "path": "outreach/cms-nursing-home-rn-alert.md"}
+  ],
+  "layer": "nursing",
+  "why_parked": null
+ },
+ {
+  "n": 10,
+  "slug": "10-nebraska-disaster-match",
+  "name": "Plattsmouth flood money",
+  "group": "active",
+  "review_status": "Draft, not sent",
+  "outreach_state": "Not sent. Held for human review.",
+  "summary": "An estimated $10,032,689.32 in disaster money waits for a federal closeout. That does not show it will be lost.",
+  "what_it_does_not_show": "It does not show that the July 7, 2027 end date will be missed, that money has been lost, or that the city is owed a set amount today.",
+  "ask": "Nebraska says if part of the documented cost can be paid before closeout, and if HUD has moved the grant's end date.",
+  "outcome": "No result yet.",
+  "next_date": "January 7, 2027",
+  "next_why": "Agreements may expire, if the state's 2023 manual still applies. The grant is recorded as ending July 7, 2027.",
+  "letters": [
+   {"label": "Letter to Nebraska", "path": "outreach/nebraska-ded-plattsmouth.md"}
+  ],
+  "layer": "disaster",
+  "why_parked": null
+ },
+ {
+  "n": 6,
+  "slug": "06-failing-apartments",
+  "name": "Failing apartments",
+  "group": "parked",
+  "review_status": "Parked draft",
+  "outreach_state": "Not sent. Parked after an outside model's review.",
+  "summary": "112 federally assisted properties had a failing score more than 15 months old and no newer one. That does not prove an inspection is late.",
+  "what_it_does_not_show": "It does not show that an inspection is late, that a building is open or empty, or that HUD is still paying.",
+  "ask": "HUD makes its next report to Congress on failing properties public.",
+  "outcome": "No result yet.",
+  "next_date": "April 2027",
+  "next_why": "We look again for a public copy of the report.",
+  "letters": [
+   {"label": "Letter to HUD", "path": "outreach/hud-failed-inspections.md"}
+  ],
+  "layer": null,
+  "why_parked": "Four bills since 2017 already asked for the report to be public, and none got past being introduced. This is a slow federal lift."
+ },
+ {
+  "n": 1,
+  "slug": "01-lead-pipes",
+  "name": "Lead pipe money",
+  "group": "parked",
+  "review_status": "Parked draft",
+  "outreach_state": "Not sent. Parked.",
+  "summary": "$1.13 billion handed out again in December 2025 followed older pipe counts. Newer ones would have moved about $164 million. We found no broken rule.",
+  "what_it_does_not_show": "It does not show that EPA broke a rule. EPA says the law tells it to reuse the original formula.",
+  "ask": "States say early if they will use their 2026 money, so it can go to others in time.",
+  "outcome": "No result yet.",
+  "next_date": "September 30, 2027",
+  "next_why": "The date to watch for whether seven states decline 2026 money.",
+  "letters": [
+   {"label": "Letter to EPA", "path": "outreach/epa-lead-pipes.md"}
+  ],
+  "layer": null,
+  "why_parked": "2025 and 2026 money already uses the newer counts. What is left is whether seven states decline their 2026 share."
+ },
+ {
+  "n": 3,
+  "slug": "03-heat",
+  "name": "Heating help",
+  "group": "parked",
+  "review_status": "Parked draft",
+  "outreach_state": "Not sent. Parked.",
+  "summary": "77.5% of states' 2026 energy aid still follows percentages from 1981. If that changed, cold states would lose money.",
+  "what_it_does_not_show": "It does not show a mistake. How to split the money is a choice for Congress, and there is a fair case for the current split.",
+  "ask": "Congress changes the 1981 override sentence, or the dollar amount in it.",
+  "outcome": "No result yet. The House bill raises the dollar amount by $5 million.",
+  "next_date": "March 19, 2027",
+  "next_why": "The stopgap spending law is reported to end.",
+  "letters": [
+   {"label": "Letter to Congress", "path": "outreach/congress-heating-help.md"}
+  ],
+  "layer": null,
+  "why_parked": "Any change takes money from some states to give it to others, so it is a zero-sum fight."
+ }
+]
