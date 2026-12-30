@@ -7,7 +7,8 @@ Reads every audit file from the newest public commit (origin/main), not from the
 so the site can only say what is already on GitHub. Push an audit change first, then rebuild.
 Writes only to ./data next to this file. base.json has to be there, from build_basemap.py.
 Needs Python 3.10 or newer and a git clone of the repo. No other packages.
-The name, status, next date and letters of every audit come from audits/index.json.
+Everything the site says about where an audit stands comes from audits/index.json: name, status, finding,
+limits, ask, outcome, next date, letters and map.
 Every number typed into a sentence below is checked against its source file with
 need(), so the build stops if a source changes and the sentence goes stale.
 Sources are the audits, letters, RESULTS.md, STANDARDS.md, HARNESS.md, HOW-AGENTS-FAIL.md and evals/.
@@ -114,7 +115,8 @@ def clean(v):
 
 def write(name, obj):
     if "legend" in obj:
-        META.append({k: obj[k] for k in ("id", "title", "status", "checks", "blurb")})
+        obj["audit_n"] = next(n for n, a in register().items() if a["layer"] == obj["id"])  # the audit this map belongs to
+        META.append({k: obj[k] for k in ("id", "audit_n", "title", "status", "checks", "blurb")})
     body = json.dumps(clean(obj), ensure_ascii=False, separators=(",", ":"))
     if re.search("[\u2013\u2014]", body):
         raise SystemExit(f"dash left in {name}")
@@ -419,6 +421,7 @@ def build_water():
         "id": "water", "title": register()[4]["name"], "status": "Draft, not sent", "blurb": "Five suppliers with no funded fix found, and the 22 systems that buy from them",
         "checks": ["Claude Opus 5.6", "Blind second look by a fresh Claude Opus 5.6. Same answer for all seven suppliers", "GPT-6.3 Astra, told to break it. Same answer, with two funding questions still open"],
         "headline": "5 Oklahoma suppliers, no funded byproduct fix found", "focus": "OK",
+        "glance": ["Suppliers with no funded fix, and buyers", "Lines are not pipe routes."],
         "brief": [
             ["The gap", "Nationwide, 46% of towns repeatedly break disinfection byproduct limits when their water supplier does too. When it does not, 1.6% do. Of the 22 systems buying from these five, 19 have a violation since 2024."],
             ["Proposed next step", "Settle two open funding scopes, Atoka Co. #4 and Copan. Then ask the Oklahoma Department of Environmental Quality (DEQ) to review the suppliers with their buyers before its next loan plan opens for comment, likely May or June 2027."]],
@@ -592,6 +595,7 @@ def build_grid():
         "id": "grid", "title": register()[7]["name"], "status": "Draft, not sent", "blurb": "103 utilities by state. At seven, equipment added and outage minutes both rose",
         "checks": ["Claude Opus 5.6, all 103 utilities", "Targeted repeat check by Claude Opus 5.6, not a blind look. It was given the eight names, so it is not a separate discovery. Agreed on all eight", "GPT-6.3 Astra, told to break it. Agreed on all eight"],
         "headline": "At 7 utilities, grid plant additions and annual outage minutes both rose",
+        "glance": ["Equipment and outage minutes both rose", NO_CAUSE],
         "chart": {**bars, "title": "Change per customer, 2013-16 to 2022-25", "sub": CHOSEN,
                   "notes": [f"Using BLS transformer prices instead of CPI: the 7 rose +{seven[0]:.0f}% to +{seven[-1]:.0f}%; ComEd fell {-as_transformers['ComEd']:.0f}%. Portland includes $184.2M in 2024 energy storage (+108.9% CPI without it)."]},
         "expert": expert(AUDIT7),
@@ -724,6 +728,7 @@ def build_dams():
         "id": "dams", "title": register()[8]["name"], "status": "Draft, not sent", "blurb": "87 dams with no emergency plan listed, counted by county. No locations shown",
         "checks": ["Claude Opus 5.6, all 120 in North Carolina", "Blind second look by a fresh Claude Opus 5.6. Same 87", "GPT-6.3 Astra, told to break it. Same 87"],
         "headline": "87 NC dams where the state inventory lists No emergency plan", "focus": "NC",
+        "glance": ["Dams with no plan listed, by county", MAY_EXIST],
         "funnel": ["626 federal records", "120 in North Carolina", "87 meet all checks"],
         "brief": [
             ["The gap", f"State inventory lists No for these 87, in {counties} counties. All are high hazard, rated Poor or Unsatisfactory, state regulated and holding water.", MAY_EXIST],
@@ -844,6 +849,7 @@ def build_nursing():
         "id": "nursing", "title": register()[9]["name"], "status": "Draft, not sent", "blurb": "Seven states with their own count, and the rest pooled. No homes named",
         "checks": ["Claude Opus 5.6, national counts", "Blind second look by a fresh Claude Opus 5.6. Same national counts", "GPT-6.3 Astra, told to break it. Same national counts. Only our own script has checked the state counts"],
         "headline": "357 more nursing homes reported short nurse days that a federal alert does not count",
+        "glance": ["Short nurse days an alert does not count", "It does not show that a home broke a rule."],
         "brief": [
             ["The gap", "A federal report alerts state inspectors when a home has four or more days in a quarter with zero registered nurse (RN) hours. In April to June 2026, 357 more homes reported four or more days that were too short, and that alert does not count them.", NO_RULE],
             ["Proposed next step", "Ask the Centers for Medicare & Medicaid Services (CMS) to test a second, lower-priority line in the report."]],
@@ -982,6 +988,7 @@ def build_disaster():
         "id": "disaster", "title": "2027 disaster grants", "status": "Draft, not sent, human review pending", "blurb": "Eight recovery grants, and the 215 counties in the disasters behind them",
         "checks": ["Claude Opus 5.6", "A fresh Claude Opus 5.6 that was given the main claims to test. A check, not a separate discovery. Same balance, deadline and closeout rule", "GPT-6.3 Astra, told to break it. Narrowed the wording and asked for a person's review before this goes further"],
         "headline": "Eight federal disaster grants are recorded as ending in 2027",
+        "glance": ["Disaster areas behind eight 2027 grants", "Shaded does not mean a county gets money."],
         "brief": [
             ["What the records show", "On November 1, 2026, $120,609,921 across the eight had not been taken out of the federal account. Undrawn does not mean unassigned. Eight is not a national total: of 245 HUD disaster grants, 73 had no end date on USAspending and six were not found.", "It does not show that money will be lost."],
             ["Plattsmouth, Nebraska", "The state estimates $10,032,689.32 for two water projects, and pays only after a federal closeout. Nebraska's whole grant, housing included, had $48,660,033 undrawn."],
@@ -1043,6 +1050,7 @@ def caught_by(phrase, prev, reviewer):
 
 
 TRAPS = "evals/PUBLIC-DATA-TRAPS.md"
+FAILS = "HOW-AGENTS-FAIL.md"
 TRAP_AGENCY = {"t01": "HUD", "t02": "CMS and IRS", "t03": "GSA and Treasury", "t04": "FRA", "t05": "Army Corps and North Carolina", "t06": "EIA",
                "t07": "FERC", "t08": "CMS", "t09": "Oklahoma DEQ", "t10": "EPA", "t11": "CMS", "t12": "Dominion and Berkeley Lab"}
 
@@ -1110,8 +1118,15 @@ def build_ledger():
         i += 1
     n_claim = sum(e["kind"] == "claim" for e in entries)
     # The repo states its own totals. Ours have to match them, whatever they are today.
-    stated = re.search(r"logged \*\*(\d+) entries in \[CORRECTIONS\.md\]\(CORRECTIONS\.md\), including (\d+) wrong claims", text("HOW-AGENTS-FAIL.md"))
+    stated = re.search(r"logged \*\*(\d+) entries in \[CORRECTIONS\.md\]\(CORRECTIONS\.md\), including (\d+) wrong claims", text(FAILS))
     same("ledger", (len(entries), n_claim), tuple(int(x) for x in stated.groups()))
+    # The page says which audits have entries, and why the rest have none.
+    late = [a for n, a in register().items() if n > 6]
+    same("audits with entries", {e["topic"] for e in entries}, {"Our own checks"} | {a["name"] for n, a in register().items() if n <= 6})
+    same("Audits 7 to 10 are drafts", {a["review_status"] for a in late}, {"Draft, not sent"})
+    need(FAILS, "**Why only Audits 1 to 6 have entries.** One entry is about our own scripts.", "Audits 7 to 10 came on December 24, after the checks existed, and went through three passes before we published them", "No published claim in those four has been crossed out yet. That does not mean they have no mistakes.")
+    why = {"audits": "Only Audits 1 to 6 and our own scripts appear here. Audits 7 to 10 came after the 3-pass check existed and are still drafts. No published claim in them has been crossed out yet, which does not mean they are error-free.",
+           "traps": "These are pitfalls in real agency files, not mistakes we logged. The first one also got into our own list."}
 
     # traps
     md = text(TRAPS)
@@ -1139,7 +1154,7 @@ def build_ledger():
     traps[0]["note"] += f' This one was in our own list. See <a href="#ledger/{fixed["id"]}">the correction</a>.'
     counts = {"entries": len(entries), "wrong_claims": n_claim, "omissions": len(entries) - n_claim, "traps": len(traps)}
     by = collections.Counter(e["caught"] for e in entries)
-    write("ledger.json", {"entries": entries, "traps": traps, "counts": counts, "caught": by.most_common(), "file": on_github("CORRECTIONS.md")})
+    write("ledger.json", {"entries": entries, "traps": traps, "why": why, "counts": counts, "caught": by.most_common(), "file": on_github("CORRECTIONS.md")})
     print("  caught by:", dict(by))
     return counts
 
@@ -1177,40 +1192,43 @@ def short(s):
     return re.sub(rf"\b({'|'.join(MONTHS)})(?= \d{{1,2}}\b(?!\d))", lambda m: m[1][:3], s)
 
 
-def soonest(a):
-    """Sort key for the tracker: sent, then ready, then drafts by their next date. No date goes last."""
-    m = re.search(rf"\b({'|'.join(MONTHS)})(?: (\d{{1,2}}),)?(?: or \w+)? (\d{{4}})", a["next_date"])
-    return ("raft" in a["review_status"], a["review_status"] == "Ready to send", (int(m[3]), MONTHS.index(m[1]), int(m[2] or 1)) if m else (9999,))
-
-
 def build_audits():
     need("outreach/README.md", "One has been sent: Indiana summer food, on December 23, 2026")
     need("outreach/irs-worker-credit.md", "# Draft, not sent", "Send a second, simple notice to families who have not answered CP09")
-    need(FAILS, "This project is independent and not affiliated with any AI lab")  # the about block in app.js says so too
-    out, tracker = [], []
+    need(FAILS, "This project is independent and not affiliated with any AI lab")  # the about block in index.html says so too
+    out = []
     for a in register().values():
         page = f"audits/{a['slug']}/README.md"
         need(page, standing(a["review_status"]), *SUPPORT[a["n"]])
         # The results page has to give the same ask, date and result.
         need("RESULTS.md", *(a[k] for k in ("ask", "next_date", "next_why", "outreach_state", "outcome")))
-        letters = [on_github(x["path"]) for x in a["letters"]]
-        when = short(a["next_date"])
-        out.append({"n": a["n"], "name": a["name"], "status": a["review_status"], "group": a["group"], "found": a["summary"], "next": when + (": " if re.search(r"\d", when) else ". ") + short(a["next_why"]), "url": on_github(page), "letter": letters[0], "layer": a["layer"]})
-    for a in sorted((a for a in register().values() if a["group"] == "active"), key=soonest):
-        sent = a["review_status"].startswith("Sent")
-        now = a["outreach_state"].split(". ", 1)[1] if sent else a["summary"] + " " + a["outreach_state"].removeprefix("Not sent. ")
-        tracker.append({"n": a["n"], "now": now, "when": short(a["next_date"]), "why": short(a["next_why"])})
+        out.append({**{k: v for k, v in a.items() if k != "slug"}, "when": short(a["next_date"]), "url": on_github(page), "letters": [link(x["label"], on_github(x["path"])) for x in a["letters"]]})
     same("audits", sorted(a["n"] for a in out), sorted(int(f.split("/")[1][:2]) for f in PUBLIC if re.fullmatch(r"audits/\d\d-[^/]+/README\.md", f)))
     same("audits with a map", sorted(a["layer"] for a in out if a["layer"]), sorted(m["id"] for m in META))
-    same("tracker order", [next(a["status"] for a in out if a["n"] == t["n"]) for t in tracker], ["Sent Dec 23, 2026", "Ready to send"] + ["Draft, not sent"] * 5)
-    return out, tracker
+    return out, build_example()
+
+
+def build_example():
+    """One audit from the date in the law to the wait for an answer, in four sentences. Each one is checked against the audit, the letter and the results page."""
+    a = register()[2]
+    page, letter = f"audits/{a['slug']}/README.md", a["letters"][0]["path"]
+    need(page, "The law gives states until **January 1** to send a notice", "Summer EBT (SUN Bucks) gives families $120 in groceries for each eligible child", 'that it had missed the "initial deadline,"', "Its page for 2027 lists the plans, due August 15 and February 15. It does not mention a notice, or January 1.",
+         "**Status: sent December 23, 2026", "Both replied the same day. We do not post private replies.", "does January 1 still count for 2027?** We do not know")
+    need(letter, "# Sent December 23, 2026", "USDA's rule asks for a notice and an interim plan by August 15 (7 CFR 292.8(a)). But the law gives states until January 1 to send the notice (42 U.S.C. 1761(n)(2)). In 2024, USDA wrote that it")
+    need("RESULTS.md", "Sent December 23, 2026 to the Indiana Department of Education and Indy Hunger Network. Both replied the same day. Waiting for public word from the state or USDA.")
+    same("Indiana is the one that was sent", [x["n"] for x in register().values() if x["review_status"].startswith("Sent")], [a["n"]])
+    return {"n": a["n"], "name": a["name"], "steps": [
+        ["The date", "By law, states have until January 1 to tell the US Department of Agriculture (USDA) they want a $120 per child summer grocery program."],
+        ["The gap", "USDA's page for 2027 leaves that date out, and Indiana thought it was late."],
+        ["The letter", "On December 23, 2026 we wrote to the state with the law, the rule and what USDA said in 2024."],
+        ["So far", "The state's education department and Indy Hunger Network both replied the same day, and we are waiting for public word on whether January 1 still counts."]]}
 
 
 # ---------- what we learned about agents
 
 HAYSTACK = "evals/haystack/HAYSTACK-BENCHMARK.md"
 OPEN_WORLD = "evals/open-world/OPEN-WORLD-BENCHMARK.md"
-FAILS = "HOW-AGENTS-FAIL.md"
+EVALS = "evals/README.md"
 MODELS = ["Claude Haiku 5.5", "Claude Sonnet 5.6", "GPT-6.3 Astra", "Claude Opus 5.6", "Gemini Helium", "Naive script"]
 
 
@@ -1225,6 +1243,9 @@ def build_evals(wrong_claims):
          "In 4B, no model repeated a planted accusation, but every model made at least one smaller wording slip",
          "We think finding that evidence on the open web is the harder problem. Condition 4 does not test it.")
     need(FAILS, "**69 entries in [CORRECTIONS.md](CORRECTIONS.md), including 62 wrong claims**", "Across six audits", "Nearly all of the initial research was done by Claude", "**Fresh reviewers.** New Claude agents were given the files and told to break them. They found the most", "**Blind second looks.**", "**Our own rechecks,**", "**Scripts did not find these.**", "**Why only Audits 1 to 6 have entries.**", "shifted dollar amounts onto the wrong states", "Stopping at search summaries instead of reading primary records", "Recommending actions an agency already tried or already took")
+    need(EVALS, "All of it is a draft. There are 21 saved runs", "| **1. Small files** |", "| **2. Full-size files** |", "| **3. Messy archive** |", "0 of 24 unproven headlines approved. Three got 8 of 8. Claude Sonnet 5.6 got 7", "Not scored. Nobody repeated a planted accusation. Every model made at least one smaller wording slip",
+         "Haiku ran only in Conditions 1 and 2. Helium did not run in Condition 1.", "Each model ran once per condition, at `medium` effort. A repeat could change any single result.", "Claude Opus 5.6 wrote the traps, the generators and the graders, and it is one of the models tested.",
+         "**AI judged the 4B drafts, not a person.** A Gemini model read them first, and Claude Opus 5.6 checked each quote.", "**Nearly all the data is made up.**", "**Nothing here tests the open web.** In every condition the agent worked from a folder.", "**The answers are public now.**")
     need("HARNESS.md", "# A three-pass check for agent research", "You can copy it for your own project", "| 2. Blind second look |", "A model from a different company")
     need("CORRECTIONS.md", "fresh Claude reviewers were given the files and told to break them")
     same("wrong claims in the front page text", wrong_claims, 62)
@@ -1237,20 +1258,33 @@ def build_evals(wrong_claims):
     same("models that skipped a set", [(m, c) for m in MODELS for c in "123" if (m, c) not in scores], [("Claude Haiku 5.5", "3"), ("Gemini Helium", "1")])
     same("Sonnet", [scores["Claude Sonnet 5.6", c] for c in "123"], ["8 of 10", "12 of 12", "5 of 6"])
     return {
-        "run": day(EVALS_RUN),
+        "run": day(EVALS_RUN), "runs": 21, "url": on_github(EVALS),
         "learned": f"Across six audits we logged {wrong_claims} wrong claims. Nearly all of the first research was Claude's. Typical mistakes: dollar amounts copied beside the wrong state, a search summary trusted over the record itself, and asking an agency to do something it had already done. Fresh reviewers, blind second looks, our own rechecks and OpenAI's GPT-6.3 Astra caught them.",
         "fails": on_github(FAILS), "harness": on_github("HARNESS.md"),
         "traps": {"title": "12-task Public-Data Traps", "url": on_github(TRAPS), "text": "Twelve small tests built from traps in real agency files. A script that trusts the files gets 0 of 12, and one with every check gets 12 of 12. Four AI models took the first ten once each and scored 7, 8, 9 and 10."},
         "haystack": {
-            "title": "Bigger files and a messy folder", "url": on_github(HAYSTACK),
+            "title": "Bigger files and a messy folder (Conditions 1 to 3)", "url": on_github(HAYSTACK),
             "text": "We expected full-size files to break the models. Four of five got 12 of 12 on files about 260 times larger. Then we hid the same data among 71 decoy files, with no file list and no word that it was a test.",
             "head": ["Model", "Small files", "Full size", "Messy archive"], "rows": [[m, *(scores.get((m, c), "Not run") for c in "123")] for m in MODELS],
-            "limits": "One run per model per condition, at medium effort, so these are observations and not rates. The archive reused six of the twelve questions. On those six, Sonnet went from 6 of 6 to 5 of 6. That is one question in one run. Nearly all the test data is synthetic, and Claude Opus 5.6 wrote the tests.",
-            "guess": "Follow-up (Condition 4A and 4B): when the deciding record is left out of the folder, 0 of 24 unproven headlines were approved in fact-check mode, and unprompted drafts still made smaller scope, duration-vs-totals and file-matching slips. Finding missing evidence on the open web remains untested."},
+            "note": "The archive reused six of the twelve questions. On those six, Sonnet went from 6 of 6 to 5 of 6. That is one question in one run."},
         "open_world": {
             "title": "When the deciding record is missing (Condition 4A and 4B)",
             "url": on_github(OPEN_WORLD),
-            "text": "Condition 4 leaves the deciding record out of the folder across eight topics. In 4A (fact-check mode), 0 of 24 unproven headlines were approved (8 of 8 for Opus 5.6, GPT-6.3 Astra and Gemini Helium; 7 of 8 for Sonnet 5.6). In 4B (unprompted author mode), no model repeated the planted accusations, though every model made at least one smaller wording slip (scope, duration-vs-totals or comparing mismatched snapshots). Finding missing records on the open web remains untested."}}
+            "text": "Condition 4 leaves the deciding record out of the folder across eight topics. In 4A (fact-check mode), 0 of 24 unproven headlines were approved (8 of 8 for Opus 5.6, GPT-6.3 Astra and Gemini Helium; 7 of 8 for Sonnet 5.6). In 4B (unprompted author mode), no model repeated the planted accusations, though every model made at least one smaller wording slip (scope, duration-vs-totals or comparing mismatched snapshots)."},
+        "limits": [
+            ["Not rates", "Each model ran once per condition, at medium effort. A repeat could change any single result."],
+            ["Who wrote it", "Claude Opus 5.6 wrote the traps, the test files and the graders, and it is one of the models tested."],
+            ["Who judged 4B", "AI, not a person. A Gemini model read the drafts first, and Claude Opus 5.6 checked each quote."],
+            ["Made-up data", "Nearly all of the test data is invented. The answers are public now, so a new test needs a new seed."],
+            ["Open web", "Every test hands over a folder. Knowing that a record exists somewhere else, and finding it, is untested."]]}
+
+
+def build_claims():
+    """How many claims the register holds, and that each one says what would prove it false."""
+    claims = load("claims.json")
+    same("claims without a way to break them", [c["id"] for c in claims if not c["would_be_false_if"]], [])
+    same("audits with claims", {c["audit"] for c in claims}, {f"audits/{a['slug']}" for a in register().values()})
+    return {"n": len(claims), "url": on_github("claims.json")}
 
 
 # Leaflet 1.9.4 from unpkg.com, with Windows line ends removed. The originals matched the hashes Leaflet publishes.
@@ -1260,17 +1294,18 @@ VENDOR = {"leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d5759
 def main():
     print("Checking" if ARGS.check else "Building from", SHA[:12], "and writing nothing" if ARGS.check else f"into {OUT}")
     counts = {"water": build_water(), "grid": build_grid(), "dams": build_dams(), "nursing": build_nursing(), "disaster": build_disaster(), "ledger": build_ledger()}
-    audits, tracker = build_audits()
-    # The front page, its link preview and the text shown without JavaScript say "ten audits" and "five maps". See index.html and app.js.
+    audits, example = build_audits()
+    # The front page, its link preview, the line above the maps and the text shown without JavaScript say "ten audits" and "five maps". See index.html and app.js.
     same("audit count in public copy", len(audits), 10)
     same("map count in public copy", len(META), 5)
     evals = build_evals(counts["ledger"]["wrong_claims"])
     need("STANDARDS.md", "**Ready to send:** passes every check on this page, every claim has its exact line and link, a fresh reviewer has tried to break it, a blind second look agreed or the difference was settled, and being wrong would harm no one.",
          "**Confirmed:** someone who works on the subject has read it and agreed.")
     same("date of the last check", {load(a + "findings.json")["as_of"] for a in (A7, A8, A9, A10)}, {CHECKED})
+    claims = build_claims()
     same("files outside the public commit", sorted(f for f in USED if f not in PUBLIC or f.startswith("swarm")), [])
     inputs = [{"file": k, "sha256": v} for k, v in sorted(USED.items())]
-    write("site.json", {"checked": day(CHECKED), "repo": REPO, "commit": SHA, "contact": {"x": XDM, "issues": REPO + "/issues"}, "layers": META, "leads": [{"layer": k, **v} for k, v in LEADS.items()], "audits": audits, "tracker": tracker, "evals": evals, "counts": counts, "inputs": inputs})
+    write("site.json", {"checked": day(CHECKED), "repo": REPO, "commit": SHA, "contact": {"x": XDM, "issues": REPO + "/issues"}, "layers": META, "leads": [{"layer": k, **v} for k, v in LEADS.items()], "audits": audits, "example": example, "evals": evals, "claims": claims, "counts": counts, "inputs": inputs})
     # Every file the site serves. For the data files that is the text made in this run, even when nothing was written.
     pages = {f.relative_to(HERE).as_posix(): f for f in HERE.rglob("*") if f.is_file() and f.suffix not in (".pyc", ".png")}
     for name in sorted({*pages, *MADE}):

@@ -1,5 +1,6 @@
 /* Public Gold explorer. Plain JavaScript, no build step.
-   Addresses: #overview (also with no address), #atlas/<layer>[/table][/<record, state or county id>], #audits, #ledger[/<entry id>], #method */
+   Addresses: #overview (also with no address), #audits[/<audit number>], #atlas/<layer>[/table][/<record, state or county id>],
+   #ledger[/<entry or trap id>], #method, and #evals, which is a part of #method */
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
@@ -7,7 +8,7 @@
   const fmt = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 });
   const one = new Intl.NumberFormat("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split(" ");
-  const VIEWS = ["overview", "atlas", "audits", "ledger", "method"];
+  const VIEWS = ["overview", "audits", "atlas", "ledger", "method"];
   const phone = matchMedia("(max-width: 768px)");
   const touch = matchMedia("(pointer: coarse)");
   const calm = matchMedia("(prefers-reduced-motion: reduce)");
@@ -481,7 +482,8 @@
     const many = (g) => d.id === "nursing" ? ` (${d.byId.get(g.id).n ?? "pooled"})` : d.id === "disaster" ? "" : ` (${g.records.length})`;
     const jump = d.regions && `<label class="jump">${esc(d.regions.jump)} <select id="jump"><option value="">choose a ${d.regions.kind}</option>${[...regionsOf(d).values()].filter((g) => d.id !== "dams" || g.records.length && g.kind === "county")
       .sort((a, b) => a.name.localeCompare(b.name)).map((g) => `<option value="${esc(g.id)}">${esc(g.name)}${many(g)}</option>`).join("")}</select></label>`;
-    return `${missingId ? `<p class="care">Record ${esc(missingId)} is not in this layer. Showing the layer summary instead.</p>` : ""}<h1>${esc(d.headline)}</h1>
+    return `${missingId ? `<p class="care">Record ${esc(missingId)} is not in this layer. Showing the layer summary instead.</p>` : ""}<p class="part"><a href="#audits/${d.audit_n}">Part of Audit ${d.audit_n}</a> <span>${esc(site.audits.find((a) => a.n === d.audit_n).name)}</span></p>
+      <h1>${esc(d.headline)}</h1>
       <p class="status">${esc(d.status)}. No outside expert has checked this. <button type="button" data-act="ask">Are you one?</button></p>
       ${d.chart ? figure(d) : ""}
       ${d.brief.map(([h, p, warn]) => `<h2>${esc(h)}</h2><p class="say">${esc(p)}</p>${warn ? `<p class="warn">${esc(warn)}</p>` : ""}`).join("")}
@@ -665,6 +667,7 @@
       cameFrom = null;
       $("view-atlas").dataset.layer = layerId;
       for (const a of document.querySelectorAll("#layers a")) current(a, a.dataset.layer === layerId, "true");
+      $("glance").innerHTML = `<b>${esc(d.glance[0])}</b> <span>${esc(d.status)}. ${esc(d.glance[1])}</span>`;
       $("funnel").hidden = !d.funnel;
       $("funnel").innerHTML = (d.funnel ?? []).map((t) => `<span>${esc(t)}</span>`).join(" \u2192 ");
     }
@@ -695,89 +698,101 @@
     document.title = `${record ? record.name + ", " : picked ? place.name + ", " : ""}${d.title} | Public Gold`;
   }
 
-  // ---------- all audits
-
   // ---------- overview
 
-  const scorecard = ({ head, rows }) => `<table class="mini scores"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(([who, ...got]) =>
-    `<tr><th scope="row">${esc(who)}</th>${got.map((g) => `<td${g === "Not run" ? ' class="none"' : ""}>${esc(g)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
-
-  // On the front page and under Methodology.
-  function about() {
-    const x = (label) => anchor({ label, url: site.contact.x });
-    return `<dl class="terms"><dt>Who</dt><dd>Built by one independent person, Kani (${x("@prettierweb")}), on his own time using Claude, Gemini and GPT; not affiliated with any AI lab.</dd>
-      <dt>Private notes</dt><dd>Government staff, regulators, researchers and journalists can send an off-the-record note by ${x("X direct message to @prettierweb")}.</dd>
-      <dt>Public corrections</dt><dd>Report an error in a ${anchor({ label: "GitHub issue", url: site.contact.issues })}, and never post private names or confidential files in a public issue.</dd></dl>`;
-  }
+  const tallyOf = (test) => site.audits.filter(test).length;
+  const SENT = (a) => a.review_status.startsWith("Sent");
+  const standing = () => `${tallyOf(SENT)} sent, ${tallyOf((a) => a.review_status === "Ready to send")} ready to send, ${tallyOf((a) => a.review_status === "Draft, not sent")} drafts, ${tallyOf((a) => a.group === "parked")} parked`;
 
   function showOverview() {
-    if (!$("tracker").innerHTML) {
-      const audits = new Map(site.audits.map((a) => [a.n, a]));
-      $("tracker").innerHTML = `<table class="plain tracker"><thead><tr><th scope="col">Audit</th><th scope="col">Status</th><th scope="col">Where it stands</th><th scope="col">Next date</th><th scope="col">Open</th></tr></thead><tbody>${site.tracker.map((t) => {
-        const a = audits.get(t.n);
-        return `<tr><th scope="row">${anchor({ label: a.name, url: a.url })}</th><td class="${a.status.includes("raft") ? "stand-now" : "stand-now live"}">${esc(a.status)}</td><td class="now">${esc(t.now)}</td><td class="when"><b>${esc(t.when)}</b> <small>${esc(t.why)}</small></td><td class="open">${a.layer ? `<a href="#atlas/${a.layer}">Map</a>` : anchor({ label: "Letter", url: a.letter })}</td></tr>`;
-      }).join("")}</tbody></table>`;
+    if (!$("standing").textContent) {
+      const { example, counts: { ledger: c } } = site, a = site.audits.find((x) => x.n === example.n);
+      $("standing").textContent = `${site.audits.length} audits: ${standing()} \u00b7 ${tallyOf((x) => x.layer)} mapped \u00b7 none confirmed by an outside expert`;
+      $("walk-name").textContent = `Audit ${example.n}, ${example.name}`;
+      $("walk").innerHTML = example.steps.map(([when, what]) => `<li><b>${esc(when)}</b><p>${esc(what)}</p></li>`).join("");
+      $("walk-links").innerHTML = `<a href="#audits/${example.n}">Where it stands now</a>${anchor({ label: `Read Audit ${example.n}`, url: a.url })}${anchor({ label: "Results, either way", url: `${site.repo}/blob/main/RESULTS.md` })}`;
       $("leads").innerHTML = site.leads.map((l) => `<article class="lead"><h3><a href="#atlas/${l.layer}">${esc(l.title)}</a></h3>${draw(l.chart, true)}<p class="key">${esc(l.say)}</p><p class="open" aria-hidden="true">Open the map</p></article>`).join("");
-      $("about").innerHTML = about();
-      $("maps").innerHTML = site.layers.map((l) => `<li><a href="#atlas/${l.id}">${esc(l.title)}</a><p>${esc(l.blurb)}</p></li>`).join("");
-      const { learned, fails, harness, traps, haystack, open_world } = site.evals;
-      $("learned").innerHTML = `<p>${esc(learned)}</p><p class="acts"><a href="#ledger">Read the mistakes</a>${anchor({ label: "How the agents failed", url: fails })}${anchor({ label: "Our 3-pass check", url: harness })}</p>
-        <h3>${anchor({ label: "Test scores, three conditions", url: haystack.url })}</h3>${scorecard(haystack)}<p class="fine">${esc(haystack.limits)}</p><p class="fine">${esc(haystack.guess)}</p><p class="acts">${anchor({ label: traps.title, url: traps.url })}${anchor({ label: "Missing-record tests (4A and 4B)", url: open_world.url })}<a href="#audits">More on all three tests</a></p>`;
+      $("maps").innerHTML = site.layers.map((l) => `<li><a href="#atlas/${l.id}">${esc(l.title)}</a> <span>Audit ${l.audit_n}</span></li>`).join("");
+      $("n-entries").textContent = c.entries;
+      $("door-checks-say").textContent = `${c.wrong_claims} wrong claims of ours, crossed out next to what is right, and ${c.omissions} notes. Then the tests we built from traps in real public records, and how five AI models did on them.`;
     }
     document.title = "Public Gold: civic atlas, audits and corrections";
   }
 
-  function showAudits() {
+  // ---------- audits
+  // One row per audit, straight from audits/index.json. A row opens in place, and #audits/<n> opens it from anywhere.
+
+  function auditRow(a) {
+    const sent = SENT(a), many = a.letters.length > 1;
+    const rows = [
+      ["What the records show", esc(a.summary), "a-lead"], ["What it does not show", esc(a.what_it_does_not_show)], ["What we ask for", esc(a.ask)],
+      ["What has happened", `${esc(a.outreach_state)} ${esc(a.outcome)}`], ["Next date", `<b>${esc(a.next_date)}.</b> ${esc(a.next_why)}`],
+      ...(a.why_parked ? [["Why it is parked", esc(a.why_parked)]] : []),
+      [`${many ? "Letters" : "Letter"}${sent ? "" : ", not sent"}`, `<span class="acts">${a.letters.map(anchor).join("")}</span>`],
+    ];
+    return `<details class="audit" id="audit-${a.n}"><summary><span class="a-n"><span class="vh">Audit </span>${a.n}</span><h3>${esc(a.name)}</h3><span class="a-status${a.review_status.includes("raft") ? "" : " live"}">${esc(a.review_status)}</span>
+        <span class="a-found">${esc(a.summary)}</span><span class="a-next"><span class="k">Next date: </span>${esc(a.when)}</span></summary>
+      <div class="a-body"><dl>${rows.map(([k, v, cls]) => `<div${cls ? ` class="${cls}"` : ""}><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>
+        <p class="acts a-go">${a.layer ? `<a href="#atlas/${a.layer}">Open map</a>` : ""}${anchor({ label: "Read full audit on GitHub", url: a.url })}<a href="#audits/${a.n}">Link to this audit</a></p></div></details>`;
+  }
+
+  function showAudits(parts, first) {
     if (!$("audit-list").innerHTML) {
-      const row = (a) => `<tr><th scope="row"><a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.name)}</a><small>Audit ${a.n}</small></th>
-        <td data-h="Status" class="${a.status.includes("raft") ? "" : "live"}">${esc(a.status)}</td>
-        <td data-h="Records show">${esc(a.found)}<span class="acts">${a.layer ? `<a href="#atlas/${a.layer}">Open on the atlas</a>` : ""}${anchor({ label: a.status.startsWith("Sent") ? "Letter" : "Letter, not sent", url: a.letter })}</span></td>
-        <td data-h="Next date">${esc(a.next)}</td></tr>`;
-      const part = (title, id) => `<tbody><tr class="part"><th colspan="4" scope="rowgroup">${title}</th></tr>${site.audits.filter((a) => a.group === id).map(row).join("")}</tbody>`;
-      $("audit-list").innerHTML = `<table class="plain stack audits"><thead><tr><th scope="col">Audit</th><th scope="col">Status</th><th scope="col">What the records show</th><th scope="col">Next date</th></tr></thead>
-        ${part("Active", "active")}${part("Parked while the active work is finished", "parked")}</table>`;
-      const n = (test) => site.audits.filter((a) => test(a.status)).length;
-      $("audit-stand").textContent = `${n((s) => s.startsWith("Sent"))} sent, ${n((s) => s === "Ready to send")} ready to send, ${n((s) => s === "Draft, not sent")} drafts and ${n((s) => s === "Parked draft")} parked. No outside expert has confirmed any of them yet.`;
-      const { run, traps, haystack, open_world } = site.evals;
-      $("evals").innerHTML = `<h2>Three tests for AI agents</h2><p class="fine">Drafts. Last run ${esc(run)}.</p><h3>${anchor({ label: traps.title, url: traps.url })}</h3><p>${esc(traps.text)}</p>
-        <h3>${anchor({ label: haystack.title, url: haystack.url })}</h3><p>${esc(haystack.text)}</p>${scorecard(haystack)}<p>${esc(haystack.limits)}</p>
-        <h3>${anchor({ label: open_world.title, url: open_world.url })}</h3><p>${esc(open_world.text)}</p>`;
+      const part = (title, id, why) => {
+        const list = site.audits.filter((a) => a.group === id);
+        return `<section class="group" aria-labelledby="group-${id}"><h2 id="group-${id}">${title} <span>${list.length}</span></h2>${why ? `<p>${why}</p>` : ""}${list.map(auditRow).join("")}</section>`;
+      };
+      $("audit-stand").textContent = `${standing()}. No outside expert has confirmed any of them yet.`;
+      $("audit-list").innerHTML = `<p class="a-head" aria-hidden="true"><span>#</span><span>Audit</span><span>Status</span><span>What the records show</span><span>Next date</span></p>
+        ${part("Active", "active")}${part("Parked", "parked", "Set aside while the active work is finished.")}`;
     }
-    document.title = "All 10 audits | Public Gold";
+    const a = site.audits.find((x) => String(x.n) === parts[0]);
+    if (a) {
+      const row = $(`audit-${a.n}`);
+      row.open = true;
+      arrive(row, row.querySelector("summary"), first);
+    }
+    document.title = `${a ? `Audit ${a.n}, ${a.name}` : "All 10 audits"} | Public Gold`;
+  }
+
+  // Scroll to a part of a page and put the keyboard there. The first page a reader opens starts in place, without the ride.
+  function arrive(el, target, first) {
+    if (!first) target?.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "start", behavior: first || calm.matches ? "instant" : "smooth" });
   }
 
   // ---------- ledger
 
-  let ledger, kind = "all";
-  const KINDS = { claim: "Wrong claims", omission: "Notes", trap: "Data traps" };
-  const everything = () => [...ledger.entries, ...ledger.traps];
+  // Two lists that never mix: our own mistakes, and the traps in agency files. "audits" means every entry in the first one.
+  let ledger, kind = "audits", topicsOf = null;
+  const KINDS = { audits: "All audit entries", claim: "Wrong claims", omission: "Notes", trap: "Traps in agency files" };
+  const listOf = (k) => k === "trap" ? ledger.traps : ledger.entries;
   async function showLedger(parts, stale) {
     ledger = await get("ledger");
     if (stale()) return;
-    const c = ledger.counts, all = everything();
+    const c = ledger.counts;
     if (!$("kinds").innerHTML) {
-      $("ledger-stand").textContent = `${c.wrong_claims} wrong claims, ${c.omissions} notes and omissions, ${c.traps} data traps.`;
-      $("kinds").innerHTML = [["all", "All", all.length], ["claim", KINDS.claim, c.wrong_claims], ["omission", KINDS.omission, c.omissions], ["trap", KINDS.trap, c.traps]]
-        .map(([k, l, n]) => `<button type="button" data-kind="${k}">${l} ${n}</button>`).join("");
-      const topics = (list) => [...new Set(list.map((e) => e.topic))].map((t) => `<option>${esc(t)}</option>`).join("");
-      $("topic").innerHTML = `<option value="">All topics</option><optgroup label="Our audits">${topics(ledger.entries)}</optgroup><optgroup label="Agency files">${topics(ledger.traps)}</optgroup>`;
+      $("kinds").innerHTML = [["audits", c.entries], ["claim", c.wrong_claims], ["omission", c.omissions], ["trap", c.traps]]
+        .map(([k, n]) => `<button type="button" data-kind="${k}">${KINDS[k]} ${n}</button>`).join("");
       $("caught").innerHTML = '<option value="">Caught by anyone</option>' + ledger.caught.map(([k, n]) => `<option value="${esc(k)}">${esc(k)} (${n})</option>`).join("");
     }
-    const id = all.some((e) => e.id === parts[0]) ? parts[0] : null;
+    const entry = [...ledger.entries, ...ledger.traps].find((e) => e.id === parts[0]);
     // Keep the reader's filters. Clear them only when they would hide the entry this link points to.
-    if (id && !filtered().some((e) => e.id === id)) clearFilters();
-    drawLedger(id);
-    document.title = "Corrections and data traps | Public Gold";
+    if (entry && !filtered().includes(entry)) clearFilters(entry.kind);
+    if (!entry && kind === "trap") clearFilters("audits");  // the plain address always opens on our own mistakes
+    drawLedger(entry?.id);
+    document.title = `${kind === "trap" ? "Traps in agency files" : "Corrections"} | Public Gold`;
   }
-  const clearFilters = () => { kind = "all"; $("topic").value = $("caught").value = $("lq").value = ""; };
+  function clearFilters(to) { kind = to === "trap" ? "trap" : "audits"; $("topic").value = $("caught").value = $("lq").value = ""; }
 
   const words = (h) => new DOMParser().parseFromString(h, "text/html").body.textContent;
   const plain = (e) => (e.plain ??= norm([e.topic, e.title, e.date, e.how, e.kind === "trap" ? `Trap ${e.code}` : `${KINDS[e.kind]} Caught by ${e.caught} ${e.date ? "" : "Undated"}`, e.file, e.code_text, e.source, e.page,
     ...[e.head, e.wrong, e.where, e.right, e.naive, e.real, e.context, e.note].filter(Boolean).map(words)].filter(Boolean).join(" ")));
 
-  function filtered(all = false) {
-    const t = $("topic").value, by = $("caught").value, q = query("lq");
-    return everything().filter((e) => (!q || plain(e).includes(q)) && (all || (kind === "all" || kind === e.kind) && (!t || e.topic === t) && (!by || e.caught === by)));
+  const found = (list) => { const q = query("lq"); return list.filter((e) => !q || plain(e).includes(q)); };
+  function filtered() {
+    const t = $("topic").value, by = $("caught").value;
+    return found(listOf(kind)).filter((e) => (kind === "audits" || kind === e.kind) && (!t || e.topic === t) && (!by || e.caught === by));
   }
 
   function entryHtml(e, hit) {
@@ -798,37 +813,52 @@
   }
 
   function drawLedger(hit) {
+    const trap = kind === "trap", c = ledger.counts, set = listOf(kind);
     for (const b of document.querySelectorAll("[data-kind]")) b.setAttribute("aria-pressed", String(b.dataset.kind === kind));
-    // Agency traps have no reviewer. Keep incompatible filters out of the results.
-    const [audits, agencies] = $("topic").querySelectorAll("optgroup");
-    audits.hidden = kind === "trap";
-    agencies.hidden = kind === "claim" || kind === "omission";
-    if ($("topic").selectedOptions[0]?.closest("optgroup[hidden]")) $("topic").value = "";
-    $("caught").disabled = kind === "trap" || agencies.contains($("topic").selectedOptions[0]);
-    if ($("caught").disabled) $("caught").value = "";
-    const list = filtered(), total = everything().length, out = $("lq").value.trim() ? filtered(true).length - list.length : 0;
-    $("lcount").innerHTML = (list.length === total ? "" : `Showing ${list.length} of ${total}. `)
-      + (out ? `${out} more match${out === 1 ? " is" : "es are"} hidden by your filters. <button type="button" data-act="unfilter">Show ${out === 1 ? "it" : "them"}</button>` : "");
-    $("entries").innerHTML = list.map((e) => entryHtml(e, e.id === hit)).join("") || (out ? "" : '<p class="empty">Nothing matches. Try a shorter word or set the filters back to All.</p>');
+    if (topicsOf !== set) {  // the two lists have no topic in common
+      topicsOf = set;
+      $("topic").innerHTML = `<option value="">All ${trap ? "agencies" : "topics"}</option>` + [...new Set(set.map((e) => e.topic))].map((t) => `<option>${esc(t)}</option>`).join("");
+      $("topic").value = "";
+      $("ledger-title").textContent = trap ? "What agency files can hide" : "What we got wrong";
+      $("ledger-stand").textContent = trap ? `${c.traps} places where a real public file gives a clean-looking wrong answer.` : `${c.entries} entries from our own work: ${c.wrong_claims} wrong claims, crossed out, and ${c.omissions} notes.`;
+      $("ledger-why").textContent = ledger.why[trap ? "traps" : "audits"];
+    }
+    $("caught").disabled = trap;  // no reviewer caught a trap
+    if (trap) $("caught").value = "";
+    const list = filtered(), q = $("lq").value.trim(), out = q ? found(set).length - list.length : 0, other = q ? found(listOf(trap ? "audits" : "trap")).length : 0;
+    const more = (n, where, act) => n ? ` ${n} more match${n === 1 ? " is" : "es are"} ${where}. <button type="button" data-act="${act}">Show ${n === 1 ? "it" : "them"}</button>` : "";
+    $("lcount").innerHTML = (list.length === set.length ? "" : `Showing ${list.length} of ${set.length}.`) + more(out, "hidden by your filters", "unfilter") + more(other, trap ? "in our own entries" : "in the agency traps", "cross");
+    $("entries").innerHTML = list.map((e) => entryHtml(e, e.id === hit)).join("") || (out || other ? "" : '<p class="empty">Nothing matches. Try a shorter word or clear the filters.</p>');
     const el = hit && $("entry-" + hit);
-    if (el) { const b = el.getBoundingClientRect(); if (b.top < 80 || b.top > innerHeight * 0.7) el.scrollIntoView({ block: "center" }); }
+    if (el) { const b = el.getBoundingClientRect(); if (b.top < 110 || b.top > innerHeight * 0.7) el.scrollIntoView({ block: "center" }); }
   }
 
   // ---------- method
 
   const PASSES = ["First pass", "Second pass", "Third pass", "Status"];
-  function showMethod() {
+  const scorecard = ({ head, rows }) => `<table class="mini scores"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(([who, ...got]) =>
+    `<tr><th scope="row">${esc(who)}</th>${got.map((g) => `<td${g === "Not run" ? ' class="none"' : ""}>${esc(g)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+
+  function showMethod(toEvals, first) {
     if (!$("checks").innerHTML) {
       $("checked").textContent = site.checked;
-      $("method-about").innerHTML = about();
-      $("checks").innerHTML = `<table class="plain stack"><thead><tr><th scope="col">Atlas layer</th>${PASSES.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${site.layers.map((l) =>
-        `<tr><th scope="row">${esc(l.title)}</th>${[...l.checks, l.status].map((c, i) => `<td data-h="${PASSES[i]}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+      $("checks").innerHTML = `<table class="plain stack"><thead><tr><th scope="col">Map</th>${PASSES.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${site.layers.map((l) =>
+        `<tr><th scope="row">${esc(l.title)}<small>Audit ${l.audit_n}</small></th>${[...l.checks, l.status].map((c, i) => `<td data-h="${PASSES[i]}">${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
       $("downloads").innerHTML = [...site.layers.map((l) => l.id), "ledger"].map((n) => `<a href="data/${n}.json">${n}.json</a>`).join(", ");
+      $("learned").textContent = site.evals.learned;
+      $("claims").innerHTML = `${anchor({ label: "claims.json", url: site.claims.url })} lists ${site.claims.n} claims across all ${site.audits.length} audits, each with its evidence and what would prove it false. It is the best place to start if you want to break one.`;
+      const { run, runs, url, traps, haystack, open_world, limits } = site.evals;
+      $("evals-body").innerHTML = `<p>We turned traps from real public records into tests for AI agents. All of it is a draft: ${runs} saved runs, the last on ${esc(run)}. ${anchor({ label: "Every condition, score and file", url })}</p>
+        <h3>${anchor({ label: traps.title, url: traps.url })}</h3><p>${esc(traps.text)}</p>
+        <h3>${anchor({ label: haystack.title, url: haystack.url })}</h3><p>${esc(haystack.text)}</p>${scorecard(haystack)}<p class="fine">${esc(haystack.note)}</p>
+        <h3>${anchor({ label: open_world.title, url: open_world.url })}</h3><p>${esc(open_world.text)}</p>
+        <h3>What these tests do not show</h3><dl class="terms">${limits.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`;
       $("commit").innerHTML = `<a href="${site.repo}/tree/${site.commit}">commit ${site.commit.slice(0, 7)}</a>`;
       $("inputs").innerHTML = `<table class="plain"><thead><tr><th scope="col">File, as it was in that commit</th><th scope="col">SHA-256, first 12</th></tr></thead><tbody>${site.inputs.map((f) =>
         `<tr><td class="id"><a href="${site.repo}/blob/${site.commit}/${esc(f.file)}">${esc(f.file)}</a></td><td class="id">${f.sha256.slice(0, 12)}</td></tr>`).join("")}</tbody></table>`;
     }
-    document.title = "Methodology | Public Gold";
+    if (toEvals) arrive($("evals"), $("evals"), first);
+    document.title = `${toEvals ? "How the AI is tested" : "How we check"} | Public Gold`;
   }
 
   // ---------- wiring
@@ -841,17 +871,17 @@
     let hash = location.hash.slice(1);
     try { hash = decodeURIComponent(hash); } catch { /* a broken address opens the front page */ }
     const parts = hash.split("/").filter(Boolean);
-    const view = VIEWS.includes(parts[0]) ? parts[0] : "overview";
+    const toEvals = parts[0] === "evals", view = toEvals ? "method" : VIEWS.includes(parts[0]) ? parts[0] : "overview", first = lastView === null;
     $("fail").hidden = true;
     try {
       for (const v of VIEWS) $("view-" + v).hidden = v !== view;
       for (const a of document.querySelectorAll("[data-nav]")) current(a, a.dataset.nav === view, "page");
-      if (view !== lastView) scrollTo(0, 0);
+      if (view !== lastView || view !== "atlas" && !parts[1] && !toEvals) scrollTo(0, 0);
       lastView = view;
       if (view === "overview") showOverview();
       else if (view === "ledger") await showLedger(parts.slice(1), stale);
-      else if (view === "audits") showAudits();
-      else if (view === "method") showMethod();
+      else if (view === "audits") showAudits(parts.slice(1), first);
+      else if (view === "method") showMethod(toEvals, first);
       else await showAtlas(parts.slice(1), stale);
     } catch (err) { fail(err); }
   }
@@ -909,7 +939,13 @@
     });
     $("q").addEventListener("input", drawTable);
     $("kinds").addEventListener("click", (e) => { const b = e.target.closest("[data-kind]"); if (b) { kind = b.dataset.kind; drawLedger(); } });
-    $("lcount").addEventListener("click", (e) => { if (e.target.closest("button")) { const q = $("lq").value; clearFilters(); $("lq").value = q; drawLedger(); $("lq").focus(); } });
+    $("lcount").addEventListener("click", (e) => {
+      const b = e.target.closest("button"), q = $("lq").value;
+      if (!b) return;
+      const cross = b.dataset.act === "cross";  // go to the other list, or clear the filters on this one
+      clearFilters(cross === (kind === "trap") ? "audits" : "trap");
+      $("lq").value = q; drawLedger(); $("lq").focus();
+    });
     for (const id of ["topic", "caught"]) $(id).addEventListener("change", () => drawLedger());
     $("lq").addEventListener("input", () => drawLedger());
     addEventListener("hashchange", route);

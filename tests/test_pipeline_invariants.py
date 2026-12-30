@@ -980,9 +980,9 @@ class SiteBuilder(unittest.TestCase):
                 spec.loader.exec_module(B)
                 B.ARGS.check, real = True, B.build_audits
                 def one_more():
-                    audits, tracker = real()
+                    audits, example = real()
                     add(B, audits)
-                    return audits, tracker
+                    return audits, example
                 B.build_audits = one_more
                 with self.assertRaises(SystemExit) as stop:
                     B.main()

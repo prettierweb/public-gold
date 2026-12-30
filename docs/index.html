@@ -34,31 +34,44 @@
   <p class="tag">Public records, read closely.</p>
   <nav class="nav" aria-label="Sections">
     <a href="#overview" data-nav="overview">Overview</a>
-    <a href="#atlas/water" data-nav="atlas">Atlas</a>
     <a href="#audits" data-nav="audits">Audits</a>
+    <a href="#atlas/water" data-nav="atlas">Maps</a>
     <a href="#ledger" data-nav="ledger">Corrections</a>
-    <a href="#method" data-nav="method">Methodology</a>
+    <a href="#method" data-nav="method">How we check</a>
   </nav>
 </header>
 
 <main id="main" tabindex="-1">
   <section id="view-overview" class="page front" hidden>
     <h1>Could the money and effort already there help more people?</h1>
-    <p class="stand">Public Gold is one person working with Claude, Gemini and GPT, which cross-examine each other on public data. Every check is shown, and every mistake we catch is logged.</p>
-    <h2>Active tracker</h2>
-    <div id="tracker"></div>
+    <p class="stand">Public Gold reads public records and asks that one question. When the evidence holds up, we draft one short letter to the office that can act, and track what happens.</p>
+    <p class="who">Claude does most of the research. Fresh Claude agents and OpenAI's GPT-6.3 Astra try to break it. Google's Gemini gave one review of the project's direction and takes our agent tests. A person decides what gets sent.</p>
+    <p class="strip" id="standing"></p>
+
+    <section class="walk" aria-labelledby="walk-title">
+      <div><h2 id="walk-title">One audit, start to finish</h2><p id="walk-name"></p></div>
+      <div><ol id="walk"></ol><p class="acts" id="walk-links"></p></div>
+    </section>
+
     <h2>Two findings, drawn to scale</h2>
     <div class="leads" id="leads"></div>
-    <div class="halves">
-      <section aria-labelledby="maps-title"><h2 id="maps-title">Five maps</h2><ul id="maps"></ul></section>
-      <section aria-labelledby="learned-title"><h2 id="learned-title">What we learned about AI agents</h2><div id="learned"></div></section>
+
+    <div class="doors">
+      <section aria-labelledby="door-maps"><h2 id="door-maps"><a href="#atlas/water">Explore the 5 maps</a></h2><ul id="maps"></ul></section>
+      <section aria-labelledby="door-audits"><h2 id="door-audits"><a href="#audits">Read all 10 audits and outcomes</a></h2>
+        <p>Each one opens to what the records show, what they do not show, what we ask for, and what has happened since.</p>
+        <p class="acts"><a href="#audits">All 10 audits</a><a href="https://github.com/prettierweb/public-gold/blob/main/RESULTS.md">Did it work? The results page</a></p></section>
+      <section aria-labelledby="door-checks"><h2 id="door-checks"><a href="#ledger">See our <span id="n-entries"></span> corrections and AI tests</a></h2>
+        <p id="door-checks-say"></p>
+        <p class="acts"><a href="#ledger">The corrections</a><a href="#evals">The AI tests</a><a href="https://github.com/prettierweb/public-gold/blob/main/HARNESS.md">Our 3-pass check</a></p></section>
     </div>
-    <h2>About and private contact</h2>
-    <div id="about"></div>
+    <p class="who">Independent, not affiliated with any AI lab. <a href="#method">About, licenses and private contact</a>.</p>
   </section>
 
   <section id="view-atlas" class="atlas" hidden>
+    <p class="orient">Five separate investigations with geographic data. The other five audits have no map. <a href="#audits">See all 10</a></p>
     <nav class="layers" id="layers" aria-label="Map layers"></nav>
+    <p class="glance" id="glance"></p>
     <div class="stage">
       <div class="bar">
         <div class="mode" role="group" aria-label="View">
@@ -81,13 +94,14 @@
   <section id="view-audits" class="page" hidden>
     <h1>All 10 audits</h1>
     <p class="stand" id="audit-stand"></p>
+    <p class="who">Open a row for the limits, the ask, the letters and what has happened so far. What would count as a yes for each one is on the <a href="https://github.com/prettierweb/public-gold/blob/main/RESULTS.md">results page</a>.</p>
     <div id="audit-list"></div>
-    <div class="prose evals" id="evals"></div>
   </section>
 
   <section id="view-ledger" class="page" hidden>
-    <h1>What we got wrong, and what public files can hide</h1>
+    <h1 id="ledger-title">What we got wrong</h1>
     <p class="stand" id="ledger-stand"></p>
+    <p class="who" id="ledger-why"></p>
     <div class="filters">
       <div class="mode" role="group" aria-label="Show" id="kinds"></div>
       <label><select id="topic" aria-label="Topic"></select></label>
@@ -99,22 +113,28 @@
   </section>
 
   <section id="view-method" class="page prose" hidden>
-    <h1>How this is checked</h1>
-    <p class="stand">Claude Opus 5.6 did the research and GPT-6.3 Astra tried to break it. One person decides what to send. Last checked <span id="checked"></span>.</p>
+    <h1>How we check</h1>
+    <p class="stand">Claude does most of the research. Fresh Claude agents and OpenAI's GPT-6.3 Astra try to break it. Google's Gemini gave one review of the project's direction and takes our agent tests. A person decides what gets sent.</p>
+    <p>The audits were last checked against their sources on <span id="checked"></span>.</p>
 
     <h2>Three passes</h2>
     <p>The first pass reads the original records. In a <strong>blind second look</strong>, a fresh Claude Opus 5.6 answers the same question without seeing the first answer. A <strong>targeted repeat check</strong> is weaker: the second model is told which names to check, so it can confirm the numbers but not discover them on its own. The third pass goes to GPT-6.3 Astra, from another company, with orders to break both.</p>
-    <p>The prompts are there to copy: <a href="https://github.com/prettierweb/public-gold/blob/main/HARNESS.md">Our 3-pass check</a>.</p>
+    <p>The prompts are there to copy: <a href="https://github.com/prettierweb/public-gold/blob/main/HARNESS.md">Our 3-pass check</a>. This is how it went for the five audits with maps.</p>
     <div class="scroll" id="checks"></div>
 
-    <h2>Draft, ready, confirmed</h2>
+    <section id="evals" class="evals" tabindex="-1" aria-labelledby="evals-title">
+      <h2 id="evals-title">How the AI is tested</h2>
+      <div id="evals-body"></div>
+    </section>
+
+    <h2>Status labels</h2>
+    <p>Every audit has one of these.</p>
     <dl class="terms">
       <dt>Draft</dt><dd>Where every audit starts. Do not rely on it yet.</dd>
       <dt>Ready to send</dt><dd>It passes every check in <a href="https://github.com/prettierweb/public-gold/blob/main/STANDARDS.md">STANDARDS.md</a>, every claim has its exact line and link, a fresh reviewer tried to break it, a blind second look agreed or the difference was settled, and being wrong would harm no one. An outside expert is not required.</dd>
       <dt>Confirmed</dt><dd>Someone who works on the subject has read it and agreed. No audit has this yet.</dd>
     </dl>
-
-    <h2>Labels in the audits</h2>
+    <p>Every claim inside an audit has one of these.</p>
     <dl class="terms">
       <dt>Proven</dt><dd>An original document says it, or our code shows it from original data.</dd>
       <dt>Likely</dt><dd>The evidence points this way, and we name what is missing.</dd>
@@ -130,19 +150,25 @@
     </dl>
 
     <h2>Mistakes stay visible</h2>
-    <p>We cross them out and write what is right next to them, in <a href="https://github.com/prettierweb/public-gold/blob/main/CORRECTIONS.md">CORRECTIONS.md</a>. The rules that came out of them are in <a href="https://github.com/prettierweb/public-gold/blob/main/STANDARDS.md">STANDARDS.md</a>. Found another? <a href="https://github.com/prettierweb/public-gold/issues">Open an issue</a>.</p>
+    <p id="learned"></p>
+    <p>We cross them out and write what is right next to them, on the <a href="#ledger">Corrections</a> page and in <a href="https://github.com/prettierweb/public-gold/blob/main/CORRECTIONS.md">CORRECTIONS.md</a>. The six ways the agents went wrong are in <a href="https://github.com/prettierweb/public-gold/blob/main/HOW-AGENTS-FAIL.md">HOW-AGENTS-FAIL.md</a>, and the rules that came out of them are in <a href="https://github.com/prettierweb/public-gold/blob/main/STANDARDS.md">STANDARDS.md</a>. Found another? <a href="https://github.com/prettierweb/public-gold/issues">Open an issue</a>.</p>
 
-    <h2>Data</h2>
-    <p>One script compiles the figures from <span id="commit"></span> and stops if a sentence no longer matches its source. Download the data in JSON format from <span id="downloads"></span>.</p>
+    <h2>Data and sources</h2>
+    <p id="claims"></p>
+    <p>One script compiles the figures on this site from <span id="commit"></span> and stops if a sentence no longer matches its source. Download the data in JSON format from <span id="downloads"></span>.</p>
     <details>
-      <summary>The files this was built from</summary>
+      <summary>The files this was built from, with SHA-256 fingerprints</summary>
       <div class="scroll" id="inputs"></div>
     </details>
 
     <h2>About and private contact</h2>
-    <div id="method-about"></div>
+    <dl class="terms" id="about">
+      <dt>Who</dt><dd>Built by one independent person, Kani (<a href="https://x.com/prettierweb">@prettierweb</a>), and not affiliated with any AI lab.</dd>
+      <dt>Private notes</dt><dd>Government staff, regulators, researchers and journalists can send an off-the-record note or a correction by <a href="https://x.com/prettierweb">X direct message to @prettierweb</a>.</dd>
+      <dt>Public corrections</dt><dd>Report an error in a <a href="https://github.com/prettierweb/public-gold/issues">public GitHub issue</a>. Anyone can read it, so never post private names or confidential files there.</dd>
+    </dl>
 
-    <h2>Credits</h2>
+    <h2>Credits and licenses</h2>
     <p>Writing and data: <a href="https://github.com/prettierweb/public-gold/blob/main/LICENSE">CC BY-NC 4.0</a>, with <a href="https://github.com/prettierweb/public-gold/blob/main/PERMISSIONS.md">extra permission for news, research and public service</a>. Code: <a href="https://github.com/prettierweb/public-gold/blob/main/LICENSE-CODE">MIT</a>. Base map: Census Bureau boundaries from <a href="https://github.com/topojson/us-atlas">us-atlas</a>, and <a href="https://www.naturalearthdata.com">Natural Earth</a>. Map library: <a href="https://leafletjs.com">Leaflet</a>, <a href="vendor/LEAFLET-LICENSE.txt">BSD 2-Clause</a>. Not legal, tax or medical advice.</p>
   </section>
 

@@ -4,15 +4,16 @@
 
 **10 audits: 1 sent, 1 ready to send, 5 drafts, 3 parked.** No outside expert has confirmed any of them. Status, dates and asks live in [audits/index.json](audits/index.json). Results live in [RESULTS.md](RESULTS.md). The rules are in [AGENTS.md](AGENTS.md).
 
-**Just changed: repo cleanup, step 1.**
+**Just changed: repo and live site cleanup, steps 1 and 2.**
 - One register, `audits/index.json`. A test fails if an audit page, RESULTS.md, the front page or `audits/README.md` disagrees with it.
 - The website builder reads the register. It no longer reads the front page or this file.
 - Fixed: Audit 2 still said "ready to send," Audit 4 opened with seven suppliers instead of five, and HOW-AGENTS-FAIL.md credited scripts and Gemini with catches they did not make.
 - Unchecked ideas moved to [leads/](leads/README.md). VERIFY.md is now part of AGENTS.md.
+- Live Civic Atlas rebuilt into 5 non-overlapping tabs (`Overview`, `Audits`, `Maps`, `Corrections`, `How we check`), with `#evals` jumping straight to the AI tests section, an expandable 10-audit table on `Audits`, an orientation banner on `Maps`, and accurate multi-model wording everywhere.
 
 **Next, in order:**
-1. After step 1 is on `origin/main`, run `python docs/build_site_data.py` and commit `docs/data/`. Until then the live site shows the old names and the December 28 date.
-2. Step 2: the website's tabs and front page. Its first sentence still says Claude, Gemini and GPT "cross-examine each other." Gemini gave one review of the project's direction and took the agent tests.
+1. Optional: run GPT-6.3 Astra adversarial QA on the rebuilt live site once Codex CLI is signed back in (`codex login`), and refresh `docs/atlas-preview.png` if desired so the README preview shows the new `Maps` and `How we check` tab labels.
+2. Check the January 1 statutory deadline for Indiana summer food and review the ready-to-send Worker Credit letter when ready.
 
 ## Waiting on a person
 
